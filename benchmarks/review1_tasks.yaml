@@ -1,0 +1,35 @@
+tasks:
+  - id: coding_001
+    description: "Determine the output of a simple Python expression."
+    input: "What is the output of: print(2 + 3 * 4)?"
+    expected_output: "14"
+    category: arithmetic
+    difficulty: 1
+
+  - id: coding_002
+    description: "Determine whether a string is a palindrome."
+    input: "Is the string 'level' a palindrome? Answer yes or no."
+    expected_output: "yes"
+    category: string
+    difficulty: 1
+
+  - id: coding_003
+    description: "Identify the correct Python data structure."
+    input: "Which Python data structure stores key-value pairs?"
+    expected_output: "dictionary"
+    category: python
+    difficulty: 1
+
+  - id: coding_004
+    description: "Determine the result of a list operation."
+    input: "What is the length of [10, 20, 30, 40]?"
+    expected_output: "4"
+    category: python
+    difficulty: 1
+
+  - id: coding_005
+    description: "Identify the error in a Python expression."
+    input: "What exception does int('abc') raise in Python?"
+    expected_output: "valueerror"
+    category: python
+    difficulty: 2
