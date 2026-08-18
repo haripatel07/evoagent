@@ -1,0 +1,131 @@
+from evoagent.agents.mock_executor import MockExecutor
+from evoagent.benchmarks.loader import load_benchmark
+from evoagent.evaluation.evaluator import Evaluator
+from evoagent.evaluation.fitness import FitnessCalculator
+from evoagent.evolution.engine import EvolutionEngine
+from evoagent.evolution.factory import PopulationFactory
+from evoagent.evolution.mutation import GenomeMutator
+from evoagent.evolution.selection import TournamentSelector
+
+
+def create_engine(seed: int = 42) -> EvolutionEngine:
+    return EvolutionEngine(
+        executor=MockExecutor(),
+        evaluator=Evaluator(),
+        fitness_calculator=FitnessCalculator(),
+        selector=TournamentSelector(
+            tournament_size=3,
+            seed=seed,
+        ),
+        mutator=GenomeMutator(
+            mutation_rate=0.2,
+            seed=seed,
+        ),
+    )
+
+
+def test_engine_runs_multiple_generations():
+    tasks = load_benchmark(
+        "benchmarks/review1_tasks.yaml"
+    )
+
+    population = PopulationFactory(
+        seed=42
+    ).create(size=10)
+
+    engine = create_engine()
+
+    result = engine.run(
+        population=population,
+        tasks=tasks,
+        generations=3,
+    )
+
+    assert len(result.generations) == 3
+
+
+def test_generation_numbers_are_sequential():
+    tasks = load_benchmark(
+        "benchmarks/review1_tasks.yaml"
+    )
+
+    population = PopulationFactory(
+        seed=42
+    ).create(size=10)
+
+    engine = create_engine()
+
+    result = engine.run(
+        population=population,
+        tasks=tasks,
+        generations=4,
+    )
+
+    generations = [
+        generation.generation
+        for generation in result.generations
+    ]
+
+    assert generations == [0, 1, 2, 3]
+
+
+def test_fitness_is_between_zero_and_one():
+    tasks = load_benchmark(
+        "benchmarks/review1_tasks.yaml"
+    )
+
+    population = PopulationFactory(
+        seed=42
+    ).create(size=10)
+
+    engine = create_engine()
+
+    result = engine.run(
+        population=population,
+        tasks=tasks,
+        generations=3,
+    )
+
+    for generation in result.generations:
+        assert 0.0 <= generation.best_fitness <= 1.0
+        assert 0.0 <= generation.average_fitness <= 1.0
+
+
+def test_empty_tasks_are_rejected():
+    population = PopulationFactory(
+        seed=42
+    ).create(size=5)
+
+    engine = create_engine()
+
+    try:
+        engine.run(
+            population=population,
+            tasks=[],
+            generations=3,
+        )
+        assert False
+    except ValueError:
+        pass
+
+
+def test_invalid_generation_count_is_rejected():
+    tasks = load_benchmark(
+        "benchmarks/review1_tasks.yaml"
+    )
+
+    population = PopulationFactory(
+        seed=42
+    ).create(size=5)
+
+    engine = create_engine()
+
+    try:
+        engine.run(
+            population=population,
+            tasks=tasks,
+            generations=0,
+        )
+        assert False
+    except ValueError:
+        pass
