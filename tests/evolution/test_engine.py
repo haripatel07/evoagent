@@ -129,3 +129,71 @@ def test_invalid_generation_count_is_rejected():
         assert False
     except ValueError:
         pass
+
+def test_elitism_preserves_best_fitness():
+    tasks = load_benchmark(
+        "benchmarks/review1_tasks.yaml"
+    )
+
+    population = PopulationFactory(
+        seed=42
+    ).create(size=10)
+
+    engine = EvolutionEngine(
+        executor=MockExecutor(),
+        evaluator=Evaluator(),
+        fitness_calculator=FitnessCalculator(),
+        selector=TournamentSelector(
+            tournament_size=3,
+            seed=42,
+        ),
+        mutator=GenomeMutator(
+            mutation_rate=1.0,
+            seed=42,
+        ),
+        elite_count=1,
+    )
+
+    result = engine.run(
+        population=population,
+        tasks=tasks,
+        generations=5,
+    )
+
+    best_fitnesses = [
+        generation.best_fitness
+        for generation in result.generations
+    ]
+
+    for previous, current in zip(
+        best_fitnesses,
+        best_fitnesses[1:],
+    ):
+        assert current >= previous
+
+def test_zero_elitism_is_allowed():
+    engine = EvolutionEngine(
+        executor=MockExecutor(),
+        evaluator=Evaluator(),
+        fitness_calculator=FitnessCalculator(),
+        selector=TournamentSelector(seed=42),
+        mutator=GenomeMutator(seed=42),
+        elite_count=0,
+    )
+
+    assert engine.elite_count == 0
+
+
+def test_negative_elitism_is_rejected():
+    try:
+        EvolutionEngine(
+            executor=MockExecutor(),
+            evaluator=Evaluator(),
+            fitness_calculator=FitnessCalculator(),
+            selector=TournamentSelector(seed=42),
+            mutator=GenomeMutator(seed=42),
+            elite_count=-1,
+        )
+        assert False
+    except ValueError:
+        pass

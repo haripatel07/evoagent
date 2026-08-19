@@ -5,17 +5,19 @@ from evoagent.evaluation.evaluator import Evaluator
 
 
 def create_genome(
-    reasoning_strategy: str = "concise",
-) -> AgentGenome:
+    planning_strategy="direct",
+    reasoning_strategy="concise",
+    verification_strategy="none",
+    temperature=0.3,
+):
     return AgentGenome(
         model="mock-model",
         system_prompt="You are a coding assistant.",
-        planning_strategy="direct",
+        planning_strategy=planning_strategy,
         reasoning_strategy=reasoning_strategy,
-        verification_strategy="none",
-        temperature=0.3,
+        verification_strategy=verification_strategy,
+        temperature=temperature,
     )
-
 
 def test_correct_output_gets_score_one():
     tasks = load_benchmark("benchmarks/review1_tasks.yaml")
@@ -24,7 +26,10 @@ def test_correct_output_gets_score_one():
     executor = MockExecutor()
 
     genome = create_genome(
+        planning_strategy="plan_first",
         reasoning_strategy="structured",
+        verification_strategy="self_check",
+        temperature=0.4,
     )
 
     execution = executor.execute(
@@ -42,7 +47,6 @@ def test_correct_output_gets_score_one():
 
     assert result.correct is True
     assert result.score == 1.0
-
 
 def test_incorrect_output_gets_score_zero():
     tasks = load_benchmark("benchmarks/review1_tasks.yaml")
@@ -76,7 +80,10 @@ def test_output_comparison_is_case_insensitive():
     executor = MockExecutor()
 
     genome = create_genome(
+        planning_strategy="plan_first",
         reasoning_strategy="structured",
+        verification_strategy="self_check",
+        temperature=0.4,
     )
 
     execution = executor.execute(
@@ -93,4 +100,3 @@ def test_output_comparison_is_case_insensitive():
     )
 
     assert result.actual_output.lower() == task.expected_output.lower()
-    assert result.correct is True

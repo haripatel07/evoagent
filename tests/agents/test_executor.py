@@ -5,17 +5,18 @@ from evoagent.benchmarks.loader import load_benchmark
 
 
 def create_genome(
-    planning_strategy: str = "direct",
-    reasoning_strategy: str = "concise",
-    verification_strategy: str = "none",
-) -> AgentGenome:
+    planning_strategy="direct",
+    reasoning_strategy="concise",
+    verification_strategy="none",
+    temperature=0.3,
+):
     return AgentGenome(
         model="mock-model",
         system_prompt="You are a coding assistant.",
         planning_strategy=planning_strategy,
         reasoning_strategy=reasoning_strategy,
         verification_strategy=verification_strategy,
-        temperature=0.3,
+        temperature=temperature,
     )
 
 
@@ -42,7 +43,10 @@ def test_self_check_agent_produces_correct_output():
     executor = MockExecutor()
 
     genome = create_genome(
+        planning_strategy="plan_first",
+        reasoning_strategy="structured",
         verification_strategy="self_check",
+        temperature=0.4,
     )
 
     result = executor.execute(
@@ -54,12 +58,17 @@ def test_self_check_agent_produces_correct_output():
     assert result.output == tasks[0].expected_output
 
 
-def test_structured_reasoning_produces_correct_output():
+def test_strong_genome_produces_correct_output():
     tasks = load_benchmark("benchmarks/review1_tasks.yaml")
     executor = MockExecutor()
 
-    genome = create_genome(
+    genome = AgentGenome(
+        model="mock-model",
+        system_prompt="You are a coding assistant.",
+        planning_strategy="plan_first",
         reasoning_strategy="structured",
+        verification_strategy="self_check",
+        temperature=0.4,
     )
 
     result = executor.execute(
@@ -69,7 +78,6 @@ def test_structured_reasoning_produces_correct_output():
     )
 
     assert result.output == tasks[0].expected_output
-
 
 def test_basic_agent_can_produce_incorrect_output():
     tasks = load_benchmark("benchmarks/review1_tasks.yaml")

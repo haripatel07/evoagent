@@ -25,12 +25,17 @@ class EvolutionEngine:
         fitness_calculator: FitnessCalculator,
         selector: TournamentSelector,
         mutator: GenomeMutator,
+        elite_count: int = 1,
     ) -> None:
+        if elite_count < 0:
+            raise ValueError("Elite count cannot be negative.")
+
         self.executor = executor
         self.evaluator = evaluator
         self.fitness_calculator = fitness_calculator
         self.selector = selector
         self.mutator = mutator
+        self.elite_count = elite_count
 
     def run(
         self,
@@ -146,19 +151,52 @@ class EvolutionEngine:
         population: Population,
         scores: list[IndividualScore],
     ) -> Population:
+        ranked = sorted(
+            population.individuals,
+            key=lambda individual: next(
+                score.fitness
+                for score in scores
+                if score.individual_id == individual.id
+            ),
+            reverse=True,
+        )
+
+        elite_count = min(
+            self.elite_count,
+            population.size(),
+        )
+
+        elites = ranked[:elite_count]
+
+        selected_count = population.size() - elite_count
+
         selected = self.selector.select(
             individuals=population.individuals,
             scores=scores,
-            count=population.size(),
+            count=selected_count,
         )
 
-        new_individuals = [
-            self._mutate_individual(
-                parent,
-                index,
+        new_individuals = list(elites)
+
+        for index, parent in enumerate(
+            selected,
+            start=elite_count + 1,
+        ):
+            new_individuals.append(
+                self._mutate_individual(
+                    parent,
+                    index,
+                )
             )
-            for index, parent in enumerate(
-                selected,
+
+        # Reassign IDs to keep every generation internally consistent.
+        new_individuals = [
+            Individual(
+                id=f"agent_{index:03d}",
+                genome=individual.genome,
+            )
+            for index, individual in enumerate(
+                new_individuals,
                 start=1,
             )
         ]
