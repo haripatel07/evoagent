@@ -1,0 +1,259 @@
+# Phase 7A — Realistic Research Benchmark
+#
+# A compact, deterministic benchmark for research into how different agent
+# configurations perform. Unlike the Review 1 (synthetic) and smoke
+# benchmarks, these tasks are designed so that correctness, reasoning,
+# constraint-following, verification, structured output, and planning can
+# produce meaningful fitness variation.
+#
+# Scoring is defined by each task's `scoring` block; the evaluator applies
+# the contract deterministically (no LLM-as-a-judge, no network).
+#
+# Difficulty: 1 = easy, 2 = medium, 3 = harder. Each category has one task
+# at each level, for a balanced 6 x 3 = 18 tasks.
+tasks:
+  # ---------------------------------------------------------------
+  # Category: instruction_following
+  # Evaluated by accepted output or by requiring the presence of
+  # specific tokens (partial credit per satisfied constraint).
+  # ---------------------------------------------------------------
+  - id: instr_001
+    description: "Answer exactly one word."
+    input: "What color is a typical banana? Respond with one word only."
+    expected_output: "yellow"
+    category: instruction_following
+    difficulty: 1
+    scoring:
+      mode: accepted
+      accepted:
+        - "yellow banana"
+        - "the color yellow"
+        - "colour yellow"
+
+  - id: instr_002
+    description: "Your answer must include two specific words."
+    input: "Write exactly one sentence that contains the word 'gentle' and the word 'sunset'. No other constraint."
+    expected_output: "gentle sunset"
+    category: instruction_following
+    difficulty: 2
+    scoring:
+      mode: contains
+      required:
+        - gentle
+        - sunset
+      weights: [0.5, 0.5]
+
+  - id: instr_003
+    description: "Your answer must include three specific words."
+    input: "Write one sentence containing all three words: 'map', 'bright', and 'clock'. Nothing else is forbidden."
+    expected_output: "map bright clock"
+    category: instruction_following
+    difficulty: 3
+    scoring:
+      mode: contains
+      required:
+        - map
+        - bright
+        - clock
+
+  # ---------------------------------------------------------------
+  # Category: reasoning
+  # Final-answer exact/accepted scoring. Step quality is not
+  # machine-checked; only the verifiable final answer is scored here
+  # (see docs/experiment.md for the methodology note).
+  # ---------------------------------------------------------------
+  - id: reas_001
+    description: "Compute an arrival time."
+    input: "A train departs at 9:15 and the journey takes 45 minutes. At what time does it arrive? Answer with only the time."
+    expected_output: "10:00"
+    category: reasoning
+    difficulty: 1
+    scoring:
+      mode: accepted
+      accepted:
+        - "10:00 am"
+        - "10 am"
+        - "10:00am"
+
+  - id: reas_002
+    description: "Find the smallest common multiple."
+    input: "What is the smallest positive integer that is divisible by both 3 and 4? Answer with the number only."
+    expected_output: "12"
+    category: reasoning
+    difficulty: 2
+    scoring:
+      mode: accepted
+      accepted:
+        - "12."
+
+  - id: reas_003
+    description: "Solve a short age word problem."
+    input: "Alice is twice as old as Bob. In five years their combined age will be 40. How old is Alice now? Answer with a number only."
+    expected_output: "20"
+    category: reasoning
+    difficulty: 3
+    scoring:
+      mode: accepted
+      accepted:
+        - "20 years"
+        - "20 years old"
+        - "twenty"
+
+  # ---------------------------------------------------------------
+  # Category: structured_output
+  # Evaluated as JSON: required keys must exist and match the expected
+  # value (cast to string); partial credit per matched key.
+  # ---------------------------------------------------------------
+  - id: struct_001
+    description: "Return a JSON object with two keys."
+    input: "Return a JSON object with a 'name' key equal to 'ada' and a 'role' key equal to 'programmer'."
+    expected_output: '{"name": "ada", "role": "programmer"}'
+    category: structured_output
+    difficulty: 1
+    scoring:
+      mode: json_keys
+      required: [name, role]
+
+  - id: struct_002
+    description: "Return a JSON object with a date value."
+    input: "Return a JSON object with a single key 'date'. Its value must be the calendar date exactly two days after 2026-09-15, formatted as YYYY-MM-DD."
+    expected_output: '{"date": "2026-09-17"}'
+    category: structured_output
+    difficulty: 2
+    scoring:
+      mode: json_keys
+      required: [date]
+
+  - id: struct_003
+    description: "Return JSON with mixed-than-string values."
+    input: "Return a JSON object with keys 'host' and 'port'. 'host' must be the string 'db-primary' and 'port' must be the number 5432."
+    expected_output: '{"host": "db-primary", "port": 5432}'
+    category: structured_output
+    difficulty: 3
+    scoring:
+      mode: json_keys
+      required: [host, port]
+
+  # ---------------------------------------------------------------
+  # Category: verification
+  # Error-detection tasks. Accepted output names the class of problem;
+  # the harder task requires a final verdict token.
+  # ---------------------------------------------------------------
+  - id: ver_001
+    description: "Identify the exception raised by a snippet."
+    input: "The Python statement print('a' + 1) raises an error. What exception is raised? Answer with the exception class name only."
+    expected_output: "TypeError"
+    category: verification
+    difficulty: 1
+    scoring:
+      mode: accepted
+      accepted:
+        - "type error"
+
+  - id: ver_002
+    description: "Classify a syntax error."
+    input: "A student wrote: message = \"hello and never balanced the quotes. What class of error is this in Python? Answer with the error class name only."
+    expected_output: "SyntaxError"
+    category: verification
+    difficulty: 2
+    scoring:
+      mode: accepted
+      accepted:
+        - "syntax error"
+        - "syntax"
+        - "unterminated string literal"
+
+  - id: ver_003
+    description: "Judge whether a claimed function is correct."
+    input: "Someone claims the function biggest(a, b, c) correctly returns the largest of three numbers:  def biggest(a, b, c): return a if a > b else b. Explain the flaw briefly, then finish your answer with the single word TRUE if the claim is correct or FALSE if it is flawed."
+    expected_output: "FALSE"
+    category: verification
+    difficulty: 3
+    scoring:
+      mode: contains
+      required: ["false"]
+      weights: [1.0]
+
+  # ---------------------------------------------------------------
+  # Category: planning
+  # Planning questions with a verifiable first/second step or order
+  # decision. Scored by accepted answer.
+  # ---------------------------------------------------------------
+  - id: plan_001
+    description: "Identify the first step of a procedure."
+    input: "To prepare tea you must: 1) boil water, 2) add a teabag, 3) pour the water, 4) wait. Which action is the FIRST step? Answer with the action only."
+    expected_output: "boil water"
+    category: planning
+    difficulty: 1
+    scoring:
+      mode: accepted
+      accepted:
+        - "boil the water"
+        - "boiling water"
+        - "1) boil water"
+        - "boil"
+
+  - id: plan_002
+    description: "Identify the second step of a git workflow."
+    input: "A feature workflow has the steps: stage files, commit, push. What is the SECOND step? Answer with one word."
+    expected_output: "commit"
+    category: planning
+    difficulty: 2
+    scoring:
+      mode: accepted
+      accepted:
+        - "commit."
+
+  - id: plan_003
+    description: "Order steps by dependency and pick the first."
+    input: "To serve a meal: preheat the oven (A), bake (B), prepare ingredients (C), cool (D), plate (E). Correct ordering respects dependencies: ingredients before preheat, bake after preheat, cool before plating, and plate last. Which action must be FIRST? Answer with a single letter."
+    expected_output: "C"
+    category: planning
+    difficulty: 3
+    scoring:
+      mode: accepted
+      accepted:
+        - "c"
+        - "(c)"
+        - "c."
+        - "prepare ingredients"
+
+  # ---------------------------------------------------------------
+  # Category: code_reasoning
+  # Predict the output of a snippet by reading Python precisely.
+  # Scored by accepted output (spacing/formatting tolerance).
+  # ---------------------------------------------------------------
+  - id: code_001
+    description: "Predict the output of integer division."
+    input: "What does print(7 // 2) output? Answer with the value only."
+    expected_output: "3"
+    category: code_reasoning
+    difficulty: 1
+    scoring:
+      mode: accepted
+      accepted:
+        - "3."
+
+  - id: code_002
+    description: "Predict the length of a de-duplicated list."
+    input: "What is the output of len(set([1, 2, 2, 3, 3, 3]))? Answer with the integer only."
+    expected_output: "3"
+    category: code_reasoning
+    difficulty: 2
+    scoring:
+      mode: accepted
+      accepted:
+        - "3."
+
+  - id: code_003
+    description: "Predict the output of a list comprehension."
+    input: "What is the output of [i * i for i in range(3)]? Answer with the list only."
+    expected_output: "[0, 1, 4]"
+    category: code_reasoning
+    difficulty: 3
+    scoring:
+      mode: accepted
+      accepted:
+        - "[0,1,4]"
+        - "[ 0, 1, 4 ]"
+        - "[0, 1, 4]"

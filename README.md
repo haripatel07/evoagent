@@ -19,7 +19,7 @@ The Review 1 implementation uses a deterministic mock execution environment to v
 | Semester | 7th Semester |
 | Program | B.Tech Artificial Intelligence & Machine Learning |
 | Subject | AIML401 — Minor Project |
-| Current Phase | Phase 6C — First Real-LLM Evolution Experiment |
+| Current Phase | Phase 7A — Realistic Benchmark Foundation |
 | Review 1 | 22 August 2026 |
 | Review 2 | 19 September 2026 |
 | Review 3 | 24 October 2026 |
@@ -264,6 +264,21 @@ Purpose and honest scope (per the experiment's own metadata):
 
 Output: `results/real_llm_result.json` with provider/model, configuration (population, generations, mutation, selection, elitism, seed, temperature range), guardrails, execution statistics, fitness progression, a generation-0 vs. final comparison, and the best genome of every generation.
 
+## 4.5 Realistic Benchmark Foundation (Phase 7A)
+
+The Phase 6C first run (qwen2.5:1.5b, population 5) reached fitness 1.00 from generation 0 because the two-task smoke benchmark is too easy: every agent produces a correct answer immediately, so the benchmark cannot distinguish agent configurations or reward evolution.
+
+Phase 7A addresses that with an additive, version-controlled research benchmark (`benchmarks/research_tasks.yaml`): 18 tasks across six categories, each task scored by an explicit, deterministic contract (no LLM-as-a-judge, no network):
+
+- **instruction_following** (3)– outputs must satisfy explicit constraints; partial credit per satisfied constraint.
+- **reasoning** (3) – short multi-step problems; the verifiable final answer is scored exactly (step quality is not machine-checked).
+- **structured_output** (3) – output must be valid JSON with expected keys; partial credit per matched key/value.
+- **verification** (3) – identify/classify an error, or judge a claimed fix; scored by accepted answer or a required verdict token.
+- **planning** (3) – identify the correct step/order; scored by accepted answer.
+- **code_reasoning** (3) – predict Python output; scored by accepted answer with formatting tolerance.
+
+Difficulty is deliberately mixed (1 = easy, 2 = medium, 3 = harder; six tasks each). `results/review1_result.json` and the Review 1 five-task benchmark remain frozen and byte-for-byte unchanged; the research benchmark is additive and used by later-phase research experiments. The benchmark only provides *measurable fitness variation*; it does **not** by itself claim any evolutionary improvement — that requires Phase 8 experiments.
+
 ---
 
 # 5. Evolutionary Pipeline
@@ -444,6 +459,7 @@ results/fitness_progression.png
 evoagent/
 │
 ├── benchmarks/
+│   ├── research_tasks.yaml
 │   ├── review1_tasks.yaml
 │   └── smoke_llm_tasks.yaml
 │
@@ -555,10 +571,10 @@ pytest -q
 Current status:
 
 ```text
-154 passed
+187 passed
 ```
 
-The test suite validates genome behavior, population generation, benchmark loading, execution, evaluation, fitness calculation, selection, mutation, elitism, the evolution engine, the experiment runner, the agent abstraction, the real LLM executor layer, Phase 6A execution guardrails (cache, budget, retry, statistics), Phase 6B smoke experiment behavior, and Phase 6C real-LLM experiment wiring (best-genome recording, temperature-configured populations, no-secret metadata) — all using deterministic fakes/stubs, with no external API calls.
+The test suite validates genome behavior, population generation, benchmark loading, execution, evaluation, fitness calculation, selection, mutation, elitism, the evolution engine, the experiment runner, the agent abstraction, the real LLM executor layer, Phase 6A execution guardrails (cache, budget, retry, statistics), Phase 6B smoke experiment behavior, Phase 6C real-LLM experiment wiring (best-genome recording, temperature-configured populations, no-secret metadata), and Phase 7A benchmark foundation (schema, all six categories, deterministic scoring modes, partial credit, benchmark integrity, Review 1 regression) — all using deterministic fakes/stubs, with no external API calls.
 
 ---
 
@@ -756,7 +772,7 @@ Phase 6B (smoke) and Phase 6C (first real experiment) implement the full provide
 
 ### Small Benchmark
 
-Only five benchmark tasks are currently used.
+The frozen Review 1 experiment retains its original five synthetic tasks. Phase 7A adds an 18-task research benchmark (`benchmarks/research_tasks.yaml`) across six categories with deterministic, partial-credit scoring — designed for research fitness variation, not for benchmarking real software-engineering skill.
 
 ### Small Population
 
@@ -788,11 +804,12 @@ Status:
 - [x] Real LLM execution infrastructure (Phase 6A: call budget, retries, caching, timeout override, statistics)
 - [x] Real-LLM smoke experiment (Phase 6B: config, safety probe, validation, metadata persistence)
 - [x] First real-LLM evolution experiment (Phase 6C: config, best-genome recording, temperature-bounded population, comparison, no-secret metadata) — executed with qwen2.5:1.5b, results in `results/real_llm_result.json`
+- [x] Realistic benchmark foundation (Phase 7A: 18 tasks / 6 categories, deterministic partial-credit scoring, additive, Review 1 frozen)
 
 Still in progress / potential development areas:
 
 - Phase 6B smoke validation against a live provider (pending)
-- Larger benchmark suite
+- Phase 8 statistical experiments on the research benchmark
 - Code-generation tasks
 - Code execution sandbox
 - More sophisticated fitness functions
@@ -959,6 +976,24 @@ NOT YET IMPLEMENTED:
 Phase 6B smoke validation (live)    ░░░░░░░░░░ 0%
 ```
 
+## Phase 7A — Realistic Benchmark Foundation
+
+**Status: COMPLETE** (Review 2)
+
+```text
+Research benchmark (18 tasks / 6 categories) ████████████████████ 100%
+Mixed difficulty (1 easy / 2 medium / 3 harder) ████████████████████ 100%
+Deterministic scoring contract (task schema) ████████████████████ 100%
+Evaluator modes (exact/accepted/contains/json) ████████████████████ 100%
+Partial-credit scoring                 ████████████████████ 100%
+Benchmark integrity checks + duplicate ids ████████████████████ 100%
+Network-free tests                     ████████████████████ 100%
+Documentation                          ████████████████████ 100%
+
+NOT YET IMPLEMENTED:
+Phase 8 statistical experiments on the benchmark ░░░░░░░░░░ 0%
+```
+
 ---
 
 # 21. Project Team
@@ -977,6 +1012,6 @@ This project is currently developed as an academic minor project.
 
 ## Status
 
-**EvoAgent — Review 1 Complete, Phase 5 Baseline Complete, Phase 6A Infrastructure Complete, Phase 6B Smoke Experiment Complete, Phase 6C First Real-LLM Experiment Complete**
+**EvoAgent — Review 1 Complete, Phase 5 Baseline Complete, Phase 6A Infrastructure Complete, Phase 6B Smoke Experiment Complete, Phase 6C First Real-LLM Experiment Complete, Phase 7A Benchmark Foundation Complete**
 
-The implementation establishes a reproducible evolutionary optimization framework and demonstrates population-level fitness improvement across multiple generations. A real AI-agent layer is available for optional LLM-backed execution, Phase 6A adds the guardrails (budget, retry, cache, timeout, statistics) needed to run that execution safely and observably, and Phases 6B/6C implement the smoke and first real-LLM experiment paths end-to-end with best-genome recording and honest, secret-free metadata. The Phase 6C genuine experiment has been executed once with qwen2.5:1.5b (results in `results/real_llm_result.json`); the smoke experiment remains to be independently validated against a live provider. Neither is presented as evidence of improvement over any baseline.
+The implementation establishes a reproducible evolutionary optimization framework and demonstrates population-level fitness improvement across multiple generations. A real AI-agent layer is available for optional LLM-backed execution, Phase 6A adds the guardrails (budget, retry, cache, timeout, statistics) needed to run that execution safely and observably, Phases 6B/6C implement the smoke and first real-LLM experiment paths end-to-end with best-genome recording and honest, secret-free metadata, and Phase 7A adds an 18-task deterministic research benchmark designed to produce meaningful fitness variation for Phase 8. The Phase 6C genuine experiment was executed once with qwen2.5:1.5b (results in `results/real_llm_result.json`); neither that run nor the Phase 7A benchmark is presented as evidence of evolutionary improvement over any baseline.

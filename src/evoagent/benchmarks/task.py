@@ -1,4 +1,87 @@
-from pydantic import BaseModel, ConfigDict, Field
+import json
+from typing import Literal
+
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    model_validator,
+)
+
+
+class TaskScoring(BaseModel):
+    """
+    Deterministic scoring contract for a benchmark task.
+
+    The scoring mode decides how the evaluator turns an agent output into a
+    score. The contract is generic (no per-task evaluator hacks): each task
+    supplies the criteria and the evaluator applies them uniformly.
+
+    Modes:
+        exact       Normalized equality with expected_output (default).
+        accepted    Normalized equality with any accepted answer
+                    (expected_output plus scoring.accepted aliases).
+        contains    Every required substring must appear for full credit;
+                    partial credit for a subset of required substrings.
+        json_keys   Output must be valid JSON; every required key must be
+                    present and equal to the expected value cast to string;
+                    partial credit for matched keys.
+    """
+
+    mode: Literal["exact", "accepted", "contains", "json_keys"] = "exact"
+    accepted: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Additional accepted answers for the 'accepted' mode. "
+            "expected_output is always accepted too."
+        ),
+    )
+    required: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Required substrings ('contains') or JSON keys ('json_keys')."
+        ),
+    )
+    weights: list[float] | None = Field(
+        default=None,
+        description=(
+            "Per-item partial credit contribution (same length as required). "
+            "When omitted, items are weighted equally. Weights are expected "
+            "to sum to 1.0; the final score is clamped to [0.0, 1.0]."
+        ),
+    )
+
+    @model_validator(mode="after")
+    def validate_scoring(self) -> "TaskScoring":
+        if self.mode in ("contains", "json_keys") and not self.required:
+            raise ValueError(
+                "'required' must list at least one item for "
+                f"the '{self.mode}' mode."
+            )
+
+        if self.mode == "accepted":
+            for alias in self.accepted:
+                if not alias.strip():
+                    raise ValueError(
+                        "'accepted' aliases cannot be empty or whitespace."
+                    )
+
+        for item in self.required:
+            if not item.strip():
+                raise ValueError(
+                    "'required' items cannot be empty or whitespace."
+                )
+
+        if self.weights is not None:
+            if len(self.weights) != len(self.required):
+                raise ValueError(
+                    "'weights' must have the same length as 'required'."
+                )
+
+            if any(weight < 0.0 for weight in self.weights):
+                raise ValueError("'weights' cannot be negative.")
+
+        return self
 
 
 class BenchmarkTask(BaseModel):
@@ -14,3 +97,28 @@ class BenchmarkTask(BaseModel):
     expected_output: str = Field(min_length=1)
     category: str = Field(min_length=1)
     difficulty: int = Field(ge=1, le=5)
+    scoring: TaskScoring | None = Field(
+        default=None,
+        description=(
+            "Optional deterministic scoring contract. When absent the task "
+            "is scored with exact normalized equality (the historical "
+            "behavior), so existing benchmarks are unaffected."
+        ),
+    )
+
+    @model_validator(mode="after")
+    def validate_task(self) -> "BenchmarkTask":
+        scoring = self.scoring
+
+        if scoring is None or scoring.mode != "json_keys":
+            return self
+
+        try:
+            json.loads(self.expected_output)
+        except json.JSONDecodeError as exc:
+            raise ValueError(
+                "Tasks scored with 'json_keys' must have an expected_output "
+                "that is valid JSON."
+            ) from exc
+
+        return self
