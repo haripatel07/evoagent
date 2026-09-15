@@ -10,7 +10,20 @@ from evoagent.llm.config import LLMSettings
 class LLMError(Exception):
     """
     Raised when an LLM provider request or response is invalid.
+
+    Attributes:
+        retryable: True for transient failures (timeouts, rate limits,
+            server errors, connection failures) where a retry may succeed;
+            False for permanent errors where retrying cannot help.
     """
+
+    def __init__(
+        self,
+        message: str,
+        retryable: bool = False,
+    ) -> None:
+        super().__init__(message)
+        self.retryable = retryable
 
 
 class LLMClient(ABC):
@@ -114,11 +127,17 @@ class OpenAICompatibleClient(LLMClient):
                 raw = response.read()
         except url_error.HTTPError as exc:
             raise LLMError(
-                f"LLM provider returned HTTP {exc.code}."
+                f"LLM provider returned HTTP {exc.code}.",
+                retryable=(
+                    exc.code == 408
+                    or exc.code == 429
+                    or exc.code >= 500
+                ),
             ) from exc
         except url_error.URLError as exc:
             raise LLMError(
-                f"LLM provider connection failed: {exc.reason}"
+                f"LLM provider connection failed: {exc.reason}",
+                retryable=True,
             ) from exc
 
         try:

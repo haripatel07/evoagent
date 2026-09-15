@@ -6,7 +6,7 @@ EvoAgent is a research-oriented framework that explores whether AI agent configu
 
 Instead of manually designing a single agent, EvoAgent represents different agent configurations as genomes, evaluates them against benchmark tasks, and evolves the population through fitness evaluation, tournament selection, mutation, and elitism.
 
-The Review 1 implementation uses a deterministic mock execution environment to validate the evolutionary pipeline. The current Phase 5 implementation adds a clean real AI-agent layer: an `Agent`/`AgentConfig` abstraction and an optional `LLMExecutor` backed by a provider-agnostic OpenAI-compatible client. Real LLM execution is optional and never required by the test suite; the deterministic `MockExecutor` remains the default so experiments stay reproducible.
+The Review 1 implementation uses a deterministic mock execution environment to validate the evolutionary pipeline. Phase 5 added a clean real AI-agent layer: an `Agent`/`AgentConfig` abstraction and an optional `LLMExecutor` backed by a provider-agnostic OpenAI-compatible client. Phase 6A adds execution guardrails around the real LLM path — per-run call budgets, retries of transient failures, response caching with optional persistence, a per-run timeout override, and provider call statistics — so LLM-backed evolution can be bounded, observable, and safe. Real LLM execution remains optional and is never required by the test suite; the deterministic `MockExecutor` stays the default so experiments remain reproducible.
 
 ---
 
@@ -19,7 +19,7 @@ The Review 1 implementation uses a deterministic mock execution environment to v
 | Semester | 7th Semester |
 | Program | B.Tech Artificial Intelligence & Machine Learning |
 | Subject | AIML401 — Minor Project |
-| Current Phase | Phase 5 — Real AI Agent Layer (Review 2) |
+| Current Phase | Phase 6A — Real LLM Evolution Infrastructure |
 | Review 1 | 22 August 2026 |
 | Review 2 | 19 September 2026 |
 | Review 3 | 24 October 2026 |
@@ -194,6 +194,31 @@ Key components:
 - `ExperimentConfig.executor_name` — switches between `"mock"` (default) and `"llm"`.
 
 Real LLM execution is entirely optional. The default experiment, the deterministic tests, and reproducibility all use `MockExecutor`.
+
+## 4.2 Execution Infrastructure (Phase 6A)
+
+Phase 6A layers safe, observable guardrails around the real LLM path without changing the `LLMClient` interface or the evolution engine. `LLMExecutor` optionally wraps its client in three stacking layers:
+
+```text
+LLMExecutor.client
+      ↓
+RetryingLLMClient     (transient failures retried; permanent errors surfaced)
+      ↓
+CachingLLMClient      (identical calls served from cache; failures never cached)
+      ↓
+BudgetedLLMClient     (strict per-run call budget, checked before provider calls)
+      ↓
+OpenAICompatibleClient (raw provider call)
+```
+
+Guardrails are configured through `LLMExecutionConfig`, nested on `ExperimentConfig.llm`:
+
+- `max_calls` — hard cap on provider calls per run (default unlimited).
+- `max_retries` / `retry_delay_seconds` — retry policy for transient failures (rate limits 408/429, server errors 5xx, and connection failures).
+- `use_cache` / `cache_path` — repeat-call cache with optional JSON write-through persistence.
+- `timeout_seconds` — per-run override of the provider timeout.
+
+`LLMExecutor.execution_stats()` reports successful/failed provider calls, retries, cache hits/misses, and budget consumption, making real runs bounded and observable. Phase 6A stops short of running evolution experiments against a real LLM; that is Phase 6B/6C.
 
 ---
 
@@ -398,8 +423,12 @@ evoagent/
 │       │   ├── mock_executor.py
 │       │   └── prompts.py
 │       ├── llm/
+│       │   ├── budget.py
+│       │   ├── cache.py
 │       │   ├── client.py
-│       │   └── config.py
+│       │   ├── config.py
+│       │   ├── retry.py
+│       │   └── __init__.py
 │       ├── benchmarks/
 │       ├── evaluation/
 │       ├── evolution/
@@ -474,10 +503,10 @@ pytest -q
 Current status:
 
 ```text
-90 passed
+120 passed
 ```
 
-The test suite validates genome behavior, population generation, benchmark loading, execution, evaluation, fitness calculation, selection, mutation, elitism, the evolution engine, the experiment runner, the agent abstraction, and the real LLM executor layer (using deterministic fakes/stubs, with no external API calls).
+The test suite validates genome behavior, population generation, benchmark loading, execution, evaluation, fitness calculation, selection, mutation, elitism, the evolution engine, the experiment runner, the agent abstraction, the real LLM executor layer, and Phase 6A execution guardrails (cache, budget, retry, statistics) — all using deterministic fakes/stubs, with no external API calls.
 
 ---
 
@@ -581,7 +610,7 @@ The default experiment and the deterministic test suite use the simulated `MockE
 
 ### Real LLM Evolution Not Yet Implemented
 
-The LLM executor can run individual agents against a provider, but the evolutionary optimization of real LLM agents (evolutionary runs using `LLMExecutor`) is not yet part of the pipeline or experiments.
+The LLM executor can run individual agents against a provider, and Phase 6A provides the execution infrastructure (budget, retry, cache, timeout, statistics) to run those agents safely. However, an actual evolutionary run using `LLMExecutor` (Phase 6B/6C) is not yet part of the pipeline or experiments.
 
 ### Small Benchmark
 
@@ -614,10 +643,11 @@ These limitations are intentional because Review 1 focuses on establishing the e
 Status:
 
 - [x] Real AI agent layer (`Agent`, `AgentConfig`, `LLMExecutor`, `LLMClient`)
+- [x] Real LLM execution infrastructure (Phase 6A: call budget, retries, caching, timeout override, statistics)
 
 Still in progress / potential development areas:
 
-- Evolutionary optimization of real LLM agents (Phase 6)
+- Evolutionary optimization of real LLM agents (Phase 6B/6C)
 - Larger benchmark suite
 - Code-generation tasks
 - Code execution sandbox
@@ -744,11 +774,30 @@ Tests                       █████████████████�
 Documentation               ████████████████████ 100%
 
 NOT YET IMPLEMENTED:
-Evolution of real LLM agents (Phase 6)      ░░░░░░░░░░ 0%
+Evolution of real LLM agents (Phase 6B/6C)      ░░░░░░░░░░ 0%
 Advanced code benchmarks (Phase 7)          ░░░░░░░░░░ 0%
 Repository-level agents (Phase 10)          ░░░░░░░░░░ 0%
 Dashboard (Phase 11)                        ░░░░░░░░░░ 0%
 Final research experiments (Phase 12)       ░░░░░░░░░░ 0%
+```
+
+## Phase 6A — Real LLM Evolution Infrastructure (Partial)
+
+**Status: INFRASTRUCTURE COMPLETE** (evolution experiments pending)
+
+```text
+LLMExecutionConfig guardrails      ████████████████████ 100%
+RetryingLLMClient                  ████████████████████ 100%
+CachingLLMClient + LLMCache        ████████████████████ 100%
+BudgetedLLMClient + ExecutionBudget ████████████████████ 100%
+Retryable error classification     ████████████████████ 100%
+Executor composition + stats       ████████████████████ 100%
+Experiment config wiring           ████████████████████ 100%
+Tests                              ████████████████████ 100%
+Documentation                      ████████████████████ 100%
+
+NOT YET IMPLEMENTED:
+Real LLM evolution experiment (6B/6C)   ░░░░░░░░░░ 0%
 ```
 
 ---
@@ -769,6 +818,6 @@ This project is currently developed as an academic minor project.
 
 ## Status
 
-**EvoAgent — Review 1 Complete, Phase 5 Baseline Complete**
+**EvoAgent — Review 1 Complete, Phase 5 Baseline Complete, Phase 6A Infrastructure Complete**
 
-The implementation establishes a reproducible evolutionary optimization framework and demonstrates population-level fitness improvement across multiple generations. A real AI-agent layer is now available for optional LLM-backed execution while deterministic mock execution remains the default.
+The implementation establishes a reproducible evolutionary optimization framework and demonstrates population-level fitness improvement across multiple generations. A real AI-agent layer is available for optional LLM-backed execution, and Phase 6A adds the guardrails (budget, retry, cache, timeout, statistics) needed to run that execution safely and observably — while deterministic mock execution remains the default.

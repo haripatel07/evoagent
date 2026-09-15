@@ -6,8 +6,10 @@ from evoagent.agents.executor import (
     AgentExecutionResult,
     AgentExecutor,
 )
+from evoagent.agents.mock_executor import MockExecutor
 from evoagent.experiments.config import ExperimentConfig
 from evoagent.experiments.runner import ExperimentRunner
+from evoagent.llm.config import LLMExecutionConfig
 
 
 class RecordingExecutor(AgentExecutor):
@@ -75,6 +77,60 @@ def test_experiment_config_defaults_to_mock_executor():
     config = ExperimentConfig()
 
     assert config.executor_name == "mock"
+
+
+def test_experiment_config_accepts_llm_sub_config():
+    config = ExperimentConfig(
+        executor_name="llm",
+        llm=LLMExecutionConfig(
+            max_calls=5,
+            max_retries=2,
+            use_cache=True,
+        ),
+    )
+
+    assert config.executor_name == "llm"
+    assert config.llm.max_calls == 5
+    assert config.llm.max_retries == 2
+    assert config.llm.use_cache is True
+
+
+def test_experiment_config_llm_defaults_match_execution_guardrails():
+    config = ExperimentConfig()
+
+    assert config.llm.max_calls is None
+    assert config.llm.max_retries == 0
+    assert config.llm.use_cache is False
+
+
+def test_runner_records_used_executor():
+    config = ExperimentConfig(
+        population_size=5,
+        generations=2,
+        seed=42,
+    )
+
+    runner = ExperimentRunner(config)
+
+    runner.run()
+
+    assert isinstance(runner.used_executor, MockExecutor)
+
+
+def test_runner_records_injected_executor():
+    config = ExperimentConfig(
+        population_size=5,
+        generations=2,
+        seed=42,
+    )
+
+    executor = RecordingExecutor()
+
+    runner = ExperimentRunner(config, executor=executor)
+
+    runner.run()
+
+    assert runner.used_executor is executor
 
 
 def test_experiment_config_rejects_unknown_executor():

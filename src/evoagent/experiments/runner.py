@@ -27,6 +27,7 @@ class ExperimentRunner:
     ) -> None:
         self.config = config
         self.executor = executor
+        self.used_executor: AgentExecutor | None = None
 
     def run(self) -> EvolutionResult:
         """
@@ -74,12 +75,17 @@ class ExperimentRunner:
         """
 
         if self.executor is not None:
+            self.used_executor = self.executor
             return self.executor
 
         if self.config.executor_name == "llm":
-            return LLMExecutor.from_env()
+            self.used_executor = LLMExecutor.from_env(
+                execution=self.config.llm
+            )
+            return self.used_executor
 
-        return MockExecutor()
+        self.used_executor = MockExecutor()
+        return self.used_executor
 
     @staticmethod
     def save_result(

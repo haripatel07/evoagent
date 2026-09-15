@@ -2,6 +2,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from evoagent.llm.config import LLMExecutionConfig
+
 
 class ExperimentConfig(BaseModel):
     """
@@ -16,3 +18,7 @@ class ExperimentConfig(BaseModel):
     seed: int = Field(default=42, ge=0)
     benchmark_path: str = "benchmarks/review1_tasks.yaml"
     executor_name: Literal["mock", "llm"] = "mock"
+    llm: LLMExecutionConfig = Field(
+        default_factory=LLMExecutionConfig,
+        description="Guardrails for real LLM runs.",
+    )

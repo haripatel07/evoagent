@@ -117,7 +117,7 @@ Provider Layer (Phase 5)
 - `LLMSettings` — provider-level, environment-driven configuration (base URL, optional API key, timeout, max tokens). Defaults to a local OpenAI-compatible endpoint (e.g. Ollama) so no paid provider or hard-coded key is required.
 - `LLMClient` — abstract completion interface.
 - `OpenAICompatibleClient` — standard-library (`urllib`) client for any OpenAI-compatible `/chat/completions` endpoint.
-- `LLMError` — raised on provider failures and invalid responses; `LLMExecutor` converts it into an `AgentExecutionResult` with `success=False` so evolution can continue.
+- `LLMError` — raised on provider failures and invalid responses; carries a `retryable` flag so transient failures (HTTP 408/429/5xx, connection errors) can be retried while permanent errors are surfaced immediately. `LLMExecutor` converts it into an `AgentExecutionResult` with `success=False` so evolution can continue.
 
 Environment variables:
 
@@ -129,6 +129,44 @@ EVOAGENT_LLM_MAX_TOKENS  (default: 512)
 ```
 
 No API key is ever hard-coded.
+
+Execution Infrastructure (Phase 6A)
+
+Phase 6A adds safe, observable guardrails around the real LLM path without changing the provider client interface or the evolution engine.
+
+`LLMExecutionConfig` (in `llm/config.py`, nested on `ExperimentConfig.llm`) controls:
+
+```text
+max_calls              hard cap on provider calls per run (None = unlimited)
+max_retries            retry attempts after a transient failure
+retry_delay_seconds    delay between retry attempts
+use_cache              serve identical calls from cache when enabled
+cache_path             optional JSON file for cache persistence
+timeout_seconds        per-run timeout override (None = LLMSettings default)
+```
+
+`LLMExecutor` optionally composes its client in three stacking layers (outer → inner):
+
+```text
+RetryingLLMClient     retries transient LLMError/URLError failures up to
+                      max_retries; permanent errors re-raised immediately
+CachingLLMClient      checks an LLMCache before calling the provider; only
+                      successful outputs are stored (failures never cached)
+BudgetedLLMClient     charges each provider attempt against an ExecutionBudget
+                      and raises BudgetExhaustedError BEFORE any provider call
+                      once the budget is consumed
+OpenAICompatibleClient  raw provider call
+```
+
+Key design decisions:
+
+- Wrap order keeps retries free of cache-tainted results: a failed call is never cached, so a retry always issues a real provider attempt (and re-consumes budget per attempt).
+- Cache hits are free: they do not consume budget.
+- Budget exhaustion is a permanent, non-retryable `LLMError`; it is raised before any provider call and is not counted as a failed attempt.
+- `LLMCache` is in-memory with optional JSON write-through persistence; keys are SHA-256 digests of every completion input (model, prompts, temperature, max_tokens).
+- `LLMExecutor.execution_stats()` reports `successful_calls`, `failed_calls`, `retries`, `cache_hits`, `cache_misses`, `budget_max_calls`, `budget_used_calls`, `budget_remaining`, and `budget_exhausted`.
+
+All defaults (`max_calls=None`, `max_retries=0`, `use_cache=False`) keep Phase 5 behavior byte-for-byte identical, so the deterministic baseline and the Review 1 experiment are unchanged. Real evolution runs using these guardrails are Phase 6B/6C.
 
 Evaluator
 

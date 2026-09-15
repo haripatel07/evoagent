@@ -3,6 +3,46 @@ import os
 from pydantic import BaseModel, Field
 
 
+class LLMExecutionConfig(BaseModel):
+    """
+    Execution-level guardrails for real LLM runs.
+
+    Controls how many calls are allowed, how transient failures are retried,
+    whether successful responses are cached, and any per-run timeout
+    override. These settings keep LLM-backed evolution safe and observably
+    bounded without coupling it to a specific provider.
+    """
+
+    max_calls: int | None = Field(
+        default=None,
+        ge=1,
+        description="Maximum provider calls per run; None means unlimited.",
+    )
+    max_retries: int = Field(
+        default=0,
+        ge=0,
+        description="Retry attempts after a transient failure.",
+    )
+    retry_delay_seconds: float = Field(
+        default=0.0,
+        ge=0.0,
+        description="Delay between retry attempts.",
+    )
+    use_cache: bool = Field(
+        default=False,
+        description="Serve identical calls from cache when enabled.",
+    )
+    cache_path: str | None = Field(
+        default=None,
+        description="Optional JSON file for cache persistence.",
+    )
+    timeout_seconds: float | None = Field(
+        default=None,
+        gt=0.0,
+        description="Per-run timeout override; None keeps LLMSettings default.",
+    )
+
+
 class LLMSettings(BaseModel):
     """
     Provider-level settings for real LLM execution.
