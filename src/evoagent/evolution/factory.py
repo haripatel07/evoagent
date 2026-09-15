@@ -20,9 +20,26 @@ class PopulationFactory:
         seed: int | None = None,
         *,
         model: str = "mock-model",
+        temperature_min: float = 0.0,
+        temperature_max: float = 1.0,
     ) -> None:
+        if not 0.0 <= temperature_min <= 2.0:
+            raise ValueError(
+                "temperature_min must be between 0.0 and 2.0."
+            )
+        if not 0.0 <= temperature_max <= 2.0:
+            raise ValueError(
+                "temperature_max must be between 0.0 and 2.0."
+            )
+        if temperature_min > temperature_max:
+            raise ValueError(
+                "temperature_min cannot exceed temperature_max."
+            )
+
         self._random = random.Random(seed)
         self._model = model
+        self._temperature_min = temperature_min
+        self._temperature_max = temperature_max
 
     def create(
         self,
@@ -67,7 +84,10 @@ class PopulationFactory:
                 list(VerificationStrategy)
             ),
             temperature=round(
-                self._random.uniform(0.0, 1.0),
+                self._random.uniform(
+                    self._temperature_min,
+                    self._temperature_max,
+                ),
                 2,
             ),
         )

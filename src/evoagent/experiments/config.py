@@ -21,8 +21,28 @@ class ExperimentConfig(BaseModel):
         min_length=1,
         description="Provider model assigned to every genome in the experiment.",
     )
+    temperature_min: float = Field(
+        default=0.0,
+        ge=0.0,
+        le=2.0,
+        description="Lower bound of initial population temperatures.",
+    )
+    temperature_max: float = Field(
+        default=1.0,
+        ge=0.0,
+        le=2.0,
+        description="Upper bound of initial population temperatures.",
+    )
     benchmark_path: str = "benchmarks/review1_tasks.yaml"
     executor_name: Literal["mock", "llm"] = "mock"
+    record_best_genomes: bool = Field(
+        default=False,
+        description=(
+            "Record the best genome of every generation in the result. "
+            "Disabled by default so the deterministic baseline output is "
+            "unchanged."
+        ),
+    )
     llm: LLMExecutionConfig = Field(
         default_factory=LLMExecutionConfig,
         description="Guardrails for real LLM runs.",

@@ -182,6 +182,19 @@ The smoke experiment is entirely opt-in. The default `python -m evoagent` remain
 
 `EvolutionResult` now carries an optional `metadata: dict | None` field. `ExperimentRunner.save_result()` uses `model_dump(exclude_none=True)` so that Review 1 results remain byte-for-byte identical when metadata is absent.
 
+First Real-LLM Experiment (Phase 6C)
+
+Phase 6C (`src/evoagent/experiments/real_llm.py`, invoked via `python -m evoagent.real_llm`) is the first genuine, cost-controlled real-LLM experiment. It runs the exact same provider-backed pipeline as the smoke experiment at a slightly larger population (default `population_size=5`, `generations=2`, seed `42`), reusing the small LLM benchmark (`benchmarks/smoke_llm_tasks.yaml`).
+
+New wiring introduced for Phase 6C:
+
+- `EvolutionEngine(record_best_genomes=True)` persists the best genome of every generation as `GenerationResult.best_genome` (a genome dict). The flag is opt-in and defaults to False, so the deterministic Review 1 output stays byte-for-byte identical.
+- `ExperimentConfig.record_best_genomes` (default False) and `ExperimentConfig.temperature_min`/`temperature_max` (defaults 0.0/1.0) drive the runner; `PopulationFactory` accepts the same temperature range so an experiment can bound initial temperatures for more stable (more reproducible) outputs. Lowering `temperature_max` (Phase 6C default 0.4) is a deliberate reproducibility choice; mutation may still explore higher temperatures.
+- `run_real_llm_experiment()` mirrors the smoke runner (env model resolution, preflight probe, post-run validation) and never silently falls back to the MockExecutor.
+- Persisted metadata records provider/model, full configuration (population, generations, mutation, selection, elitism, seed, temperature range, benchmark), guardrails, execution statistics, fitness progression, a generation-0 vs. final comparison, the best genome of every generation, an explicit nondeterminism note, and a limitations note. The API key is reduced to `api_key_configured: bool`; no secret is ever persisted.
+
+Shared runner support (`src/evoagent/experiments/runner_support.py`) holds the model resolution, guardrail builder, preflight probe, and execution validation used by both the Phase 6B smoke and Phase 6C real experiments.
+
 Evaluator
 
 Compares the generated output against the expected benchmark output.

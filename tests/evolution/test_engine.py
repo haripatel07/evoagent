@@ -197,3 +197,52 @@ def test_negative_elitism_is_rejected():
         assert False
     except ValueError:
         pass
+
+
+def test_best_genome_not_recorded_by_default():
+    tasks = load_benchmark(
+        "benchmarks/review1_tasks.yaml"
+    )
+
+    population = PopulationFactory(
+        seed=42
+    ).create(size=5)
+
+    result = create_engine().run(
+        population=population,
+        tasks=tasks,
+        generations=2,
+    )
+
+    for generation in result.generations:
+        assert generation.best_genome is None
+
+
+def test_best_genome_recorded_when_enabled():
+    tasks = load_benchmark(
+        "benchmarks/review1_tasks.yaml"
+    )
+
+    population = PopulationFactory(
+        seed=42
+    ).create(size=5)
+
+    engine = EvolutionEngine(
+        executor=MockExecutor(),
+        evaluator=Evaluator(),
+        fitness_calculator=FitnessCalculator(),
+        selector=TournamentSelector(seed=42),
+        mutator=GenomeMutator(seed=42),
+        record_best_genomes=True,
+    )
+
+    result = engine.run(
+        population=population,
+        tasks=tasks,
+        generations=2,
+    )
+
+    for generation in result.generations:
+        assert generation.best_genome is not None
+        assert "model" in generation.best_genome
+        assert "temperature" in generation.best_genome

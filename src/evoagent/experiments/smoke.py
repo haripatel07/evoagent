@@ -35,7 +35,6 @@ after the run when the call budget was exhausted or provider failures
 occurred.
 """
 
-import os
 from pathlib import Path
 
 from evoagent.agents.executor import AgentExecutor
@@ -43,10 +42,15 @@ from evoagent.agents.llm_executor import LLMExecutor
 from evoagent.benchmarks.loader import load_benchmark
 from evoagent.benchmarks.task import BenchmarkTask
 from evoagent.evolution.factory import PopulationFactory
-from evoagent.evolution.population import Population
 from evoagent.evolution.result import EvolutionResult
 from evoagent.experiments.config import ExperimentConfig
 from evoagent.experiments.runner import ExperimentRunner
+from evoagent.experiments.runner_support import (
+    build_llm_guardrails,
+    probe_provider,
+    resolve_model,
+    validate_execution_stats,
+)
 from evoagent.llm.config import LLMExecutionConfig
 
 SMOKE_BENCHMARK_PATH = "benchmarks/smoke_llm_tasks.yaml"
@@ -57,66 +61,11 @@ DEFAULT_SMOKE_POPULATION_SIZE = 3
 DEFAULT_SMOKE_GENERATIONS = 2
 DEFAULT_SMOKE_SEED = 42
 
-MODEL_ENV_VAR = "EVOAGENT_LLM_MODEL"
-
-_PROBE_ALLOWANCE = 1
-_RETRY_HEADROOM = 2
-
 
 class SmokeExperimentError(RuntimeError):
     """
     Raised when the smoke experiment cannot prove a clean real-LLM run.
     """
-
-
-def resolve_model(
-    environment: dict | None = None,
-) -> str:
-    """
-    Return the provider model name from the environment.
-
-    The model is required for real runs because genomes carry an explicit
-    model and real providers reject unknown model names.
-
-    Raises:
-        SmokeExperimentError: If EVOAGENT_LLM_MODEL is not set.
-    """
-    env = os.environ if environment is None else environment
-    model = env.get(MODEL_ENV_VAR)
-
-    if not model:
-        raise SmokeExperimentError(
-            f"{MODEL_ENV_VAR} is not set. Set it to a model served by the "
-            f"configured provider before running the smoke experiment, e.g. "
-            f"{MODEL_ENV_VAR}=llama3.1 for a local Ollama endpoint or "
-            f"{MODEL_ENV_VAR}=gpt-4o-mini for an OpenAI-compatible service."
-        )
-
-    return model
-
-
-def _default_guardrails(
-    tasks_count: int,
-    population_size: int,
-    generations: int,
-) -> LLMExecutionConfig:
-    """
-    Build safe default guardrails for the small smoke experiment.
-
-    The budget covers the entire run - population * tasks * generations -
-    plus one preflight probe and headroom for retries. Caching is enabled so
-    an elite re-evaluated identically across generations is not re-charged.
-    """
-    required_calls = population_size * tasks_count * generations
-
-    return LLMExecutionConfig(
-        max_calls=required_calls + _PROBE_ALLOWANCE + _RETRY_HEADROOM,
-        max_retries=2,
-        retry_delay_seconds=1.0,
-        use_cache=True,
-        cache_path=SMOKE_CACHE_PATH,
-        timeout_seconds=60.0,
-    )
 
 
 def build_smoke_config(
@@ -136,10 +85,11 @@ def build_smoke_config(
     """
     tasks = load_benchmark(benchmark_path)
 
-    settings = llm or _default_guardrails(
+    settings = llm or build_llm_guardrails(
         tasks_count=len(tasks),
         population_size=population_size,
         generations=generations,
+        cache_path=SMOKE_CACHE_PATH,
     )
 
     return ExperimentConfig(
@@ -199,10 +149,11 @@ def run_smoke_experiment(
     """
     tasks = load_benchmark(benchmark_path)
 
-    settings = llm or _default_guardrails(
+    settings = llm or build_llm_guardrails(
         tasks_count=len(tasks),
         population_size=population_size,
         generations=generations,
+        cache_path=SMOKE_CACHE_PATH,
     )
 
     if executor is not None:
@@ -218,7 +169,10 @@ def run_smoke_experiment(
     else:
         # A real run must target an explicit provider model. Failing here
         # (before any network call) prevents silent runs against "mock-model".
-        resolved_model = resolve_model(environment=environment)
+        resolved_model = resolve_model(
+            environment=environment,
+            error_type=SmokeExperimentError,
+        )
         config = build_smoke_config(
             population_size=population_size,
             generations=generations,
@@ -236,7 +190,12 @@ def run_smoke_experiment(
             seed=seed,
             model=config.model,
         ).create(size=1)
-        _probe_provider(actual_executor, probe_population, tasks)
+        probe_provider(
+            actual_executor,
+            probe_population,
+            tasks,
+            error_type=SmokeExperimentError,
+        )
 
     result = runner.run()
 
@@ -244,7 +203,10 @@ def run_smoke_experiment(
 
     if isinstance(actual_executor, LLMExecutor):
         stats = actual_executor.execution_stats()
-        _validate_execution_stats(stats)
+        validate_execution_stats(
+            stats,
+            error_type=SmokeExperimentError,
+        )
 
     metadata = _build_metadata(
         config=config,
@@ -260,60 +222,6 @@ def run_smoke_experiment(
         ExperimentRunner.save_result(saved, result_path)
 
     return saved
-
-
-def _probe_provider(
-    executor: LLMExecutor,
-    population: Population,
-    tasks: list[BenchmarkTask],
-) -> None:
-    """
-    Verify the provider is reachable with a single cheap call before
-    spending the full experiment.
-
-    A failed probe fails the smoke experiment immediately with a clear
-    provider message instead of producing a silently useless run.
-    """
-    genome = population.individuals[0].genome
-
-    probe = executor.execute(
-        agent_id="smoke_probe",
-        genome=genome,
-        task=tasks[0],
-    )
-
-    if not probe.success:
-        detail = (
-            f" ({probe.error.rstrip('.')})"
-            if probe.error
-            else ""
-        )
-        raise SmokeExperimentError(
-            "Real-LLM smoke experiment cannot reach the provider"
-            f"{detail}. Check EVOAGENT_LLM_BASE_URL (an OpenAI-compatible "
-            "endpoint), EVOAGENT_LLM_MODEL, credentials, and network access."
-        )
-
-
-def _validate_execution_stats(stats: dict) -> None:
-    """
-    Enforce that the run completed cleanly.
-
-    A budget-exhausted or failure-containing run raises a clear error so a
-    flagged result is never persisted as a successful smoke test.
-    """
-    if stats.get("budget_exhausted"):
-        raise SmokeExperimentError(
-            "Real-LLM smoke run was incomplete: the call budget was exhausted "
-            f"({stats['budget_used_calls']}/{stats['budget_max_calls']} calls). "
-            "Increase llm.max_calls or check the provider."
-        )
-
-    if stats.get("failed_calls", 0) > 0:
-        raise SmokeExperimentError(
-            f"Real-LLM smoke run recorded {stats['failed_calls']} failed "
-            "provider calls; the pipeline did not complete cleanly."
-        )
 
 
 def _build_metadata(

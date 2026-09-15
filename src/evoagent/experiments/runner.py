@@ -41,6 +41,8 @@ class ExperimentRunner:
         population = PopulationFactory(
             seed=self.config.seed,
             model=self.config.model,
+            temperature_min=self.config.temperature_min,
+            temperature_max=self.config.temperature_max,
         ).create(
             size=self.config.population_size
         )
@@ -58,6 +60,7 @@ class ExperimentRunner:
                 seed=self.config.seed,
             ),
             elite_count=self.config.elite_count,
+            record_best_genomes=self.config.record_best_genomes,
         )
 
         return engine.run(

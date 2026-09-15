@@ -26,6 +26,7 @@ class EvolutionEngine:
         selector: TournamentSelector,
         mutator: GenomeMutator,
         elite_count: int = 1,
+        record_best_genomes: bool = False,
     ) -> None:
         if elite_count < 0:
             raise ValueError("Elite count cannot be negative.")
@@ -36,6 +37,7 @@ class EvolutionEngine:
         self.selector = selector
         self.mutator = mutator
         self.elite_count = elite_count
+        self.record_best_genomes = record_best_genomes
 
     def run(
         self,
@@ -139,11 +141,27 @@ class EvolutionEngine:
             for score in scores
         ) / len(scores)
 
+        best_genome = None
+
+        if self.record_best_genomes:
+            best_individual = next(
+                (
+                    individual
+                    for individual in population.individuals
+                    if individual.id == best.individual_id
+                ),
+                None,
+            )
+
+            if best_individual is not None:
+                best_genome = best_individual.genome.model_dump()
+
         return GenerationResult(
             generation=population.generation,
             best_fitness=best.fitness,
             average_fitness=average,
             best_agent_id=best.individual_id,
+            best_genome=best_genome,
         )
 
     def _create_next_generation(

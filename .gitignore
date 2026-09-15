@@ -68,6 +68,7 @@ experiments/*.sqlite3
 experiments/*.json
 experiments/*.jsonl
 experiments/*.csv
+results/*_cache.json
 
 # =========================
 # Logs
