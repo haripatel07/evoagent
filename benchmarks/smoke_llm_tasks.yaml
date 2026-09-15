@@ -1,0 +1,14 @@
+tasks:
+  - id: smoke_001
+    description: "Determine the output of a simple Python arithmetic expression."
+    input: "What is the output of print(1 + 1)? Answer with just the number."
+    expected_output: "2"
+    category: arithmetic
+    difficulty: 1
+
+  - id: smoke_002
+    description: "Identify the data type of a Python value."
+    input: "What is the type of the Python value 3.5? Answer with a single word."
+    expected_output: "float"
+    category: python
+    difficulty: 1

@@ -39,7 +39,8 @@ class ExperimentRunner:
         )
 
         population = PopulationFactory(
-            seed=self.config.seed
+            seed=self.config.seed,
+            model=self.config.model,
         ).create(
             size=self.config.population_size
         )
@@ -94,6 +95,9 @@ class ExperimentRunner:
     ) -> None:
         """
         Save experiment results as JSON.
+
+        None-valued fields (for example unset metadata) are omitted so the
+        deterministic Review 1 output remains byte-for-byte identical.
         """
 
         path = Path(path)
@@ -107,7 +111,7 @@ class ExperimentRunner:
             encoding="utf-8",
         ) as file:
             json.dump(
-                result.model_dump(),
+                result.model_dump(exclude_none=True),
                 file,
                 indent=2,
             )

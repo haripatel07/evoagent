@@ -16,6 +16,11 @@ class ExperimentConfig(BaseModel):
     tournament_size: int = Field(default=3, ge=2)
     elite_count: int = Field(default=1, ge=0)
     seed: int = Field(default=42, ge=0)
+    model: str = Field(
+        default="mock-model",
+        min_length=1,
+        description="Provider model assigned to every genome in the experiment.",
+    )
     benchmark_path: str = "benchmarks/review1_tasks.yaml"
     executor_name: Literal["mock", "llm"] = "mock"
     llm: LLMExecutionConfig = Field(

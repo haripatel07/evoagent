@@ -15,8 +15,14 @@ class PopulationFactory:
     Creates initial populations of candidate agents.
     """
 
-    def __init__(self, seed: int | None = None) -> None:
+    def __init__(
+        self,
+        seed: int | None = None,
+        *,
+        model: str = "mock-model",
+    ) -> None:
         self._random = random.Random(seed)
+        self._model = model
 
     def create(
         self,
@@ -49,7 +55,7 @@ class PopulationFactory:
 
     def _create_individual(self, index: int) -> Individual:
         genome = AgentGenome(
-            model="mock-model",
+            model=self._model,
             system_prompt="You are a coding assistant.",
             planning_strategy=self._random.choice(
                 list(PlanningStrategy)

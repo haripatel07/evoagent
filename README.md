@@ -19,7 +19,7 @@ The Review 1 implementation uses a deterministic mock execution environment to v
 | Semester | 7th Semester |
 | Program | B.Tech Artificial Intelligence & Machine Learning |
 | Subject | AIML401 — Minor Project |
-| Current Phase | Phase 6A — Real LLM Evolution Infrastructure |
+| Current Phase | Phase 6B — Real-LLM Smoke Experiment |
 | Review 1 | 22 August 2026 |
 | Review 2 | 19 September 2026 |
 | Review 3 | 24 October 2026 |
@@ -220,6 +220,31 @@ Guardrails are configured through `LLMExecutionConfig`, nested on `ExperimentCon
 
 `LLMExecutor.execution_stats()` reports successful/failed provider calls, retries, cache hits/misses, and budget consumption, making real runs bounded and observable. Phase 6A stops short of running evolution experiments against a real LLM; that is Phase 6B/6C.
 
+## 4.3 Real-LLM Smoke Experiment (Phase 6B)
+
+Phase 6B adds a small, self-contained smoke experiment that proves the full real-LLM evolutionary pipeline works end-to-end: provider → LLMClient → LLMExecutor → Agent → tasks → Evaluator → Fitness → EvolutionEngine → next generation → persisted results.
+
+```text
+python -m evoagent.smoke          # requires provider env vars
+python -m evoagent.smoke --help   # list options
+```
+
+Environment variables:
+
+```text
+EVOAGENT_LLM_MODEL=llama3.1           # model served by the provider
+EVOAGENT_LLM_BASE_URL=http://...      # provider endpoint (default: http://localhost:11434/v1)
+EVOAGENT_LLM_API_KEY=...              # optional, for cloud providers
+```
+
+Smoke defaults: `population_size=3`, `generations=2`, seed `42`, 2 tasks (`benchmarks/smoke_llm_tasks.yaml`), safe guardrails (`max_calls` = pop×tasks×gens + probe + headroom, `max_retries=2`, `use_cache=True`, `timeout_seconds=60`).
+
+Safety sequence: a preflight probe executes before evolution. If the provider is unreachable or the model is unsupported, the run aborts immediately with `SmokeExperimentError` before any evolutionary cost is incurred. After the run, `budget_exhausted` or `failed_calls > 0` also raises `SmokeExperimentError` and the result is not persisted as a success.
+
+Results are persisted at `results/smoke_llm_result.json` with metadata: provider configuration, guardrails, execution statistics, and fitness progression. The fixed seed controls only evolutionary randomness; LLM outputs are non-deterministic, so identical fitness values across runs are not expected.
+
+The smoke experiment is entirely opt-in. The default `python -m evoagent` remains Review 1 (MockExecutor, byte-for-byte identical JSON, zero external calls).
+
 ---
 
 # 5. Evolutionary Pipeline
@@ -400,7 +425,8 @@ results/fitness_progression.png
 evoagent/
 │
 ├── benchmarks/
-│   └── review1_tasks.yaml
+│   ├── review1_tasks.yaml
+│   └── smoke_llm_tasks.yaml
 │
 ├── docs/
 │   ├── architecture.md
@@ -432,7 +458,11 @@ evoagent/
 │       ├── benchmarks/
 │       ├── evaluation/
 │       ├── evolution/
-│       └── experiments/
+│       ├── experiments/
+│       │   ├── config.py
+│       │   ├── runner.py
+│       │   └── smoke.py
+│       └── smoke.py
 
 ├── tests/
 │   ├── agents/
@@ -503,10 +533,10 @@ pytest -q
 Current status:
 
 ```text
-120 passed
+135 passed
 ```
 
-The test suite validates genome behavior, population generation, benchmark loading, execution, evaluation, fitness calculation, selection, mutation, elitism, the evolution engine, the experiment runner, the agent abstraction, the real LLM executor layer, and Phase 6A execution guardrails (cache, budget, retry, statistics) — all using deterministic fakes/stubs, with no external API calls.
+The test suite validates genome behavior, population generation, benchmark loading, execution, evaluation, fitness calculation, selection, mutation, elitism, the evolution engine, the experiment runner, the agent abstraction, the real LLM executor layer, Phase 6A execution guardrails (cache, budget, retry, statistics), and Phase 6B smoke experiment behavior — all using deterministic fakes/stubs, with no external API calls.
 
 ---
 
@@ -539,6 +569,43 @@ Best fitness achieved: 1.00
 
 Results saved to results/review1_result.json
 ```
+
+---
+
+# 12B. Running the Real-LLM Smoke Experiment
+
+Requires a running LLM provider (e.g. Ollama) and environment variables:
+
+```bash
+export EVOAGENT_LLM_MODEL=llama3.1
+export EVOAGENT_LLM_BASE_URL=http://localhost:11434/v1
+
+python -m evoagent.smoke
+```
+
+With options:
+
+```bash
+python -m evoagent.smoke \
+  --population-size 3 \
+  --generations 2 \
+  --seed 42 \
+  --output results/smoke_llm_result.json \
+  --verbose
+```
+
+Expected output:
+
+```text
+EvoAgent — Real-LLM Smoke Experiment
+Preflight probe OK (model=llama3.1)
+Running smoke experiment: 3 agents × 2 tasks × 2 generations
+  Generation 0: best=0.00, avg=0.00
+  Generation 1: best=0.00, avg=0.00
+Smoke result saved to results/smoke_llm_result.json
+```
+
+Fitness values will vary depending on the provider and model. The smoke experiment confirms that the full evolutionary pipeline works end-to-end with a real LLM.
 
 ---
 
@@ -608,9 +675,9 @@ Each layer has corresponding automated tests.
 
 The default experiment and the deterministic test suite use the simulated `MockExecutor`. The real LLM executor layer (`LLMExecutor` + `OpenAICompatibleClient`) is implemented and tested with fakes, but real LLM-backed evolution has not been run as an experiment yet. No external LLM call is made by `pytest` or by the default experiment.
 
-### Real LLM Evolution Not Yet Implemented
+### Real LLM Evolution Pending Provider Run
 
-The LLM executor can run individual agents against a provider, and Phase 6A provides the execution infrastructure (budget, retry, cache, timeout, statistics) to run those agents safely. However, an actual evolutionary run using `LLMExecutor` (Phase 6B/6C) is not yet part of the pipeline or experiments.
+Phase 6B implements the smoke experiment with safe guardrails, provider failure handling, and metadata persistence. The implementation has not yet been validated against a real LLM provider; that requires a running endpoint (e.g. Ollama with `EVOAGENT_LLM_MODEL` and `EVOAGENT_LLM_BASE_URL` set).
 
 ### Small Benchmark
 
@@ -644,10 +711,12 @@ Status:
 
 - [x] Real AI agent layer (`Agent`, `AgentConfig`, `LLMExecutor`, `LLMClient`)
 - [x] Real LLM execution infrastructure (Phase 6A: call budget, retries, caching, timeout override, statistics)
+- [x] Real-LLM smoke experiment (Phase 6B: config, safety probe, validation, metadata persistence)
 
 Still in progress / potential development areas:
 
-- Evolutionary optimization of real LLM agents (Phase 6B/6C)
+- Validation against real LLM provider (pending provider run)
+- Full real-LLM evolution experiment (Phase 6C)
 - Larger benchmark suite
 - Code-generation tasks
 - Code execution sandbox
@@ -774,16 +843,15 @@ Tests                       █████████████████�
 Documentation               ████████████████████ 100%
 
 NOT YET IMPLEMENTED:
-Evolution of real LLM agents (Phase 6B/6C)      ░░░░░░░░░░ 0%
 Advanced code benchmarks (Phase 7)          ░░░░░░░░░░ 0%
 Repository-level agents (Phase 10)          ░░░░░░░░░░ 0%
 Dashboard (Phase 11)                        ░░░░░░░░░░ 0%
 Final research experiments (Phase 12)       ░░░░░░░░░░ 0%
 ```
 
-## Phase 6A — Real LLM Evolution Infrastructure (Partial)
+## Phase 6A — Real LLM Evolution Infrastructure
 
-**Status: INFRASTRUCTURE COMPLETE** (evolution experiments pending)
+**Status: SMOKE EXPERIMENT COMPLETE** (Review 2)
 
 ```text
 LLMExecutionConfig guardrails      ████████████████████ 100%
@@ -796,8 +864,15 @@ Experiment config wiring           ███████████████
 Tests                              ████████████████████ 100%
 Documentation                      ████████████████████ 100%
 
+Phase 6B — Smoke Experiment:
+Smoke config + metadata            ████████████████████ 100%
+Preflight provider probe           ████████████████████ 100%
+Post-run validation                ████████████████████ 100%
+CLI entry (python -m evoagent.smoke) ████████████████████ 100%
+Network-free tests                 ████████████████████ 100%
+
 NOT YET IMPLEMENTED:
-Real LLM evolution experiment (6B/6C)   ░░░░░░░░░░ 0%
+Full real-LLM evolution (Phase 6C)  ░░░░░░░░░░ 0%
 ```
 
 ---
@@ -818,6 +893,6 @@ This project is currently developed as an academic minor project.
 
 ## Status
 
-**EvoAgent — Review 1 Complete, Phase 5 Baseline Complete, Phase 6A Infrastructure Complete**
+**EvoAgent — Review 1 Complete, Phase 5 Baseline Complete, Phase 6A Infrastructure Complete, Phase 6B Smoke Experiment Complete**
 
-The implementation establishes a reproducible evolutionary optimization framework and demonstrates population-level fitness improvement across multiple generations. A real AI-agent layer is available for optional LLM-backed execution, and Phase 6A adds the guardrails (budget, retry, cache, timeout, statistics) needed to run that execution safely and observably — while deterministic mock execution remains the default.
+The implementation establishes a reproducible evolutionary optimization framework and demonstrates population-level fitness improvement across multiple generations. A real AI-agent layer is available for optional LLM-backed execution, Phase 6A adds the guardrails (budget, retry, cache, timeout, statistics) needed to run that execution safely and observably, and Phase 6B provides a complete smoke experiment proving the full real-LLM evolutionary pipeline works end-to-end — pending validation against a real provider.

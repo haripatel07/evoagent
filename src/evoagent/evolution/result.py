@@ -15,9 +15,15 @@ class GenerationResult(BaseModel):
 class EvolutionResult(BaseModel):
     """
     Complete result of an evolutionary experiment.
+
+    Metadata is optional and ignored by the core pipeline. Experiments that
+    need to persist provenance (configuration, executor, execution
+    statistics) attach it here so the standard result format and save path
+    remain the single source of truth.
     """
 
     generations: list[GenerationResult] = Field(min_length=1)
+    metadata: dict | None = None
 
     @property
     def best_fitness(self) -> float:

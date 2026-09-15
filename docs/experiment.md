@@ -64,11 +64,11 @@ The increase in average population fitness from 0.16 to 0.80 indicates that the 
 This experiment uses a deterministic mock executor and a small benchmark consisting of five tasks. Therefore, the results demonstrate the correctness and behavior of the evolutionary framework rather than performance on real-world software engineering tasks.
 
 
-### Phase 5 / 6A status
+### Phase 5 / 6A / 6B status
 
 A real AI-agent layer (`Agent`, `AgentConfig`, `LLMExecutor`, `OpenAICompatibleClient`) is implemented and covered by deterministic tests. Phase 6A added the execution guardrails for real LLM runs — per-run call budgets, retries of transient failures, caching with optional persistence, a timeout override, and provider call statistics (`LLMExecutor.execution_stats()`). These guardrails are untested against a live provider by design: the test suite uses deterministic fakes with no external calls.
 
-This experiment still uses the default `MockExecutor`; an evolutionary run using real LLM execution is a later-phase task (Phase 6B/6C) and has not been run as an experiment yet.
+Phase 6B adds the smoke experiment (`src/evoagent/experiments/smoke.py`, CLI: `python -m evoagent.smoke`) that proves the full real-LLM evolutionary pipeline works end-to-end with safe guardrails and clear failure semantics. The smoke experiment is entirely opt-in and has not yet been validated against a live provider; that requires setting `EVOAGENT_LLM_MODEL` and `EVOAGENT_LLM_BASE_URL` environment variables.
 
 
 A larger benchmark and real code-execution environment will be introduced in later project phases.

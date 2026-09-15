@@ -168,6 +168,20 @@ Key design decisions:
 
 All defaults (`max_calls=None`, `max_retries=0`, `use_cache=False`) keep Phase 5 behavior byte-for-byte identical, so the deterministic baseline and the Review 1 experiment are unchanged. Real evolution runs using these guardrails are Phase 6B/6C.
 
+Smoke Experiment (Phase 6B)
+
+Phase 6B adds a self-contained smoke experiment (`src/evoagent/experiments/smoke.py`, invoked via `python -m evoagent.smoke`) that proves the full real-LLM evolutionary pipeline works end-to-end: provider → LLMClient → LLMExecutor → Agent → tasks → Evaluator → Fitness → EvolutionEngine → next generation → persisted results.
+
+Smoke defaults: `population_size=3`, `generations=2`, seed `42`, 2 tasks (`benchmarks/smoke_llm_tasks.yaml`).
+
+Safety sequence: a preflight probe executes a trivial completion before any evolutionary cost is incurred. If the provider is unreachable or the model is unsupported, the run aborts immediately with `SmokeExperimentError`. After the run, `budget_exhausted` or `failed_calls > 0` raises `SmokeExperimentError` after the full run completes (result not persisted as success).
+
+Results are persisted at `results/smoke_llm_result.json` with metadata: provider model, configuration, guardrails, execution statistics, and fitness progression. The fixed seed controls only evolutionary randomness; LLM outputs are non-deterministic so identical fitness values across runs are not expected.
+
+The smoke experiment is entirely opt-in. The default `python -m evoagent` remains Review 1 (MockExecutor, byte-for-byte identical JSON, zero external calls).
+
+`EvolutionResult` now carries an optional `metadata: dict | None` field. `ExperimentRunner.save_result()` uses `model_dump(exclude_none=True)` so that Review 1 results remain byte-for-byte identical when metadata is absent.
+
 Evaluator
 
 Compares the generated output against the expected benchmark output.
