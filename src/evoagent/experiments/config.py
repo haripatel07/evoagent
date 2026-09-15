@@ -1,3 +1,5 @@
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -13,3 +15,4 @@ class ExperimentConfig(BaseModel):
     elite_count: int = Field(default=1, ge=0)
     seed: int = Field(default=42, ge=0)
     benchmark_path: str = "benchmarks/review1_tasks.yaml"
+    executor_name: Literal["mock", "llm"] = "mock"

@@ -6,7 +6,7 @@ EvoAgent is a research-oriented framework that explores whether AI agent configu
 
 Instead of manually designing a single agent, EvoAgent represents different agent configurations as genomes, evaluates them against benchmark tasks, and evolves the population through fitness evaluation, tournament selection, mutation, and elitism.
 
-The current Review 1 implementation uses a deterministic mock execution environment to validate the evolutionary pipeline before integrating more realistic AI-agent execution and software-engineering tasks.
+The Review 1 implementation uses a deterministic mock execution environment to validate the evolutionary pipeline. The current Phase 5 implementation adds a clean real AI-agent layer: an `Agent`/`AgentConfig` abstraction and an optional `LLMExecutor` backed by a provider-agnostic OpenAI-compatible client. Real LLM execution is optional and never required by the test suite; the deterministic `MockExecutor` remains the default so experiments stay reproducible.
 
 ---
 
@@ -19,7 +19,7 @@ The current Review 1 implementation uses a deterministic mock execution environm
 | Semester | 7th Semester |
 | Program | B.Tech Artificial Intelligence & Machine Learning |
 | Subject | AIML401 — Minor Project |
-| Current Phase | Review 1 |
+| Current Phase | Phase 5 — Real AI Agent Layer (Review 2) |
 | Review 1 | 22 August 2026 |
 | Review 2 | 19 September 2026 |
 | Review 3 | 24 October 2026 |
@@ -162,6 +162,38 @@ to produce subsequent generations.
 ```
 
 A more detailed architecture is available in `docs/architecture.md`.
+
+## 4.1 Real AI Agent Layer (Phase 5)
+
+The Phase 5 layer connects the genome/evaluation architecture to a real LLM executor without rewriting the evolutionary engine.
+
+```text
+Agent Genome
+     ↓
+Agent Configuration      (AgentConfig, derived from the genome)
+     ↓
+Agent                    (id + runnable configuration)
+     ↓
+Executor
+  ├── MockExecutor       (deterministic, default, for tests/reproducibility)
+  └── LLMExecutor        (optional real execution via a pluggable LLMClient)
+              ↓
+          LLM output
+              ↓
+          Evaluator
+              ↓
+          Fitness
+```
+
+Key components:
+
+- `Agent` / `AgentConfig` — a runnable agent and its concrete configuration, both derived from an evolved genome.
+- `LLMClient` — provider abstraction for completions.
+- `OpenAICompatibleClient` — standard-library HTTP client for any OpenAI-compatible endpoint (local free providers such as Ollama by default; a remote provider only if configured). No API key is ever hard-coded; keys are read from environment variables only.
+- `LLMExecutor` — implements the existing `AgentExecutor` interface, so the evolution engine and evaluator work unchanged.
+- `ExperimentConfig.executor_name` — switches between `"mock"` (default) and `"llm"`.
+
+Real LLM execution is entirely optional. The default experiment, the deterministic tests, and reproducibility all use `MockExecutor`.
 
 ---
 
@@ -359,16 +391,26 @@ evoagent/
 ├── src/
 │   └── evoagent/
 │       ├── agents/
+│       │   ├── agent.py
+│       │   ├── executor.py
+│       │   ├── genome.py
+│       │   ├── llm_executor.py
+│       │   ├── mock_executor.py
+│       │   └── prompts.py
+│       ├── llm/
+│       │   ├── client.py
+│       │   └── config.py
 │       ├── benchmarks/
 │       ├── evaluation/
 │       ├── evolution/
 │       └── experiments/
-│
+
 ├── tests/
 │   ├── agents/
 │   ├── benchmarks/
 │   ├── evaluation/
 │   ├── evolution/
+│   ├── llm/
 │   └── experiments/
 │
 ├── .gitignore
@@ -429,13 +471,13 @@ The project uses `pytest`.
 pytest -q
 ```
 
-Current Review 1 status:
+Current status:
 
 ```text
-61 passed
+90 passed
 ```
 
-The test suite validates genome behavior, population generation, benchmark loading, execution, evaluation, fitness calculation, selection, mutation, elitism, the evolution engine, and the experiment runner.
+The test suite validates genome behavior, population generation, benchmark loading, execution, evaluation, fitness calculation, selection, mutation, elitism, the evolution engine, the experiment runner, the agent abstraction, and the real LLM executor layer (using deterministic fakes/stubs, with no external API calls).
 
 ---
 
@@ -535,7 +577,11 @@ Each layer has corresponding automated tests.
 
 ### Mock Execution Environment
 
-The current executor is deterministic and simulated. No real LLM is being used during the Review 1 experiment.
+The default experiment and the deterministic test suite use the simulated `MockExecutor`. The real LLM executor layer (`LLMExecutor` + `OpenAICompatibleClient`) is implemented and tested with fakes, but real LLM-backed evolution has not been run as an experiment yet. No external LLM call is made by `pytest` or by the default experiment.
+
+### Real LLM Evolution Not Yet Implemented
+
+The LLM executor can run individual agents against a provider, but the evolutionary optimization of real LLM agents (evolutionary runs using `LLMExecutor`) is not yet part of the pipeline or experiments.
 
 ### Small Benchmark
 
@@ -565,9 +611,13 @@ These limitations are intentional because Review 1 focuses on establishing the e
 
 ## Review 2
 
-Potential development areas:
+Status:
 
-- Real LLM-backed agents
+- [x] Real AI agent layer (`Agent`, `AgentConfig`, `LLMExecutor`, `LLMClient`)
+
+Still in progress / potential development areas:
+
+- Evolutionary optimization of real LLM agents (Phase 6)
 - Larger benchmark suite
 - Code-generation tasks
 - Code execution sandbox
@@ -676,6 +726,31 @@ Experiment Evidence          █████████████████
 Documentation                ████████████████████ 100%
 ```
 
+## Phase 5 — Real AI Agent Layer
+
+**Status: BASELINE COMPLETE** (Review 2)
+
+```text
+Agent abstraction           ████████████████████ 100%
+Agent configuration         ████████████████████ 100%
+Prompt/system handling      ████████████████████ 100%
+Executor abstraction        ████████████████████ 100%
+MockExecutor compatibility  ████████████████████ 100%
+LLMExecutor                 ████████████████████ 100%
+Provider/client abstraction ████████████████████ 100%
+Env-driven configuration    ████████████████████ 100%
+Evaluator compatibility     ████████████████████ 100%
+Tests                       ████████████████████ 100%
+Documentation               ████████████████████ 100%
+
+NOT YET IMPLEMENTED:
+Evolution of real LLM agents (Phase 6)      ░░░░░░░░░░ 0%
+Advanced code benchmarks (Phase 7)          ░░░░░░░░░░ 0%
+Repository-level agents (Phase 10)          ░░░░░░░░░░ 0%
+Dashboard (Phase 11)                        ░░░░░░░░░░ 0%
+Final research experiments (Phase 12)       ░░░░░░░░░░ 0%
+```
+
 ---
 
 # 21. Project Team
@@ -694,6 +769,6 @@ This project is currently developed as an academic minor project.
 
 ## Status
 
-**EvoAgent — Review 1 Complete**
+**EvoAgent — Review 1 Complete, Phase 5 Baseline Complete**
 
-The current implementation establishes a reproducible evolutionary optimization framework and demonstrates population-level fitness improvement across multiple generations.
+The implementation establishes a reproducible evolutionary optimization framework and demonstrates population-level fitness improvement across multiple generations. A real AI-agent layer is now available for optional LLM-backed execution while deterministic mock execution remains the default.

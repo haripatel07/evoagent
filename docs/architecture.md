@@ -79,7 +79,56 @@ Executor
 
 The executor evaluates a genome against a benchmark task.
 
-The Review 1 implementation uses a deterministic mock executor.
+Two implementations share the same `AgentExecutor` interface:
+
+```text
+AgentExecutor (abstract)
+   |
+   +---- MockExecutor  (deterministic; default for tests and experiments)
+   |
+   +---- LLMExecutor   (real execution via a pluggable LLMClient)
+                   |
+                   +---- OpenAICompatibleClient (stdlib HTTP, env-driven)
+```
+
+`AgentExecutionResult` is the common output type, so `Evaluator` and `FitnessCalculator` behave identically for both executors.
+
+Agent Abstraction (Phase 5)
+
+```text
+Agent Genome
+     ↓
+AgentConfig   (concrete runnable configuration derived from the genome)
+     ↓
+Agent         (id + AgentConfig, the runnable unit)
+     ↓
+AgentExecutor
+```
+
+- `AgentConfig.from_genome(genome)` maps an evolved genome to a validated, immutable runnable configuration.
+- `Agent.from_genome(agent_id, genome)` creates a runnable agent.
+- Prompt builders in `agents/prompts.py` turn the genome's `system_prompt` and active strategies into the final system prompt, and build the user prompt from a benchmark task.
+- `LLMExecutor` keeps agent logic (prompt building, result wrapping) separate from provider implementation (`LLMClient`).
+
+Provider Layer (Phase 5)
+
+`src/evoagent/llm/`
+
+- `LLMSettings` — provider-level, environment-driven configuration (base URL, optional API key, timeout, max tokens). Defaults to a local OpenAI-compatible endpoint (e.g. Ollama) so no paid provider or hard-coded key is required.
+- `LLMClient` — abstract completion interface.
+- `OpenAICompatibleClient` — standard-library (`urllib`) client for any OpenAI-compatible `/chat/completions` endpoint.
+- `LLMError` — raised on provider failures and invalid responses; `LLMExecutor` converts it into an `AgentExecutionResult` with `success=False` so evolution can continue.
+
+Environment variables:
+
+```text
+EVOAGENT_LLM_BASE_URL    (default: http://localhost:11434/v1)
+EVOAGENT_API_KEY         (optional; also EVOAGENT_LLM_API_KEY / OPENAI_API_KEY)
+EVOAGENT_LLM_TIMEOUT     (default: 60.0)
+EVOAGENT_LLM_MAX_TOKENS  (default: 512)
+```
+
+No API key is ever hard-coded.
 
 Evaluator
 

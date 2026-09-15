@@ -1,7 +1,32 @@
 from pathlib import Path
 
+import pytest
+
+from evoagent.agents.executor import (
+    AgentExecutionResult,
+    AgentExecutor,
+)
 from evoagent.experiments.config import ExperimentConfig
 from evoagent.experiments.runner import ExperimentRunner
+
+
+class RecordingExecutor(AgentExecutor):
+    def __init__(self) -> None:
+        self.executions = 0
+
+    def execute(
+        self,
+        agent_id: str,
+        genome,
+        task,
+    ) -> AgentExecutionResult:
+        self.executions += 1
+        return AgentExecutionResult(
+            agent_id=agent_id,
+            task_id=task.id,
+            output=task.expected_output,
+            success=True,
+        )
 
 
 def test_experiment_runner_produces_result():
@@ -44,3 +69,31 @@ def test_experiment_result_can_be_saved(tmp_path: Path):
 
     assert output_path.exists()
     assert output_path.read_text(encoding="utf-8")
+
+
+def test_experiment_config_defaults_to_mock_executor():
+    config = ExperimentConfig()
+
+    assert config.executor_name == "mock"
+
+
+def test_experiment_config_rejects_unknown_executor():
+    with pytest.raises(ValueError):
+        ExperimentConfig(executor_name="unknown")
+
+
+def test_runner_uses_injected_executor():
+    config = ExperimentConfig(
+        population_size=5,
+        generations=2,
+        seed=42,
+    )
+
+    executor = RecordingExecutor()
+
+    runner = ExperimentRunner(config, executor=executor)
+
+    result = runner.run()
+
+    assert executor.executions == 2 * 5 * 5
+    assert len(result.generations) == 2

@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
 
+from evoagent.agents.executor import AgentExecutor
+from evoagent.agents.llm_executor import LLMExecutor
 from evoagent.agents.mock_executor import MockExecutor
 from evoagent.benchmarks.loader import load_benchmark
 from evoagent.evaluation.evaluator import Evaluator
@@ -18,8 +20,13 @@ class ExperimentRunner:
     Runs a complete EvoAgent experiment.
     """
 
-    def __init__(self, config: ExperimentConfig) -> None:
+    def __init__(
+        self,
+        config: ExperimentConfig,
+        executor: AgentExecutor | None = None,
+    ) -> None:
         self.config = config
+        self.executor = executor
 
     def run(self) -> EvolutionResult:
         """
@@ -37,7 +44,7 @@ class ExperimentRunner:
         )
 
         engine = EvolutionEngine(
-            executor=MockExecutor(),
+            executor=self._build_executor(),
             evaluator=Evaluator(),
             fitness_calculator=FitnessCalculator(),
             selector=TournamentSelector(
@@ -48,7 +55,7 @@ class ExperimentRunner:
                 mutation_rate=self.config.mutation_rate,
                 seed=self.config.seed,
             ),
-            elite_count=1,
+            elite_count=self.config.elite_count,
         )
 
         return engine.run(
@@ -56,6 +63,23 @@ class ExperimentRunner:
             tasks=tasks,
             generations=self.config.generations,
         )
+
+    def _build_executor(self) -> AgentExecutor:
+        """
+        Build the executor for the configured experiment.
+
+        An explicitly injected executor always takes precedence. Otherwise
+        the executor is selected from the experiment configuration. The
+        default executor is the deterministic MockExecutor.
+        """
+
+        if self.executor is not None:
+            return self.executor
+
+        if self.config.executor_name == "llm":
+            return LLMExecutor.from_env()
+
+        return MockExecutor()
 
     @staticmethod
     def save_result(
