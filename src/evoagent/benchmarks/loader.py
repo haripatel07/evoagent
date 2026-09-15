@@ -56,6 +56,7 @@ def load_benchmark(path: str | Path) -> list[BenchmarkTask]:
 REVIEW1_BENCHMARK_PATH = "benchmarks/review1_tasks.yaml"
 SMOKE_BENCHMARK_PATH = "benchmarks/smoke_llm_tasks.yaml"
 RESEARCH_BENCHMARK_PATH = "benchmarks/research_tasks.yaml"
+CODE_AI_BENCHMARK_PATH = "benchmarks/code_ai_tasks.yaml"
 
 
 def load_research_benchmark() -> list[BenchmarkTask]:
@@ -64,6 +65,25 @@ def load_research_benchmark() -> list[BenchmarkTask]:
     """
 
     tasks = load_benchmark(RESEARCH_BENCHMARK_PATH)
+
+    validate_benchmark(tasks)
+
+    return tasks
+
+
+def load_code_ai_benchmark() -> list[BenchmarkTask]:
+    """
+    Load the Phase 7B Code/AI-Agent capability benchmark with integrity
+    checks.
+
+    These tasks are deliberately separate from the Phase 7A research
+    benchmark: they exercise code-oriented capabilities (tracing, bug
+    finding/fixing, algorithm selection, complexity analysis, test-case
+    generation, constraint-aware design, verification) while remaining
+    small, self-contained, and safely evaluable without executing code.
+    """
+
+    tasks = load_benchmark(CODE_AI_BENCHMARK_PATH)
 
     validate_benchmark(tasks)
 

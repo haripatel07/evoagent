@@ -19,7 +19,7 @@ The Review 1 implementation uses a deterministic mock execution environment to v
 | Semester | 7th Semester |
 | Program | B.Tech Artificial Intelligence & Machine Learning |
 | Subject | AIML401 — Minor Project |
-| Current Phase | Phase 7A — Realistic Benchmark Foundation |
+| Current Phase | Phase 7B — Code / AI-Agent Capability Benchmark |
 | Review 1 | 22 August 2026 |
 | Review 2 | 19 September 2026 |
 | Review 3 | 24 October 2026 |
@@ -279,6 +279,12 @@ Phase 7A addresses that with an additive, version-controlled research benchmark 
 
 Difficulty is deliberately mixed (1 = easy, 2 = medium, 3 = harder; six tasks each). `results/review1_result.json` and the Review 1 five-task benchmark remain frozen and byte-for-byte unchanged; the research benchmark is additive and used by later-phase research experiments. The benchmark only provides *measurable fitness variation*; it does **not** by itself claim any evolutionary improvement — that requires Phase 8 experiments.
 
+## 4.6 Code / AI-Agent Capability Benchmark (Phase 7B)
+
+Phase 7B extends the research layer with a controlled, additive code-capability benchmark (`benchmarks/code_ai_tasks.yaml`): **10 tasks across 8 categories** — code tracing, bug identification, bug-fix reasoning, algorithm selection, complexity analysis, test-case generation, constraint-aware design, and code verification — so different agent configurations (planning, reasoning, verification, temperature) can plausibly produce different outcomes for Phase 8 research.
+
+The tasks are small, deterministic, self-contained, offline, and cheap for a small LLM. They are scored exclusively with the existing deterministic `TaskScoring` modes (`accepted`, `contains`, `json_keys`) with partial credit where multiple criteria are independently verifiable — no semantic similarity, no LLM-as-a-judge, no network. Arbitrary code execution is intentionally excluded: evaluating model-generated code by running it would require a sandbox (out of scope) and is unnecessary when tasks are authored to be verifiable by their explicitly specified properties instead. This is a capability probe, not a repository-level (SWE-bench-style) coding benchmark. It is strategy-neutral and does not claim evolutionary improvement. All tasks are tagged `code_ai` + category.
+
 ---
 
 # 5. Evolutionary Pipeline
@@ -459,6 +465,7 @@ results/fitness_progression.png
 evoagent/
 │
 ├── benchmarks/
+│   ├── code_ai_tasks.yaml
 │   ├── research_tasks.yaml
 │   ├── review1_tasks.yaml
 │   └── smoke_llm_tasks.yaml
@@ -571,10 +578,10 @@ pytest -q
 Current status:
 
 ```text
-187 passed
+215 passed
 ```
 
-The test suite validates genome behavior, population generation, benchmark loading, execution, evaluation, fitness calculation, selection, mutation, elitism, the evolution engine, the experiment runner, the agent abstraction, the real LLM executor layer, Phase 6A execution guardrails (cache, budget, retry, statistics), Phase 6B smoke experiment behavior, Phase 6C real-LLM experiment wiring (best-genome recording, temperature-configured populations, no-secret metadata), and Phase 7A benchmark foundation (schema, all six categories, deterministic scoring modes, partial credit, benchmark integrity, Review 1 regression) — all using deterministic fakes/stubs, with no external API calls.
+The test suite validates genome behavior, population generation, benchmark loading, execution, evaluation, fitness calculation, selection, mutation, elitism, the evolution engine, the experiment runner, the agent abstraction, the real LLM executor layer, Phase 6A execution guardrails (cache, budget, retry, statistics), Phase 6B smoke experiment behavior, Phase 6C real-LLM experiment wiring (best-genome recording, temperature-configured populations, no-secret metadata), Phase 7A benchmark foundation (schema, all six categories, deterministic scoring modes, partial credit, benchmark integrity, Review 1 regression), and Phase 7B code-capability benchmark (10 tasks / 8 categories, `code_ai` tags, deterministic discrimination, partial-credit and malformed-output scoring, cross-benchmark id integrity, Review 1 regression) — all using deterministic fakes/stubs, with no external API calls.
 
 ---
 
@@ -772,7 +779,7 @@ Phase 6B (smoke) and Phase 6C (first real experiment) implement the full provide
 
 ### Small Benchmark
 
-The frozen Review 1 experiment retains its original five synthetic tasks. Phase 7A adds an 18-task research benchmark (`benchmarks/research_tasks.yaml`) across six categories with deterministic, partial-credit scoring — designed for research fitness variation, not for benchmarking real software-engineering skill.
+The frozen Review 1 experiment retains its original five synthetic tasks. Phase 7A adds an 18-task research benchmark (`benchmarks/research_tasks.yaml`) across six categories, and Phase 7B adds a 10-task Code/AI-capability benchmark (`benchmarks/code_ai_tasks.yaml`) across eight code-oriented categories — both with deterministic, partial-credit scoring, designed for research fitness variation rather than as a measure of real software-engineering skill.
 
 ### Small Population
 
@@ -788,7 +795,7 @@ The current genome contains a relatively small set of agent configuration parame
 
 ### No Real Codebase Interaction
 
-The current system does not yet modify, execute, debug, or evaluate real software repositories.
+The current system does not yet modify, execute, debug, or evaluate real software repositories. Phase 7B deliberately benchmarks *code capabilities* (tracing, bugs, complexity, design, verification) on small self-contained tasks without repository access or arbitrary code execution; working on real repositories remains future work.
 
 These limitations are intentional because Review 1 focuses on establishing the evolutionary foundation.
 
@@ -805,13 +812,13 @@ Status:
 - [x] Real-LLM smoke experiment (Phase 6B: config, safety probe, validation, metadata persistence)
 - [x] First real-LLM evolution experiment (Phase 6C: config, best-genome recording, temperature-bounded population, comparison, no-secret metadata) — executed with qwen2.5:1.5b, results in `results/real_llm_result.json`
 - [x] Realistic benchmark foundation (Phase 7A: 18 tasks / 6 categories, deterministic partial-credit scoring, additive, Review 1 frozen)
+- [x] Code / AI-agent capability benchmark (Phase 7B: 10 tasks / 8 code-capability categories, `code_ai` tags, deterministic scoring without code execution, additive, Review 1 frozen)
 
 Still in progress / potential development areas:
 
 - Phase 6B smoke validation against a live provider (pending)
-- Phase 8 statistical experiments on the research benchmark
-- Code-generation tasks
-- Code execution sandbox
+- Phase 8 statistical experiments on the research and capability benchmarks
+- Code execution sandbox (for any future authored-code execution; not required by Phase 7B)
 - More sophisticated fitness functions
 - Multiple agent architectures
 - Experiment comparison
@@ -935,7 +942,6 @@ Tests                       █████████████████�
 Documentation               ████████████████████ 100%
 
 NOT YET IMPLEMENTED:
-Advanced code benchmarks (Phase 7)          ░░░░░░░░░░ 0%
 Repository-level agents (Phase 10)          ░░░░░░░░░░ 0%
 Dashboard (Phase 11)                        ░░░░░░░░░░ 0%
 Final research experiments (Phase 12)       ░░░░░░░░░░ 0%
@@ -994,6 +1000,26 @@ NOT YET IMPLEMENTED:
 Phase 8 statistical experiments on the benchmark ░░░░░░░░░░ 0%
 ```
 
+## Phase 7B — Code / AI-Agent Capability Benchmark
+
+**Status: COMPLETE** (Review 2)
+
+```text
+Capability tasks (10 tasks / 8 categories) ████████████████████ 100%
+Code tracing + bug identification           ████████████████████ 100%
+Bug-fix reasoning + algorithm selection    ████████████████████ 100%
+Complexity analysis + test-case generation  ████████████████████ 100%
+Constraint-aware design + code verification ████████████████████ 100%
+`code_ai` tags + additive benchmark file    ████████████████████ 100%
+No code execution / no sandbox / offline    ████████████████████ 100%
+Deterministic partial-credit scoring        ████████████████████ 100%
+Network-free tests + Review 1 regression    ████████████████████ 100%
+Documentation                              ████████████████████ 100%
+
+NOT YET IMPLEMENTED:
+Phase 8 statistical experiments             ░░░░░░░░░░ 0%
+```
+
 ---
 
 # 21. Project Team
@@ -1012,6 +1038,6 @@ This project is currently developed as an academic minor project.
 
 ## Status
 
-**EvoAgent — Review 1 Complete, Phase 5 Baseline Complete, Phase 6A Infrastructure Complete, Phase 6B Smoke Experiment Complete, Phase 6C First Real-LLM Experiment Complete, Phase 7A Benchmark Foundation Complete**
+**EvoAgent — Review 1 Complete, Phase 5 Baseline Complete, Phase 6A Infrastructure Complete, Phase 6B Smoke Experiment Complete, Phase 6C First Real-LLM Experiment Complete, Phase 7A Benchmark Foundation Complete, Phase 7B Capability Benchmark Complete**
 
-The implementation establishes a reproducible evolutionary optimization framework and demonstrates population-level fitness improvement across multiple generations. A real AI-agent layer is available for optional LLM-backed execution, Phase 6A adds the guardrails (budget, retry, cache, timeout, statistics) needed to run that execution safely and observably, Phases 6B/6C implement the smoke and first real-LLM experiment paths end-to-end with best-genome recording and honest, secret-free metadata, and Phase 7A adds an 18-task deterministic research benchmark designed to produce meaningful fitness variation for Phase 8. The Phase 6C genuine experiment was executed once with qwen2.5:1.5b (results in `results/real_llm_result.json`); neither that run nor the Phase 7A benchmark is presented as evidence of evolutionary improvement over any baseline.
+The implementation establishes a reproducible evolutionary optimization framework and demonstrates population-level fitness improvement across multiple generations. A real AI-agent layer is available for optional LLM-backed execution, Phase 6A adds the guardrails (budget, retry, cache, timeout, statistics) needed to run that execution safely and observably, Phases 6B/6C implement the smoke and first real-LLM experiment paths end-to-end with best-genome recording and honest, secret-free metadata, Phase 7A adds an 18-task deterministic research benchmark designed to produce meaningful fitness variation for Phase 8, and Phase 7B adds a 10-task Code/AI-Agent capability benchmark that exercises code-oriented capabilities without executing any code. The Phase 6C genuine experiment was executed once with qwen2.5:1.5b (results in `results/real_llm_result.json`); neither that run nor the Phase 7A/7B benchmarks are presented as evidence of evolutionary improvement over any baseline.

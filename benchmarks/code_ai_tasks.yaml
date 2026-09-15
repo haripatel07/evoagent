@@ -1,0 +1,297 @@
+# Phase 7B — Code / AI-Agent Capability Benchmark
+#
+# A controlled, deterministic set of code-related capability tasks that
+# extends the Phase 7A research benchmark. The purpose is to create tasks
+# where different agent configurations (planning strategy, reasoning
+# strategy, verification strategy, response style / temperature) can
+# plausibly produce different outcomes, providing a fitness landscape for
+# later-phase evolutionary research.
+#
+# Unlike repository-level coding benchmarks (SWE-bench style), these tasks
+# are deliberately:
+#   - small and self-contained (a few lines of code each),
+#   - deterministic and offline (no internet, no filesystem, no shell),
+#   - cheap for an LLM and understandable by a small model,
+#   - evaluated WITHOUT arbitrary code execution, compilation, a sandbox,
+#     or an LLM-as-a-judge.
+#
+# For tasks that ask for a description or design, evaluation checks the
+# explicitly requested structural elements / properties via the existing
+# deterministic TaskScoring contract (contains / json_keys) with partial
+# credit per independently verifiable criterion. Model-generated code is
+# never executed.
+#
+# Every task below is tagged `code_ai` plus its capability category so the
+# capability layer is distinguishable from the Phase 7A benchmark in
+# metadata as well as by file.
+#
+# Difficulty: 1 = easy, 2 = medium, 3 = harder. All tasks stay in [1, 3].
+tasks:
+  # ---------------------------------------------------------------
+  # Category: code_tracing
+  # Predict the output of a small deterministic snippet by reading it
+  # precisely. Scored by accepted output; no code execution.
+  # ---------------------------------------------------------------
+  - id: trace_001
+    description: "Trace a small loop and report its output."
+    input: |
+      What does the following Python code print?
+
+        n = 3
+        total = 0
+        while n > 0:
+            total += n
+            n -= 1
+        print(total)
+
+      Answer with the integer only.
+    expected_output: "6"
+    category: code_tracing
+    difficulty: 1
+    tags: [code_ai, code_tracing]
+    scoring:
+      mode: accepted
+      accepted:
+        - "6."
+
+  - id: trace_002
+    description: "Trace a recursive function and report its output."
+    input: |
+      What does the following Python code print?
+
+        def fact(n):
+            if n <= 1:
+                return 1
+            return n * fact(n - 1)
+        print(fact(4))
+
+      Answer with the integer only.
+    expected_output: "24"
+    category: code_tracing
+    difficulty: 3
+    tags: [code_ai, code_tracing]
+    scoring:
+      mode: accepted
+      accepted:
+        - "24."
+
+  # ---------------------------------------------------------------
+  # Category: bug_identification
+  # Identify a specific defect. The checkable criteria are the failing
+  # input's property and the value the function incorrectly returns;
+  # partial credit is granted per satisfied criterion.
+  # ---------------------------------------------------------------
+  - id: bugid_001
+    description: "Identify the defect in a small function."
+    input: |
+      The function below is meant to return the largest number in a list:
+
+        def max_value(numbers):
+            best = 0
+            for n in numbers:
+                if n > best:
+                    best = n
+            return best
+
+      It returns a wrong answer for one kind of input. State two things:
+      first the property of the input that makes it fail, then the value
+      the function incorrectly returns for such an input. Answer with two
+      short phrases: '<failing property>, returns <wrong value>'.
+    expected_output: "negative, returns 0"
+    category: bug_identification
+    difficulty: 2
+    tags: [code_ai, bug_identification]
+    scoring:
+      mode: contains
+      required:
+        - "negative"
+        - "0"
+      weights: [0.5, 0.5]
+
+  # ---------------------------------------------------------------
+  # Category: bug_fix_reasoning
+  # Describe the necessary correction. The checkable criteria are what
+  # element is skipped, the number the range should start at, and mention
+  # of the 'range' loop; partial credit per satisfied criterion.
+  # ---------------------------------------------------------------
+  - id: bugfix_001
+    description: "Describe the necessary correction for a bug."
+    input: |
+      The function below is meant to return the sum of all numbers in a
+      list:
+
+        def total(nums):
+            result = 0
+            for i in range(1, len(nums)):
+                result += nums[i]
+            return result
+
+      For nums = [1, 2, 3] it returns 5, but the correct total is 6.
+      Explain what the loop skips and the smallest fix. The checker looks
+      for: what element is skipped, the number the range should start at,
+      and the word 'range'.
+    expected_output: "skips the first element, change range(0, len(nums))"
+    category: bug_fix_reasoning
+    difficulty: 3
+    tags: [code_ai, bug_fix_reasoning]
+    scoring:
+      mode: contains
+      required:
+        - "first"
+        - "range("
+        - "start"
+        - "0"
+      weights: [0.3, 0.3, 0.2, 0.2]
+
+  # ---------------------------------------------------------------
+  # Category: algorithm_selection
+  # Choose the appropriate data structure for a stated use case. Scored
+  # by accepted answer.
+  # ---------------------------------------------------------------
+  - id: algsel_001
+    description: "Select the appropriate data structure for a use case."
+    input: |
+      You need to frequently check whether a name is already present in a
+      large, fixed collection of names (hundreds of thousands of entries).
+      Order does not matter. Which single Python data structure gives the
+      fastest average membership check? Answer with the data structure
+      name only.
+    expected_output: "set"
+    category: algorithm_selection
+    difficulty: 3
+    tags: [code_ai, algorithm_selection]
+    scoring:
+      mode: accepted
+      accepted:
+        - "a set"
+        - "hash set"
+        - "a hash set"
+        - "hashset"
+        - "sets"
+
+  # ---------------------------------------------------------------
+  # Category: complexity_analysis
+  # Determine time/space complexity for a small code example. Scored by
+  # accepted answer (big-O notation with common spelling variants).
+  # ---------------------------------------------------------------
+  - id: complx_001
+    description: "Determine the time complexity of a loop."
+    input: |
+      What is the time complexity of this code, in terms of n?
+
+        for i in range(n):
+            for j in range(n):
+                total += i * j
+
+      Answer with big-O notation only, for example O(n) or O(n^2).
+    expected_output: "O(n^2)"
+    category: complexity_analysis
+    difficulty: 1
+    tags: [code_ai, complexity_analysis]
+    scoring:
+      mode: accepted
+      accepted:
+        - "o(n squared)"
+        - "o(n2)"
+        - "n^2"
+        - "quadratic"
+        - "o(n^2)."
+        - "o(n²)"
+
+  - id: complx_002
+    description: "Determine the space complexity of a function."
+    input: |
+      Function build(n) creates and returns a new list of n integers, each
+      produced by a constant-time computation. Ignoring the inputs, what
+      is the space complexity of build in terms of n? Answer with big-O
+      notation only.
+    expected_output: "O(n)"
+    category: complexity_analysis
+    difficulty: 2
+    tags: [code_ai, complexity_analysis]
+    scoring:
+      mode: accepted
+      accepted:
+        - "o(n)"
+        - "linear"
+        - "o(n) space"
+        - "o(n)."
+
+  # ---------------------------------------------------------------
+  # Category: test_case_generation
+  # Produce specified test cases as JSON. Evaluated with json_keys:
+  # each required case must be present and its [input, expected] pair must
+  # match exactly; partial credit per matched case. No code execution.
+  # ---------------------------------------------------------------
+  - id: testgen_001
+    description: "Produce specified test cases for a small function."
+    input: |
+      The function double(x) returns 2 * x.
+      Return a JSON object with exactly three keys:
+        "positive": test case input 4 -> expected 8,
+        "negative": test case input -3 -> expected -6,
+        "zero": test case input 0 -> expected 0.
+      Each value must be a JSON array of two numbers: [input, expected].
+    expected_output: '{"positive": [4, 8], "negative": [-3, -6], "zero": [0, 0]}'
+    category: test_case_generation
+    difficulty: 2
+    tags: [code_ai, test_case_generation]
+    scoring:
+      mode: json_keys
+      required: [positive, negative, zero]
+
+  # ---------------------------------------------------------------
+  # Category: constraint_aware_design
+  # Describe a solution that satisfies explicit (positive, checkable)
+  # constraints. Evaluation checks the explicitly requested structural
+  # elements rather than executing the proposed code.
+  # ---------------------------------------------------------------
+  - id: desconst_001
+    description: "Describe a function design that satisfies explicit constraints."
+    input: |
+      Describe a function named 'sum_positive' that takes a list of
+      integers and returns the sum of only the positive ones. The solution
+      must satisfy two constraints: it must process values one at a time
+      with a loop, and it must keep a running total. The checker verifies
+      three required elements: the definition line
+      'def sum_positive(values):', an accumulator variable named 'total',
+      and the loop keyword 'for'.
+    expected_output: "def sum_positive(values) total for"
+    category: constraint_aware_design
+    difficulty: 2
+    tags: [code_ai, constraint_aware_design]
+    scoring:
+      mode: contains
+      required:
+        - "def sum_positive(values)"
+        - "total"
+        - "for"
+      weights: [0.5, 0.25, 0.25]
+
+  # ---------------------------------------------------------------
+  # Category: code_verification
+  # Inspect a proposed solution and decide whether it satisfies the
+  # stated requirements; verdict token is scored.
+  # ---------------------------------------------------------------
+  - id: codeverify_001
+    description: "Verify whether a proposed solution satisfies stated requirements."
+    input: |
+      Requirement: a function named 'has_duplicate' returns True exactly
+      when a list contains a value more than once.
+
+      Proposed solution:
+        def has_duplicate(items):
+            return len(set(items)) > 1
+
+      Does the proposed solution satisfy the requirement? Briefly explain,
+      then finish your answer with the single word TRUE if yes, or FALSE
+      if no.
+    expected_output: "FALSE"
+    category: code_verification
+    difficulty: 2
+    tags: [code_ai, code_verification]
+    scoring:
+      mode: contains
+      required:
+        - "false"
+      weights: [1.0]

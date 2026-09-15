@@ -108,6 +108,36 @@ Fitness stays `0.0` = incorrect and `1.0` = fully correct; partial credit is onl
 A real code-execution environment and Phase 8 statistical experiments will be introduced in later project phases.
 
 
+### Phase 7B — Code / AI-Agent Capability Benchmark
+
+Phase 7A established measurable fitness variation on general research tasks. Phase 7B extends that layer with a **controlled Code/AI-Agent capability benchmark** in a separate, additive file: `benchmarks/code_ai_tasks.yaml` (**10 tasks, 8 categories**). It exists so that different agent configurations — planning strategy, reasoning strategy, verification strategy, and response style/temperature — can plausibly produce different outcomes, giving Phase 8 evolutionary experiments a code-oriented fitness landscape to explore. It is deliberately strategy-neutral: no task rewards any particular configuration; the tasks only provide genuine variation.
+
+The tasks are small, deterministic, self-contained, offline, cheap for an LLM, and readable by a small model:
+
+| Category | Count | What it measures | Scoring |
+|---|---|---|---|
+| code_tracing | 2 | Predict output of a small loop / recursion | `accepted`: exact final value |
+| bug_identification | 1 | Identify the defect and its consequence | `contains`: failing-property + wrong-value partial credit |
+| bug_fix_reasoning | 1 | Describe the necessary correction | `contains`: what is skipped / range start / 'range' mention |
+| algorithm_selection | 1 | Choose the right data structure for a use case | `accepted` |
+| complexity_analysis | 2 | Determine time / space complexity | `accepted`: big-O with spelling variants |
+| test_case_generation | 1 | Produce specified (input, expected) cases as JSON | `json_keys`: partial credit per matched case |
+| constraint_aware_design | 1 | Describe a design satisfying explicit constraints | `contains`: required structural elements |
+| code_verification | 1 | Judge whether a solution satisfies requirements | `contains`: TRUE/FALSE verdict token |
+
+**Purpose and scope.** The benchmark measures *code reasoning capabilities*, not the ability to edit a real repository. It deliberately does **not** require external libraries, the internet, filesystem access, shell execution, a repository checkout, compilation, or arbitrary code execution. Evaluating generated code by executing it was rejected because (a) executing model-generated code is unsafe without a sandbox, (b) a sandbox is out of scope for this phase, and (c) the research goal is cheap, deterministic, offline fitness variation. Instead, tasks are authored so their *explicitly specified properties* are evaluated. For description/design tasks, the scoring contract checks the explicitly requested structural elements; for test-generation tasks, exact `[input, expected]` JSON pairs; for verdict tasks, a required TRUE/FALSE token.
+
+**Deterministic evaluation.** Everything reuses the existing `TaskScoring` framework — `accepted`, `contains`, and `json_keys` modes only. There is no semantic similarity, no LLM-as-a-judge, and no network. Where a task has multiple independently verifiable criteria, deterministic partial credit is used (e.g., 0.5 for naming only the failing property, 2/3 for two of three test cases).
+
+**Genome relevance.** These tasks can expose differences between direct vs. plan-first approaches (multi-step tracing, bug-fix reasoning), concise vs. structured reasoning (descriptions with multiple required parts), verification/self-check strategies (bug and verdict tasks), and temperature sensitivity (consistency of exact outputs). The benchmark does **not** make any particular strategy artificially correct.
+
+**Distinction from repository-level benchmarks.** Unlike SWE-bench-style benchmarks (which require checking out a repo, understanding real codebases, writing patches, and executing tests), Phase 7B tasks are self-contained and verifiable without any code execution. This is a capability probe, not a software-engineering benchmark.
+
+**Limitations.** (1) `contains` scoring rewards the presence of required tokens; a correct but differently-worded answer can earn partial credit and an answer that mentions tokens without full reasoning can earn credit it may not deserve. (2) For design tasks only explicitly requested structural properties are checked — design quality beyond those properties is not measured. (3) Negative constraints (e.g., "do not use X") cannot be verified by substring presence and are therefore not scored. (4) No arbitrary model-generated code is executed, so genuinely executable behaviors are not checked. (5) As with Phase 7A, this benchmark provides *measurable fitness variation* for Phase 8; it does **not**, by itself, demonstrate evolutionary improvement, and no such claim is made.
+
+**Regression.** Review 1 (`benchmarks/review1_tasks.yaml`), `results/review1_result.json`, the smoke benchmark, and `results/real_llm_result.json` are unchanged. The MockExecutor's Review 1 behavior is untouched; its results are never presented as real LLM performance. The Phase 7B benchmark is additive and shares no task ids with the other benchmark files.
+
+
 ## Reproducibility
 
 

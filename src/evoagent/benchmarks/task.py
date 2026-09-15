@@ -97,6 +97,14 @@ class BenchmarkTask(BaseModel):
     expected_output: str = Field(min_length=1)
     category: str = Field(min_length=1)
     difficulty: int = Field(ge=1, le=5)
+    tags: list[str] = Field(
+        default_factory=list,
+        description=(
+            "Optional machine-readable markers that group tasks beyond their "
+            "category, for example 'code_ai' capability tags. Defaults to an "
+            "empty list so existing task definitions are unaffected."
+        ),
+    )
     scoring: TaskScoring | None = Field(
         default=None,
         description=(
@@ -108,6 +116,12 @@ class BenchmarkTask(BaseModel):
 
     @model_validator(mode="after")
     def validate_task(self) -> "BenchmarkTask":
+        for tag in self.tags:
+            if not tag.strip():
+                raise ValueError(
+                    "'tags' items cannot be empty or whitespace."
+                )
+
         scoring = self.scoring
 
         if scoring is None or scoring.mode != "json_keys":
