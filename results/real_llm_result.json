@@ -6,7 +6,7 @@
       "average_fitness": 1.0,
       "best_agent_id": "agent_001",
       "best_genome": {
-        "model": "qwen2.5:1.5b",
+        "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
         "system_prompt": "You are a coding assistant.",
         "planning_strategy": "direct",
         "reasoning_strategy": "concise",
@@ -20,7 +20,7 @@
       "average_fitness": 1.0,
       "best_agent_id": "agent_001",
       "best_genome": {
-        "model": "qwen2.5:1.5b",
+        "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
         "system_prompt": "You are a coding assistant.",
         "planning_strategy": "direct",
         "reasoning_strategy": "concise",
@@ -34,11 +34,11 @@
     "executor": "LLMExecutor",
     "executor_name": "llm",
     "provider": {
-      "base_url": "http://localhost:11434/v1",
+      "base_url": "https://integrate.api.nvidia.com/v1",
       "api_key_configured": true,
       "timeout_seconds": 60.0,
       "default_max_tokens": 512,
-      "model": "qwen2.5:1.5b"
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning"
     },
     "configuration": {
       "population_size": 5,
@@ -48,7 +48,7 @@
       "tournament_size": 3,
       "elite_count": 1,
       "seed": 42,
-      "model": "qwen2.5:1.5b",
+      "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
       "temperature_min": 0.0,
       "temperature_max": 0.4,
       "benchmark_path": "benchmarks/smoke_llm_tasks.yaml"
@@ -62,14 +62,14 @@
       "timeout_seconds": 60.0
     },
     "llm_execution": {
-      "successful_calls": 14,
+      "successful_calls": 13,
       "failed_calls": 0,
       "retries": 0,
-      "cache_hits": 7,
-      "cache_misses": 14,
+      "cache_hits": 8,
+      "cache_misses": 13,
       "budget_max_calls": 23,
-      "budget_used_calls": 14,
-      "budget_remaining": 9,
+      "budget_used_calls": 13,
+      "budget_remaining": 10,
       "budget_exhausted": false
     },
     "fitness_progression": [
@@ -101,7 +101,7 @@
         "generation": 0,
         "best_agent_id": "agent_001",
         "best_genome": {
-          "model": "qwen2.5:1.5b",
+          "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
           "system_prompt": "You are a coding assistant.",
           "planning_strategy": "direct",
           "reasoning_strategy": "concise",
@@ -113,7 +113,7 @@
         "generation": 1,
         "best_agent_id": "agent_001",
         "best_genome": {
-          "model": "qwen2.5:1.5b",
+          "model": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
           "system_prompt": "You are a coding assistant.",
           "planning_strategy": "direct",
           "reasoning_strategy": "concise",

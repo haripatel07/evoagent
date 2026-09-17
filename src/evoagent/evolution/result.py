@@ -1,5 +1,19 @@
 from pydantic import BaseModel, Field
 
+from evoagent.evaluation.result import EvaluationResult
+
+
+class IndividualEvaluation(BaseModel):
+    """
+    Per-task evaluation results for one individual in one generation.
+
+    Used only for research experiments (Phase 8) that need per-task and
+    per-category analysis in addition to the standard fitness summary.
+    """
+
+    individual_id: str = Field(min_length=1)
+    task_results: list[EvaluationResult] = Field(min_length=1)
+
 
 class GenerationResult(BaseModel):
     """
@@ -14,6 +28,14 @@ class GenerationResult(BaseModel):
     average_fitness: float = Field(ge=0.0, le=1.0)
     best_agent_id: str = Field(min_length=1)
     best_genome: dict | None = None
+    evaluations: list[IndividualEvaluation] | None = Field(
+        default=None,
+        description=(
+            "Optional per-individual, per-task evaluation results. Only "
+            "recorded when the engine is explicitly asked to, so the "
+            "deterministic baseline output stays unchanged."
+        ),
+    )
 
 
 class EvolutionResult(BaseModel):

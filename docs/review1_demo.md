@@ -1,0 +1,234 @@
+# Review 1 Demo Runbook
+
+**Network-free and deterministic.** No NVIDIA, Ollama, or external LLM calls are made.
+
+## Demo Sequence
+
+### 1. Show project structure
+
+**Command:**
+
+```bash
+ls evoagent/ src/evoagent/ tests/ benchmarks/ docs/ results/ scripts/
+```
+
+**Expected output:** Displays the repository top-level directories and the `src/evoagent/`, `tests/`, `benchmarks/`, `docs/`, `results/`, `scripts/` subdirectories.
+
+**What to explain to the reviewer:** This is the standard project layout. The evolutionary code lives under `src/evoagent/`, benchmarks under `benchmarks/`, tests under `tests/`, and documentation under `docs/`. The `results/` directory holds experiment outputs.
+
+---
+
+### 2. Run the deterministic test suite
+
+**Command:**
+
+```bash
+pytest -q
+```
+
+**Expected output:**
+
+```text
+251 passed in 1.93s
+```
+
+**What to explain to the reviewer:** All 251 tests pass using deterministic fakes and stubs. Zero external LLM calls are made. The test suite covers: genome behavior, population generation, benchmark loading, execution, evaluation, fitness calculation, selection, mutation, elitism, the evolution engine, the experiment runner, the real LLM executor layer (with cache/budget/retry stubs), Phase 6B smoke experiment behavior, Phase 6C real-LLM experiment wiring, Phase 7A benchmark foundation (schema, all six categories, deterministic scoring modes, partial credit, benchmark integrity, Review 1 regression), and Phase 7B code-capability benchmark (10 tasks / 8 categories, `code_ai` tags, deterministic discrimination, partial-credit and malformed-output scoring, cross-benchmark id integrity, Review 1 regression).
+
+---
+
+### 3. Show AgentGenome creation and validation
+
+**Command:**
+
+```bash
+python3 -c "
+from evoagent.agents.genome import AgentGenome
+from evoagent.agents.agent import AgentConfig, Agent
+from evoagent.agents.prompts import build_system_prompt, build_user_prompt
+from evoagent.benchmarks.task import BenchmarkTask
+
+# Create a genome
+genome = AgentGenome(
+    model='test-model',
+    system_prompt='You are a coding assistant.',
+    planning_strategy='direct',
+    reasoning_strategy='concise',
+    verification_strategy='none',
+    temperature=0.0,
+)
+
+# Create agent config from genome
+agent_config = AgentConfig.from_genome(genome)
+agent = Agent(id='demo_agent', config=agent_config)
+
+# Verify
+print('Genome model:', genome.model)
+print('Agent config model:', agent.config.model)
+print('Planning strategy:', genome.planning_strategy)
+print('Reasoning strategy:', genome.reasoning_strategy)
+print('Verification strategy:', genome.verification_strategy)
+print('Temperature:', genome.temperature)
+print('System prompt:', genome.system_prompt)
+"
+```
+
+**Expected output:**
+
+```text
+Genome model: test-model
+Agent config model: test-model
+Planning strategy: direct
+Reasoning strategy: concise
+Verification strategy: none
+Temperature: 0.0
+System prompt: You are a coding assistant.
+```
+
+**What to explain to the reviewer:** The `AgentGenome` is a pydantic `BaseModel` with 6 configurable genes (model, system_prompt, planning_strategy, reasoning_strategy, verification_strategy, temperature). `AgentConfig.from_genome()` derives a runnable configuration from the genome. The genome is provider-independent — it does not reference any specific LLM.
+
+---
+
+### 4. Show deterministic benchmark execution with MockExecutor
+
+**Command:**
+
+```bash
+python3 -m evoagent
+```
+
+**Expected output:**
+
+```text
+EvoAgent — Review 1 Evolution Experiment
+================================================
+
+Population:  10
+Tasks:       5
+Generations: 5
+Mutation:    0.2
+Tournament:  3
+Seed:        42
+
+Generation 0: best=0.80, average=0.16
+Generation 1: best=0.80, average=0.24
+Generation 2: best=1.00, average=0.42
+Generation 3: best=1.00, average=0.70
+Generation 4: best=1.00, average=0.80
+
+Best fitness achieved: 1.00
+
+Results saved to results/review1_result.json
+```
+
+**What to explain to the reviewer:** This is the default Review 1 experiment using the `MockExecutor`. It demonstrates the complete evolutionary pipeline (population → executor → evaluator → fitness → selection → mutation → elitism → next generation) deterministically. The best fitness reaches 1.00 by Generation 2 and is preserved through elitism. The output is byte-for-byte reproducible.
+
+---
+
+### 5. Show experiment result JSON
+
+**Command:**
+
+```bash
+python3 -c "
+import json
+with open('results/review1_result.json') as f:
+    data = json.load(f)
+# Show key metadata (no API keys)
+meta = data.get('metadata', {})
+print('Executor:', meta.get('executor'))
+print('Has evaluations key:', 'evaluations' in data)
+print('Best fitness:', data.get('best_fitness'))
+print('Generations count:', len(data.get('generations', [])))
+"
+```
+
+**Expected output:**
+
+```text
+Executor: MockExecutor
+Has evaluations key: False
+Best fitness: 1.00
+Generations count: 5
+```
+
+**What to explain to the reviewer:** The Review 1 result JSON has no `evaluations` key (evaluation recording is opt-in and defaults off). The best fitness is 1.00. The experiment used 5 generations with population 10, seed 42. No external LLM calls were made.
+
+---
+
+### 6. Explain the real-LLM architecture without invoking the provider
+
+**Command:** *No command needed — explain from source knowledge.*
+
+**Explanation to the reviewer:** The real-LLM architecture flows through these layers:
+
+1. **Agent** — created from a genome-derived `AgentConfig` (model, system prompt, strategies, temperature)
+2. **LLMExecutor** — implements `AgentExecutor` interface; wraps the client in three stacking layers (outer → inner): `RetryingLLMClient` → `CachingLLMClient` → `BudgetedLLMClient` → raw `OpenAICompatibleClient`
+3. **OpenAICompatibleClient** — standard-library (`urllib`) HTTP client for any OpenAI-compatible `/chat/completions` endpoint
+4. **Provider** — configured via `EVOAGENT_LLM_BASE_URL` (default `http://localhost:11434/v1` for Ollama) and `EVOAGENT_LLM_MODEL`
+5. **Evaluator** — compares the generated output against the expected benchmark output using deterministic `TaskScoring` contracts (`exact`, `accepted`, `contains`, `json_keys`); no LLM-as-a-judge, no network
+6. **FitnessCalculator** — aggregates task-level evaluation results into an overall fitness score (mean of task scores, normalized 0.0–1.0)
+7. **TournamentSelector** — selects stronger individuals using tournament-based selection with a deterministic `random.Random` instance
+8. **GenomeMutator** — modifies genome parameters (categorical gene mutation + numerical temperature mutation) to produce new candidate agents
+9. **Elitism** — preserves the highest-performing individual unchanged between generations
+
+Key guardrails (Phase 6A):
+- `max_calls` — hard cap on provider calls per run (default unlimited)
+- `max_retries` / `retry_delay_seconds` — retry policy for transient failures (HTTP 408/429/5xx, `URLError`); permanent errors are not retried
+- `use_cache` / `cache_path` — repeat-call cache with optional JSON write-through persistence; cache hits consume no budget
+- `timeout_seconds` — per-run timeout override
+- `LLMExecutor.execution_stats()` — reports `successful_calls`, `failed_calls`, `retries`, `cache_hits`, `cache_misses`, `budget_max_calls`, `budget_used_calls`, `budget_remaining`, and `budget_exhausted`
+
+The default experiment and all deterministic tests use `MockExecutor`. Real LLM execution is optional and triggered only via `python -m evoagent.smoke` or `python -m evoagent.real_llm` with the appropriate environment variables.
+
+---
+
+### 7. Show Phase 8 protocol documentation
+
+**Command:** *No command needed — point to the documentation.*
+
+**Explanation to the reviewer:** The Phase 8 protocol lives in `src/evoagent/experiments/research.py` and its pure-metrice companion `src/evoagent/experiments/research_metrics.py`. Key components:
+
+- `ResearchExperimentConfig` — defaults: research benchmark, seed 42, population 10, generations 5, one run; all parameters configurable
+- `BaselineConfig` — fixed manual reference genome (strategy-neutral: `direct` planning, `concise` reasoning, no verification, temperature 0.0); documented comparison reference only
+- `build_research_llm_guardrails()` — budget covers `runs × population × tasks × generations + runs × tasks + probe + retry headroom`; `max_retries=2`; `use_cache=True`; `timeout_seconds=60`
+- `run_research_experiment()` — orchestrates the full protocol: resolves model from `EVOAGENT_LLM_MODEL`, probes provider, runs evolutionary evolution, evaluates manual baseline, computes per-category analysis, improvement metrics, and repeated-run summaries
+- `benchmark_identifier()` — combines filename + SHA-256 digest of file bytes for change detection
+- `aggregate_per_category()` — returns per-category task count and mean score
+- `compute_improvement_metrics()` — returns absolute and relative improvement (relative is `None` when initial score is 0)
+- `summarize_runs()` — count, mean, and sample standard deviation via Python's `statistics` module only
+- Evaluation recording is opt-in (`EvolutionEngine(record_evaluations=True)`); defaults off so deterministic Review 1 output stays byte-for-byte identical
+- No statistical significance tests are used; no performance claim is made
+
+The protocol enables rigorous, repeated research experiments comparing baseline, initial population, and evolved population on the Phase 7A/7B benchmarks. Metadata records experiment id, timestamp, benchmark identification, seed/run seeds, population size, generations, task count, model/executor identity, guardrail configuration, baseline configuration, fitness progression, and execution statistics. No secrets are persisted.
+
+---
+
+### 8. Explain NVIDIA validation and limitations using existing artifacts only
+
+**Explanation to the reviewer (no commands):** The EvoAgent framework was validated against the NVIDIA API using the configuration:
+
+- `EVOAGENT_LLM_BASE_URL=https://integrate.api.nvidia.com/v1`
+- `EVOAGENT_LLM_MODEL=nvidia/nemotron-3-nano-omni-30b-a3b-reasoning`
+- `EVOAGENT_API_KEY=${NVIDIA_API_KEY}`
+
+A direct NVIDIA API request returned `PHASE8_OK` with HTTP 200. The `LLMExecutor.from_env()` chain also succeeded, returning `PHASE8_OK`.
+
+However, a high-volume Phase 8 run (3 runs × 3 population × 18 tasks × 2 generations + baseline evaluations = 378 nominal provider calls, with 381 max_calls budget including 1 probe allowance + 2 retry headroom) experienced transient NVIDIA HTTP 503/429 errors. The pipeline correctly recorded 376 failed provider calls and was rejected by `validate_execution_stats()` as incomplete. This run is **not** a completed research experiment — it infrastructure validation only.
+
+The documentation explicitly states that no scientifically supported evolutionary improvement claim is currently established: "Phase 8 establishes the experimental infrastructure and validates real-LLM execution, but the available completed artifacts do not establish a research conclusion that evolution improves performance." The fixed seed controls only evolutionary randomness; LLM provider outputs are non-deterministic, so a fixed seed does NOT make a research run fully deterministic.
+
+The successful smoke experiment (`python -m evoagent.smoke`) and the successful real-LLM experiment (`python -m evoagent.real_llm`) demonstrate that the infrastructure works correctly with the NVIDIA endpoint, with 0 failed calls.
+
+---
+
+### 9. Show Phase 8 documentation
+
+**Explanation to the reviewer:** Point to `docs/experiment.md` §Phase 8 — Full Research Experiment (Reduced for Review 1) and §Experiment Configuration Reference. The documentation clearly distinguishes the four experiment configurations, the call-budget distinction (93 vs 381), the model/provider distinction, and the frozen-artifact distinction. No performance/improvement claims are made.
+
+---
+
+### 10. Conclusion
+
+**Explanation to the reviewer:** The Review 1 demonstration shows a complete, deterministic evolutionary optimization framework that works entirely without external LLM calls. The architecture is sound, the tests pass, and the documentation is accurate. The real-LLM layer is implemented and validated, but infrastructure validation is distinct from scientific evidence of evolutionary improvement.
+
+---

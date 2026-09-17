@@ -43,6 +43,14 @@ class ExperimentConfig(BaseModel):
             "unchanged."
         ),
     )
+    record_evaluations: bool = Field(
+        default=False,
+        description=(
+            "Record per-individual, per-task evaluation results so research "
+            "experiments can do per-category analysis. Disabled by default "
+            "so the deterministic baseline output is unchanged."
+        ),
+    )
     llm: LLMExecutionConfig = Field(
         default_factory=LLMExecutionConfig,
         description="Guardrails for real LLM runs.",

@@ -246,3 +246,142 @@ def test_best_genome_recorded_when_enabled():
         assert generation.best_genome is not None
         assert "model" in generation.best_genome
         assert "temperature" in generation.best_genome
+
+
+def test_evaluations_not_recorded_by_default():
+    tasks = load_benchmark(
+        "benchmarks/review1_tasks.yaml"
+    )
+
+    population = PopulationFactory(
+        seed=42
+    ).create(size=5)
+
+    result = create_engine().run(
+        population=population,
+        tasks=tasks,
+        generations=2,
+    )
+
+    for generation in result.generations:
+        assert generation.evaluations is None
+
+
+def test_evaluations_recorded_when_enabled():
+    tasks = load_benchmark(
+        "benchmarks/review1_tasks.yaml"
+    )
+
+    population = PopulationFactory(
+        seed=42
+    ).create(size=5)
+
+    engine = EvolutionEngine(
+        executor=MockExecutor(),
+        evaluator=Evaluator(),
+        fitness_calculator=FitnessCalculator(),
+        selector=TournamentSelector(seed=42),
+        mutator=GenomeMutator(seed=42),
+        record_evaluations=True,
+    )
+
+    result = engine.run(
+        population=population,
+        tasks=tasks,
+        generations=2,
+    )
+
+    for generation in result.generations:
+        assert generation.evaluations is not None
+        assert len(generation.evaluations) == 5
+
+        for individual in generation.evaluations:
+            assert individual.individual_id.startswith("agent_")
+            assert len(individual.task_results) == len(tasks)
+
+
+def test_recording_evaluations_does_not_change_fitness():
+    tasks = load_benchmark(
+        "benchmarks/review1_tasks.yaml"
+    )
+
+    population = PopulationFactory(
+        seed=42
+    ).create(size=5)
+
+    default_result = create_engine().run(
+        population=population,
+        tasks=tasks,
+        generations=2,
+    )
+
+    recorded_result = EvolutionEngine(
+        executor=MockExecutor(),
+        evaluator=Evaluator(),
+        fitness_calculator=FitnessCalculator(),
+        selector=TournamentSelector(seed=42),
+        mutator=GenomeMutator(seed=42),
+        record_evaluations=True,
+    ).run(
+        population=population,
+        tasks=tasks,
+        generations=2,
+    )
+
+    for default_gen, recorded_gen in zip(
+        default_result.generations,
+        recorded_result.generations,
+    ):
+        assert default_gen.best_fitness == recorded_gen.best_fitness
+        assert default_gen.average_fitness == recorded_gen.average_fitness
+
+
+def test_generation_result_serialization_omits_unset_evaluations():
+    tasks = load_benchmark(
+        "benchmarks/review1_tasks.yaml"
+    )
+
+    population = PopulationFactory(
+        seed=42
+    ).create(size=5)
+
+    result = create_engine().run(
+        population=population,
+        tasks=tasks,
+        generations=2,
+    )
+
+    dumped = result.model_dump(exclude_none=True)
+
+    for generation in dumped["generations"]:
+        assert "evaluations" not in generation
+
+
+def test_generation_result_serialization_includes_recorded_evaluations():
+    tasks = load_benchmark(
+        "benchmarks/review1_tasks.yaml"
+    )
+
+    population = PopulationFactory(
+        seed=42
+    ).create(size=5)
+
+    engine = EvolutionEngine(
+        executor=MockExecutor(),
+        evaluator=Evaluator(),
+        fitness_calculator=FitnessCalculator(),
+        selector=TournamentSelector(seed=42),
+        mutator=GenomeMutator(seed=42),
+        record_evaluations=True,
+    )
+
+    result = engine.run(
+        population=population,
+        tasks=tasks,
+        generations=1,
+    )
+
+    dumped = result.model_dump(exclude_none=True)
+
+    assert "evaluations" in dumped["generations"][0]
+    assert len(dumped["generations"][0]["evaluations"]) == 5

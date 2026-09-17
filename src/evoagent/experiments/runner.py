@@ -61,6 +61,7 @@ class ExperimentRunner:
             ),
             elite_count=self.config.elite_count,
             record_best_genomes=self.config.record_best_genomes,
+            record_evaluations=self.config.record_evaluations,
         )
 
         return engine.run(

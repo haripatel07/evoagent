@@ -5,9 +5,11 @@ from evoagent.evaluation.fitness import FitnessCalculator
 from evoagent.evolution.individual import Individual
 from evoagent.evolution.mutation import GenomeMutator
 from evoagent.evolution.population import Population
+from evoagent.evaluation.result import EvaluationResult
 from evoagent.evolution.result import (
     EvolutionResult,
     GenerationResult,
+    IndividualEvaluation,
 )
 from evoagent.evolution.scoring import IndividualScore
 from evoagent.evolution.selection import TournamentSelector
@@ -27,6 +29,7 @@ class EvolutionEngine:
         mutator: GenomeMutator,
         elite_count: int = 1,
         record_best_genomes: bool = False,
+        record_evaluations: bool = False,
     ) -> None:
         if elite_count < 0:
             raise ValueError("Elite count cannot be negative.")
@@ -38,6 +41,7 @@ class EvolutionEngine:
         self.mutator = mutator
         self.elite_count = elite_count
         self.record_best_genomes = record_best_genomes
+        self.record_evaluations = record_evaluations
 
     def run(
         self,
@@ -68,7 +72,7 @@ class EvolutionEngine:
         current_population = population
 
         for _ in range(generations):
-            scores = self._evaluate_population(
+            scores, evaluations = self._evaluate_population(
                 current_population,
                 tasks,
             )
@@ -76,6 +80,7 @@ class EvolutionEngine:
             generation_result = self._build_generation_result(
                 current_population,
                 scores,
+                evaluations,
             )
 
             history.append(generation_result)
@@ -93,8 +98,17 @@ class EvolutionEngine:
         self,
         population: Population,
         tasks: list[BenchmarkTask],
-    ) -> list[IndividualScore]:
+    ) -> tuple[list[IndividualScore], list[list[EvaluationResult]]]:
+        """
+        Evaluate every individual against every task.
+
+        Returns a list of fitness scores and, aligned to the same individual
+        order, the raw per-task evaluation results used by research
+        experiments that need per-category analysis.
+        """
+
         scores: list[IndividualScore] = []
+        evaluations: list[list[EvaluationResult]] = []
 
         for individual in population.individuals:
             evaluation_results = []
@@ -123,13 +137,15 @@ class EvolutionEngine:
                     fitness=fitness,
                 )
             )
+            evaluations.append(evaluation_results)
 
-        return scores
+        return scores, evaluations
 
     def _build_generation_result(
         self,
         population: Population,
         scores: list[IndividualScore],
+        evaluations: list[list[EvaluationResult]] | None = None,
     ) -> GenerationResult:
         best = max(
             scores,
@@ -156,12 +172,27 @@ class EvolutionEngine:
             if best_individual is not None:
                 best_genome = best_individual.genome.model_dump()
 
+        individual_evaluations = None
+
+        if self.record_evaluations and evaluations is not None:
+            individual_evaluations = [
+                IndividualEvaluation(
+                    individual_id=individual.id,
+                    task_results=task_results,
+                )
+                for individual, task_results in zip(
+                    population.individuals,
+                    evaluations,
+                )
+            ]
+
         return GenerationResult(
             generation=population.generation,
             best_fitness=best.fitness,
             average_fitness=average,
             best_agent_id=best.individual_id,
             best_genome=best_genome,
+            evaluations=individual_evaluations,
         )
 
     def _create_next_generation(

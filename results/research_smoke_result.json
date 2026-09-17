@@ -1,0 +1,239 @@
+{
+  "experiment_id": "87c9c3fe-ce9b-43c8-a226-c17a58299f33",
+  "timestamp": "2026-09-16T06:46:44.739693+00:00",
+  "metadata": {
+    "experiment": "research-evolution",
+    "experiment_id": "87c9c3fe-ce9b-43c8-a226-c17a58299f33",
+    "timestamp": "2026-09-16T06:46:44.739693+00:00",
+    "executor": "LLMExecutor",
+    "provider": {
+      "base_url": "http://127.0.0.1:20128/v1",
+      "api_key_configured": false,
+      "timeout_seconds": 60.0,
+      "default_max_tokens": 1024,
+      "model": "oc/big-pickle"
+    },
+    "configuration": {
+      "benchmark_path": "benchmarks/research_tasks.yaml",
+      "seed": 42,
+      "run_seeds": [
+        42
+      ],
+      "runs": 1,
+      "population_size": 2,
+      "generations": 2,
+      "task_count": 18,
+      "mutation_rate": 0.2,
+      "tournament_size": 3,
+      "elite_count": 1,
+      "temperature_min": 0.0,
+      "temperature_max": 1.0,
+      "model": "oc/big-pickle",
+      "record_evaluations": true,
+      "record_best_genomes": true
+    },
+    "llm_guardrails": {
+      "max_calls": 93,
+      "max_retries": 2,
+      "retry_delay_seconds": 1.0,
+      "use_cache": true,
+      "cache_path": "results/research_cache.json",
+      "timeout_seconds": 60.0
+    },
+    "llm_execution": {
+      "successful_calls": 54,
+      "failed_calls": 0,
+      "retries": 0,
+      "cache_hits": 19,
+      "cache_misses": 54,
+      "budget_max_calls": 93,
+      "budget_used_calls": 54,
+      "budget_remaining": 39,
+      "budget_exhausted": false
+    },
+    "baseline": {
+      "label": "manual_baseline",
+      "genome": {
+        "model": "oc/big-pickle",
+        "system_prompt": "You are a coding assistant.",
+        "planning_strategy": "direct",
+        "reasoning_strategy": "concise",
+        "verification_strategy": "none",
+        "temperature": 0.0
+      }
+    },
+    "fitness_progression": [
+      {
+        "run": 0,
+        "seed": 42,
+        "generations": [
+          {
+            "generation": 0,
+            "best_fitness": 0.7777777777777778,
+            "average_fitness": 0.7777777777777778,
+            "best_agent_id": "agent_001"
+          },
+          {
+            "generation": 1,
+            "best_fitness": 0.9444444444444444,
+            "average_fitness": 0.8611111111111112,
+            "best_agent_id": "agent_002"
+          }
+        ],
+        "best_fitness": 0.9444444444444444,
+        "final_fitness": 0.9444444444444444
+      }
+    ],
+    "reproducibility_note": "Explicit seeds control population creation, selection, and mutation in every repeated run. LLM provider outputs are non-deterministic, so a fixed seed does NOT make a research run fully deterministic.",
+    "limitations_note": "No significance tests are performed; repeated-run summaries report only mean and standard deviation. No improvement claim is made before real experiments are run."
+  },
+  "benchmark": {
+    "benchmark_path": "benchmarks/research_tasks.yaml",
+    "benchmark_id": "research_tasks.yaml:f879e13aea54"
+  },
+  "baseline": {
+    "label": "manual_baseline",
+    "genome": {
+      "model": "oc/big-pickle",
+      "system_prompt": "You are a coding assistant.",
+      "planning_strategy": "direct",
+      "reasoning_strategy": "concise",
+      "verification_strategy": "none",
+      "temperature": 0.0
+    },
+    "overall_mean_score": 0.8888888888888888,
+    "per_category": {
+      "code_reasoning": {
+        "task_count": 3,
+        "mean_score": 1.0
+      },
+      "instruction_following": {
+        "task_count": 3,
+        "mean_score": 1.0
+      },
+      "planning": {
+        "task_count": 3,
+        "mean_score": 1.0
+      },
+      "reasoning": {
+        "task_count": 3,
+        "mean_score": 1.0
+      },
+      "structured_output": {
+        "task_count": 3,
+        "mean_score": 0.3333333333333333
+      },
+      "verification": {
+        "task_count": 3,
+        "mean_score": 1.0
+      }
+    }
+  },
+  "initial_population": {
+    "generation": 0,
+    "overall_mean_score": 0.7777777777777778,
+    "per_category": {
+      "code_reasoning": {
+        "task_count": 3,
+        "mean_score": 1.0
+      },
+      "instruction_following": {
+        "task_count": 3,
+        "mean_score": 1.0
+      },
+      "planning": {
+        "task_count": 3,
+        "mean_score": 0.8333333333333334
+      },
+      "reasoning": {
+        "task_count": 3,
+        "mean_score": 0.8333333333333334
+      },
+      "structured_output": {
+        "task_count": 3,
+        "mean_score": 0.3333333333333333
+      },
+      "verification": {
+        "task_count": 3,
+        "mean_score": 0.6666666666666666
+      }
+    },
+    "best_fitness": 0.7777777777777778,
+    "average_fitness": 0.7777777777777778
+  },
+  "evolved_population": {
+    "generation": 1,
+    "overall_mean_score": 0.8611111111111112,
+    "per_category": {
+      "code_reasoning": {
+        "task_count": 3,
+        "mean_score": 0.8333333333333334
+      },
+      "instruction_following": {
+        "task_count": 3,
+        "mean_score": 1.0
+      },
+      "planning": {
+        "task_count": 3,
+        "mean_score": 1.0
+      },
+      "reasoning": {
+        "task_count": 3,
+        "mean_score": 0.8333333333333334
+      },
+      "structured_output": {
+        "task_count": 3,
+        "mean_score": 0.6666666666666666
+      },
+      "verification": {
+        "task_count": 3,
+        "mean_score": 0.8333333333333334
+      }
+    },
+    "best_fitness": 0.9444444444444444,
+    "average_fitness": 0.8611111111111112
+  },
+  "improvement": {
+    "baseline_to_initial": {
+      "initial": 0.8888888888888888,
+      "final": 0.7777777777777778,
+      "absolute_improvement": -0.11111111111111105,
+      "relative_improvement": -0.12499999999999993
+    },
+    "baseline_to_evolved": {
+      "initial": 0.8888888888888888,
+      "final": 0.8611111111111112,
+      "absolute_improvement": -0.02777777777777768,
+      "relative_improvement": -0.03124999999999989
+    },
+    "initial_to_evolved": {
+      "initial": 0.7777777777777778,
+      "final": 0.8611111111111112,
+      "absolute_improvement": 0.08333333333333337,
+      "relative_improvement": 0.10714285714285719
+    }
+  },
+  "repeated_runs": {
+    "count": 1,
+    "run_seeds": [
+      42
+    ],
+    "evolved_best_fitness": {
+      "count": 1,
+      "mean": 0.9444444444444444,
+      "stdev": 0.0
+    },
+    "evolved_final_fitness": {
+      "count": 1,
+      "mean": 0.9444444444444444,
+      "stdev": 0.0
+    }
+  },
+  "notes": [
+    "No improvement claim is made: this report only records scores",
+    "and supports comparison of baseline, initial, and evolved",
+    "populations after experiments are actually run.",
+    "A fixed seed controls evolutionary randomness only; LLM",
+    "provider outputs are non-deterministic."
+  ]
+}

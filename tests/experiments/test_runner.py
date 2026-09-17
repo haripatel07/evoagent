@@ -153,3 +153,37 @@ def test_runner_uses_injected_executor():
 
     assert executor.executions == 2 * 5 * 5
     assert len(result.generations) == 2
+
+
+def test_experiment_config_defaults_do_not_record_evaluations():
+    config = ExperimentConfig()
+
+    assert config.record_evaluations is False
+
+
+def test_runner_does_not_record_evaluations_by_default():
+    config = ExperimentConfig(
+        population_size=5,
+        generations=2,
+        seed=42,
+    )
+
+    result = ExperimentRunner(config).run()
+
+    for generation in result.generations:
+        assert generation.evaluations is None
+
+
+def test_runner_passes_record_evaluations_through_to_engine():
+    config = ExperimentConfig(
+        population_size=5,
+        generations=2,
+        seed=42,
+        record_evaluations=True,
+    )
+
+    result = ExperimentRunner(config).run()
+
+    for generation in result.generations:
+        assert generation.evaluations is not None
+        assert len(generation.evaluations) == 5
