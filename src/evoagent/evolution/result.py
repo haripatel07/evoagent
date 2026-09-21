@@ -3,6 +3,14 @@ from pydantic import BaseModel, Field
 from evoagent.evaluation.result import EvaluationResult
 
 
+
+def compute_diversity(individuals: list) -> float:
+    """Simple population diversity: ratio of unique genomes (0-1)."""
+    if not individuals:
+        return 0.0
+    unique = len({ind.genome.model_dump_json() for ind in individuals if hasattr(ind, "genome") and ind.genome})
+    return unique / len(individuals)
+
 class IndividualEvaluation(BaseModel):
     """
     Per-task evaluation results for one individual in one generation.

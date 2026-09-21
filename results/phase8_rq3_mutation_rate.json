@@ -1,0 +1,6 @@
+{
+  "rq": "rq3_mutation_rate",
+  "status": "INCOMPLETE_REAL_LLM_REQUIRED",
+  "reason": "MockExecutor invalidates research conclusion; real LLM (localhost:11434 qwen2.5:1.5b) needed but server not confirmed; no fabricated data",
+  "label": "MOCK_ONLY_INFRASTRUCTURE_PLACEHOLDER"
+}

@@ -1,0 +1,201 @@
+{
+  "per_task_scores": {
+    "instr_001": {
+      "conservative": 0.0,
+      "structured": 1.0,
+      "mixed": 0.0
+    },
+    "instr_002": {
+      "conservative": 0.0,
+      "structured": 1.0,
+      "mixed": 0.0
+    },
+    "instr_003": {
+      "conservative": 0.0,
+      "structured": 1.0,
+      "mixed": 0.0
+    },
+    "reas_001": {
+      "conservative": 0.0,
+      "structured": 1.0,
+      "mixed": 0.0
+    },
+    "reas_002": {
+      "conservative": 0.0,
+      "structured": 1.0,
+      "mixed": 0.0
+    },
+    "reas_003": {
+      "conservative": 0.0,
+      "structured": 1.0,
+      "mixed": 0.0
+    },
+    "struct_001": {
+      "conservative": 0.0,
+      "structured": 1.0,
+      "mixed": 0.0
+    },
+    "struct_002": {
+      "conservative": 0.0,
+      "structured": 1.0,
+      "mixed": 0.0
+    },
+    "struct_003": {
+      "conservative": 0.0,
+      "structured": 1.0,
+      "mixed": 0.0
+    },
+    "ver_001": {
+      "conservative": 0.0,
+      "structured": 1.0,
+      "mixed": 0.0
+    },
+    "ver_002": {
+      "conservative": 0.0,
+      "structured": 1.0,
+      "mixed": 0.0
+    },
+    "ver_003": {
+      "conservative": 0.0,
+      "structured": 1.0,
+      "mixed": 0.0
+    },
+    "plan_001": {
+      "conservative": 0.0,
+      "structured": 1.0,
+      "mixed": 0.0
+    },
+    "plan_002": {
+      "conservative": 0.0,
+      "structured": 1.0,
+      "mixed": 0.0
+    },
+    "plan_003": {
+      "conservative": 0.0,
+      "structured": 1.0,
+      "mixed": 0.0
+    },
+    "code_001": {
+      "conservative": 0.0,
+      "structured": 1.0,
+      "mixed": 0.0
+    },
+    "code_002": {
+      "conservative": 0.0,
+      "structured": 1.0,
+      "mixed": 0.0
+    },
+    "code_003": {
+      "conservative": 0.0,
+      "structured": 1.0,
+      "mixed": 0.0
+    }
+  },
+  "aggregate_fitness": {
+    "conservative": 0.0,
+    "structured": 1.0,
+    "mixed": 0.0
+  },
+  "perfect_tasks": [],
+  "saturation": {
+    "instr_001": 0.3333333333333333,
+    "instr_002": 0.3333333333333333,
+    "instr_003": 0.3333333333333333,
+    "reas_001": 0.3333333333333333,
+    "reas_002": 0.3333333333333333,
+    "reas_003": 0.3333333333333333,
+    "struct_001": 0.3333333333333333,
+    "struct_002": 0.3333333333333333,
+    "struct_003": 0.3333333333333333,
+    "ver_001": 0.3333333333333333,
+    "ver_002": 0.3333333333333333,
+    "ver_003": 0.3333333333333333,
+    "plan_001": 0.3333333333333333,
+    "plan_002": 0.3333333333333333,
+    "plan_003": 0.3333333333333333,
+    "code_001": 0.3333333333333333,
+    "code_002": 0.3333333333333333,
+    "code_003": 0.3333333333333333
+  },
+  "per_category": {
+    "instruction_following": {
+      "conservative": 0.0,
+      "structured": 1.0,
+      "mixed": 0.0
+    },
+    "reasoning": {
+      "conservative": 0.0,
+      "structured": 1.0,
+      "mixed": 0.0
+    },
+    "structured_output": {
+      "conservative": 0.0,
+      "structured": 1.0,
+      "mixed": 0.0
+    },
+    "verification": {
+      "conservative": 0.0,
+      "structured": 1.0,
+      "mixed": 0.0
+    },
+    "planning": {
+      "conservative": 0.0,
+      "structured": 1.0,
+      "mixed": 0.0
+    },
+    "code_reasoning": {
+      "conservative": 0.0,
+      "structured": 1.0,
+      "mixed": 0.0
+    }
+  },
+  "config_metadata": {
+    "seed": 42,
+    "benchmark_path": "benchmarks/research_tasks.yaml",
+    "task_count": 18,
+    "candidate_count": 3,
+    "candidates": {
+      "conservative": {
+        "model": "diagnostic-model",
+        "system_prompt": "You are a careful analyst.",
+        "planning_strategy": "direct",
+        "reasoning_strategy": "concise",
+        "verification_strategy": "none",
+        "temperature": 0.0
+      },
+      "structured": {
+        "model": "diagnostic-model",
+        "system_prompt": "You are a methodical analyst.",
+        "planning_strategy": "plan_first",
+        "reasoning_strategy": "structured",
+        "verification_strategy": "self_check",
+        "temperature": 0.5
+      },
+      "mixed": {
+        "model": "diagnostic-model",
+        "system_prompt": "You are a balanced analyst.",
+        "planning_strategy": "plan_first",
+        "reasoning_strategy": "concise",
+        "verification_strategy": "self_check",
+        "temperature": 1.0
+      }
+    }
+  },
+  "execution_stats": {},
+  "task_count": 18,
+  "cache_stats": {
+    "cache_hits": 0,
+    "cache_misses": 0,
+    "cache_enabled": false
+  },
+  "budget_usage": {
+    "budget_used_calls": null,
+    "budget_max_calls": null,
+    "budget_remaining": null,
+    "budget_exhausted": false
+  },
+  "errors": [],
+  "incomplete": true,
+  "total_evaluations": 54,
+  "provider_call_count": 0
+}

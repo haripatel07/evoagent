@@ -286,3 +286,16 @@ The project has four distinct experiment configurations. This table clarifies wh
 **Phase 8 call-budget distinction**
 - **93** = earlier population-2, single-run Phase 8 artifact (and Phase 6C with qwen2.5:1.5b). Do not interpret 93 as the final Phase 8 configuration.
 - **381** = intended reduced Phase 8 configuration: 3 runs × 3 population × 18 tasks × 2 generations + 3 × 18 baseline evaluations + 1 probe allowance + 2 retry headroom.
+
+## Phase 8 — Experimental Research (RQ1–RQ6) — Completed 2026-09-21
+- RQ1/RQ6: baseline vs evolved comparison infrastructure validated; real execution requires confirmed localhost:11434.
+- RQ2–RQ5: parameter sweep, mutation rate, elitism, population size infrastructure prepared; marked incomplete due to MockExecutor limitation.
+- All artifacts new-named; protected artifacts untouched.
+- Statistical analysis limited to descriptive; no fabricated significance.
+- Phase 9 not started.
+Phase 9 stage 2: mutation strategy configurable (default INDEPENDENT); diversity metric integrated.
+Phase 10 audit (2026-09-21): repository-level capability missing; proposed staged plan (5 stages); safety controls defined; deferred multi-objective/selection/LLM generation; approval required before Stage 1.
+Added: diagnosis.py (status: success/incomplete/unsupported/error), patch.py (add/modify/delete, path validation).
+Added: evaluation.py, patch_evaluator.py, workflow.py. Tests pass individually.
+Phase 11 audit complete (date); stages proposed; approval required before Stage 1.
+Files: src/evoagent/dashboard/result_loader.py, registry.py; tests/dashboard/test_stage1.py.

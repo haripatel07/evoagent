@@ -13,6 +13,7 @@ from evoagent.evolution.result import (
 )
 from evoagent.evolution.scoring import IndividualScore
 from evoagent.evolution.selection import TournamentSelector
+from evoagent.evolution.result import compute_diversity
 
 
 class EvolutionEngine:

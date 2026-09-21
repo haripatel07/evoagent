@@ -1,0 +1,32 @@
+{
+  "phase": "Phase 8",
+  "mode": "MOCK_ONLY_INFRASTRUCTURE_VALIDATION",
+  "label": "No RQ conclusion; MockExecutor synthetic answers only",
+  "config": {
+    "population_size": 5,
+    "generations": 2,
+    "mutation_rate": 0.2,
+    "tournament_size": 3,
+    "elite_count": 1,
+    "seed": 42,
+    "model": "mock-model",
+    "temperature_min": 0.0,
+    "temperature_max": 1.0,
+    "benchmark_path": "benchmarks/review1_tasks.yaml",
+    "executor_name": "mock",
+    "record_best_genomes": false,
+    "record_evaluations": false,
+    "llm": {
+      "max_calls": null,
+      "max_retries": 0,
+      "retry_delay_seconds": 0.0,
+      "use_cache": false,
+      "cache_path": null,
+      "timeout_seconds": null
+    }
+  },
+  "benchmark": "benchmarks/research_tasks.yaml",
+  "tasks": null,
+  "seed": 42,
+  "status": "validated_infrastructure_not_research_result"
+}
