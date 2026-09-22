@@ -240,4 +240,44 @@ Preserve Elite
 Create Next Generation
         |
         +----> Repeat
+```
+
+## Later Phases (7A–12) — overview
+
+This file originally ended at Phase 6C; the overview below covers Phases 7A–12. Details and per-phase status labels (VERIFIED / INCOMPLETE / UNPERFORMED / BLOCKED / FUTURE WORK) live in `context.md`.
+
+### Phase 7A / 7B — Additive deterministic benchmarks
+
+- `benchmarks/research_tasks.yaml` — 18 tasks × 6 categories × 3 difficulties, deterministic partial-credit scoring (`exact`, `accepted`, `contains`, `json_keys`), no LLM-as-a-judge, no network.
+- `benchmarks/code_ai_tasks.yaml` — 10 tasks × 8 code-capability categories, `code_ai` tags, deterministic scoring **without** executing code; additive, id-disjoint.
+- Evaluation stays deterministic and prompt-free; scoring contracts embed in each task's YAML.
+
+### Phase 8A — Research protocol
+
+- `src/evoagent/experiments/research.py` (`ResearchExperimentConfig`, `BaselineConfig`, `run_research_experiment()`, `build_research_llm_guardrails()`), pure metrics in `research_metrics.py`.
+- Compares a manual baseline, initial population (generation 0), and evolved population (final generation); per-category analysis; improvement metrics (relative `None` when initial is 0); repeated runs use seeds `seed + run_index`; summaries are descriptive (mean/SD via stdlib `statistics` only) — no significance tests, no improvement claims.
+- Rejects `MockExecutor` for research orchestration; requires `EVOAGENT_LLM_MODEL`; probes provider before spending; fails if budget exhausts or provider failures occur; persists benchmark identity (path + SHA-256 digest); secrets reduced to `api_key_configured`.
+- Genuinely-executed live artifact: `results/research_result.json` (54 successful calls, `oc/big-pickle` @ `127.0.0.1:20128`, population 2, single run, seed 42). The intended 3-run NVIDIA study (max_calls 381) was **NOT executed** (376 transient failures recorded; cloud/paid APIs now forbidden).
+
+### Phase 9 — Mutation strategies and population diversity
+
+- `GenomeMutator` strategy configurable (default INDEPENDENT per-categorical-gene mutation); deterministic seeded mutation sequence preserved.
+- Population diversity metric is descriptive; no statistical significance is claimed.
+
+### Phase 10 — Repository-level diagnosis/patch scaffolding
+
+- `src/evoagent/repo/`: `inspector`, `context_extractor`, `diagnosis`, `patch`, `patch_evaluator`, `evaluation`, `execution` (allowlisted), `workflow`, `models`.
+- Scaffolding only: does **not** execute arbitrary generated code; bounded/allowlisted; no live repository benchmark.
+
+### Phase 11 — Read-only dashboard and API
+
+- `src/evoagent/dashboard/`: `result_loader.py` (bounded, read-only, path-safe), `registry.py`, `api_server.py` (stdlib `http.server`, GET-only: `/health`, `/experiments`, `/experiments/{id}`, `/experiments/{id}/summary`), `static/` frontend rendering only verified fields.
+- Start: `python -m evoagent.dashboard.api_server` (local dev only).
+
+### Phase 12 — Finalization, audit, stopped pilot, authorization gateway
+
+- Stage 1 audit **VERIFIED**; Stage 2 small pilot **BLOCKED before any call** (`results/phase12_stage2_pilot/` records 0 calls and the preserved reason `security_classifier_denied_execution_authorization_not_established`); Stage 4A auth-gate diagnosis **VERIFIED** (no in-repo classifier, no auth workflow, only the provider `Authorization` Bearer header in `llm/client.py`).
+- Live real-LLM execution is **BLOCKED pending explicit per-session user authorization** — see `docs/authorization.md`. Only the local Ollama provider (`http://localhost:11434`) is permitted; no cloud/paid fallback.
+- The Phase 6B/6C result artifacts are **cache-only** (`successful_calls: 0`); they do not evidence live runs.
+- The smallest next permitted run: the dedicated pilot entry point (`src/evoagent/experiments/pilot.py`) — task `coding_001` (arithmetic → `14`), population 2, generations 1, seed 42, budget 5, timeout 30 s, retries 1, cache disabled, output `results/phase12_opencode_pilot/`, exactly as specified in `docs/authorization.md` §8. Execution remains blocked until the user confirms the authorization sheet in a fresh session.
 

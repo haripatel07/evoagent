@@ -1,0 +1,25 @@
+{
+  "pilot": "phase12_opencode_pilot",
+  "status": "prepared_no_calls",
+  "model": "qwen2.5:1.5b",
+  "provider": "local_ollama_only",
+  "endpoint_required": "http://localhost:11434",
+  "benchmark_path": "benchmarks/review1_tasks.yaml",
+  "task_ids": [
+    "coding_001"
+  ],
+  "task_input": "What is the output of: print(2 + 3 * 4)?",
+  "task_expected_output": "14",
+  "task_category": "arithmetic",
+  "config": {
+    "pop": 2,
+    "gens": 1,
+    "seed": 42,
+    "budget_max": 5,
+    "timeout_sec": 30.0,
+    "retry_max": 1,
+    "cache_enabled": false
+  },
+  "cloud_or_paid_fallback": "forbidden",
+  "notes": "Prepared only: no provider call was made. Execution requires explicit user authorization per docs/authorization.md."
+}

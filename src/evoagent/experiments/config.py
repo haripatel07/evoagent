@@ -34,6 +34,14 @@ class ExperimentConfig(BaseModel):
         description="Upper bound of initial population temperatures.",
     )
     benchmark_path: str = "benchmarks/review1_tasks.yaml"
+    task_ids: list[str] | None = Field(
+        default=None,
+        description=(
+            "Optional subset of benchmark task ids to run. When omitted, all "
+            "tasks in benchmark_path are used (the historical behavior). "
+            "Every listed id must exist in the benchmark."
+        ),
+    )
     executor_name: Literal["mock", "llm"] = "mock"
     record_best_genomes: bool = Field(
         default=False,

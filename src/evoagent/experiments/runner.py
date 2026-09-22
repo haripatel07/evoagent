@@ -38,6 +38,8 @@ class ExperimentRunner:
             self.config.benchmark_path
         )
 
+        tasks = self._select_tasks(tasks)
+
         population = PopulationFactory(
             seed=self.config.seed,
             model=self.config.model,
@@ -69,6 +71,38 @@ class ExperimentRunner:
             tasks=tasks,
             generations=self.config.generations,
         )
+
+    def _select_tasks(
+        self,
+        tasks: list[BenchmarkTask],
+    ) -> list[BenchmarkTask]:
+        """
+        Restrict the loaded benchmark to config.task_ids when set.
+
+        Without task_ids the full benchmark runs unchanged. When task_ids is
+        set, every listed id must exist in the benchmark or a ValueError is
+        raised before anything executes.
+        """
+        requested = self.config.task_ids
+
+        if not requested:
+            return tasks
+
+        by_id = {task.id: task for task in tasks}
+
+        missing = [task_id for task_id in requested if task_id not in by_id]
+
+        if missing:
+            raise ValueError(
+                "Unknown benchmark task id(s): "
+                + ", ".join(missing)
+                + f" (benchmark: {self.config.benchmark_path})"
+            )
+
+        return [
+            by_id[task_id]
+            for task_id in requested
+        ]
 
     def _build_executor(self) -> AgentExecutor:
         """

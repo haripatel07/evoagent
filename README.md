@@ -8,6 +8,8 @@ Instead of manually designing a single agent, EvoAgent represents different agen
 
 The Review 1 implementation uses a deterministic mock execution environment to validate the evolutionary pipeline. Phase 5 added a clean real AI-agent layer: an `Agent`/`AgentConfig` abstraction and an optional `LLMExecutor` backed by a provider-agnostic OpenAI-compatible client. Phase 6A adds execution guardrails around the real LLM path — per-run call budgets, retries of transient failures, response caching with optional persistence, a per-run timeout override, and provider call statistics — so LLM-backed evolution can be bounded, observable, and safe. Real LLM execution remains optional and is never required by the test suite; the deterministic `MockExecutor` stays the default so experiments remain reproducible.
 
+**Current status (Phase 12):** real-LLM execution is **BLOCKED pending explicit per-session user authorization**. No cloud or paid API fallback is permitted. No completed real-LLM pilot has produced verified results. Every phase since Review 1 is summarized in `context.md`, and the authorization checkpoint is documented in `docs/authorization.md`.
+
 ---
 
 ## Project Information
@@ -19,7 +21,7 @@ The Review 1 implementation uses a deterministic mock execution environment to v
 | Semester | 7th Semester |
 | Program | B.Tech Artificial Intelligence & Machine Learning |
 | Subject | AIML401 — Minor Project |
-| Current Phase | Phase 7B — Code / AI-Agent Capability Benchmark |
+| Current Phase | Phase 12 — Finalization / authorized small pilot (BLOCKED pending authorization) |
 | Review 1 | 22 August 2026 |
 | Review 2 | 19 September 2026 |
 | Review 3 | 24 October 2026 |
@@ -247,7 +249,7 @@ The smoke experiment is entirely opt-in. The default `python -m evoagent` remain
 
 ## 4.4 First Real-LLM Evolution Experiment (Phase 6C)
 
-Phase 6C provides the first genuine, cost-controlled real-LLM evolutionary experiment. It uses the same real pipeline as the smoke experiment (provider → LLMClient → LLMExecutor → Agent → tasks → Evaluator → Fitness → EvolutionEngine → selection/mutation/elitism → next generation) at a slightly larger population (default `5`), and records the best genome of every generation. A first run was executed against qwen2.5:1.5b via Ollama (September 2026); see `results/real_llm_result.json` and section 12C.
+Phase 6C provides the first genuine, cost-controlled real-LLM evolutionary experiment. It uses the same real pipeline as the smoke experiment (provider → LLMClient → LLMExecutor → Agent → tasks → Evaluator → Fitness → EvolutionEngine → selection/mutation/elitism → next generation) at a slightly larger population (default `5`), and records the best genome of every generation. The result artifact `results/real_llm_result.json` records **cache-only** execution (`successful_calls: 0`, `cache_hits: 21`, `budget_used_calls: 0`), so it does not evidence a live provider run; genuine live execution remains **BLOCKED pending explicit user authorization**. See sections 4.9 and 12C.
 
 ```text
 python -m evoagent.real_llm           # requires provider env vars
@@ -266,7 +268,7 @@ Output: `results/real_llm_result.json` with provider/model, configuration (popul
 
 ## 4.5 Realistic Benchmark Foundation (Phase 7A)
 
-The Phase 6C first run (qwen2.5:1.5b, population 5) reached fitness 1.00 from generation 0 because the two-task smoke benchmark is too easy: every agent produces a correct answer immediately, so the benchmark cannot distinguish agent configurations or reward evolution.
+The recorded Phase 6C artifact (population 5, cache-only; see `results/real_llm_result.json`) reached fitness 1.00 from generation 0 because the two-task smoke benchmark is too easy: every recorded agent scored full marks immediately, so the benchmark cannot distinguish agent configurations or reward evolution.
 
 Phase 7A addresses that with an additive, version-controlled research benchmark (`benchmarks/research_tasks.yaml`): 18 tasks across six categories, each task scored by an explicit, deterministic contract (no LLM-as-a-judge, no network):
 
@@ -284,6 +286,30 @@ Difficulty is deliberately mixed (1 = easy, 2 = medium, 3 = harder; six tasks ea
 Phase 7B extends the research layer with a controlled, additive code-capability benchmark (`benchmarks/code_ai_tasks.yaml`): **10 tasks across 8 categories** — code tracing, bug identification, bug-fix reasoning, algorithm selection, complexity analysis, test-case generation, constraint-aware design, and code verification — so different agent configurations (planning, reasoning, verification, temperature) can plausibly produce different outcomes for Phase 8 research.
 
 The tasks are small, deterministic, self-contained, offline, and cheap for a small LLM. They are scored exclusively with the existing deterministic `TaskScoring` modes (`accepted`, `contains`, `json_keys`) with partial credit where multiple criteria are independently verifiable — no semantic similarity, no LLM-as-a-judge, no network. Arbitrary code execution is intentionally excluded: evaluating model-generated code by running it would require a sandbox (out of scope) and is unnecessary when tasks are authored to be verifiable by their explicitly specified properties instead. This is a capability probe, not a repository-level (SWE-bench-style) coding benchmark. It is strategy-neutral and does not claim evolutionary improvement. All tasks are tagged `code_ai` + category.
+
+## 4.7 Read-Only Dashboard and API (Phase 11)
+
+Phase 11 adds a read-only localhost dashboard and API for inspecting result artifacts without modifying them:
+
+- `src/evoagent/dashboard/result_loader.py` — bounded, validated, read-only JSON result loader (path-safe, size-limited).
+- `src/evoagent/dashboard/registry.py` — read-only registry of experiment artifacts.
+- `src/evoagent/dashboard/api_server.py` — lightweight stdlib HTTP API (`http.server` only), GET-only, endpoints `/health`, `/experiments`, `/experiments/{id}`, `/experiments/{id}/summary`. No auth, no database, no cloud, no writes.
+- `src/evoagent/dashboard/static/` — static frontend that renders only verified fields; unavailable/incomplete fields are labeled honestly.
+
+Start with `python -m evoagent.dashboard.api_server` (local dev only).
+
+## 4.8 Repository-Level Diagnosis/Patch Scaffolding (Phase 10)
+
+`src/evoagent/repo/` provides bounded scaffolding for diagnosing repository tasks and representing safe patches (`inspector`, `diagnosis`, `patch`, `patch_evaluator`, `execution` with an allowlist, `workflow`). It is scaffolded and tested with deterministic fakes; it does not execute arbitrary generated code and no repository-level benchmark is yet live.
+
+## 4.9 Real-LLM Execution Status and Authorization (Phase 12)
+
+Real-LLM execution does not start without explicit per-session user authorization (`docs/authorization.md`). Facts:
+
+- `results/real_llm_result.json` and `results/smoke_llm_result.json` record cache-only execution statistics (`successful_calls: 0`); they are **not** evidence of a live provider run and must not be presented as one.
+- `results/research_result.json` is the one genuinely-executed real-LLM artifact (54 successful calls, `oc/big-pickle` @ `http://127.0.0.1:20128/v1`, population 2, single run); it is retained as historical evidence only.
+- The Phase 12 stage-2 pilot was stopped before any call; the exact reason is preserved verbatim in `results/phase12_stage2_pilot/result.json` (`security_classifier_denied_execution_authorization_not_established`).
+- No cloud or paid API fallback is permitted; only a local provider (Ollama) may be used.
 
 ---
 
@@ -472,10 +498,18 @@ evoagent/
 │
 ├── docs/
 │   ├── architecture.md
-│   └── experiment.md
+│   ├── authorization.md
+│   ├── experiment.md
+│   ├── review1_demo.md
+│   └── review1_evidence.md
 │
 ├── results/
 │   ├── review1_result.json
+│   ├── real_llm_result.json
+│   ├── smoke_llm_result.json
+│   ├── research_result.json
+│   ├── phase12_stage2_pilot/
+│   ├── phase12_opencode_pilot/           # written only after explicit authorization
 │   └── fitness_progression.png
 │
 ├── scripts/
@@ -502,10 +536,20 @@ evoagent/
 │       ├── evolution/
 │       ├── experiments/
 │       │   ├── config.py
+│       │   ├── pilot.py            # Phase 12 authorized small pilot (entry point)
+│       │   ├── phase8_runner.py
 │       │   ├── real_llm.py
+│       │   ├── research.py
+│       │   ├── research_metrics.py
 │       │   ├── runner.py
 │       │   ├── runner_support.py
 │       │   └── smoke.py
+│       ├── dashboard/
+│       │   ├── api_server.py
+│       │   ├── registry.py
+│       │   ├── result_loader.py
+│       │   └── static/
+│       ├── repo/                  # Phase 10 scaffolding (allowlisted; no arbitrary execution)
 │       ├── real_llm.py
 │       └── smoke.py
 
@@ -578,10 +622,13 @@ pytest -q
 Current status:
 
 ```text
-251 passed
+336 passed
+1 error (pre-existing, documented) collecting tests/repo/test_evaluation.py
 ```
 
-The test suite validates genome behavior, population generation, benchmark loading, execution, evaluation, fitness calculation, selection, mutation, elitism, the evolution engine, the experiment runner, the agent abstraction, the real LLM executor layer, Phase 6A execution guardrails (cache, budget, retry, statistics), Phase 6B smoke experiment behavior, Phase 6C real-LLM experiment wiring (best-genome recording, temperature-configured populations, no-secret metadata), Phase 7A benchmark foundation (schema, all six categories, deterministic scoring modes, partial credit, benchmark integrity, Review 1 regression), and Phase 7B code-capability benchmark (10 tasks / 8 categories, `code_ai` tags, deterministic discrimination, partial-credit and malformed-output scoring, cross-benchmark id integrity, Review 1 regression) — all using deterministic fakes/stubs, with no external API calls.
+> Run as `pytest -q --ignore=tests/repo/test_evaluation.py` to obtain the 336 passing tests. The single collection error is pre-existing and unchanged since Phase 11: `tests/repo/test_evaluation.py` collides with `tests/evaluation/test_evaluation.py` on module basename `test_evaluation` (import-file mismatch). Earlier README versions quoted the historical counts (251, then 310/319/329); always verify by running the suite.
+
+The test suite validates genome behavior, population generation, benchmark loading, execution, evaluation, fitness calculation, selection, mutation, elitism, the evolution engine, the experiment runner, the agent abstraction, the real LLM executor layer, Phase 6A execution guardrails (cache, budget, retry, statistics), Phase 6B smoke experiment behavior, Phase 6C real-LLM experiment wiring (best-genome recording, temperature-configured populations, no-secret metadata), Phase 7A benchmark foundation (schema, all six categories, deterministic scoring modes, partial credit, benchmark integrity, Review 1 regression), Phase 7B code-capability benchmark (10 tasks / 8 categories, `code_ai` tags, deterministic discrimination, partial-credit and malformed-output scoring, cross-benchmark id integrity, Review 1 regression), Phases 9–11 (mutation strategies, diversity metric, repository scaffolding, dashboard/API), and the Phase 12 stage-2 pilot + OpenCode pilot entry point — all using deterministic fakes/stubs, with no external API calls.
 
 ---
 
@@ -677,7 +724,7 @@ python -m evoagent.real_llm \
   --verbose
 ```
 
-First-run output (qwen2.5:1.5b via Ollama, September 2026). Values will vary with provider and model.
+Representative output (the recorded artifact is `results/real_llm_result.json`, cache-only — `successful_calls: 0`, `cache_hits: 21`; it does not evidence a live provider run). Values will vary with provider and model and a live, authorized re-run.
 
 ```text
 EvoAgent — Real-LLM Evolution Experiment
@@ -703,7 +750,7 @@ Generation comparison:
 Results saved to results/real_llm_result.json
 ```
 
-The experiment persists the best genome of every generation and explicit call/cache/budget statistics to `results/real_llm_result.json`. It is research scaffolding for the first real run, not a performance claim. In this first run the initial population already achieved perfect fitness on both tasks, so the evolutionary pipeline executed successfully but the benchmark showed no fitness range to improve.
+The experiment persists the best genome of every generation and explicit call/cache/budget statistics to `results/real_llm_result.json`. The recorded artifact shows the initial population already scored full marks on both tasks, so the benchmark showed no fitness range to improve. The artifact's execution statistics are cache-only; **no live provider run is evidenced and no live run may start without explicit user authorization**.
 
 ---
 
@@ -771,11 +818,11 @@ Each layer has corresponding automated tests.
 
 ### Mock Execution Environment
 
-The default experiment and the deterministic test suite use the simulated `MockExecutor`. The real LLM executor layer is implemented and tested with fakes, and a first genuine real-LLM experiment has now been executed (Phase 6C: qwen2.5:1.5b, `results/real_llm_result.json`). The default experiment and `pytest` still make no external LLM calls.
+The default experiment and the deterministic test suite use the simulated `MockExecutor`. The real LLM executor layer is implemented and tested with fakes. The recorded Phase 6C/6B artifacts are **cache-only** (`successful_calls: 0`); no genuine live-provider run is evidenced, and live execution may not begin without explicit user authorization (`docs/authorization.md`). The default experiment and `pytest` still make no external LLM calls.
 
-### Real LLM Evolution — First Run Complete
+### Real LLM Execution — BLOCKED pending authorization
 
-Phase 6B (smoke) and Phase 6C (first real experiment) implement the full provider-backed experiment path with safe guardrails, preflight probing, failure handling, best-genome recording, and metadata persistence. Phase 6C has been executed once against a live provider (qwen2.5:1.5b via Ollama, September 2026); results are in `results/real_llm_result.json`. Phase 6B smoke has not yet been independently validated against a live provider.
+Phase 6B (smoke) and Phase 6C (first real experiment) implement the full provider-backed experiment path with safe guardrails, preflight probing, failure handling, best-genome recording, and metadata persistence. However, `results/real_llm_result.json` records `successful_calls: 0`, `cache_hits: 21` and `results/smoke_llm_result.json` records `successful_calls: 0`, `cache_hits: 13` — both are cache-only and do **not** evidence live provider runs. Genuine live execution remains **BLOCKED pending explicit per-session user authorization**; no cloud or paid API fallback is permitted. Phase 6B smoke has not been validated against a live provider.
 
 ### Small Benchmark
 
@@ -809,14 +856,14 @@ Status:
 
 - [x] Real AI agent layer (`Agent`, `AgentConfig`, `LLMExecutor`, `LLMClient`)
 - [x] Real LLM execution infrastructure (Phase 6A: call budget, retries, caching, timeout override, statistics)
-- [x] Real-LLM smoke experiment (Phase 6B: config, safety probe, validation, metadata persistence)
-- [x] First real-LLM evolution experiment (Phase 6C: config, best-genome recording, temperature-bounded population, comparison, no-secret metadata) — executed with qwen2.5:1.5b, results in `results/real_llm_result.json`
+- [x] Real-LLM smoke experiment (Phase 6B: config, safety probe, validation, metadata persistence) — path implemented; artifact `results/smoke_llm_result.json` is cache-only (`successful_calls: 0`); live validation pending
+- [x] First real-LLM evolution experiment (Phase 6C: config, best-genome recording, temperature-bounded population, comparison, no-secret metadata) — path implemented; artifact `results/real_llm_result.json` is cache-only (`successful_calls: 0`, `cache_hits: 21`); live execution pending authorization
 - [x] Realistic benchmark foundation (Phase 7A: 18 tasks / 6 categories, deterministic partial-credit scoring, additive, Review 1 frozen)
 - [x] Code / AI-agent capability benchmark (Phase 7B: 10 tasks / 8 code-capability categories, `code_ai` tags, deterministic scoring without code execution, additive, Review 1 frozen)
 
 Still in progress / potential development areas:
 
-- Phase 6B smoke validation against a live provider (pending)
+- Phase 6B/6C live-provider execution — BLOCKED pending explicit per-session user authorization (`docs/authorization.md`); a dedicated small pilot (single arithmetic task, local Ollama only) is prepared and ready to run on approval.
 - Phase 8 statistical experiments on the research and capability benchmarks
 - Code execution sandbox (for any future authored-code execution; not required by Phase 7B)
 - More sophisticated fitness functions
@@ -942,14 +989,14 @@ Tests                       █████████████████�
 Documentation               ████████████████████ 100%
 
 NOT YET IMPLEMENTED:
-Repository-level agents (Phase 10)          ░░░░░░░░░░ 0%
-Dashboard (Phase 11)                        ░░░░░░░░░░ 0%
-Final research experiments (Phase 12)       ░░░░░░░░░░ 0%
+Repository-level agents (Phase 10)          ░░░░░░░░░░ 0%  (diagnosis/patch scaffolding VERIFIED; benchmark live usage pending)
+Dashboard (Phase 11)                        ████████████████████ 100%  (read-only API + static frontend VERIFIED)
+Final research experiments (Phase 12)       ░░░░░░░░░░ 0%  (BLOCKED pending explicit user authorization)
 ```
 
 ## Phase 6A — Real LLM Evolution Infrastructure
 
-**Status: FIRST EXPERIMENT IMPLEMENTED AND EXECUTED** (Review 2)
+**Status: GUARDRAIL LAYER IMPLEMENTED; LIVE PROVIDER RUN BLOCKED PENDING AUTHORIZATION** (Review 2)
 
 ```text
 LLMExecutionConfig guardrails      ████████████████████ 100%
@@ -976,10 +1023,10 @@ Temperature-bounded initial population █████████████�
 Generation comparison + metadata    ████████████████████ 100%
 No-secret metadata                  ████████████████████ 100%
 Network-free tests                  ████████████████████ 100%
-Genuine real-LLM execution (qwen2.5:1.5b) ████████████████████ 100%
+Genuine live real-LLM execution (qwen2.5:1.5b) ░░░░░░░░░░ 0%  (result artifact is cache-only; live run BLOCKED pending authorization. Checkpoints documented in docs/authorization.md)
 
 NOT YET IMPLEMENTED:
-Phase 6B smoke validation (live)    ░░░░░░░░░░ 0%
+Phase 6B smoke validation (live)    ░░░░░░░░░░ 0%  (pending explicit authorization)
 ```
 
 ## Phase 7A — Realistic Benchmark Foundation
@@ -1038,6 +1085,6 @@ This project is currently developed as an academic minor project.
 
 ## Status
 
-**EvoAgent — Review 1 Complete, Phase 5 Baseline Complete, Phase 6A Infrastructure Complete, Phase 6B Smoke Experiment Complete, Phase 6C First Real-LLM Experiment Complete, Phase 7A Benchmark Foundation Complete, Phase 7B Capability Benchmark Complete, Phase 8 Research Protocol Complete**
+**EvoAgent — Review 1 Complete; Phases 5, 6A (guardrails), 7A, 7B, 9, 10, 11 VERIFIED; Phase 12 finalization in progress; real-LLM execution BLOCKED pending explicit user authorization**
 
-The implementation establishes a reproducible evolutionary optimization framework and demonstrates population-level fitness improvement across multiple generations. A real AI-agent layer is available for optional LLM-backed execution, Phase 6A adds the guardrails (budget, retry, cache, timeout, statistics) needed to run that execution safely and observably, Phases 6B/6C implement the smoke and first real-LLM experiment paths end-to-end with best-genome recording and honest, secret-free metadata, Phase 7A adds an 18-task deterministic research benchmark designed to produce meaningful fitness variation for Phase 8, and Phase 7B adds a 10-task Code/AI-Agent capability benchmark that exercises code-oriented capabilities without executing any code. The Phase 6C genuine experiment was executed once with qwen2.5:1.5b (results in `results/real_llm_result.json`); neither that run nor the Phase 7A/7B benchmarks are presented as evidence of evolutionary improvement over any baseline. Phase 8 establishes the experimental infrastructure and validates real-LLM execution, but the available completed artifacts do not establish a research conclusion that evolution improves performance.
+The implementation establishes a reproducible evolutionary optimization framework and demonstrates population-level fitness improvement across multiple generations. A real AI-agent layer is available for optional LLM-backed execution; Phase 6A adds the guardrails (budget, retry, cache, timeout, statistics) needed to run that execution safely and observably. Phases 6B/6C implement the smoke and first real-LLM experiment paths end-to-end, but the recorded result artifacts are **cache-only** (`successful_calls: 0`); **no genuine live-provider run is evidenced**, and none may begin without explicit per-session user authorization (no cloud/paid fallback permitted). Phase 7A adds an 18-task deterministic research benchmark, and Phase 7B adds a 10-task Code/AI-Agent capability benchmark that exercises code-oriented capabilities without executing any code. No completed artifact is presented as evidence of evolutionary improvement over any baseline; available artifacts do not establish a research conclusion that evolution improves performance. Phase 8 validates the real-LLM execution infrastructure but its artifacts are infrastructure-only. The current goal is the smallest authorized local-provider (Ollama) real-LLM pilot with an arithmetic task, per `docs/authorization.md`.

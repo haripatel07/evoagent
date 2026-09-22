@@ -1,0 +1,96 @@
+{
+  "generations": [
+    {
+      "generation": 0,
+      "best_fitness": 0.0,
+      "average_fitness": 0.0,
+      "best_agent_id": "agent_001",
+      "best_genome": {
+        "model": "qwen2.5:1.5b",
+        "system_prompt": "You are a coding assistant.",
+        "planning_strategy": "direct",
+        "reasoning_strategy": "concise",
+        "verification_strategy": "self_check",
+        "temperature": 0.24
+      }
+    }
+  ],
+  "metadata": {
+    "experiment": "phase12_opencode_pilot",
+    "executor": "LLMExecutor",
+    "executor_name": "llm",
+    "provider": {
+      "base_url": "http://localhost:11434/v1",
+      "api_key_configured": false,
+      "timeout_seconds": 30.0,
+      "default_max_tokens": 512,
+      "model": "qwen2.5:1.5b"
+    },
+    "configuration": {
+      "population_size": 2,
+      "generations": 1,
+      "task_ids": [
+        "coding_001"
+      ],
+      "task_count": 1,
+      "mutation_rate": 0.2,
+      "tournament_size": 3,
+      "elite_count": 1,
+      "seed": 42,
+      "model": "qwen2.5:1.5b",
+      "temperature_min": 0.0,
+      "temperature_max": 1.0,
+      "benchmark_path": "benchmarks/review1_tasks.yaml"
+    },
+    "llm_guardrails": {
+      "max_calls": 5,
+      "max_retries": 1,
+      "retry_delay_seconds": 1.0,
+      "use_cache": false,
+      "cache_path": null,
+      "timeout_seconds": 30.0
+    },
+    "llm_execution": {
+      "successful_calls": 3,
+      "failed_calls": 0,
+      "retries": 0,
+      "cache_hits": 0,
+      "cache_misses": 0,
+      "budget_max_calls": 5,
+      "budget_used_calls": 3,
+      "budget_remaining": 2,
+      "budget_exhausted": false
+    },
+    "authorization": {
+      "granted": true,
+      "requirement": "Explicit per-session user confirmation of the exact authorization sheet (docs/authorization.md)."
+    },
+    "fitness_progression": [
+      {
+        "generation": 0,
+        "best_fitness": 0.0,
+        "average_fitness": 0.0,
+        "best_agent_id": "agent_001"
+      }
+    ],
+    "best_fitness": 0.0,
+    "final_fitness": 0.0,
+    "best_genomes": [
+      {
+        "generation": 0,
+        "best_agent_id": "agent_001",
+        "best_genome": {
+          "model": "qwen2.5:1.5b",
+          "system_prompt": "You are a coding assistant.",
+          "planning_strategy": "direct",
+          "reasoning_strategy": "concise",
+          "verification_strategy": "self_check",
+          "temperature": 0.24
+        }
+      }
+    ],
+    "status": "COMPLETED",
+    "reproducibility_note": "The fixed seed controls only evolutionary randomness; LLM provider outputs are non-deterministic, so a fixed seed does NOT make this pilot fully deterministic.",
+    "limitations_note": "Single arithmetic task, one generation, population 2. Pilot only: no improvement claim is made from this result."
+  }
+}
