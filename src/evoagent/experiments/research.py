@@ -27,7 +27,7 @@ import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from evoagent.agents.executor import AgentExecutor
 from evoagent.agents.genome import (
@@ -46,9 +46,14 @@ from evoagent.benchmarks.task import BenchmarkTask
 from evoagent.evaluation.evaluator import Evaluator
 from evoagent.evaluation.fitness import FitnessCalculator
 from evoagent.evolution.engine import EvolutionEngine
-from evoagent.evolution.factory import PopulationFactory
+from evoagent.evolution.factory import PopulationFactory, immigrant_factory_builder
 from evoagent.evolution.individual import Individual
-from evoagent.evolution.mutation import GenomeMutator
+from evoagent.evolution.mutation import (
+    GenomeMutator,
+    MutationStrategy,
+    validate_frozen_genes,
+)
+from evoagent.evolution.crossover import GenomeCrossover
 from evoagent.evolution.result import (
     EvolutionResult,
     IndividualEvaluation,
@@ -149,6 +154,55 @@ class ResearchExperimentConfig(BaseModel):
     elite_count: int = Field(default=1, ge=0)
     temperature_min: float = Field(default=0.0, ge=0.0, le=2.0)
     temperature_max: float = Field(default=1.0, ge=0.0, le=2.0)
+    mutation_strategy: str = Field(
+        default="independent",
+        description=(
+            "Mutation strategy for research runs: independent, block, "
+            "single, or llm_guided. Mirrors ExperimentConfig."
+        ),
+    )
+    record_diversity: bool = Field(
+        default=False,
+        description="Record unique_genome_ratio per generation.",
+    )
+    record_lineage: bool = Field(
+        default=False,
+        description="Record per-individual lineage per generation.",
+    )
+    diversity_preservation: bool = Field(
+        default=False,
+        description=(
+            "Immigrant-based diversity preservation for research runs. "
+            "Off by default so existing research output is unchanged."
+        ),
+    )
+    diversity_threshold: float = Field(
+        default=0.5,
+        ge=0.0,
+        le=1.0,
+        description=(
+            "unique_genome_ratio below which preservation injects "
+            "immigrants (same domain and meaning as ExperimentConfig)."
+        ),
+    )
+    immigrant_rate: float = Field(
+        default=0.25,
+        ge=0.0,
+        le=1.0,
+        description=(
+            "Population fraction requested as immigrants when preservation "
+            "triggers: k = max(1, round(rate x population)), clamped to the "
+            "non-elite slots."
+        ),
+    )
+    crossover_enabled: bool = Field(
+        default=False,
+        description="Enable uniform per-gene crossover before mutation.",
+    )
+    frozen_genes: dict | None = Field(
+        default=None,
+        description="Optional frozen-gene mapping for ablation arms.",
+    )
     model: str | None = Field(
         default=None,
         description=(
@@ -175,6 +229,11 @@ class ResearchExperimentConfig(BaseModel):
             "multi-run experiment are computed when omitted."
         ),
     )
+
+    @model_validator(mode="after")
+    def _check_frozen_genes(self) -> "ResearchExperimentConfig":
+        validate_frozen_genes(self.frozen_genes)
+        return self
 
     @property
     def run_seeds(self) -> list[int]:
@@ -241,6 +300,36 @@ def benchmark_identifier(path: str | Path) -> dict:
     }
 
 
+def _derive_cache_path(base: str | None, phase: str) -> str | None:
+    """
+    Derive a phase-specific cache file from the study's base cache path.
+
+    ``e1_cache.json`` with phase ``seed_42`` becomes ``e1_cache_seed_42.json``;
+    phase ``baseline`` becomes ``e1_cache_baseline.json``. A base of None
+    yields None (a fresh in-memory cache for the phase), so phase isolation
+    holds whether or not the cache is persisted.
+    """
+
+    if base is None:
+        return None
+
+    path = Path(base)
+
+    return str(path.with_name(f"{path.stem}_{phase}{path.suffix}"))
+
+
+def _seed_cache_path(base: str | None, seed: int) -> str | None:
+    """Cache file for one evolutionary run's seed."""
+
+    return _derive_cache_path(base, f"seed_{seed}")
+
+
+def _baseline_cache_path(base: str | None) -> str | None:
+    """Cache file for the shared manual-baseline evaluation."""
+
+    return _derive_cache_path(base, "baseline")
+
+
 def run_research_experiment(
     *,
     config: ResearchExperimentConfig | None = None,
@@ -299,7 +388,10 @@ def run_research_experiment(
         generations=cfg.generations,
         cache_path=DEFAULT_RESEARCH_CACHE_PATH,
         runs=cfg.runs,
-        baseline_evaluations=cfg.runs,
+        # The manual baseline is evaluated once after all runs (shared
+        # control for every seed), so it is billed exactly once — not
+        # once per seed. Guardrail must match the execution path.
+        baseline_evaluations=1,
     )
 
     actual_executor, model = _resolve_research_executor(
@@ -309,6 +401,24 @@ def run_research_experiment(
         model=model,
         environment=environment,
     )
+
+    # Per-seed cache isolation with a shared-baseline cache: the cache key
+    # does not contain the seed, so distinct seeds can in principle produce
+    # identical keys. Rotate the active cache file per phase — probe and
+    # each run get their own seed file; the baseline gets its own file —
+    # while the single execution budget (and cumulative hit/miss stats)
+    # stays shared across the whole study. Validity rule: never share a
+    # cache file across seeds or compared arms.
+    cache_base: str | None = None
+    isolate_cache = (
+        isinstance(actual_executor, LLMExecutor)
+        and actual_executor.execution.use_cache
+    )
+    if isolate_cache:
+        cache_base = actual_executor.execution.cache_path
+        actual_executor.set_cache_path(
+            _seed_cache_path(cache_base, cfg.run_seeds[0])
+        )
 
     if isinstance(actual_executor, LLMExecutor):
         probe_population = PopulationFactory(
@@ -328,6 +438,11 @@ def run_research_experiment(
     results: list[EvolutionResult] = []
 
     for run_index, run_seed in enumerate(cfg.run_seeds):
+        if isolate_cache:
+            actual_executor.set_cache_path(
+                _seed_cache_path(cache_base, run_seed)
+            )
+
         population = PopulationFactory(
             seed=run_seed,
             model=model,
@@ -346,10 +461,30 @@ def run_research_experiment(
             mutator=GenomeMutator(
                 mutation_rate=cfg.mutation_rate,
                 seed=run_seed,
+                strategy=MutationStrategy(cfg.mutation_strategy),
+                frozen_genes=cfg.frozen_genes,
             ),
             elite_count=cfg.elite_count,
             record_best_genomes=cfg.record_best_genomes,
             record_evaluations=cfg.record_evaluations,
+            record_diversity=cfg.record_diversity,
+            record_lineage=cfg.record_lineage,
+            crossover_enabled=cfg.crossover_enabled,
+            crossover=(
+                GenomeCrossover(seed=run_seed)
+                if cfg.crossover_enabled
+                else None
+            ),
+            diversity_preservation=cfg.diversity_preservation,
+            diversity_threshold=cfg.diversity_threshold,
+            immigrant_rate=cfg.immigrant_rate,
+            immigrant_factory_builder=immigrant_factory_builder(
+                run_seed,
+                model=model,
+                temperature_min=cfg.temperature_min,
+                temperature_max=cfg.temperature_max,
+                fixed_genes=cfg.frozen_genes,
+            ),
         )
 
         results.append(
@@ -367,6 +502,9 @@ def run_research_experiment(
             stats,
             error_type=ResearchExperimentError,
         )
+
+    if isolate_cache:
+        actual_executor.set_cache_path(_baseline_cache_path(cache_base))
 
     baseline_genome = cfg.baseline.to_genome(model=model)
 
@@ -628,6 +766,14 @@ def _build_metadata(
             "temperature_min": cfg.temperature_min,
             "temperature_max": cfg.temperature_max,
             "model": model,
+            "mutation_strategy": cfg.mutation_strategy,
+            "record_diversity": cfg.record_diversity,
+            "record_lineage": cfg.record_lineage,
+            "diversity_preservation": cfg.diversity_preservation,
+            "diversity_threshold": cfg.diversity_threshold,
+            "immigrant_rate": cfg.immigrant_rate,
+            "crossover_enabled": cfg.crossover_enabled,
+            "frozen_genes": cfg.frozen_genes,
             "record_evaluations": cfg.record_evaluations,
             "record_best_genomes": cfg.record_best_genomes,
         },
@@ -647,6 +793,21 @@ def _build_metadata(
                         "best_fitness": generation.best_fitness,
                         "average_fitness": generation.average_fitness,
                         "best_agent_id": generation.best_agent_id,
+                        "diversity": generation.diversity,
+                        "diversity_population_size": (
+                            generation.diversity_population_size
+                        ),
+                        "preservation_triggered": (
+                            generation.preservation_triggered
+                        ),
+                        "immigrant_count": generation.immigrant_count,
+                        "diversity_before": generation.diversity_before,
+                        "diversity_after": generation.diversity_after,
+                        "lineage": (
+                            [record.model_dump() for record in generation.lineage]
+                            if generation.lineage is not None
+                            else None
+                        ),
                     }
                     for generation in result.generations
                 ],

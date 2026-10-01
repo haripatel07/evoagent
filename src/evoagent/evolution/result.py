@@ -23,6 +23,24 @@ class IndividualEvaluation(BaseModel):
     task_results: list[EvaluationResult] = Field(min_length=1)
 
 
+class LineageRecord(BaseModel):
+    """
+    Provenance for one individual in one generation.
+
+    Only recorded when ExperimentConfig.record_lineage is True.
+    """
+
+    agent_id: str = Field(min_length=1)
+    qualified_id: str = Field(min_length=1)
+    origin: str = Field(
+        description=(
+            "One of: initial, elitism, mutation, crossover, immigrant."
+        ),
+    )
+    parent_ids: list[str] = Field(default_factory=list)
+    generation: int = Field(ge=0)
+
+
 class GenerationResult(BaseModel):
     """
     Summary of one evolutionary generation.
@@ -42,6 +60,72 @@ class GenerationResult(BaseModel):
             "Optional per-individual, per-task evaluation results. Only "
             "recorded when the engine is explicitly asked to, so the "
             "deterministic baseline output stays unchanged."
+        ),
+    )
+    diversity: float | None = Field(
+        default=None,
+        ge=0.0,
+        le=1.0,
+        description=(
+            "unique_genome_ratio for this generation. Only recorded when "
+            "ExperimentConfig.record_diversity is True."
+        ),
+    )
+    diversity_population_size: int | None = Field(
+        default=None,
+        ge=1,
+        description=(
+            "Population size used as the diversity denominator. Only "
+            "recorded when record_diversity is True."
+        ),
+    )
+    lineage: list[LineageRecord] | None = Field(
+        default=None,
+        description=(
+            "Per-individual lineage records. Only recorded when "
+            "ExperimentConfig.record_lineage is True."
+        ),
+    )
+    preservation_triggered: bool | None = Field(
+        default=None,
+        description=(
+            "True when at least one immigrant was injected while this "
+            "generation's population was being built. None when diversity "
+            "preservation is disabled or this is generation 0 (the initial "
+            "population is never a preservation target)."
+        ),
+    )
+    immigrant_count: int | None = Field(
+        default=None,
+        ge=0,
+        description=(
+            "Number of immigrants injected while building this generation. "
+            "None when preservation is disabled or the step did not run."
+        ),
+    )
+    diversity_before: float | None = Field(
+        default=None,
+        ge=0.0,
+        le=1.0,
+        description=(
+            "unique_genome_ratio of this generation's population as created "
+            "by the normal pipeline, before any immigrant replacement. "
+            "Recorded whenever the preservation step runs (both when it "
+            "triggers and when diversity is at or above the threshold), so "
+            "the threshold comparison is auditable. None when preservation "
+            "is disabled."
+        ),
+    )
+    diversity_after: float | None = Field(
+        default=None,
+        ge=0.0,
+        le=1.0,
+        description=(
+            "unique_genome_ratio after the preservation step. Equals "
+            "diversity_before when nothing was injected, and equals the "
+            "generation's recorded diversity when immigrants were added. "
+            "Never inferred or back-filled: computed from the actual "
+            "population. None when preservation is disabled."
         ),
     )
 

@@ -1,0 +1,228 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "phase": "config_persisted",
+  "persisted_at": "2026-09-29T10:15:58.309303+00:00",
+  "sheet": {
+    "batch": "E13",
+    "authorization_batch": "B5",
+    "status": "PREPARED_UNPERFORMED",
+    "authorization_state": "PREPARED \u2014 NOT GRANTED, NOT TYPED, NOT EXECUTED",
+    "experiment_purpose": "E13: robustness of the E1 best evolved genome configuration \u2014 stability of fitness under provider nondeterminism (descriptive only)",
+    "design_clarification": "E13 target clarified 2026-09-29 before execution: E1 did not persist evolved genomes; three reconstructed final elites tie at 0.5556 with no documented tie-break; E13's ~55-call plan specifies one genome x k=3, so the seed-42 primary evolved elite is the pre-specified deterministic target. Not an earlier documented rule; not a claim seed 42 was empirically superior; reconstructed evidence, not a persisted artifact.",
+    "provider": "local Ollama only",
+    "endpoint": "http://localhost:11434/v1",
+    "model": "qwen2.5:1.5b",
+    "benchmark_path": "benchmarks/research_tasks.yaml",
+    "task_set": "T18",
+    "tasks": [
+      "instr_001",
+      "instr_002",
+      "instr_003",
+      "reas_001",
+      "reas_002",
+      "reas_003",
+      "struct_001",
+      "struct_002",
+      "struct_003",
+      "ver_001",
+      "ver_002",
+      "ver_003",
+      "plan_001",
+      "plan_002",
+      "plan_003",
+      "code_001",
+      "code_002",
+      "code_003"
+    ],
+    "task_count": 18,
+    "target_genome": {
+      "model": "qwen2.5:1.5b",
+      "system_prompt": "You are a coding assistant.",
+      "planning_strategy": "direct",
+      "reasoning_strategy": "concise",
+      "verification_strategy": "self_check",
+      "temperature": 0.24
+    },
+    "target_genome_summary": "reconstructed seed-42 primary evolved elite from E1: model qwen2.5:1.5b, system_prompt \"You are a coding assistant.\", planning direct, reasoning concise, verification self_check, temperature 0.24 (final evolved fitness 0.5556)",
+    "target_reconstructed": true,
+    "target_source_seed": 42,
+    "protocol": {
+      "k": 3,
+      "formula": "R = max(0, 1 - 2 * SD(f_i))",
+      "cache": "OFF (independent samples; no cache file)",
+      "identical_configuration_across_repetitions": true,
+      "parameter_tuning_between_repetitions": false,
+      "evaluator": "benchmark partial-credit scoring (unchanged)",
+      "executor": "LLMExecutor (same chain for all repetitions)",
+      "population": "n/a (single fixed genome, no evolution)",
+      "generations": "n/a (no evolution)"
+    },
+    "budget": {
+      "required_evaluations": 54,
+      "probe_allowance": 1,
+      "retry_headroom": 2,
+      "maximum_calls": 57,
+      "expected_calls": 55,
+      "maximum_derivation": "k 3 x tasks 18 = 54 evaluations + 1 probe allowance + 2 retry headroom = 57 (runner_support.build_llm_guardrails recomputed from source)",
+      "expected_derivation": "54 evaluations (3 identical re-evaluations x 18 tasks, cache OFF so no hits) + 1 provider probe = 55 (the plan's ~55 estimate)",
+      "cache": "OFF (independent samples; no cache file exists)",
+      "retries": 2,
+      "timeout_seconds": 60.0
+    },
+    "maximum_calls": 57,
+    "expected_calls": 55,
+    "timeout_seconds": 60.0,
+    "max_retries": 2,
+    "cache_policy": "OFF (independent samples; no cache file exists)",
+    "output": "results/final/e13_robustness",
+    "cache_path": "results/final/e13_robustness/e13_cache_off.json",
+    "cloud_fallback": "FORBIDDEN",
+    "paid_fallback": "FORBIDDEN",
+    "no_historical_substitute": "E13 is a fresh run writing only to results/final/e13_robustness/. E1, E2, E4, E8 and all historical results/caches are never reused, modified or overwritten.",
+    "metrics": {
+      "each repetition's raw fitness": "result.json: robustness.raw_fitness (list of k floats, repetition order)",
+      "per-task fitness": "result.json: robustness.per_task_scores (task_id -> list of k scores) and robustness.per_task_correct (task_id -> list of k flags)",
+      "mean fitness": "result.json: robustness.mean",
+      "standard deviation": "result.json: robustness.stdev (sample SD, statistics.stdev)",
+      "robustness_R": "result.json: robustness.robustness_R (R = max(0, 1 - 2 * SD(f_i)))",
+      "per-task consistency": "result.json: robustness.per_task_consistency (fraction of tasks with identical correct flags across k repetitions)",
+      "failures and retries": "result.json: llm_execution.failed_calls, llm_execution.failure_events, llm_execution.failure_counts, llm_execution.retries; any incomplete run instead writes failure.json (status INCOMPLETE_NOT_COMPLETED, result_written=false) and never result.json",
+      "latency telemetry": "result.json: llm_execution.latency (per-call aggregates recorded by LLMExecutor)",
+      "token usage or honest unavailable state": "result.json: llm_execution.tokens when the local provider reports usage; otherwise the field stays unavailable \u2014 never estimated or fabricated",
+      "cache hits/misses": "result.json: llm_execution.cache_hits and cache_misses \u2014 both must be 0 because cache is OFF",
+      "provider calls": "result.json: llm_execution.successful_calls + failed_calls (== budget_used_calls, must stay <= 57)",
+      "budget usage": "result.json: llm_execution.budget_used_calls / budget_max_calls / budget_remaining / budget_exhausted; llm_guardrails carries the authorized ceiling 57",
+      "limitations": "result.json: robustness.limitations (A7 list) + limitations (E13-specific: k=3, no statistical significance, single model, reconstructed target)"
+    },
+    "confirmation": {
+      "string": "I authorize this exact E13 robustness experiment (batch B5, single fixed target genome, k=3 re-evaluations): Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Benchmark: T18 exactly (all 18 tasks from benchmarks/research_tasks.yaml: instr_001, instr_002, instr_003, reas_001, reas_002, reas_003, struct_001, struct_002, struct_003, ver_001, ver_002, ver_003, plan_001, plan_002, plan_003, code_001, code_002, code_003). Target genome (fixed; identical across all repetitions; no tuning between repetitions): model qwen2.5:1.5b, system prompt \"You are a coding assistant.\", planning direct, reasoning concise, verification self_check, temperature 0.24 \u2014 the reconstructed seed-42 primary evolved elite from E1 (final evolved fitness 0.5556; the three seeds' evolved elites tie at 0.5556 with no documented tie-break; selected because E13's ~55-call estimate specifies one genome repeated k=3 times; recorded 2026-09-29 as a pre-specified E13 design clarification, not an existing earlier rule and not a claim that seed 42 was empirically superior; reconstructed evidence, not a persisted E1 genome artifact; the manual baseline 0.6111 is not eligible because E13 targets the evolved E1 best genome). Protocol: k=3 identical re-evaluations of that one genome over T18, cache OFF (independent samples, no cache file), same evaluator and executor configuration across repetitions, R = max(0, 1 - 2 x SD(f_i)), recording each repetition's raw fitness, per-task fitness, mean, standard deviation, robustness_R, per-task consistency, failures/retries telemetry and limitations (k=3, no statistical significance). Guardrails recomputed from source: maximum 57 provider calls (3 x 18 = 54 evaluations + 1 probe + 2 retry headroom), expected 55 (54 + 1 probe), retries 2, timeout 60 seconds. Output: fresh results/final/e13_robustness/ (config.json before any call, then result.json; failure.json only on an incomplete run). Cloud fallback FORBIDDEN; paid fallback FORBIDDEN; no model pulls. E1, E2, E4, E8, E0 and every historical artifact and cache are never modified, overwritten or reused; E1's result.json and all protected artifacts stay byte-identical. No E13 execution has occurred: this string has never been typed and gate E13_AUTHORIZATION_GRANTED stays False until it is confirmed verbatim in the session that executes.",
+      "typed_in_session": false,
+      "granted": false
+    }
+  },
+  "authorization": {
+    "granted": true,
+    "session_date": "2026-09-29T10:15:58.304689+00:00",
+    "confirmation_string": "I authorize this exact E13 robustness experiment (batch B5, single fixed target genome, k=3 re-evaluations): Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Benchmark: T18 exactly (all 18 tasks from benchmarks/research_tasks.yaml: instr_001, instr_002, instr_003, reas_001, reas_002, reas_003, struct_001, struct_002, struct_003, ver_001, ver_002, ver_003, plan_001, plan_002, plan_003, code_001, code_002, code_003). Target genome (fixed; identical across all repetitions; no tuning between repetitions): model qwen2.5:1.5b, system prompt \"You are a coding assistant.\", planning direct, reasoning concise, verification self_check, temperature 0.24 \u2014 the reconstructed seed-42 primary evolved elite from E1 (final evolved fitness 0.5556; the three seeds' evolved elites tie at 0.5556 with no documented tie-break; selected because E13's ~55-call estimate specifies one genome repeated k=3 times; recorded 2026-09-29 as a pre-specified E13 design clarification, not an existing earlier rule and not a claim that seed 42 was empirically superior; reconstructed evidence, not a persisted E1 genome artifact; the manual baseline 0.6111 is not eligible because E13 targets the evolved E1 best genome). Protocol: k=3 identical re-evaluations of that one genome over T18, cache OFF (independent samples, no cache file), same evaluator and executor configuration across repetitions, R = max(0, 1 - 2 x SD(f_i)), recording each repetition's raw fitness, per-task fitness, mean, standard deviation, robustness_R, per-task consistency, failures/retries telemetry and limitations (k=3, no statistical significance). Guardrails recomputed from source: maximum 57 provider calls (3 x 18 = 54 evaluations + 1 probe + 2 retry headroom), expected 55 (54 + 1 probe), retries 2, timeout 60 seconds. Output: fresh results/final/e13_robustness/ (config.json before any call, then result.json; failure.json only on an incomplete run). Cloud fallback FORBIDDEN; paid fallback FORBIDDEN; no model pulls. E1, E2, E4, E8, E0 and every historical artifact and cache are never modified, overwritten or reused; E1's result.json and all protected artifacts stay byte-identical. No E13 execution has occurred: this string has never been typed and gate E13_AUTHORIZATION_GRANTED stays False until it is confirmed verbatim in the session that executes.",
+    "user_confirmation_received": "I authorize this exact E13 robustness experiment (batch B5, single fixed target genome, k=3 re-evaluations): Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Benchmark: T18 exactly (all 18 tasks from benchmarks/research_tasks.yaml: instr_001, instr_002, instr_003, reas_001, reas_002, reas_003, struct_001, struct_002, struct_003, ver_001, ver_002, ver_003, plan_001, plan_002, plan_003, code_001, code_002, code_003). Target genome (fixed; identical across all repetitions; no tuning between repetitions): model qwen2.5:1.5b, system prompt \"You are a coding assistant.\", planning direct, reasoning concise, verification self_check, temperature 0.24 \u2014 the reconstructed seed-42 primary evolved elite from E1 (final evolved fitness 0.5556; the three seeds' evolved elites tie at 0.5556 with no documented tie-break; selected because E13's ~55-call estimate specifies one genome repeated k=3 times; recorded 2026-09-29 as a pre-specified E13 design clarification, not an existing earlier rule and not a claim that seed 42 was empirically superior; reconstructed evidence, not a persisted E1 genome artifact; the manual baseline 0.6111 is not eligible because E13 targets the evolved E1 best genome). Protocol: k=3 identical re-evaluations of that one genome over T18, cache OFF (independent samples, no cache file), same evaluator and executor configuration across repetitions, R = max(0, 1 - 2 x SD(f_i)), recording each repetition's raw fitness, per-task fitness, mean, standard deviation, robustness_R, per-task consistency, failures/retries telemetry and limitations (k=3, no statistical significance). Guardrails recomputed from source: maximum 57 provider calls (3 x 18 = 54 evaluations + 1 probe + 2 retry headroom), expected 55 (54 + 1 probe), retries 2, timeout 60 seconds. Output: fresh results/final/e13_robustness/ (config.json before any call, then result.json; failure.json only on an incomplete run). Cloud fallback FORBIDDEN; paid fallback FORBIDDEN; no model pulls. E1, E2, E4, E8, E0 and every historical artifact and cache are never modified, overwritten or reused; E1's result.json and all protected artifacts stay byte-identical. No E13 execution has occurred: this string has never been typed and gate E13_AUTHORIZATION_GRANTED stays False until it is confirmed verbatim in the session that executes.",
+    "requirement": "Explicit per-session confirmation of the exact E13 robustness sheet in docs/authorization.md \u00a719.",
+    "sheet": "docs/authorization.md \u00a719",
+    "batch": "B5",
+    "experiment": "E13"
+  },
+  "llm_guardrails": {
+    "max_calls": 57,
+    "max_retries": 2,
+    "retry_delay_seconds": 1.0,
+    "use_cache": false,
+    "cache_path": null,
+    "timeout_seconds": 60.0
+  },
+  "benchmark": {
+    "benchmark_path": "benchmarks/research_tasks.yaml",
+    "benchmark_id": "research_tasks.yaml:f879e13aea54"
+  },
+  "experiment": "E13",
+  "batch": "B5",
+  "experiment_id": "e13_robustness",
+  "expected_calls": 55,
+  "target_genome": {
+    "model": "qwen2.5:1.5b",
+    "system_prompt": "You are a coding assistant.",
+    "planning_strategy": "direct",
+    "reasoning_strategy": "concise",
+    "verification_strategy": "self_check",
+    "temperature": 0.24
+  },
+  "target_evidence": {
+    "evidence_status": "RECONSTRUCTED_FROM_E1_LINEAGE",
+    "target_genome_persisted_in_e1": false,
+    "e1_artifact": "results/final/e1_research_fresh/result.json",
+    "e1_configuration": {
+      "run_seeds": [
+        42,
+        43,
+        44
+      ],
+      "model": "qwen2.5:1.5b",
+      "temperature_range": [
+        0.0,
+        1.0
+      ],
+      "record_best_genomes": true,
+      "best_genomes_persisted": false
+    },
+    "seed42_elite_chain": [
+      {
+        "generation": 0,
+        "best_agent_id": "agent_001",
+        "best_fitness": 0.5555555555555556
+      },
+      {
+        "generation": 1,
+        "best_agent_id": "agent_001",
+        "best_fitness": 0.5555555555555556
+      },
+      {
+        "generation": 2,
+        "best_agent_id": "agent_001",
+        "best_fitness": 0.5555555555555556
+      }
+    ],
+    "tie": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "final_evolved_fitness_mean": 0.5555555555555556,
+      "final_evolved_fitness_stdev": 0.0,
+      "reconstructed_elites": {
+        "42": {
+          "planning_strategy": "direct",
+          "reasoning_strategy": "concise",
+          "verification_strategy": "self_check",
+          "temperature": 0.24
+        },
+        "43": {
+          "planning_strategy": "plan_first",
+          "reasoning_strategy": "concise",
+          "verification_strategy": "self_check",
+          "temperature": 0.6
+        },
+        "44": {
+          "planning_strategy": "plan_first",
+          "reasoning_strategy": "concise",
+          "verification_strategy": "none",
+          "temperature": 0.12
+        }
+      },
+      "documented_tie_break_rule": null
+    },
+    "reconstruction_check": "PopulationFactory(seed=42, model=qwen2.5:1.5b, temperature 0.0-1.0).create(4)['agent_001'].genome equals the declared target genome byte-for-byte",
+    "selection_basis": "E13 design clarification 2026-09-29: E13's ~55-call plan (3 x 18 + 1 probe) specifies one genome repeated k=3 times; seed 42 is E1's primary run. Not an earlier documented rule; not a claim seed 42 was empirically superior.",
+    "manual_baseline_not_eligible": {
+      "genome": {
+        "model": "qwen2.5:1.5b",
+        "system_prompt": "You are a coding assistant.",
+        "planning_strategy": "direct",
+        "reasoning_strategy": "concise",
+        "verification_strategy": "none",
+        "temperature": 0.0
+      },
+      "fitness": 0.6111111111111112,
+      "reason": "E13 targets the evolved E1 best genome; the manual baseline is not an evolved genome."
+    }
+  },
+  "protocol": {
+    "k": 3,
+    "formula": "R = max(0, 1 - 2 * SD(f_i))",
+    "cache": "OFF (independent samples; no cache file)",
+    "identical_configuration_across_repetitions": true,
+    "parameter_tuning_between_repetitions": false,
+    "evaluator": "benchmark partial-credit scoring (unchanged)",
+    "executor": "LLMExecutor (same chain for all repetitions)",
+    "population": "n/a (single fixed genome, no evolution)",
+    "generations": "n/a (no evolution)"
+  }
+}

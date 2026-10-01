@@ -1,0 +1,593 @@
+{
+  "experiment": "E11",
+  "batch": "B3",
+  "arm_id": "e11_pop_6",
+  "arm_label": "population 6",
+  "status": "COMPLETED_VIA_RECOVERY",
+  "experiment_id": "4ad923bf-2e8a-4ee3-8157-dc961494a710",
+  "timestamp": "2026-09-28T08:47:59.257117+00:00",
+  "authorization": {
+    "granted": true,
+    "session_date": "2026-09-28T08:47:31.085222+00:00",
+    "confirmation_string": "I authorize this exact e11_pop_6 recovery execution described in docs/authorization.md \u00a715. This is the recovery of the previously authorized B3A (\u00a714) e11_pop_6 arm \u2014 not a new experiment, not a fresh 111-call rerun, and not an authorization for any other arm or batch. Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Benchmark: T6 exactly (instr_001, reas_001, struct_001, ver_001, plan_001, code_001) from benchmarks/research_tasks.yaml; Population: 6; Generations: 3; Seed: 42; Tournament size: 3; Elite count: 1; Mutation: independent at rate 0.2; Crossover: false; Diversity recording: true; Diversity preservation: false; Lineage recording: true; Temperature range: 0.0-1.0; Timeout: 60 seconds; Max retries: 2; Cache: ON at results/final/e11_popsize/pop_6/e11_pop_6_cache.json (71 preserved entries). Attempt 1 (\u00a714) accounting from failure.json: successful calls 71; failed calls 1 (non-retryable TimeoutError, message \"timed out\", attempt 1, timestamp 2026-09-28T07:00:40.470156+00:00, preserved verbatim); retries 0; budget used 72 of the original maximum 111; remaining 39; the 111-call ceiling never resets. Offline cache replay proves the trajectory exactly: 108 engine evaluations (6 population x 6 tasks x 3 generations) plus 1 probe, 107 engine cache hits plus 1 probe hit, and exactly one missing evaluation \u2014 generation 2 (the final generation), individual agent_002, task struct_001, cache key 222e492bd3292bbe359eb9c84219b8d23ce1a06b37944b45efe48d186777de75 \u2014 and the recorded fitness progression in failure.json is reproduced bit-exactly. Recovery may: replay all cached evaluations and the probe from the preserved cache, execute only the missing provider work (expected 1 new call; planned maximum 3 with retry headroom), validate this-run statistics, and write the final result.json with status COMPLETED_VIA_RECOVERY. Preserved and never overwritten, rewritten or deleted: failure.json, config.json, and the 71 original cache entries (only the single missing response may be added to the cache); a failed recovery writes recovery_failure.json only and never marks the arm COMPLETED. validate_execution_stats is applied unchanged to this-run stats (this-run failed_calls must be 0); combined accounting after a successful recovery must equal 73 of 111 and may never exceed 111. Attempt-1 latency and token aggregates stay in failure.json, are never merged with recovery-run aggregates, and are never invented. Cloud fallback FORBIDDEN; paid API fallback FORBIDDEN; no fresh rerun; no budget reset; no Group B execution; no E8 execution; no B4 execution. I authorize this exact e11_pop_6 recovery execution.",
+    "user_confirmation_received": "I authorize this exact e11_pop_6 recovery execution described in docs/authorization.md \u00a715. This is the recovery of the previously authorized B3A (\u00a714) e11_pop_6 arm \u2014 not a new experiment, not a fresh 111-call rerun, and not an authorization for any other arm or batch. Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Benchmark: T6 exactly (instr_001, reas_001, struct_001, ver_001, plan_001, code_001) from benchmarks/research_tasks.yaml; Population: 6; Generations: 3; Seed: 42; Tournament size: 3; Elite count: 1; Mutation: independent at rate 0.2; Crossover: false; Diversity recording: true; Diversity preservation: false; Lineage recording: true; Temperature range: 0.0-1.0; Timeout: 60 seconds; Max retries: 2; Cache: ON at results/final/e11_popsize/pop_6/e11_pop_6_cache.json (71 preserved entries). Attempt 1 (\u00a714) accounting from failure.json: successful calls 71; failed calls 1 (non-retryable TimeoutError, message \"timed out\", attempt 1, timestamp 2026-09-28T07:00:40.470156+00:00, preserved verbatim); retries 0; budget used 72 of the original maximum 111; remaining 39; the 111-call ceiling never resets. Offline cache replay proves the trajectory exactly: 108 engine evaluations (6 population x 6 tasks x 3 generations) plus 1 probe, 107 engine cache hits plus 1 probe hit, and exactly one missing evaluation \u2014 generation 2 (the final generation), individual agent_002, task struct_001, cache key 222e492bd3292bbe359eb9c84219b8d23ce1a06b37944b45efe48d186777de75 \u2014 and the recorded fitness progression in failure.json is reproduced bit-exactly. Recovery may: replay all cached evaluations and the probe from the preserved cache, execute only the missing provider work (expected 1 new call; planned maximum 3 with retry headroom), validate this-run statistics, and write the final result.json with status COMPLETED_VIA_RECOVERY. Preserved and never overwritten, rewritten or deleted: failure.json, config.json, and the 71 original cache entries (only the single missing response may be added to the cache); a failed recovery writes recovery_failure.json only and never marks the arm COMPLETED. validate_execution_stats is applied unchanged to this-run stats (this-run failed_calls must be 0); combined accounting after a successful recovery must equal 73 of 111 and may never exceed 111. Attempt-1 latency and token aggregates stay in failure.json, are never merged with recovery-run aggregates, and are never invented. Cloud fallback FORBIDDEN; paid API fallback FORBIDDEN; no fresh rerun; no budget reset; no Group B execution; no E8 execution; no B4 execution. I authorize this exact e11_pop_6 recovery execution.",
+    "requirement": "Explicit per-session confirmation of the exact e11_pop_6 recovery sheet in docs/authorization.md \u00a715.",
+    "sheet": "docs/authorization.md \u00a715",
+    "batch": "B3A",
+    "original_attempt": "\u00a714 B3A e11_pop_6 (INCOMPLETE)",
+    "original_arm_ceiling": 111
+  },
+  "sheet": {
+    "batch": "B3",
+    "experiment": "E11",
+    "arm_id": "e11_pop_6",
+    "label": "population 6",
+    "status": "executable",
+    "b3a_group": "A",
+    "purpose": "E11 population-6 arm",
+    "provider": "local Ollama only",
+    "endpoint": "http://localhost:11434/v1",
+    "model": "qwen2.5:1.5b",
+    "task_set": "T6",
+    "benchmark_path": "benchmarks/research_tasks.yaml",
+    "tasks": [
+      "instr_001",
+      "reas_001",
+      "struct_001",
+      "ver_001",
+      "plan_001",
+      "code_001"
+    ],
+    "task_count": 6,
+    "population": 6,
+    "generations": 3,
+    "seed": 42,
+    "temperature_min": 0.0,
+    "temperature_max": 1.0,
+    "tournament_size": 3,
+    "mutation_strategy": "independent",
+    "mutation_rate": 0.2,
+    "crossover": false,
+    "diversity_recording": true,
+    "diversity_preservation": false,
+    "diversity_threshold": null,
+    "immigrant_rate": null,
+    "lineage_recording": true,
+    "elite_count": 1,
+    "timeout_seconds": 60,
+    "max_retries": 2,
+    "cache": true,
+    "cache_path": "results/final/e11_popsize/pop_6/e11_pop_6_cache.json",
+    "output": "results/final/e11_popsize/pop_6/",
+    "cloud_fallback": "FORBIDDEN",
+    "paid_fallback": "FORBIDDEN",
+    "maximum_calls": 111,
+    "expected_calls": 96,
+    "llm_guardrails": {
+      "max_calls": 111,
+      "max_retries": 2,
+      "retry_delay_seconds": 1.0,
+      "use_cache": true,
+      "cache_path": "results/final/e11_popsize/pop_6/e11_pop_6_cache.json",
+      "timeout_seconds": 60.0
+    },
+    "runs_new_provider_calls": true
+  },
+  "arm": {
+    "experiment": "E11",
+    "arm_id": "e11_pop_6",
+    "label": "population 6",
+    "population": 6,
+    "generations": 3,
+    "seed": 42,
+    "mutation_strategy": "independent",
+    "mutation_rate": 0.2,
+    "crossover": false,
+    "record_diversity": true,
+    "diversity_preservation": false,
+    "record_lineage": true,
+    "elite_count": 1,
+    "status": "executable",
+    "purpose": "E11 population-6 arm",
+    "output_dir": "results/final/e11_popsize/pop_6",
+    "cache_name": "e11_pop_6_cache.json",
+    "cache_path": "results/final/e11_popsize/pop_6/e11_pop_6_cache.json",
+    "reuse_of": null,
+    "blocked_reason": null,
+    "diversity_threshold": null,
+    "immigrant_rate": null
+  },
+  "control_fingerprint": {
+    "provider": "local Ollama only",
+    "endpoint": "http://localhost:11434/v1",
+    "model": "qwen2.5:1.5b",
+    "benchmark_path": "benchmarks/research_tasks.yaml",
+    "task_ids": [
+      "instr_001",
+      "reas_001",
+      "struct_001",
+      "ver_001",
+      "plan_001",
+      "code_001"
+    ],
+    "population": 6,
+    "generations": 3,
+    "seed": 42,
+    "mutation_strategy": "independent",
+    "mutation_rate": 0.2,
+    "crossover": false,
+    "record_diversity": true,
+    "diversity_preservation": false,
+    "record_lineage": true,
+    "elite_count": 1,
+    "tournament_size": 3,
+    "temperature_min": 0.0,
+    "temperature_max": 1.0,
+    "timeout_seconds": 60,
+    "max_retries": 2,
+    "cache_policy": "ON_isolated_per_arm",
+    "max_calls": 111
+  },
+  "benchmark": {
+    "benchmark_path": "benchmarks/research_tasks.yaml",
+    "benchmark_id": "research_tasks.yaml:f879e13aea54"
+  },
+  "configuration": {
+    "model": "qwen2.5:1.5b",
+    "endpoint": "http://localhost:11434/v1",
+    "endpoint_policy": "local_ollama_only_loopback",
+    "task_set": "T6",
+    "task_ids": [
+      "instr_001",
+      "reas_001",
+      "struct_001",
+      "ver_001",
+      "plan_001",
+      "code_001"
+    ],
+    "task_count": 6,
+    "population": 6,
+    "generations": 3,
+    "seed": 42,
+    "tournament_size": 3,
+    "mutation_strategy": "independent",
+    "mutation_rate": 0.2,
+    "crossover": false,
+    "record_diversity": true,
+    "diversity_preservation": false,
+    "record_lineage": true,
+    "elite_count": 1,
+    "temperature_min": 0.0,
+    "temperature_max": 1.0,
+    "timeout_seconds": 60,
+    "max_retries": 2,
+    "cache": "ON (preserved attempt-1 cache, extended by exactly the recovered response)",
+    "cache_path": "results/final/e11_popsize/pop_6/e11_pop_6_cache.json"
+  },
+  "fitness_progression": [
+    {
+      "generation": 0,
+      "best_fitness": 0.8333333333333334,
+      "average_fitness": 0.6944444444444445,
+      "best_agent_id": "agent_002",
+      "diversity": 1.0,
+      "diversity_population_size": 6
+    },
+    {
+      "generation": 1,
+      "best_fitness": 0.8333333333333334,
+      "average_fitness": 0.7777777777777778,
+      "best_agent_id": "agent_001",
+      "diversity": 0.8333333333333334,
+      "diversity_population_size": 6
+    },
+    {
+      "generation": 2,
+      "best_fitness": 0.8333333333333334,
+      "average_fitness": 0.8333333333333334,
+      "best_agent_id": "agent_001",
+      "diversity": 0.6666666666666666,
+      "diversity_population_size": 6
+    }
+  ],
+  "fitness": {
+    "best": 0.8333333333333334,
+    "final_generation_best": 0.8333333333333334,
+    "final_generation_mean": 0.8333333333333334,
+    "mean_over_generations": 0.7685185185185186
+  },
+  "diversity": [
+    {
+      "generation": 0,
+      "diversity": 1.0,
+      "diversity_population_size": 6
+    },
+    {
+      "generation": 1,
+      "diversity": 0.8333333333333334,
+      "diversity_population_size": 6
+    },
+    {
+      "generation": 2,
+      "diversity": 0.6666666666666666,
+      "diversity_population_size": 6
+    }
+  ],
+  "lineage": {
+    "recorded": true,
+    "total_records": 18,
+    "origin_counts": {
+      "initial": 6,
+      "elitism": 2,
+      "mutation": 10
+    },
+    "parent_count_histogram": {
+      "0": 8,
+      "1": 10
+    },
+    "crossover_origin_records": 0,
+    "immigrant_events": 0,
+    "per_generation": [
+      {
+        "generation": 0,
+        "lineage_count": 6,
+        "origin_counts": {
+          "initial": 6
+        }
+      },
+      {
+        "generation": 1,
+        "lineage_count": 6,
+        "origin_counts": {
+          "elitism": 1,
+          "mutation": 5
+        }
+      },
+      {
+        "generation": 2,
+        "lineage_count": 6,
+        "origin_counts": {
+          "elitism": 1,
+          "mutation": 5
+        }
+      }
+    ]
+  },
+  "llm_guided_mutation": null,
+  "llm_guardrails": {
+    "max_calls": 111,
+    "max_retries": 2,
+    "retry_delay_seconds": 1.0,
+    "use_cache": true,
+    "cache_path": "/home/haripatel07/Documents/College/Sem_7/Project/evoagent/results/final/e11_popsize/pop_6/e11_pop_6_cache.json",
+    "timeout_seconds": 60.0
+  },
+  "llm_execution": {
+    "successful_calls": 72,
+    "failed_calls": 0,
+    "retries": 0,
+    "cache_hits": 108,
+    "cache_misses": 1,
+    "budget_max_calls": 111,
+    "budget_used_calls": 73,
+    "budget_remaining": 38,
+    "budget_exhausted": false,
+    "prior_successful_calls": 71,
+    "historical_failed_calls": 1,
+    "prior_budget_used_calls": 72,
+    "prior_accounting_reserve_calls": 0,
+    "prior_usage_seeded": true,
+    "prior_usage_reason": "e11_pop_6 \u00a715 recovery: attempt-1 usage pre-charged so the 111-call ceiling is never reset.",
+    "recovery_run_successful_calls": 1,
+    "failure_events": [],
+    "failure_counts": {},
+    "latency": {
+      "count": 1,
+      "mean_ms": 28035.76,
+      "median_ms": 28035.76,
+      "p95_ms": 28035.76,
+      "max_ms": 28035.76,
+      "total_ms": 28035.76
+    },
+    "tokens": {
+      "available": true,
+      "prompt_tokens": 2240,
+      "completion_tokens": 840,
+      "total_tokens": 3080,
+      "unavailable_reason": null
+    }
+  },
+  "llm_execution_combined": {
+    "successful_calls": 72,
+    "failed_calls": 1,
+    "retries": 0,
+    "cache_hits": 145,
+    "cache_misses": 73,
+    "budget_max_calls": 111,
+    "budget_used_calls": 73,
+    "budget_remaining": 38,
+    "budget_exhausted": false,
+    "prior_successful_calls": 71,
+    "historical_failed_calls": 1,
+    "prior_budget_used_calls": 72,
+    "prior_accounting_reserve_calls": 0,
+    "prior_usage_seeded": true,
+    "prior_usage_reason": "e11_pop_6 \u00a715 recovery: attempt-1 usage pre-charged so the 111-call ceiling is never reset.",
+    "recovery_run_successful_calls": 1,
+    "failure_events": [
+      {
+        "event_id": "fail_0001",
+        "layer": "provider_call",
+        "category": "non_retryable",
+        "agent_id": null,
+        "task_id": null,
+        "error_class": "TimeoutError",
+        "message": "timed out",
+        "retryable": false,
+        "attempt": 1,
+        "timestamp": "2026-09-28T07:00:40.470156+00:00"
+      }
+    ],
+    "failure_counts": {},
+    "latency": {
+      "count": 1,
+      "mean_ms": 28035.76,
+      "median_ms": 28035.76,
+      "p95_ms": 28035.76,
+      "max_ms": 28035.76,
+      "total_ms": 28035.76
+    },
+    "tokens": {
+      "available": true,
+      "prompt_tokens": 2240,
+      "completion_tokens": 840,
+      "total_tokens": 3080,
+      "unavailable_reason": null
+    },
+    "this_run_failed_calls": 0,
+    "latency_scope": "attempt_2_only",
+    "tokens_scope": "attempt_2_only",
+    "attempt_1_latency": {
+      "count": 72,
+      "mean_ms": 4018.15,
+      "median_ms": 901.348,
+      "p95_ms": 22357.544,
+      "max_ms": 60066.875,
+      "total_ms": 289306.786
+    },
+    "attempt_1_tokens": {
+      "available": true,
+      "prompt_tokens": 6541,
+      "completion_tokens": 1254,
+      "total_tokens": 7795,
+      "unavailable_reason": null
+    }
+  },
+  "recovery": {
+    "status": "EXECUTED",
+    "sheet": "docs/authorization.md \u00a715",
+    "attempt_1": {
+      "failure_file": "failure.json",
+      "failure_md5_before": "47a466aa7bad3cb3d554bb42058e8b69",
+      "failure_md5_after": "47a466aa7bad3cb3d554bb42058e8b69",
+      "preserved_unchanged": true,
+      "config_md5_before": "8d22bc1b096a61735e8a84c5c6580e10",
+      "config_md5_after": "8d22bc1b096a61735e8a84c5c6580e10",
+      "recorded_at": "2026-09-28T07:01:33.130456+00:00",
+      "phase": "validation",
+      "error_type": "B3BatchError",
+      "error": "Experiment run recorded 1 failed provider calls; the pipeline did not complete cleanly.",
+      "llm_execution": {
+        "successful_calls": 71,
+        "failed_calls": 1,
+        "retries": 0,
+        "cache_hits": 37,
+        "cache_misses": 72,
+        "budget_max_calls": 111,
+        "budget_used_calls": 72,
+        "budget_remaining": 39,
+        "budget_exhausted": false,
+        "failure_events": [
+          {
+            "event_id": "fail_0001",
+            "layer": "provider_call",
+            "category": "non_retryable",
+            "agent_id": null,
+            "task_id": null,
+            "error_class": "TimeoutError",
+            "message": "timed out",
+            "retryable": false,
+            "attempt": 1,
+            "timestamp": "2026-09-28T07:00:40.470156+00:00"
+          }
+        ],
+        "failure_counts": {
+          "provider_call:non_retryable": 1
+        },
+        "latency": {
+          "count": 72,
+          "mean_ms": 4018.15,
+          "median_ms": 901.348,
+          "p95_ms": 22357.544,
+          "max_ms": 60066.875,
+          "total_ms": 289306.786
+        },
+        "tokens": {
+          "available": true,
+          "prompt_tokens": 6541,
+          "completion_tokens": 1254,
+          "total_tokens": 7795,
+          "unavailable_reason": null
+        }
+      },
+      "partial": {
+        "generations_completed": 3,
+        "fitness_progression": [
+          {
+            "generation": 0,
+            "best_fitness": 0.8333333333333334,
+            "average_fitness": 0.6944444444444445,
+            "diversity": 1.0
+          },
+          {
+            "generation": 1,
+            "best_fitness": 0.8333333333333334,
+            "average_fitness": 0.7777777777777778,
+            "diversity": 0.8333333333333334
+          },
+          {
+            "generation": 2,
+            "best_fitness": 0.8333333333333334,
+            "average_fitness": 0.8333333333333334,
+            "diversity": 0.6666666666666666
+          }
+        ]
+      },
+      "is_completed_result": false
+    },
+    "offline_replay_audit": {
+      "probe_key": "d9165b63e58e3d72c63d2efcc8191d91647d14afc1af2964d7aef5e1d914a3ff",
+      "probe_cached": true,
+      "probe_equals_first_engine_key": true,
+      "engine_lookups": 108,
+      "expected_engine_lookups": 108,
+      "engine_hits": 107,
+      "misses": [
+        {
+          "generation": 2,
+          "agent_id": "agent_002",
+          "task_id": "struct_001",
+          "cache_key": "222e492bd3292bbe359eb9c84219b8d23ce1a06b37944b45efe48d186777de75"
+        }
+      ],
+      "generations_replayed": 3,
+      "progression_exact_match": true
+    },
+    "plan": {
+      "prior_successful_calls": 71,
+      "prior_failed_calls": 1,
+      "prior_budget_used": 72,
+      "budget_max_calls": 111,
+      "budget_remaining_before": 39,
+      "missing_evaluations": 1,
+      "missing": {
+        "generation": 2,
+        "agent_id": "agent_002",
+        "task_id": "struct_001",
+        "cache_key": "222e492bd3292bbe359eb9c84219b8d23ce1a06b37944b45efe48d186777de75"
+      },
+      "retry_headroom": 2,
+      "planned_new_calls": 3,
+      "engine_lookups": 108,
+      "engine_cache_hits_expected": 107,
+      "probe_cache_hit_expected": true,
+      "expected_budget_used_after": 73
+    },
+    "historical_block": {
+      "classification": "B3A_RUN_INCOMPLETE_TIMEOUT",
+      "recovery_status": "PREPARED_NOT_EXECUTED",
+      "sheet": "docs/authorization.md \u00a715",
+      "historical_failure_file": "failure.json",
+      "historical_failure_md5": "47a466aa7bad3cb3d554bb42058e8b69",
+      "historical_failure_recorded_at": "2026-09-28T07:01:33.130456+00:00",
+      "historical_failure_phase": "validation",
+      "historical_failure_event": [
+        {
+          "event_id": "fail_0001",
+          "layer": "provider_call",
+          "category": "non_retryable",
+          "agent_id": null,
+          "task_id": null,
+          "error_class": "TimeoutError",
+          "message": "timed out",
+          "retryable": false,
+          "attempt": 1,
+          "timestamp": "2026-09-28T07:00:40.470156+00:00"
+        }
+      ],
+      "historical_partial": {
+        "generations_completed": 3,
+        "fitness_progression": [
+          {
+            "generation": 0,
+            "best_fitness": 0.8333333333333334,
+            "average_fitness": 0.6944444444444445,
+            "diversity": 1.0
+          },
+          {
+            "generation": 1,
+            "best_fitness": 0.8333333333333334,
+            "average_fitness": 0.7777777777777778,
+            "diversity": 0.8333333333333334
+          },
+          {
+            "generation": 2,
+            "best_fitness": 0.8333333333333334,
+            "average_fitness": 0.8333333333333334,
+            "diversity": 0.6666666666666666
+          }
+        ]
+      },
+      "prior_successful_calls": 71,
+      "prior_failed_calls": 1,
+      "prior_budget_used": 72,
+      "budget_max_calls": 111,
+      "budget_remaining_before": 39,
+      "notes": [
+        "Prior usage is pre-charged, never reset or decreased.",
+        "Historical failure stays in failure.json and is reported separately from recovery-run failures.",
+        "Recovery-run failed_calls must be 0 for validation; a new failure refuses the result."
+      ]
+    },
+    "recovery_run": {
+      "successful_calls": 1,
+      "failed_calls": 0,
+      "cache_hits": 108,
+      "cache_misses": 1,
+      "budget_used_calls": 73,
+      "budget_remaining": 38
+    },
+    "preservation": {
+      "failure_json_unchanged": true,
+      "config_json_unchanged": true,
+      "original_cache_entries_preserved": 71,
+      "cache_entries_after": 72,
+      "cache_entries_added": [
+        "222e492bd3292bbe359eb9c84219b8d23ce1a06b37944b45efe48d186777de75"
+      ]
+    },
+    "combined_accounting": {
+      "successful_calls": 72,
+      "failed_calls": 1,
+      "historical_failed_calls": 1,
+      "recovery_run_failed_calls": 0,
+      "budget_used_calls": 73,
+      "budget_max_calls": 111,
+      "latency_scope": "attempt_2_only",
+      "attempt_1_latency": {
+        "count": 72,
+        "mean_ms": 4018.15,
+        "median_ms": 901.348,
+        "p95_ms": 22357.544,
+        "max_ms": 60066.875,
+        "total_ms": 289306.786
+      }
+    },
+    "notes": [
+      "Recovered by replaying every cached evaluation and executing only the missing provider work.",
+      "Historical failure preserved in failure.json and in this block; recovery-run failures would land in recovery_failure.json and never in failure.json.",
+      "Attempt-1 latency/token aggregates are never merged with recovery-run aggregates.",
+      "Only the final generation's scores changed; every cache-served generation replayed bit-exactly."
+    ]
+  },
+  "cost_convention": {
+    "provider_monetary_cost": "not_applicable_local_ollama",
+    "local_execution_cost": "not_measured"
+  },
+  "notes": [
+    "B3 arm recovery: identical model, evaluator, fitness definition, task set and telemetry as every other B3 arm and as E1/E2/E4.",
+    "Status COMPLETED_VIA_RECOVERY distinguishes this recovered result from a fresh COMPLETED run; attempt 1 remains INCOMPLETE_NOT_COMPLETED in failure.json.",
+    "Single seed (42): descriptive comparisons only, no significance claim.",
+    "Never compared against historical mock data."
+  ]
+}

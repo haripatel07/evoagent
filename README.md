@@ -8,7 +8,7 @@ Instead of manually designing a single agent, EvoAgent represents different agen
 
 The Review 1 implementation uses a deterministic mock execution environment to validate the evolutionary pipeline. Phase 5 added a clean real AI-agent layer: an `Agent`/`AgentConfig` abstraction and an optional `LLMExecutor` backed by a provider-agnostic OpenAI-compatible client. Phase 6A adds execution guardrails around the real LLM path — per-run call budgets, retries of transient failures, response caching with optional persistence, a per-run timeout override, and provider call statistics — so LLM-backed evolution can be bounded, observable, and safe. Real LLM execution remains optional and is never required by the test suite; the deterministic `MockExecutor` stays the default so experiments remain reproducible.
 
-**Current status (Phase 12):** real-LLM execution is **BLOCKED pending explicit per-session user authorization**. No cloud or paid API fallback is permitted. No completed real-LLM pilot has produced verified results. Every phase since Review 1 is summarized in `context.md`, and the authorization checkpoint is documented in `docs/authorization.md`.
+**Current status (Phase 12):** the authorized Phase 12 OpenCode pilot **completed successfully** on 2026-09-22 (local Ollama only: 3 successful / 0 failed calls, budget 3/5, fitness 0.0 honestly recorded — single-task plumbing proof, not a research result). Further real-LLM research experiments (Phase 8 studies, sweeps, research protocol) require a **new** explicit per-session authorization per batch (`docs/authorization.md`). No cloud or paid API fallback is permitted. Every phase since Review 1 is summarized in `context.md`; the authorization checkpoint is documented in `docs/authorization.md`.
 
 ---
 
@@ -21,7 +21,7 @@ The Review 1 implementation uses a deterministic mock execution environment to v
 | Semester | 7th Semester |
 | Program | B.Tech Artificial Intelligence & Machine Learning |
 | Subject | AIML401 — Minor Project |
-| Current Phase | Phase 12 — Finalization / authorized small pilot (BLOCKED pending authorization) |
+| Current Phase | Phase 12 — Finalization; authorized small pilot COMPLETED (2026-09-22); Phases A/B of the completion cycle done; engineering A1–A14 + experiments E0–E16 pending |
 | Review 1 | 22 August 2026 |
 | Review 2 | 19 September 2026 |
 | Review 3 | 24 October 2026 |
@@ -249,7 +249,7 @@ The smoke experiment is entirely opt-in. The default `python -m evoagent` remain
 
 ## 4.4 First Real-LLM Evolution Experiment (Phase 6C)
 
-Phase 6C provides the first genuine, cost-controlled real-LLM evolutionary experiment. It uses the same real pipeline as the smoke experiment (provider → LLMClient → LLMExecutor → Agent → tasks → Evaluator → Fitness → EvolutionEngine → selection/mutation/elitism → next generation) at a slightly larger population (default `5`), and records the best genome of every generation. The result artifact `results/real_llm_result.json` records **cache-only** execution (`successful_calls: 0`, `cache_hits: 21`, `budget_used_calls: 0`), so it does not evidence a live provider run; genuine live execution remains **BLOCKED pending explicit user authorization**. See sections 4.9 and 12C.
+Phase 6C provides the first genuine, cost-controlled real-LLM evolutionary experiment. It uses the same real pipeline as the smoke experiment (provider → LLMClient → LLMExecutor → Agent → tasks → Evaluator → Fitness → EvolutionEngine → selection/mutation/elitism → next generation) at a slightly larger population (default `5`), and records the best genome of every generation. The result artifact `results/real_llm_result.json` records **cache-only** execution (`successful_calls: 0`, `cache_hits: 21`, `budget_used_calls: 0`), so it does not evidence a live provider run; a genuine Phase 6C live run remains **UNPERFORMED** (a separate authorized Phase 12 pilot did complete — see §16 and `docs/experiment.md`). See sections 4.9 and 12C.
 
 ```text
 python -m evoagent.real_llm           # requires provider env vars
@@ -622,11 +622,11 @@ pytest -q
 Current status:
 
 ```text
-336 passed
+348 passed
 1 error (pre-existing, documented) collecting tests/repo/test_evaluation.py
 ```
 
-> Run as `pytest -q --ignore=tests/repo/test_evaluation.py` to obtain the 336 passing tests. The single collection error is pre-existing and unchanged since Phase 11: `tests/repo/test_evaluation.py` collides with `tests/evaluation/test_evaluation.py` on module basename `test_evaluation` (import-file mismatch). Earlier README versions quoted the historical counts (251, then 310/319/329); always verify by running the suite.
+> Run as `pytest -q --ignore=tests/repo/test_evaluation.py` to obtain the 348 passing tests. The single collection error is pre-existing: `tests/repo/test_evaluation.py` collides with `tests/evaluation/test_evaluation.py` on module basename `test_evaluation` (import-file mismatch). Earlier README versions quoted the historical counts (251, then 310/319/329/336); always verify by running the suite.
 
 The test suite validates genome behavior, population generation, benchmark loading, execution, evaluation, fitness calculation, selection, mutation, elitism, the evolution engine, the experiment runner, the agent abstraction, the real LLM executor layer, Phase 6A execution guardrails (cache, budget, retry, statistics), Phase 6B smoke experiment behavior, Phase 6C real-LLM experiment wiring (best-genome recording, temperature-configured populations, no-secret metadata), Phase 7A benchmark foundation (schema, all six categories, deterministic scoring modes, partial credit, benchmark integrity, Review 1 regression), Phase 7B code-capability benchmark (10 tasks / 8 categories, `code_ai` tags, deterministic discrimination, partial-credit and malformed-output scoring, cross-benchmark id integrity, Review 1 regression), Phases 9–11 (mutation strategies, diversity metric, repository scaffolding, dashboard/API), and the Phase 12 stage-2 pilot + OpenCode pilot entry point — all using deterministic fakes/stubs, with no external API calls.
 
@@ -818,11 +818,11 @@ Each layer has corresponding automated tests.
 
 ### Mock Execution Environment
 
-The default experiment and the deterministic test suite use the simulated `MockExecutor`. The real LLM executor layer is implemented and tested with fakes. The recorded Phase 6C/6B artifacts are **cache-only** (`successful_calls: 0`); no genuine live-provider run is evidenced, and live execution may not begin without explicit user authorization (`docs/authorization.md`). The default experiment and `pytest` still make no external LLM calls.
+The default experiment and the deterministic test suite use the simulated `MockExecutor`. The real LLM executor layer is implemented and tested with fakes. The recorded Phase 6C/6B artifacts are **cache-only** (`successful_calls: 0`); no genuine live-provider Phase 6B/6C run is evidenced. A separate authorized Phase 12 OpenCode pilot **did complete** against local Ollama (2026-09-22: 3 successful / 0 failed calls, fitness 0.0) — it validates the authorization + guardrail + executor path, not evolutionary improvement. Further real-LLM research runs require a new per-session authorization (`docs/authorization.md`). The default experiment and `pytest` still make no external LLM calls.
 
-### Real LLM Execution — BLOCKED pending authorization
+### Real LLM Research Experiments — pending per-batch authorization
 
-Phase 6B (smoke) and Phase 6C (first real experiment) implement the full provider-backed experiment path with safe guardrails, preflight probing, failure handling, best-genome recording, and metadata persistence. However, `results/real_llm_result.json` records `successful_calls: 0`, `cache_hits: 21` and `results/smoke_llm_result.json` records `successful_calls: 0`, `cache_hits: 13` — both are cache-only and do **not** evidence live provider runs. Genuine live execution remains **BLOCKED pending explicit per-session user authorization**; no cloud or paid API fallback is permitted. Phase 6B smoke has not been validated against a live provider.
+Phase 6B (smoke) and Phase 6C (first real experiment) implement the full provider-backed experiment path with safe guardrails, preflight probing, failure handling, best-genome recording, and metadata persistence. However, `results/real_llm_result.json` records `successful_calls: 0`, `cache_hits: 21` and `results/smoke_llm_result.json` records `successful_calls: 0`, `cache_hits: 13` — both are cache-only and do **not** evidence live provider runs. The authorized Phase 12 pilot (2026-09-22) completed on local Ollama but is a single-task, one-generation plumbing proof. Multi-generation research experiments (matrix E0–E16 in `docs/experiment.md`) remain **UNPERFORMED** pending engineering items A1–A14 and fresh per-batch authorization; no cloud or paid API fallback is permitted. Phase 6B smoke has not been validated against a live provider.
 
 ### Small Benchmark
 
@@ -863,8 +863,9 @@ Status:
 
 Still in progress / potential development areas:
 
-- Phase 6B/6C live-provider execution — BLOCKED pending explicit per-session user authorization (`docs/authorization.md`); a dedicated small pilot (single arithmetic task, local Ollama only) is prepared and ready to run on approval.
-- Phase 8 statistical experiments on the research and capability benchmarks
+- Phase 6B/6C live-provider execution — UNPERFORMED (artifacts cache-only); the Phase 12 OpenCode pilot completed 2026-09-22 as a separate authorized run; further live runs need fresh per-batch authorization (`docs/authorization.md`).
+- Phase 8 statistical experiments on the research and capability benchmarks — UNPERFORMED (planned as E0–E16, `docs/experiment.md`); E13 (robustness) is EXECUTED / COMPLETED (`docs/authorization.md` §19, 2026-09-29 in-session confirmation, target genome clarified 2026-09-29; 55/57 calls, 0 failed; `R = 0.9358`, descriptive k=3); E14 (gene ablation) is EXECUTED / COMPLETED (§20, 2026-09-29 in-session confirmation; 5/5 arms, 240/495 calls, 0 failed; descriptive only); E12 (efficiency analysis) is EXECUTED / COMPLETED (analysis-only, 2026-09-29, 0 new calls; `results/final/e12_efficiency/result.json`); E15 (10-generation) is EXECUTED / COMPLETED (`docs/authorization.md` §21, 2026-09-29 in-session confirmation; 84/243 calls, 0 failed; best 0.8333, descriptive single run; `results/final/e15_ten_gen/result.json`)
+- Engineering items A1–A14 (crossover, LLM-guided mutation, diversity preservation, lineage, failure analysis, robustness, latency/token/cost metrics, random-search baseline, ablation, 10-gen) — see `docs/architecture.md` status labels for each item; diversity preservation is now IMPLEMENTED + TESTED (2026-09-28, offline) but EMPIRICALLY UNVERIFIED, so experiment E8 remains BLOCKED / UNPERFORMED pending a fresh authorization
 - Code execution sandbox (for any future authored-code execution; not required by Phase 7B)
 - More sophisticated fitness functions
 - Multiple agent architectures
@@ -991,12 +992,12 @@ Documentation               █████████████████�
 NOT YET IMPLEMENTED:
 Repository-level agents (Phase 10)          ░░░░░░░░░░ 0%  (diagnosis/patch scaffolding VERIFIED; benchmark live usage pending)
 Dashboard (Phase 11)                        ████████████████████ 100%  (read-only API + static frontend VERIFIED)
-Final research experiments (Phase 12)       ░░░░░░░░░░ 0%  (BLOCKED pending explicit user authorization)
+Final research experiments (Phase 12)       ██░░░░░░░░ ~15%  (pilot COMPLETED; engineering A1–A14 + experiments E0–E16 pending per-batch authorization)
 ```
 
 ## Phase 6A — Real LLM Evolution Infrastructure
 
-**Status: GUARDRAIL LAYER IMPLEMENTED; LIVE PROVIDER RUN BLOCKED PENDING AUTHORIZATION** (Review 2)
+**Status: GUARDRAIL LAYER IMPLEMENTED; PHASE 6B/6C LIVE RUNS UNPERFORMED (artifacts cache-only); PILOT PATH VALIDATED VIA AUTHORIZED PHASE 12 RUN (2026-09-22)** (Review 2)
 
 ```text
 LLMExecutionConfig guardrails      ████████████████████ 100%
@@ -1023,10 +1024,10 @@ Temperature-bounded initial population █████████████�
 Generation comparison + metadata    ████████████████████ 100%
 No-secret metadata                  ████████████████████ 100%
 Network-free tests                  ████████████████████ 100%
-Genuine live real-LLM execution (qwen2.5:1.5b) ░░░░░░░░░░ 0%  (result artifact is cache-only; live run BLOCKED pending authorization. Checkpoints documented in docs/authorization.md)
+Genuine live real-LLM execution (Phase 6C path) ░░░░░░░░░░ 0%  (result artifact is cache-only; Phase 6C live run UNPERFORMED. A separate authorized Phase 12 pilot completed on the same local Ollama provider. Checkpoints documented in docs/authorization.md)
 
 NOT YET IMPLEMENTED:
-Phase 6B smoke validation (live)    ░░░░░░░░░░ 0%  (pending explicit authorization)
+Phase 6B smoke validation (live)    ░░░░░░░░░░ 0%  (UNPERFORMED; pending fresh per-batch authorization)
 ```
 
 ## Phase 7A — Realistic Benchmark Foundation
@@ -1085,6 +1086,6 @@ This project is currently developed as an academic minor project.
 
 ## Status
 
-**EvoAgent — Review 1 Complete; Phases 5, 6A (guardrails), 7A, 7B, 9, 10, 11 VERIFIED; Phase 12 finalization in progress; real-LLM execution BLOCKED pending explicit user authorization**
+**EvoAgent — Review 1 Complete; Phases 5, 6A (guardrails), 7A, 7B, 9, 10, 11 VERIFIED; Phase 12 authorized pilot COMPLETED (2026-09-22); completion-cycle Phases A/B done; engineering A1–A14 + experiments E0–E16 pending per-batch authorization**
 
-The implementation establishes a reproducible evolutionary optimization framework and demonstrates population-level fitness improvement across multiple generations. A real AI-agent layer is available for optional LLM-backed execution; Phase 6A adds the guardrails (budget, retry, cache, timeout, statistics) needed to run that execution safely and observably. Phases 6B/6C implement the smoke and first real-LLM experiment paths end-to-end, but the recorded result artifacts are **cache-only** (`successful_calls: 0`); **no genuine live-provider run is evidenced**, and none may begin without explicit per-session user authorization (no cloud/paid fallback permitted). Phase 7A adds an 18-task deterministic research benchmark, and Phase 7B adds a 10-task Code/AI-Agent capability benchmark that exercises code-oriented capabilities without executing any code. No completed artifact is presented as evidence of evolutionary improvement over any baseline; available artifacts do not establish a research conclusion that evolution improves performance. Phase 8 validates the real-LLM execution infrastructure but its artifacts are infrastructure-only. The current goal is the smallest authorized local-provider (Ollama) real-LLM pilot with an arithmetic task, per `docs/authorization.md`.
+The implementation establishes a reproducible evolutionary optimization framework and demonstrates population-level fitness improvement across multiple generations. A real AI-agent layer is available for optional LLM-backed execution; Phase 6A adds the guardrails (budget, retry, cache, timeout, statistics) needed to run that execution safely and observably. Phases 6B/6C implement the smoke and first real-LLM experiment paths end-to-end, but their recorded result artifacts are **cache-only** (`successful_calls: 0`) — no genuine live-provider Phase 6B/6C run is evidenced. The authorized Phase 12 OpenCode pilot (2026-09-22) **completed** against local Ollama with 3 successful / 0 failed calls and honestly recorded fitness 0.0 (single-task, one-generation plumbing proof — not a research result). Phase 7A adds an 18-task deterministic research benchmark, and Phase 7B adds a 10-task Code/AI-Agent capability benchmark that exercises code-oriented capabilities without executing any code. No completed artifact is presented as evidence of evolutionary improvement over any baseline; available artifacts do not establish a research conclusion that evolution improves performance. Phase 8 validates the real-LLM execution infrastructure but its artifacts are infrastructure-only. The current goal is to implement engineering items A1–A14 and execute experiment matrix E0–E16 (`docs/experiment.md`), each batch under a fresh per-session authorization per `docs/authorization.md`.

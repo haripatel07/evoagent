@@ -5,11 +5,13 @@ from evoagent.agents.executor import AgentExecutor
 from evoagent.agents.llm_executor import LLMExecutor
 from evoagent.agents.mock_executor import MockExecutor
 from evoagent.benchmarks.loader import load_benchmark
+from evoagent.benchmarks.task import BenchmarkTask
 from evoagent.evaluation.evaluator import Evaluator
 from evoagent.evaluation.fitness import FitnessCalculator
 from evoagent.evolution.engine import EvolutionEngine
-from evoagent.evolution.factory import PopulationFactory
-from evoagent.evolution.mutation import GenomeMutator
+from evoagent.evolution.factory import PopulationFactory, immigrant_factory_builder
+from evoagent.evolution.mutation import GenomeMutator, MutationStrategy
+from evoagent.evolution.crossover import GenomeCrossover
 from evoagent.evolution.result import EvolutionResult
 from evoagent.evolution.selection import TournamentSelector
 from evoagent.experiments.config import ExperimentConfig
@@ -45,9 +47,16 @@ class ExperimentRunner:
             model=self.config.model,
             temperature_min=self.config.temperature_min,
             temperature_max=self.config.temperature_max,
+            fixed_genes=self.config.frozen_genes,
         ).create(
             size=self.config.population_size
         )
+
+        strategy = MutationStrategy(self.config.mutation_strategy)
+
+        crossover = None
+        if self.config.crossover_enabled:
+            crossover = GenomeCrossover(seed=self.config.seed)
 
         engine = EvolutionEngine(
             executor=self._build_executor(),
@@ -60,10 +69,26 @@ class ExperimentRunner:
             mutator=GenomeMutator(
                 mutation_rate=self.config.mutation_rate,
                 seed=self.config.seed,
+                strategy=strategy,
+                frozen_genes=self.config.frozen_genes,
             ),
             elite_count=self.config.elite_count,
             record_best_genomes=self.config.record_best_genomes,
             record_evaluations=self.config.record_evaluations,
+            record_diversity=self.config.record_diversity,
+            record_lineage=self.config.record_lineage,
+            crossover_enabled=self.config.crossover_enabled,
+            crossover=crossover,
+            diversity_preservation=self.config.diversity_preservation,
+            diversity_threshold=self.config.diversity_threshold,
+            immigrant_rate=self.config.immigrant_rate,
+            immigrant_factory_builder=immigrant_factory_builder(
+                self.config.seed,
+                model=self.config.model,
+                temperature_min=self.config.temperature_min,
+                temperature_max=self.config.temperature_max,
+                fixed_genes=self.config.frozen_genes,
+            ),
         )
 
         return engine.run(
@@ -153,3 +178,4 @@ class ExperimentRunner:
                 file,
                 indent=2,
             )
+

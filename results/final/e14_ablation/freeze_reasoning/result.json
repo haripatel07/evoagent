@@ -1,0 +1,721 @@
+{
+  "experiment": "E14",
+  "batch": "B5",
+  "arm_id": "freeze_reasoning",
+  "arm_label": "reasoning_strategy frozen to concise",
+  "status": "COMPLETED",
+  "experiment_id": "ae355f98-cce2-4179-9247-412f0003d8c6",
+  "timestamp": "2026-09-29T13:03:24.681705+00:00",
+  "authorization": {
+    "granted": true,
+    "session_date": "2026-09-29T12:58:28.017685+00:00",
+    "confirmation_string": "I authorize this exact E14 gene-ablation experiment (batch B5, control + 4 frozen-gene arms): Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Benchmark: T6 exactly (one task per category from benchmarks/research_tasks.yaml: instr_001, reas_001, struct_001, ver_001, plan_001, code_001). Identical configuration for all five arms: population 4, generations 4, seed 42, mutation strategy independent at rate 0.2, crossover OFF, elitism 1, tournament size 3, diversity recording ON with diversity preservation OFF, lineage recording ON, temperature range 0.0 to 1.0, retries 2, timeout 60 seconds, cache ON with one isolated cache file per arm (never shared across arms or seeds). Arms, run sequentially: (1) control - all four mutable genes unfrozen (frozen_genes null); (2) freeze_planning - planning_strategy frozen to direct; (3) freeze_reasoning - reasoning_strategy frozen to concise; (4) freeze_verification - verification_strategy frozen to self_check; (5) freeze_temperature - temperature frozen to 0.24. The four frozen values are E1's seed-42 selected configuration (the reconstructed seed-42 primary evolved elite direct/concise/self_check/0.24 recorded in docs/experiment.md and docs/authorization.md \u00a719 before any E14 run); each ablation arm differs from the control only in its single frozen gene plus its own isolated output directory and cache path; model and system_prompt are fixed experiment attributes and never ablatable (A13). Budgets recomputed from source: each arm maximum 99 provider calls (4 x 6 x 4 = 96 evaluations + 1 probe + 2 retry headroom), expected 78 per arm; batch maximum 495 (5 x 99), expected 390 (5 x 78); the docs matrix estimate '+4 arms ~ 248' is recorded as stale because the matrix row specifies generations 4 and a fresh control (5 fresh runs). Outputs: five fresh directories under results/final/e14_ablation/ (control/, freeze_planning/, freeze_reasoning/, freeze_verification/, freeze_temperature/; config.json before any call, then result.json; failure.json only for an incomplete arm; an incomplete batch is never resumed under this sheet - a fresh sheet is required). Analysis plan, recorded before execution: per-arm raw fitness, mean and best fitness as defined in each result.json, per-generation fitness progression, per-task results where available (not recorded by the shared arm runner), and each frozen arm compared against the control - descriptive only, single seed 42, no significance claims, and no gene may be described as important, best, or worst until after execution; E13's outcome did not influence this design. Cloud fallback FORBIDDEN; paid fallback FORBIDDEN; no model pulls. E1, E2, E4, E8, E13, E0 and every historical artifact and cache are never modified, overwritten or reused; all protected artifacts stay byte-identical. No E14 execution has occurred: this string has never been typed and gate E14_AUTHORIZATION_GRANTED stays False until it is confirmed verbatim in the session that executes.",
+    "user_confirmation_received": "I authorize this exact E14 gene-ablation experiment (batch B5, control + 4 frozen-gene arms): Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Benchmark: T6 exactly (one task per category from benchmarks/research_tasks.yaml: instr_001, reas_001, struct_001, ver_001, plan_001, code_001). Identical configuration for all five arms: population 4, generations 4, seed 42, mutation strategy independent at rate 0.2, crossover OFF, elitism 1, tournament size 3, diversity recording ON with diversity preservation OFF, lineage recording ON, temperature range 0.0 to 1.0, retries 2, timeout 60 seconds, cache ON with one isolated cache file per arm (never shared across arms or seeds). Arms, run sequentially: (1) control - all four mutable genes unfrozen (frozen_genes null); (2) freeze_planning - planning_strategy frozen to direct; (3) freeze_reasoning - reasoning_strategy frozen to concise; (4) freeze_verification - verification_strategy frozen to self_check; (5) freeze_temperature - temperature frozen to 0.24. The four frozen values are E1's seed-42 selected configuration (the reconstructed seed-42 primary evolved elite direct/concise/self_check/0.24 recorded in docs/experiment.md and docs/authorization.md \u00a719 before any E14 run); each ablation arm differs from the control only in its single frozen gene plus its own isolated output directory and cache path; model and system_prompt are fixed experiment attributes and never ablatable (A13). Budgets recomputed from source: each arm maximum 99 provider calls (4 x 6 x 4 = 96 evaluations + 1 probe + 2 retry headroom), expected 78 per arm; batch maximum 495 (5 x 99), expected 390 (5 x 78); the docs matrix estimate '+4 arms ~ 248' is recorded as stale because the matrix row specifies generations 4 and a fresh control (5 fresh runs). Outputs: five fresh directories under results/final/e14_ablation/ (control/, freeze_planning/, freeze_reasoning/, freeze_verification/, freeze_temperature/; config.json before any call, then result.json; failure.json only for an incomplete arm; an incomplete batch is never resumed under this sheet - a fresh sheet is required). Analysis plan, recorded before execution: per-arm raw fitness, mean and best fitness as defined in each result.json, per-generation fitness progression, per-task results where available (not recorded by the shared arm runner), and each frozen arm compared against the control - descriptive only, single seed 42, no significance claims, and no gene may be described as important, best, or worst until after execution; E13's outcome did not influence this design. Cloud fallback FORBIDDEN; paid fallback FORBIDDEN; no model pulls. E1, E2, E4, E8, E13, E0 and every historical artifact and cache are never modified, overwritten or reused; all protected artifacts stay byte-identical. No E14 execution has occurred: this string has never been typed and gate E14_AUTHORIZATION_GRANTED stays False until it is confirmed verbatim in the session that executes.",
+    "requirement": "Explicit per-session confirmation of the exact E14 gene-ablation sheet in docs/authorization.md \u00a720.",
+    "sheet": "docs/authorization.md \u00a720",
+    "batch": "B5",
+    "experiment": "E14",
+    "batch_ceiling": 495,
+    "batch_expected": 390,
+    "frozen_values_evidence": "E1_SEED42_SELECTED_CONFIGURATION",
+    "arm_id": "freeze_reasoning",
+    "frozen_genes": {
+      "reasoning_strategy": "concise"
+    }
+  },
+  "sheet": {
+    "batch": "E14",
+    "authorization_batch": "B5",
+    "sheet_section": "docs/authorization.md \u00a720",
+    "status": "PREPARED_UNPERFORMED",
+    "authorization_state": "PREPARED - NOT GRANTED, NOT TYPED, NOT EXECUTED",
+    "experiment_purpose": "E14: gene ablation over the four mutable genome dimensions (planning/reasoning/verification/temperature) \u2014 one control arm plus four frozen-gene arms, compared descriptively (single seed 42, no significance claims)",
+    "provider": "local Ollama only",
+    "endpoint": "http://localhost:11434/v1",
+    "model": "qwen2.5:1.5b",
+    "benchmark_path": "benchmarks/research_tasks.yaml",
+    "task_set": "T6",
+    "tasks": [
+      "instr_001",
+      "reas_001",
+      "struct_001",
+      "ver_001",
+      "plan_001",
+      "code_001"
+    ],
+    "task_count": 6,
+    "population": 4,
+    "generations": 4,
+    "seed": 42,
+    "temperature_min": 0.0,
+    "temperature_max": 1.0,
+    "tournament_size": 3,
+    "mutation_strategy": "independent",
+    "mutation_rate": 0.2,
+    "crossover": false,
+    "diversity_recording": true,
+    "diversity_preservation": false,
+    "lineage_recording": true,
+    "elite_count": 1,
+    "timeout_seconds": 60,
+    "max_retries": 2,
+    "cache": true,
+    "cache_policy": "ON \u2014 one isolated cache file per arm, never shared across compared arms",
+    "cloud_fallback": "FORBIDDEN",
+    "paid_fallback": "FORBIDDEN",
+    "arm_count": 5,
+    "arms": [
+      {
+        "arm_id": "control",
+        "role": "control",
+        "label": "control (all four mutable genes unfrozen)",
+        "frozen_genes": null,
+        "frozen_gene": null,
+        "output": "results/final/e14_ablation/control",
+        "cache_path": "results/final/e14_ablation/control/control_cache.json",
+        "maximum_calls": 99,
+        "expected_calls": 78,
+        "fingerprint": {
+          "provider": "local Ollama only",
+          "endpoint": "http://localhost:11434/v1",
+          "model": "qwen2.5:1.5b",
+          "benchmark_path": "benchmarks/research_tasks.yaml",
+          "task_ids": [
+            "instr_001",
+            "reas_001",
+            "struct_001",
+            "ver_001",
+            "plan_001",
+            "code_001"
+          ],
+          "population": 4,
+          "generations": 4,
+          "seed": 42,
+          "mutation_strategy": "independent",
+          "mutation_rate": 0.2,
+          "crossover": false,
+          "record_diversity": true,
+          "diversity_preservation": false,
+          "record_lineage": true,
+          "elite_count": 1,
+          "tournament_size": 3,
+          "temperature_min": 0.0,
+          "temperature_max": 1.0,
+          "timeout_seconds": 60,
+          "max_retries": 2,
+          "cache_policy": "ON_isolated_per_arm",
+          "max_calls": 99,
+          "frozen_genes": null
+        }
+      },
+      {
+        "arm_id": "freeze_planning",
+        "role": "ablation",
+        "label": "planning_strategy frozen to direct",
+        "frozen_genes": {
+          "planning_strategy": "direct"
+        },
+        "frozen_gene": "planning_strategy",
+        "output": "results/final/e14_ablation/freeze_planning",
+        "cache_path": "results/final/e14_ablation/freeze_planning/freeze_planning_cache.json",
+        "maximum_calls": 99,
+        "expected_calls": 78,
+        "fingerprint": {
+          "provider": "local Ollama only",
+          "endpoint": "http://localhost:11434/v1",
+          "model": "qwen2.5:1.5b",
+          "benchmark_path": "benchmarks/research_tasks.yaml",
+          "task_ids": [
+            "instr_001",
+            "reas_001",
+            "struct_001",
+            "ver_001",
+            "plan_001",
+            "code_001"
+          ],
+          "population": 4,
+          "generations": 4,
+          "seed": 42,
+          "mutation_strategy": "independent",
+          "mutation_rate": 0.2,
+          "crossover": false,
+          "record_diversity": true,
+          "diversity_preservation": false,
+          "record_lineage": true,
+          "elite_count": 1,
+          "tournament_size": 3,
+          "temperature_min": 0.0,
+          "temperature_max": 1.0,
+          "timeout_seconds": 60,
+          "max_retries": 2,
+          "cache_policy": "ON_isolated_per_arm",
+          "max_calls": 99,
+          "frozen_genes": {
+            "planning_strategy": "direct"
+          }
+        }
+      },
+      {
+        "arm_id": "freeze_reasoning",
+        "role": "ablation",
+        "label": "reasoning_strategy frozen to concise",
+        "frozen_genes": {
+          "reasoning_strategy": "concise"
+        },
+        "frozen_gene": "reasoning_strategy",
+        "output": "results/final/e14_ablation/freeze_reasoning",
+        "cache_path": "results/final/e14_ablation/freeze_reasoning/freeze_reasoning_cache.json",
+        "maximum_calls": 99,
+        "expected_calls": 78,
+        "fingerprint": {
+          "provider": "local Ollama only",
+          "endpoint": "http://localhost:11434/v1",
+          "model": "qwen2.5:1.5b",
+          "benchmark_path": "benchmarks/research_tasks.yaml",
+          "task_ids": [
+            "instr_001",
+            "reas_001",
+            "struct_001",
+            "ver_001",
+            "plan_001",
+            "code_001"
+          ],
+          "population": 4,
+          "generations": 4,
+          "seed": 42,
+          "mutation_strategy": "independent",
+          "mutation_rate": 0.2,
+          "crossover": false,
+          "record_diversity": true,
+          "diversity_preservation": false,
+          "record_lineage": true,
+          "elite_count": 1,
+          "tournament_size": 3,
+          "temperature_min": 0.0,
+          "temperature_max": 1.0,
+          "timeout_seconds": 60,
+          "max_retries": 2,
+          "cache_policy": "ON_isolated_per_arm",
+          "max_calls": 99,
+          "frozen_genes": {
+            "reasoning_strategy": "concise"
+          }
+        }
+      },
+      {
+        "arm_id": "freeze_verification",
+        "role": "ablation",
+        "label": "verification_strategy frozen to self_check",
+        "frozen_genes": {
+          "verification_strategy": "self_check"
+        },
+        "frozen_gene": "verification_strategy",
+        "output": "results/final/e14_ablation/freeze_verification",
+        "cache_path": "results/final/e14_ablation/freeze_verification/freeze_verification_cache.json",
+        "maximum_calls": 99,
+        "expected_calls": 78,
+        "fingerprint": {
+          "provider": "local Ollama only",
+          "endpoint": "http://localhost:11434/v1",
+          "model": "qwen2.5:1.5b",
+          "benchmark_path": "benchmarks/research_tasks.yaml",
+          "task_ids": [
+            "instr_001",
+            "reas_001",
+            "struct_001",
+            "ver_001",
+            "plan_001",
+            "code_001"
+          ],
+          "population": 4,
+          "generations": 4,
+          "seed": 42,
+          "mutation_strategy": "independent",
+          "mutation_rate": 0.2,
+          "crossover": false,
+          "record_diversity": true,
+          "diversity_preservation": false,
+          "record_lineage": true,
+          "elite_count": 1,
+          "tournament_size": 3,
+          "temperature_min": 0.0,
+          "temperature_max": 1.0,
+          "timeout_seconds": 60,
+          "max_retries": 2,
+          "cache_policy": "ON_isolated_per_arm",
+          "max_calls": 99,
+          "frozen_genes": {
+            "verification_strategy": "self_check"
+          }
+        }
+      },
+      {
+        "arm_id": "freeze_temperature",
+        "role": "ablation",
+        "label": "temperature frozen to 0.24",
+        "frozen_genes": {
+          "temperature": 0.24
+        },
+        "frozen_gene": "temperature",
+        "output": "results/final/e14_ablation/freeze_temperature",
+        "cache_path": "results/final/e14_ablation/freeze_temperature/freeze_temperature_cache.json",
+        "maximum_calls": 99,
+        "expected_calls": 78,
+        "fingerprint": {
+          "provider": "local Ollama only",
+          "endpoint": "http://localhost:11434/v1",
+          "model": "qwen2.5:1.5b",
+          "benchmark_path": "benchmarks/research_tasks.yaml",
+          "task_ids": [
+            "instr_001",
+            "reas_001",
+            "struct_001",
+            "ver_001",
+            "plan_001",
+            "code_001"
+          ],
+          "population": 4,
+          "generations": 4,
+          "seed": 42,
+          "mutation_strategy": "independent",
+          "mutation_rate": 0.2,
+          "crossover": false,
+          "record_diversity": true,
+          "diversity_preservation": false,
+          "record_lineage": true,
+          "elite_count": 1,
+          "tournament_size": 3,
+          "temperature_min": 0.0,
+          "temperature_max": 1.0,
+          "timeout_seconds": 60,
+          "max_retries": 2,
+          "cache_policy": "ON_isolated_per_arm",
+          "max_calls": 99,
+          "frozen_genes": {
+            "temperature": 0.24
+          }
+        }
+      }
+    ],
+    "only_field_divergence": "verified offline by e14_assert_only_field_divergence(): all five fingerprints are identical except frozen_genes; output/cache paths are per-arm, isolated and excluded from the scientific fingerprint",
+    "frozen_values_source": "E1's completed seed-42 selected configuration (the reconstructed seed-42 primary evolved elite direct/concise/self_check/0.24, recorded in docs/experiment.md and docs/authorization.md \u00a719 before any E14 run); verified offline by e14_frozen_values_evidence()",
+    "design_record": {
+      "matrix_literal": "docs/experiment.md E14 row executed as written: T6, population 4, generations 4, seed 42, control + 4 frozen-gene arms",
+      "stale_plan_estimate": "docs matrix row estimate '+4 arms \u2248 248' is STALE: 248 fits only 4 arms at generations 3 with a reused control, while the row specifies generations 4 and a fresh control; the authoritative budget is 495 maximum / 390 expected (recomputed from source 2026-09-29)",
+      "control": "fresh control arm (frozen_genes null) with the same configuration as every ablation arm",
+      "frozen_values": {
+        "planning_strategy": "direct",
+        "reasoning_strategy": "concise",
+        "verification_strategy": "self_check",
+        "temperature": 0.24
+      },
+      "e13_outcome_influence": "none \u2014 E13's robustness result plays no role in the E14 design; frozen values come from E1's documented seed-42 selected configuration and the run parameters from the E14 matrix row",
+      "no_pre_execution_gene_claims": "No gene may be described as important, best or worst during preparation: E14 comparisons are descriptive (single seed 42) and empirical conclusions about any gene exist only after execution.",
+      "recorded_on": "2026-09-29 (before any E14 execution)"
+    },
+    "budget": {
+      "per_arm": {
+        "control": {
+          "maximum_calls": 99,
+          "expected_calls": 78
+        },
+        "freeze_planning": {
+          "maximum_calls": 99,
+          "expected_calls": 78
+        },
+        "freeze_reasoning": {
+          "maximum_calls": 99,
+          "expected_calls": 78
+        },
+        "freeze_verification": {
+          "maximum_calls": 99,
+          "expected_calls": 78
+        },
+        "freeze_temperature": {
+          "maximum_calls": 99,
+          "expected_calls": 78
+        }
+      },
+      "arm_count": 5,
+      "maximum_calls_per_arm": 99,
+      "expected_calls_per_arm": 78,
+      "batch_maximum_calls": 495,
+      "batch_expected_calls": 390,
+      "maximum_derivation": "per arm: population 4 x tasks 6 x generations 4 = 96 evaluations + 1 probe allowance + 2 retry headroom = 99 (runner_support.build_llm_guardrails recomputed from source); batch: 5 arms x 99 = 495",
+      "expected_derivation": "per arm, cache ON: generation 0 costs 4 x 6 = 24 evaluations, later generations cost (4 - 1) x (4 - 1) x 6 = 54 (elites re-evaluate identically and hit the cache; the probe shares generation 0's first cache key) -> 78; batch: 5 x 78 = 390",
+      "stale_plan_estimate": "docs matrix row estimate '+4 arms \u2248 248' is STALE: 248 fits only 4 arms at generations 3 with a reused control, while the row specifies generations 4 and a fresh control; the authoritative budget is 495 maximum / 390 expected (recomputed from source 2026-09-29)",
+      "cache": "ON \u2014 one isolated cache file per arm, never shared across compared arms",
+      "retries": 2,
+      "timeout_seconds": 60
+    },
+    "batch_maximum_calls": 495,
+    "batch_expected_calls": 390,
+    "metrics": {
+      "per-arm raw fitness": "each arm's result.json: fitness_progression[i].best_fitness and fitness_progression[i].average_fitness (raw, per generation, repetition order = generation order)",
+      "mean fitness as defined": "each arm's result.json: fitness.final_generation_mean (mean of the final generation) and fitness.mean_over_generations (mean of the per-generation averages)",
+      "best fitness as defined": "each arm's result.json: fitness.best (maximum over all generations) and fitness.final_generation_best",
+      "per-generation fitness progression": "each arm's result.json: fitness_progression (generation, best_fitness, average_fitness, diversity)",
+      "per-task results where available": "NOT RECORDED in E14 artifacts \u2014 the shared arm runner records generation-level fitness only (record_evaluations=false, same as E5\u2013E11); recorded honestly as unavailable, never estimated",
+      "comparison vs control": "computed post-execution by comparing each frozen arm's result.json metrics against the control arm's result.json (same model, evaluator, task set, seed, guardrails); descriptive only \u2014 no significance claim",
+      "frozen-gene treatment actually used": "each arm's result.json: configuration.frozen_genes and sheet.frozen_genes (null for the control); config.json records it before the first call",
+      "failures and retries": "each arm's result.json: llm_execution.failed_calls, failure_events, failure_counts, retries; an incomplete arm instead writes failure.json (INCOMPLETE_NOT_COMPLETED, result_written=false) and never result.json",
+      "latency telemetry": "each arm's result.json: llm_execution.latency (per-call aggregates recorded by LLMExecutor)",
+      "token usage or honest unavailable state": "each arm's result.json: llm_execution.tokens when the local provider reports usage; otherwise unavailable \u2014 never estimated or fabricated",
+      "cache hits/misses": "each arm's result.json: llm_execution.cache_hits and cache_misses (per-arm isolated cache file)",
+      "budget usage": "each arm's result.json: llm_execution.budget_used_calls / budget_max_calls / budget_remaining / budget_exhausted (ceiling 99 per arm; batch 495)",
+      "limitations": "each arm's result.json: notes (single seed 42, descriptive only, no significance) \u2014 plus the E14 report limitations "
+    },
+    "analysis_plan": [
+      "Per-arm raw fitness: each arm's result.json fitness_progression (best_fitness and average_fitness per generation).",
+      "Mean and best fitness as defined by the shared runner: fitness.best, fitness.final_generation_best, fitness.final_generation_mean, fitness.mean_over_generations.",
+      "Per-generation fitness progression (fitness_progression, including diversity per generation).",
+      "Per-task results where available: honestly recorded as unavailable in E14 artifacts (record_evaluations=false, the same generation-level recording as E5\u2013E11).",
+      "Comparison vs control: every frozen arm compared against the control arm on the metrics above \u2014 descriptive only, single seed 42, no significance tests, negative and 0.0 results stay in the record.",
+      "No gene may be described as important, best or worst during preparation: E14 comparisons are descriptive (single seed 42) and empirical conclusions about any gene exist only after execution."
+    ],
+    "no_claim_rule": "No gene may be described as important, best or worst during preparation: E14 comparisons are descriptive (single seed 42) and empirical conclusions about any gene exist only after execution.",
+    "confirmation": {
+      "string": "I authorize this exact E14 gene-ablation experiment (batch B5, control + 4 frozen-gene arms): Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Benchmark: T6 exactly (one task per category from benchmarks/research_tasks.yaml: instr_001, reas_001, struct_001, ver_001, plan_001, code_001). Identical configuration for all five arms: population 4, generations 4, seed 42, mutation strategy independent at rate 0.2, crossover OFF, elitism 1, tournament size 3, diversity recording ON with diversity preservation OFF, lineage recording ON, temperature range 0.0 to 1.0, retries 2, timeout 60 seconds, cache ON with one isolated cache file per arm (never shared across arms or seeds). Arms, run sequentially: (1) control - all four mutable genes unfrozen (frozen_genes null); (2) freeze_planning - planning_strategy frozen to direct; (3) freeze_reasoning - reasoning_strategy frozen to concise; (4) freeze_verification - verification_strategy frozen to self_check; (5) freeze_temperature - temperature frozen to 0.24. The four frozen values are E1's seed-42 selected configuration (the reconstructed seed-42 primary evolved elite direct/concise/self_check/0.24 recorded in docs/experiment.md and docs/authorization.md \u00a719 before any E14 run); each ablation arm differs from the control only in its single frozen gene plus its own isolated output directory and cache path; model and system_prompt are fixed experiment attributes and never ablatable (A13). Budgets recomputed from source: each arm maximum 99 provider calls (4 x 6 x 4 = 96 evaluations + 1 probe + 2 retry headroom), expected 78 per arm; batch maximum 495 (5 x 99), expected 390 (5 x 78); the docs matrix estimate '+4 arms ~ 248' is recorded as stale because the matrix row specifies generations 4 and a fresh control (5 fresh runs). Outputs: five fresh directories under results/final/e14_ablation/ (control/, freeze_planning/, freeze_reasoning/, freeze_verification/, freeze_temperature/; config.json before any call, then result.json; failure.json only for an incomplete arm; an incomplete batch is never resumed under this sheet - a fresh sheet is required). Analysis plan, recorded before execution: per-arm raw fitness, mean and best fitness as defined in each result.json, per-generation fitness progression, per-task results where available (not recorded by the shared arm runner), and each frozen arm compared against the control - descriptive only, single seed 42, no significance claims, and no gene may be described as important, best, or worst until after execution; E13's outcome did not influence this design. Cloud fallback FORBIDDEN; paid fallback FORBIDDEN; no model pulls. E1, E2, E4, E8, E13, E0 and every historical artifact and cache are never modified, overwritten or reused; all protected artifacts stay byte-identical. No E14 execution has occurred: this string has never been typed and gate E14_AUTHORIZATION_GRANTED stays False until it is confirmed verbatim in the session that executes.",
+      "typed_in_session": false,
+      "granted": false
+    },
+    "arm_id": "freeze_reasoning",
+    "role": "ablation",
+    "label": "reasoning_strategy frozen to concise",
+    "purpose": "E14 ablation: reasoning dimension pinned to E1's seed-42 selected value; all other genes mutate as in the control",
+    "frozen_genes": {
+      "reasoning_strategy": "concise"
+    },
+    "frozen_gene": "reasoning_strategy",
+    "cache_path": "results/final/e14_ablation/freeze_reasoning/freeze_reasoning_cache.json",
+    "output": "results/final/e14_ablation/freeze_reasoning/",
+    "maximum_calls": 99,
+    "expected_calls": 78,
+    "llm_guardrails": {
+      "max_calls": 99,
+      "max_retries": 2,
+      "retry_delay_seconds": 1.0,
+      "use_cache": true,
+      "cache_path": "results/final/e14_ablation/freeze_reasoning/freeze_reasoning_cache.json",
+      "timeout_seconds": 60.0
+    },
+    "fingerprint": {
+      "provider": "local Ollama only",
+      "endpoint": "http://localhost:11434/v1",
+      "model": "qwen2.5:1.5b",
+      "benchmark_path": "benchmarks/research_tasks.yaml",
+      "task_ids": [
+        "instr_001",
+        "reas_001",
+        "struct_001",
+        "ver_001",
+        "plan_001",
+        "code_001"
+      ],
+      "population": 4,
+      "generations": 4,
+      "seed": 42,
+      "mutation_strategy": "independent",
+      "mutation_rate": 0.2,
+      "crossover": false,
+      "record_diversity": true,
+      "diversity_preservation": false,
+      "record_lineage": true,
+      "elite_count": 1,
+      "tournament_size": 3,
+      "temperature_min": 0.0,
+      "temperature_max": 1.0,
+      "timeout_seconds": 60,
+      "max_retries": 2,
+      "cache_policy": "ON_isolated_per_arm",
+      "max_calls": 99,
+      "frozen_genes": {
+        "reasoning_strategy": "concise"
+      }
+    }
+  },
+  "arm": {
+    "experiment": "E14",
+    "arm_id": "freeze_reasoning",
+    "label": "reasoning_strategy frozen to concise",
+    "population": 4,
+    "generations": 4,
+    "seed": 42,
+    "mutation_strategy": "independent",
+    "mutation_rate": 0.2,
+    "crossover": false,
+    "record_diversity": true,
+    "diversity_preservation": false,
+    "record_lineage": true,
+    "elite_count": 1,
+    "status": "executable",
+    "purpose": "E14 ablation: reasoning dimension pinned to E1's seed-42 selected value; all other genes mutate as in the control",
+    "output_dir": "results/final/e14_ablation/freeze_reasoning",
+    "cache_name": "freeze_reasoning_cache.json",
+    "cache_path": "results/final/e14_ablation/freeze_reasoning/freeze_reasoning_cache.json",
+    "reuse_of": null,
+    "blocked_reason": null,
+    "diversity_threshold": null,
+    "immigrant_rate": null
+  },
+  "control_fingerprint": {
+    "provider": "local Ollama only",
+    "endpoint": "http://localhost:11434/v1",
+    "model": "qwen2.5:1.5b",
+    "benchmark_path": "benchmarks/research_tasks.yaml",
+    "task_ids": [
+      "instr_001",
+      "reas_001",
+      "struct_001",
+      "ver_001",
+      "plan_001",
+      "code_001"
+    ],
+    "population": 4,
+    "generations": 4,
+    "seed": 42,
+    "mutation_strategy": "independent",
+    "mutation_rate": 0.2,
+    "crossover": false,
+    "record_diversity": true,
+    "diversity_preservation": false,
+    "record_lineage": true,
+    "elite_count": 1,
+    "tournament_size": 3,
+    "temperature_min": 0.0,
+    "temperature_max": 1.0,
+    "timeout_seconds": 60,
+    "max_retries": 2,
+    "cache_policy": "ON_isolated_per_arm",
+    "max_calls": 99
+  },
+  "benchmark": {
+    "benchmark_path": "benchmarks/research_tasks.yaml",
+    "benchmark_id": "research_tasks.yaml:f879e13aea54"
+  },
+  "configuration": {
+    "model": "qwen2.5:1.5b",
+    "endpoint": "http://localhost:11434/v1",
+    "endpoint_policy": "local_ollama_only_loopback",
+    "task_set": "T6",
+    "task_ids": [
+      "instr_001",
+      "reas_001",
+      "struct_001",
+      "ver_001",
+      "plan_001",
+      "code_001"
+    ],
+    "task_count": 6,
+    "population": 4,
+    "generations": 4,
+    "seed": 42,
+    "tournament_size": 3,
+    "mutation_strategy": "independent",
+    "mutation_rate": 0.2,
+    "frozen_genes": {
+      "reasoning_strategy": "concise"
+    },
+    "crossover": false,
+    "record_diversity": true,
+    "diversity_preservation": false,
+    "diversity_threshold": 0.5,
+    "immigrant_rate": 0.25,
+    "record_lineage": true,
+    "elite_count": 1,
+    "temperature_min": 0.0,
+    "temperature_max": 1.0,
+    "timeout_seconds": 60,
+    "max_retries": 2,
+    "cache": "ON (fresh isolated file, never another arm's)",
+    "cache_path": "results/final/e14_ablation/freeze_reasoning/freeze_reasoning_cache.json"
+  },
+  "fitness_progression": [
+    {
+      "generation": 0,
+      "best_fitness": 0.8333333333333334,
+      "average_fitness": 0.7083333333333333,
+      "best_agent_id": "agent_003",
+      "diversity": 1.0,
+      "diversity_population_size": 4,
+      "preservation_triggered": null,
+      "immigrant_count": null,
+      "diversity_before": null,
+      "diversity_after": null
+    },
+    {
+      "generation": 1,
+      "best_fitness": 0.8333333333333334,
+      "average_fitness": 0.7916666666666667,
+      "best_agent_id": "agent_001",
+      "diversity": 1.0,
+      "diversity_population_size": 4,
+      "preservation_triggered": null,
+      "immigrant_count": null,
+      "diversity_before": null,
+      "diversity_after": null
+    },
+    {
+      "generation": 2,
+      "best_fitness": 0.8333333333333334,
+      "average_fitness": 0.7916666666666667,
+      "best_agent_id": "agent_001",
+      "diversity": 0.5,
+      "diversity_population_size": 4,
+      "preservation_triggered": null,
+      "immigrant_count": null,
+      "diversity_before": null,
+      "diversity_after": null
+    },
+    {
+      "generation": 3,
+      "best_fitness": 0.8333333333333334,
+      "average_fitness": 0.75,
+      "best_agent_id": "agent_001",
+      "diversity": 1.0,
+      "diversity_population_size": 4,
+      "preservation_triggered": null,
+      "immigrant_count": null,
+      "diversity_before": null,
+      "diversity_after": null
+    }
+  ],
+  "fitness": {
+    "best": 0.8333333333333334,
+    "final_generation_best": 0.8333333333333334,
+    "final_generation_mean": 0.75,
+    "mean_over_generations": 0.7604166666666667
+  },
+  "diversity": [
+    {
+      "generation": 0,
+      "diversity": 1.0,
+      "diversity_population_size": 4,
+      "preservation_triggered": null,
+      "immigrant_count": null,
+      "diversity_before": null,
+      "diversity_after": null
+    },
+    {
+      "generation": 1,
+      "diversity": 1.0,
+      "diversity_population_size": 4,
+      "preservation_triggered": null,
+      "immigrant_count": null,
+      "diversity_before": null,
+      "diversity_after": null
+    },
+    {
+      "generation": 2,
+      "diversity": 0.5,
+      "diversity_population_size": 4,
+      "preservation_triggered": null,
+      "immigrant_count": null,
+      "diversity_before": null,
+      "diversity_after": null
+    },
+    {
+      "generation": 3,
+      "diversity": 1.0,
+      "diversity_population_size": 4,
+      "preservation_triggered": null,
+      "immigrant_count": null,
+      "diversity_before": null,
+      "diversity_after": null
+    }
+  ],
+  "lineage": {
+    "recorded": true,
+    "total_records": 16,
+    "origin_counts": {
+      "initial": 4,
+      "elitism": 3,
+      "mutation": 9
+    },
+    "parent_count_histogram": {
+      "0": 7,
+      "1": 9
+    },
+    "crossover_origin_records": 0,
+    "immigrant_events": 0,
+    "per_generation": [
+      {
+        "generation": 0,
+        "lineage_count": 4,
+        "origin_counts": {
+          "initial": 4
+        }
+      },
+      {
+        "generation": 1,
+        "lineage_count": 4,
+        "origin_counts": {
+          "elitism": 1,
+          "mutation": 3
+        }
+      },
+      {
+        "generation": 2,
+        "lineage_count": 4,
+        "origin_counts": {
+          "elitism": 1,
+          "mutation": 3
+        }
+      },
+      {
+        "generation": 3,
+        "lineage_count": 4,
+        "origin_counts": {
+          "elitism": 1,
+          "mutation": 3
+        }
+      }
+    ]
+  },
+  "llm_guided_mutation": null,
+  "llm_guardrails": {
+    "max_calls": 99,
+    "max_retries": 2,
+    "retry_delay_seconds": 1.0,
+    "use_cache": true,
+    "cache_path": "/home/haripatel07/Documents/College/Sem_7/Project/evoagent/results/final/e14_ablation/freeze_reasoning/freeze_reasoning_cache.json",
+    "timeout_seconds": 60.0
+  },
+  "llm_execution": {
+    "successful_calls": 54,
+    "failed_calls": 0,
+    "retries": 0,
+    "cache_hits": 43,
+    "cache_misses": 54,
+    "budget_max_calls": 99,
+    "budget_used_calls": 54,
+    "budget_remaining": 45,
+    "budget_exhausted": false,
+    "failure_events": [],
+    "failure_counts": {},
+    "latency": {
+      "count": 54,
+      "mean_ms": 1154.582,
+      "median_ms": 487.444,
+      "p95_ms": 2788.717,
+      "max_ms": 11857.328,
+      "total_ms": 62347.437
+    },
+    "tokens": {
+      "available": true,
+      "prompt_tokens": 5595,
+      "completion_tokens": 515,
+      "total_tokens": 6110,
+      "unavailable_reason": null
+    }
+  },
+  "cost_convention": {
+    "provider_monetary_cost": "not_applicable_local_ollama",
+    "local_execution_cost": "not_measured"
+  },
+  "notes": [
+    "B5 arm run: identical model, evaluator, fitness definition, task set and telemetry as every other arm in the same comparison and as E1/E2/E4.",
+    "Single seed (42): descriptive comparisons only, no significance claim.",
+    "Never compared against historical mock data."
+  ]
+}

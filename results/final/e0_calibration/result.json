@@ -1,0 +1,222 @@
+{
+  "generations": [
+    {
+      "generation": 0,
+      "best_fitness": 0.8333333333333334,
+      "average_fitness": 0.75,
+      "best_agent_id": "agent_002",
+      "best_genome": {
+        "model": "qwen2.5:1.5b",
+        "system_prompt": "You are a coding assistant.",
+        "planning_strategy": "direct",
+        "reasoning_strategy": "concise",
+        "verification_strategy": "none",
+        "temperature": 0.59
+      },
+      "diversity": 1.0,
+      "diversity_population_size": 2,
+      "lineage": [
+        {
+          "agent_id": "agent_001",
+          "qualified_id": "g0:agent_001",
+          "origin": "initial",
+          "parent_ids": [],
+          "generation": 0
+        },
+        {
+          "agent_id": "agent_002",
+          "qualified_id": "g0:agent_002",
+          "origin": "initial",
+          "parent_ids": [],
+          "generation": 0
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "experiment": "E0",
+    "batch": "B0",
+    "executor": "LLMExecutor",
+    "executor_name": "llm",
+    "purpose": "instrumentation calibration, not a research conclusion",
+    "provider": {
+      "base_url": "http://localhost:11434/v1",
+      "api_key_configured": false,
+      "timeout_seconds": 60.0,
+      "default_max_tokens": 512,
+      "model": "qwen2.5:1.5b",
+      "policy": "local_ollama_only_loopback"
+    },
+    "configuration": {
+      "population_size": 2,
+      "generations": 1,
+      "task_ids": [
+        "instr_001",
+        "reas_001",
+        "struct_001",
+        "ver_001",
+        "plan_001",
+        "code_001"
+      ],
+      "task_count": 6,
+      "benchmark_path": "benchmarks/research_tasks.yaml",
+      "benchmark_sha256": "f879e13aea54c38c9d444a5130334f9039084f5f1aab4e360edf09ecb5768006",
+      "mutation_rate": 0.2,
+      "mutation_strategy": "independent",
+      "tournament_size": 3,
+      "elite_count": 1,
+      "seed": 42,
+      "model": "qwen2.5:1.5b",
+      "crossover_enabled": false,
+      "record_diversity": true,
+      "record_lineage": true,
+      "diversity_preservation": false,
+      "temperature_min": 0.0,
+      "temperature_max": 1.0,
+      "frozen_genes": null,
+      "record_best_genomes": true
+    },
+    "llm_guardrails": {
+      "max_calls": 20,
+      "max_retries": 2,
+      "retry_delay_seconds": 1.0,
+      "use_cache": true,
+      "cache_path": "results/final/e0_calibration/e0_cache.json",
+      "timeout_seconds": 60.0
+    },
+    "llm_execution": {
+      "successful_calls": 12,
+      "failed_calls": 0,
+      "retries": 0,
+      "cache_hits": 1,
+      "cache_misses": 12,
+      "budget_max_calls": 20,
+      "budget_used_calls": 12,
+      "budget_remaining": 8,
+      "budget_exhausted": false,
+      "failure_events": [],
+      "failure_counts": {},
+      "latency": {
+        "count": 12,
+        "mean_ms": 3918.306,
+        "median_ms": 2350.597,
+        "p95_ms": 3811.739,
+        "max_ms": 20076.411,
+        "total_ms": 47019.675
+      },
+      "tokens": {
+        "available": true,
+        "prompt_tokens": 733,
+        "completion_tokens": 79,
+        "total_tokens": 812,
+        "unavailable_reason": null
+      }
+    },
+    "authorization": {
+      "granted": true,
+      "session_date": "2026-09-22T11:40:10.589313+00:00",
+      "confirmation_string": "I authorize this exact E0 local Ollama calibration run: Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Tasks: instr_001, reas_001, struct_001, ver_001, plan_001, code_001; Population: 2; Generations: 1; Seed: 42; Mutation strategy: independent; Mutation rate: 0.2; Crossover: false; Diversity recording: true; Diversity preservation: false; Lineage recording: true; Elite count: 1; Maximum calls: 20; Timeout: 60 seconds; Maximum retries: 2; Cache: ON; Cache path: results/final/e0_calibration/e0_cache.json; Output: results/final/e0_calibration/; Cloud fallback: FORBIDDEN; Paid API fallback: FORBIDDEN; Purpose: instrumentation calibration, not a research conclusion. No cloud or paid fallback is permitted.",
+      "sheet": {
+        "provider": "local Ollama only",
+        "endpoint": "http://localhost:11434/v1",
+        "model": "qwen2.5:1.5b",
+        "tasks": [
+          "instr_001",
+          "reas_001",
+          "struct_001",
+          "ver_001",
+          "plan_001",
+          "code_001"
+        ],
+        "population": 2,
+        "generations": 1,
+        "seed": 42,
+        "mutation_strategy": "independent",
+        "mutation_rate": 0.2,
+        "crossover": false,
+        "diversity_recording": true,
+        "diversity_preservation": false,
+        "lineage_recording": true,
+        "elite_count": 1,
+        "maximum_calls": 20,
+        "timeout_seconds": 60,
+        "maximum_retries": 2,
+        "cache": true,
+        "cache_path": "results/final/e0_calibration/e0_cache.json",
+        "output": "results/final/e0_calibration/",
+        "cloud_fallback": "FORBIDDEN",
+        "paid_fallback": "FORBIDDEN",
+        "purpose": "instrumentation calibration, not a research conclusion"
+      },
+      "requirement": "Explicit per-session user confirmation of the exact authorization sheet (docs/authorization.md)."
+    },
+    "external_classifier": {
+      "result": "NOT PRESENT",
+      "note": "No in-repo or external classifier configured for this run."
+    },
+    "instrumentation_calibration": {
+      "diversity_recorded": true,
+      "diversity": 1.0,
+      "diversity_population_size": 2,
+      "lineage_recorded": true,
+      "lineage_count": 2,
+      "lineage_origins": [
+        "initial"
+      ],
+      "latency_aggregates_present": true,
+      "latency": {
+        "count": 12,
+        "mean_ms": 3918.306,
+        "median_ms": 2350.597,
+        "p95_ms": 3811.739,
+        "max_ms": 20076.411,
+        "total_ms": 47019.675
+      },
+      "tokens": {
+        "available": true,
+        "prompt_tokens": 733,
+        "completion_tokens": 79,
+        "total_tokens": 812,
+        "unavailable_reason": null
+      },
+      "failure_events": [],
+      "failure_counts": {},
+      "wall_clock_seconds": 47.049787572999776
+    },
+    "fitness_progression": [
+      {
+        "generation": 0,
+        "best_fitness": 0.8333333333333334,
+        "average_fitness": 0.75,
+        "best_agent_id": "agent_002",
+        "diversity": 1.0,
+        "diversity_population_size": 2,
+        "lineage_count": 2
+      }
+    ],
+    "best_fitness": 0.8333333333333334,
+    "final_fitness": 0.8333333333333334,
+    "best_genomes": [
+      {
+        "generation": 0,
+        "best_agent_id": "agent_002",
+        "best_genome": {
+          "model": "qwen2.5:1.5b",
+          "system_prompt": "You are a coding assistant.",
+          "planning_strategy": "direct",
+          "reasoning_strategy": "concise",
+          "verification_strategy": "none",
+          "temperature": 0.59
+        }
+      }
+    ],
+    "status": "COMPLETED",
+    "cost_convention": {
+      "provider_monetary_cost": "not_applicable_local_ollama",
+      "local_execution_cost": "not_measured",
+      "wall_clock_seconds": 47.049787572999776
+    },
+    "limitations_note": "E0 instrumentation calibration only: T6, pop 2, gens 1, seed 42. Not a research conclusion; no improvement claim.",
+    "reproducibility_note": "Fixed seed controls evolutionary randomness only; LLM provider outputs are non-deterministic."
+  }
+}

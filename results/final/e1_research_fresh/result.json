@@ -1,0 +1,875 @@
+{
+  "experiment_id": "d7e9048e-1301-4e25-b432-4af284023fe7",
+  "timestamp": "2026-09-27T16:00:37.357012+00:00",
+  "metadata": {
+    "experiment": "E1",
+    "experiment_id": "d7e9048e-1301-4e25-b432-4af284023fe7",
+    "timestamp": "2026-09-27T16:00:37.357012+00:00",
+    "executor": "LLMExecutor",
+    "provider": {
+      "base_url": "http://localhost:11434/v1",
+      "api_key_configured": false,
+      "timeout_seconds": 60.0,
+      "default_max_tokens": 512,
+      "model": "qwen2.5:1.5b"
+    },
+    "configuration": {
+      "benchmark_path": "benchmarks/research_tasks.yaml",
+      "seed": 42,
+      "run_seeds": [
+        42,
+        43,
+        44
+      ],
+      "runs": 3,
+      "population_size": 4,
+      "generations": 3,
+      "task_count": 18,
+      "mutation_rate": 0.2,
+      "tournament_size": 3,
+      "elite_count": 1,
+      "temperature_min": 0.0,
+      "temperature_max": 1.0,
+      "model": "qwen2.5:1.5b",
+      "mutation_strategy": "independent",
+      "record_diversity": true,
+      "record_lineage": true,
+      "crossover_enabled": false,
+      "frozen_genes": null,
+      "record_evaluations": true,
+      "record_best_genomes": true
+    },
+    "llm_guardrails": {
+      "max_calls": 669,
+      "max_retries": 2,
+      "retry_delay_seconds": 1.0,
+      "use_cache": true,
+      "cache_path": "results/final/e1_research_fresh/e1_cache.json",
+      "timeout_seconds": 60.0
+    },
+    "llm_execution": {
+      "successful_calls": 414,
+      "failed_calls": 1,
+      "retries": 0,
+      "cache_hits": 649,
+      "cache_misses": 18,
+      "budget_max_calls": 669,
+      "budget_used_calls": 417,
+      "budget_remaining": 252,
+      "budget_exhausted": false,
+      "prior_successful_calls": 396,
+      "historical_failed_calls": 1,
+      "prior_budget_used_calls": 397,
+      "prior_accounting_reserve_calls": 2,
+      "prior_usage_seeded": true,
+      "prior_usage_reason": "E1 AUTHORIZED_RUN_FAILED recovery: prior usage (plus conservative accounting reserve) charged so the 669-call study budget is never reset.",
+      "recovery_run_successful_calls": 18,
+      "failure_events": [],
+      "failure_counts": {},
+      "latency": {
+        "count": 18,
+        "mean_ms": 7130.909,
+        "median_ms": 3503.175,
+        "p95_ms": 19106.286,
+        "max_ms": 39810.969,
+        "total_ms": 128356.357
+      },
+      "tokens": {
+        "available": true,
+        "prompt_tokens": 1064,
+        "completion_tokens": 517,
+        "total_tokens": 1581,
+        "unavailable_reason": null
+      },
+      "historical_failed_calls_conservative": 3,
+      "recovery_run_failed_calls": 0,
+      "prior_budget_used_conservative": 399,
+      "accounting_note": "Combined view: prior AUTHORIZED_RUN_FAILED attempt plus recovery run. Budget usage includes the conservative accounting reserve, so the 669-call ceiling holds under worst-case prior accounting. Recovery-run failures were validated separately before this merge. Historical failures are never discarded. Historical latency/token aggregates are not reconstructable and are reported only for the recovery run."
+    },
+    "baseline": {
+      "label": "manual_baseline",
+      "genome": {
+        "model": "qwen2.5:1.5b",
+        "system_prompt": "You are a coding assistant.",
+        "planning_strategy": "direct",
+        "reasoning_strategy": "concise",
+        "verification_strategy": "none",
+        "temperature": 0.0
+      }
+    },
+    "fitness_progression": [
+      {
+        "run": 0,
+        "seed": 42,
+        "generations": [
+          {
+            "generation": 0,
+            "best_fitness": 0.5555555555555556,
+            "average_fitness": 0.5555555555555556,
+            "best_agent_id": "agent_001",
+            "diversity": 1.0,
+            "diversity_population_size": 4,
+            "lineage": [
+              {
+                "agent_id": "agent_001",
+                "qualified_id": "g0:agent_001",
+                "origin": "initial",
+                "parent_ids": [],
+                "generation": 0
+              },
+              {
+                "agent_id": "agent_002",
+                "qualified_id": "g0:agent_002",
+                "origin": "initial",
+                "parent_ids": [],
+                "generation": 0
+              },
+              {
+                "agent_id": "agent_003",
+                "qualified_id": "g0:agent_003",
+                "origin": "initial",
+                "parent_ids": [],
+                "generation": 0
+              },
+              {
+                "agent_id": "agent_004",
+                "qualified_id": "g0:agent_004",
+                "origin": "initial",
+                "parent_ids": [],
+                "generation": 0
+              }
+            ]
+          },
+          {
+            "generation": 1,
+            "best_fitness": 0.5555555555555556,
+            "average_fitness": 0.5277777777777778,
+            "best_agent_id": "agent_001",
+            "diversity": 0.75,
+            "diversity_population_size": 4,
+            "lineage": [
+              {
+                "agent_id": "agent_001",
+                "qualified_id": "g1:agent_001",
+                "origin": "elitism",
+                "parent_ids": [],
+                "generation": 1
+              },
+              {
+                "agent_id": "agent_002",
+                "qualified_id": "g1:agent_002",
+                "origin": "mutation",
+                "parent_ids": [
+                  "agent_001"
+                ],
+                "generation": 1
+              },
+              {
+                "agent_id": "agent_003",
+                "qualified_id": "g1:agent_003",
+                "origin": "mutation",
+                "parent_ids": [
+                  "agent_002"
+                ],
+                "generation": 1
+              },
+              {
+                "agent_id": "agent_004",
+                "qualified_id": "g1:agent_004",
+                "origin": "mutation",
+                "parent_ids": [
+                  "agent_001"
+                ],
+                "generation": 1
+              }
+            ]
+          },
+          {
+            "generation": 2,
+            "best_fitness": 0.5555555555555556,
+            "average_fitness": 0.5069444444444444,
+            "best_agent_id": "agent_001",
+            "diversity": 0.75,
+            "diversity_population_size": 4,
+            "lineage": [
+              {
+                "agent_id": "agent_001",
+                "qualified_id": "g2:agent_001",
+                "origin": "elitism",
+                "parent_ids": [],
+                "generation": 2
+              },
+              {
+                "agent_id": "agent_002",
+                "qualified_id": "g2:agent_002",
+                "origin": "mutation",
+                "parent_ids": [
+                  "agent_004"
+                ],
+                "generation": 2
+              },
+              {
+                "agent_id": "agent_003",
+                "qualified_id": "g2:agent_003",
+                "origin": "mutation",
+                "parent_ids": [
+                  "agent_001"
+                ],
+                "generation": 2
+              },
+              {
+                "agent_id": "agent_004",
+                "qualified_id": "g2:agent_004",
+                "origin": "mutation",
+                "parent_ids": [
+                  "agent_001"
+                ],
+                "generation": 2
+              }
+            ]
+          }
+        ],
+        "best_fitness": 0.5555555555555556,
+        "final_fitness": 0.5555555555555556
+      },
+      {
+        "run": 1,
+        "seed": 43,
+        "generations": [
+          {
+            "generation": 0,
+            "best_fitness": 0.5555555555555556,
+            "average_fitness": 0.4097222222222222,
+            "best_agent_id": "agent_002",
+            "diversity": 1.0,
+            "diversity_population_size": 4,
+            "lineage": [
+              {
+                "agent_id": "agent_001",
+                "qualified_id": "g0:agent_001",
+                "origin": "initial",
+                "parent_ids": [],
+                "generation": 0
+              },
+              {
+                "agent_id": "agent_002",
+                "qualified_id": "g0:agent_002",
+                "origin": "initial",
+                "parent_ids": [],
+                "generation": 0
+              },
+              {
+                "agent_id": "agent_003",
+                "qualified_id": "g0:agent_003",
+                "origin": "initial",
+                "parent_ids": [],
+                "generation": 0
+              },
+              {
+                "agent_id": "agent_004",
+                "qualified_id": "g0:agent_004",
+                "origin": "initial",
+                "parent_ids": [],
+                "generation": 0
+              }
+            ]
+          },
+          {
+            "generation": 1,
+            "best_fitness": 0.5555555555555556,
+            "average_fitness": 0.5555555555555556,
+            "best_agent_id": "agent_001",
+            "diversity": 0.5,
+            "diversity_population_size": 4,
+            "lineage": [
+              {
+                "agent_id": "agent_001",
+                "qualified_id": "g1:agent_001",
+                "origin": "elitism",
+                "parent_ids": [],
+                "generation": 1
+              },
+              {
+                "agent_id": "agent_002",
+                "qualified_id": "g1:agent_002",
+                "origin": "mutation",
+                "parent_ids": [
+                  "agent_002"
+                ],
+                "generation": 1
+              },
+              {
+                "agent_id": "agent_003",
+                "qualified_id": "g1:agent_003",
+                "origin": "mutation",
+                "parent_ids": [
+                  "agent_002"
+                ],
+                "generation": 1
+              },
+              {
+                "agent_id": "agent_004",
+                "qualified_id": "g1:agent_004",
+                "origin": "mutation",
+                "parent_ids": [
+                  "agent_002"
+                ],
+                "generation": 1
+              }
+            ]
+          },
+          {
+            "generation": 2,
+            "best_fitness": 0.5555555555555556,
+            "average_fitness": 0.4444444444444444,
+            "best_agent_id": "agent_001",
+            "diversity": 0.75,
+            "diversity_population_size": 4,
+            "lineage": [
+              {
+                "agent_id": "agent_001",
+                "qualified_id": "g2:agent_001",
+                "origin": "elitism",
+                "parent_ids": [],
+                "generation": 2
+              },
+              {
+                "agent_id": "agent_002",
+                "qualified_id": "g2:agent_002",
+                "origin": "mutation",
+                "parent_ids": [
+                  "agent_001"
+                ],
+                "generation": 2
+              },
+              {
+                "agent_id": "agent_003",
+                "qualified_id": "g2:agent_003",
+                "origin": "mutation",
+                "parent_ids": [
+                  "agent_003"
+                ],
+                "generation": 2
+              },
+              {
+                "agent_id": "agent_004",
+                "qualified_id": "g2:agent_004",
+                "origin": "mutation",
+                "parent_ids": [
+                  "agent_004"
+                ],
+                "generation": 2
+              }
+            ]
+          }
+        ],
+        "best_fitness": 0.5555555555555556,
+        "final_fitness": 0.5555555555555556
+      },
+      {
+        "run": 2,
+        "seed": 44,
+        "generations": [
+          {
+            "generation": 0,
+            "best_fitness": 0.5555555555555556,
+            "average_fitness": 0.4791666666666667,
+            "best_agent_id": "agent_002",
+            "diversity": 1.0,
+            "diversity_population_size": 4,
+            "lineage": [
+              {
+                "agent_id": "agent_001",
+                "qualified_id": "g0:agent_001",
+                "origin": "initial",
+                "parent_ids": [],
+                "generation": 0
+              },
+              {
+                "agent_id": "agent_002",
+                "qualified_id": "g0:agent_002",
+                "origin": "initial",
+                "parent_ids": [],
+                "generation": 0
+              },
+              {
+                "agent_id": "agent_003",
+                "qualified_id": "g0:agent_003",
+                "origin": "initial",
+                "parent_ids": [],
+                "generation": 0
+              },
+              {
+                "agent_id": "agent_004",
+                "qualified_id": "g0:agent_004",
+                "origin": "initial",
+                "parent_ids": [],
+                "generation": 0
+              }
+            ]
+          },
+          {
+            "generation": 1,
+            "best_fitness": 0.5555555555555556,
+            "average_fitness": 0.5416666666666667,
+            "best_agent_id": "agent_001",
+            "diversity": 1.0,
+            "diversity_population_size": 4,
+            "lineage": [
+              {
+                "agent_id": "agent_001",
+                "qualified_id": "g1:agent_001",
+                "origin": "elitism",
+                "parent_ids": [],
+                "generation": 1
+              },
+              {
+                "agent_id": "agent_002",
+                "qualified_id": "g1:agent_002",
+                "origin": "mutation",
+                "parent_ids": [
+                  "agent_003"
+                ],
+                "generation": 1
+              },
+              {
+                "agent_id": "agent_003",
+                "qualified_id": "g1:agent_003",
+                "origin": "mutation",
+                "parent_ids": [
+                  "agent_002"
+                ],
+                "generation": 1
+              },
+              {
+                "agent_id": "agent_004",
+                "qualified_id": "g1:agent_004",
+                "origin": "mutation",
+                "parent_ids": [
+                  "agent_003"
+                ],
+                "generation": 1
+              }
+            ]
+          },
+          {
+            "generation": 2,
+            "best_fitness": 0.5555555555555556,
+            "average_fitness": 0.5555555555555556,
+            "best_agent_id": "agent_001",
+            "diversity": 0.75,
+            "diversity_population_size": 4,
+            "lineage": [
+              {
+                "agent_id": "agent_001",
+                "qualified_id": "g2:agent_001",
+                "origin": "elitism",
+                "parent_ids": [],
+                "generation": 2
+              },
+              {
+                "agent_id": "agent_002",
+                "qualified_id": "g2:agent_002",
+                "origin": "mutation",
+                "parent_ids": [
+                  "agent_001"
+                ],
+                "generation": 2
+              },
+              {
+                "agent_id": "agent_003",
+                "qualified_id": "g2:agent_003",
+                "origin": "mutation",
+                "parent_ids": [
+                  "agent_001"
+                ],
+                "generation": 2
+              },
+              {
+                "agent_id": "agent_004",
+                "qualified_id": "g2:agent_004",
+                "origin": "mutation",
+                "parent_ids": [
+                  "agent_003"
+                ],
+                "generation": 2
+              }
+            ]
+          }
+        ],
+        "best_fitness": 0.5555555555555556,
+        "final_fitness": 0.5555555555555556
+      }
+    ],
+    "reproducibility_note": "Explicit seeds control population creation, selection, and mutation in every repeated run. LLM provider outputs are non-deterministic, so a fixed seed does NOT make a research run fully deterministic.",
+    "limitations_note": "No significance tests are performed; repeated-run summaries report only mean and standard deviation. No improvement claim is made before real experiments are run.",
+    "llm_execution_pre_baseline": {
+      "successful_calls": 396,
+      "failed_calls": 0,
+      "retries": 0,
+      "cache_hits": 649,
+      "cache_misses": 0,
+      "budget_max_calls": 669,
+      "budget_used_calls": 399,
+      "budget_remaining": 270,
+      "budget_exhausted": false,
+      "prior_successful_calls": 396,
+      "historical_failed_calls": 1,
+      "prior_budget_used_calls": 397,
+      "prior_accounting_reserve_calls": 2,
+      "prior_usage_seeded": true,
+      "prior_usage_reason": "E1 AUTHORIZED_RUN_FAILED recovery: prior usage (plus conservative accounting reserve) charged so the 669-call study budget is never reset.",
+      "recovery_run_successful_calls": 0,
+      "failure_events": [],
+      "failure_counts": {},
+      "latency": {
+        "count": 0,
+        "mean_ms": null,
+        "median_ms": null,
+        "p95_ms": null,
+        "max_ms": null,
+        "total_ms": 0.0
+      },
+      "tokens": {
+        "available": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "unavailable_reason": "provider_response_missing_usage"
+      }
+    },
+    "status": "COMPLETED_VIA_RECOVERY",
+    "batch": "B1",
+    "recovery": {
+      "historical_attempt_failures": [
+        {
+          "timestamp": "2026-09-23T12:27:52+05:30",
+          "http_status": 500,
+          "layer": "provider_call",
+          "category": "http_error",
+          "error_class": "LLMError",
+          "message": "Ollama GIN HTTP 500 on POST /v1/chat/completions during seed 43 (mid-run); validate_execution_stats then rejected the attempt with 1 failed provider call.",
+          "budget_charged": true,
+          "source": "PROVEN",
+          "evidence": "Ollama journal HTTP 500 + validate_execution_stats error reporting failed provider calls."
+        }
+      ],
+      "prior_attempt_accounting": {
+        "max_budget_calls": {
+          "value": 669,
+          "source": "PROVEN",
+          "evidence": "E1 sheet maximum_calls / build_research_llm_guardrails."
+        },
+        "successful_calls": {
+          "value": 396,
+          "source": "PROVEN",
+          "evidence": "Cache entries across 3 seed files (successes only): 396."
+        },
+        "failed_calls_lower_bound": {
+          "value": 1,
+          "source": "PROVEN",
+          "evidence": "Ollama journal records 1x HTTP 500; an HTTP >= 500 is retryable, so BudgetedLLMClient charged at least one budget unit for it. Failed attempts are never cached."
+        },
+        "failed_calls": {
+          "value": 1,
+          "source": "RECONSTRUCTED",
+          "evidence": "Point estimate: the recorded validation rejection reported 1 failed provider call (WORKLOG 2026-09-23) and the journal shows exactly 1x HTTP 500. The in-process counter itself was lost, so this is a reconstruction, not a direct observation."
+        },
+        "failed_calls_upper_bound": {
+          "value": 3,
+          "source": "RECONSTRUCTED",
+          "evidence": "failed_lower (1) + unexplained HTTP 200 delta (2); each unexplained journal HTTP 200 could be an application response the client rejected, which would charge one more budget unit."
+        },
+        "budget_used": {
+          "value": 397,
+          "source": "RECONSTRUCTED",
+          "evidence": "BudgetedLLMClient invariant applied to the point estimates: budget_used == successful_calls + failed_calls (396 + 1). Budget was not exhausted (failure mode was failed_calls > 0, not BudgetExhausted)."
+        },
+        "budget_used_upper_bound": {
+          "value": 399,
+          "source": "RECONSTRUCTED",
+          "evidence": "successful_calls + failed_calls_upper_bound; this worst-case figure, not the point estimate, is what recovery safety checks are measured against."
+        },
+        "budget_remaining": {
+          "value": 272,
+          "source": "RECONSTRUCTED",
+          "evidence": "max_budget_calls - budget_used (point estimate)."
+        },
+        "budget_remaining_lower_bound": {
+          "value": 270,
+          "source": "RECONSTRUCTED",
+          "evidence": "max_budget_calls - budget_used_upper_bound; the only remaining figure recovery execution may plan against."
+        },
+        "accounting_reserve_calls": {
+          "value": 2,
+          "source": "RECONSTRUCTED",
+          "evidence": "budget_used_upper_bound - budget_used: budget units charged to the ceiling but not provable as either a success or a failure."
+        },
+        "retries": {
+          "value": null,
+          "source": "UNKNOWN",
+          "evidence": "In-process retry counter was lost with the failed process; not present in cache files or preserved artifacts."
+        },
+        "budget_invariant": "budget_used == successful_calls + failed_calls (BudgetedLLMClient: every consume is followed by success or failure)"
+      },
+      "recovery_status": "EXECUTED",
+      "classification": "AUTHORIZED_RUN_FAILED",
+      "unknowns": [
+        "prior retry count (in-process counter lost)",
+        "whether the HTTP 500 was followed by a successful retry for the same logical call (retry relationship not provable from logs and caches alone)",
+        "origin of the unexplained HTTP 200 responses (EvoAgent sends only POST /v1/chat/completions, so these are not EvoAgent health checks; non-application journal traffic cannot be confirmed or excluded from preserved artifacts)",
+        "exact in-process failed_calls / budget_used for the historical attempt (lost with the process; lower bound 1 from the journal HTTP 500, point estimate from the recorded validation rejection, upper bound from the unexplained HTTP 200 delta)",
+        "exact per-call latencies and token usage for historical attempts (not stored in cache files)",
+        "in-process failure event list for the historical attempt (only the aggregate failed_calls point estimate and one journal HTTP 500 are evidenced)"
+      ],
+      "conservative_accounting": {
+        "prior_budget_used_point_estimate": 397,
+        "prior_budget_used_conservative": 399,
+        "accounting_reserve_calls": 2,
+        "remaining_point_estimate": 272,
+        "remaining_conservative": 270,
+        "rule": "Recovery charges the conservative prior usage; the point estimate is reporting-only."
+      },
+      "manifest_status_at_execution_start": "PREPARED_NOT_EXECUTED",
+      "executed_at": "2026-09-27T16:00:37.357012+00:00",
+      "note": "recovery_status is the execution state of this artifact; manifest_status_at_execution_start preserves the manifest's point-in-time value (e1_recovery_manifest.json is unchanged)."
+    },
+    "recovery_manifest": "results/final/e1_research_fresh/e1_recovery_manifest.json",
+    "recovery_integrity": {
+      "seed_cache_md5_before": {
+        "e1_cache_seed_42.json": "7eba3590ec76d1403ac512ef30ad5866",
+        "e1_cache_seed_43.json": "e0350e165f8bb2909f2ea89909bd4616",
+        "e1_cache_seed_44.json": "f3862dc01ba6d0cda9c85e4d0faff5f7"
+      },
+      "seed_cache_md5_after": {
+        "e1_cache_seed_42.json": "7eba3590ec76d1403ac512ef30ad5866",
+        "e1_cache_seed_43.json": "e0350e165f8bb2909f2ea89909bd4616",
+        "e1_cache_seed_44.json": "f3862dc01ba6d0cda9c85e4d0faff5f7"
+      },
+      "seed_caches_unmodified": true,
+      "cache_hits": 649,
+      "cache_misses": 18,
+      "cache_misses_expected": 18,
+      "cache_miss_phase": "baseline_only",
+      "planned_recovery_calls": 24,
+      "conservative_remaining_before": 270,
+      "historical_retry_count": "UNKNOWN_NOT_FABRICATED",
+      "historical_http_500": {
+        "timestamp": "2026-09-23T12:27:52+05:30",
+        "http_status": 500,
+        "layer": "provider_call",
+        "category": "http_error",
+        "error_class": "LLMError",
+        "message": "Ollama GIN HTTP 500 on POST /v1/chat/completions during seed 43 (mid-run); validate_execution_stats then rejected the attempt with 1 failed provider call.",
+        "budget_charged": true,
+        "source": "PROVEN",
+        "evidence": "Ollama journal HTTP 500 + validate_execution_stats error reporting failed provider calls."
+      },
+      "historical_partial_attempt_is_completed_result": false
+    },
+    "authorization": {
+      "granted": true,
+      "session_date": "2026-09-27T16:00:37.392309+00:00",
+      "confirmation_string": "I authorize this exact E1 recovery execution described in results/final/e1_research_fresh/e1_recovery_manifest.json. This is recovery of the previously authorized E1 experiment, not a new research design and not a full rerun. Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Benchmark: full T18 (18 tasks); Population: 4; Generations: 3; Seeds: 42, 43, 44. Preserved seed caches reused exactly as they currently exist (e1_cache_seed_42.json, e1_cache_seed_43.json, e1_cache_seed_44.json) and not modified, overwritten, merged, or replaced. Recovered accounting: successful calls 396 proven; historical failed calls 1 proven; conservative pre-charged budget usage 399; original maximum total budget 669; conservative remaining budget 270. Historical retry count UNKNOWN - not fabricated. Historical HTTP 500 preserved as historical execution evidence. The historical partial E1 attempt is NOT a completed research result. Recovery may: replay/reconstruct the completed seed 42/43/44 evolution from preserved caches, execute the missing manual BaselineConfig evaluation, generate the final validated E1 result, record recovery statistics, preserve historical failure metadata. Baseline: manual BaselineConfig, once globally; expected new baseline work 18 task evaluations. Mutation independent; rate 0.2; crossover false; diversity recording true; diversity preservation false; lineage recording true; elite count 1; timeout 60 seconds; maximum retries 2; cache ON; per-seed cache isolation preserved; baseline cache e1_cache_baseline.json. Output: results/final/e1_research_fresh/. Total E1 accounting MUST remain <= 669 calls. Cloud fallback FORBIDDEN; paid API fallback FORBIDDEN. No budget reset; no retry of the historical HTTP 500; no modification of preserved seed caches; no invented retry/latency/token telemetry; validate_execution_stats not weakened; recovered budget not exceeded. I authorize this exact E1 recovery execution.",
+      "requirement": "Fresh explicit recovery authorization; original sheet budget 669 never reset."
+    },
+    "cost_convention": {
+      "provider_monetary_cost": "not_applicable_local_ollama",
+      "local_execution_cost": "not_measured",
+      "wall_clock_seconds": 128.46850343999995
+    },
+    "llm_execution_recovery_run": {
+      "successful_calls": 414,
+      "failed_calls": 0,
+      "retries": 0,
+      "cache_hits": 649,
+      "cache_misses": 18,
+      "budget_max_calls": 669,
+      "budget_used_calls": 417,
+      "budget_remaining": 252,
+      "budget_exhausted": false,
+      "prior_successful_calls": 396,
+      "historical_failed_calls": 1,
+      "prior_budget_used_calls": 397,
+      "prior_usage_seeded": true,
+      "prior_usage_reason": "E1 AUTHORIZED_RUN_FAILED recovery: prior usage (plus conservative accounting reserve) charged so the 669-call study budget is never reset.",
+      "failure_events": [],
+      "failure_counts": {},
+      "latency": {
+        "count": 18,
+        "mean_ms": 7130.909,
+        "median_ms": 3503.175,
+        "p95_ms": 19106.286,
+        "max_ms": 39810.969,
+        "total_ms": 128356.357
+      },
+      "tokens": {
+        "available": true,
+        "prompt_tokens": 1064,
+        "completion_tokens": 517,
+        "total_tokens": 1581,
+        "unavailable_reason": null
+      },
+      "recovery_run_failed_calls": 0,
+      "recovery_run_successful_calls": 18,
+      "accounting_note": "Recovery-run view: this-run counters only. Historical failures are excluded here (they are in llm_execution.historical_failed_calls) so validate_execution_stats applies to new provider work."
+    },
+    "llm_execution_validation": {
+      "validated_recovery_run_stats": true,
+      "recovery_run_failed_calls": 0,
+      "historical_failed_calls_preserved_in_combined_view": 1,
+      "note": "validate_execution_stats is applied to the recovery-run stats (failed_calls=0). The combined llm_execution view deliberately keeps the historical failed call and must not be re-validated as if it were a fresh run."
+    }
+  },
+  "benchmark": {
+    "benchmark_path": "benchmarks/research_tasks.yaml",
+    "benchmark_id": "research_tasks.yaml:f879e13aea54"
+  },
+  "baseline": {
+    "label": "manual_baseline",
+    "genome": {
+      "model": "qwen2.5:1.5b",
+      "system_prompt": "You are a coding assistant.",
+      "planning_strategy": "direct",
+      "reasoning_strategy": "concise",
+      "verification_strategy": "none",
+      "temperature": 0.0
+    },
+    "overall_mean_score": 0.6111111111111112,
+    "per_category": {
+      "code_reasoning": {
+        "task_count": 3,
+        "mean_score": 0.6666666666666666
+      },
+      "instruction_following": {
+        "task_count": 3,
+        "mean_score": 1.0
+      },
+      "planning": {
+        "task_count": 3,
+        "mean_score": 0.6666666666666666
+      },
+      "reasoning": {
+        "task_count": 3,
+        "mean_score": 0.6666666666666666
+      },
+      "structured_output": {
+        "task_count": 3,
+        "mean_score": 0.0
+      },
+      "verification": {
+        "task_count": 3,
+        "mean_score": 0.6666666666666666
+      }
+    }
+  },
+  "initial_population": {
+    "generation": 0,
+    "overall_mean_score": 0.5555555555555556,
+    "per_category": {
+      "code_reasoning": {
+        "task_count": 3,
+        "mean_score": 0.6666666666666666
+      },
+      "instruction_following": {
+        "task_count": 3,
+        "mean_score": 1.0
+      },
+      "planning": {
+        "task_count": 3,
+        "mean_score": 0.5
+      },
+      "reasoning": {
+        "task_count": 3,
+        "mean_score": 0.6666666666666666
+      },
+      "structured_output": {
+        "task_count": 3,
+        "mean_score": 0.0
+      },
+      "verification": {
+        "task_count": 3,
+        "mean_score": 0.5
+      }
+    },
+    "best_fitness": 0.5555555555555556,
+    "average_fitness": 0.5555555555555556
+  },
+  "evolved_population": {
+    "generation": 2,
+    "overall_mean_score": 0.5069444444444444,
+    "per_category": {
+      "code_reasoning": {
+        "task_count": 3,
+        "mean_score": 0.5833333333333334
+      },
+      "instruction_following": {
+        "task_count": 3,
+        "mean_score": 0.9583333333333334
+      },
+      "planning": {
+        "task_count": 3,
+        "mean_score": 0.5
+      },
+      "reasoning": {
+        "task_count": 3,
+        "mean_score": 0.5
+      },
+      "structured_output": {
+        "task_count": 3,
+        "mean_score": 0.0
+      },
+      "verification": {
+        "task_count": 3,
+        "mean_score": 0.5
+      }
+    },
+    "best_fitness": 0.5555555555555556,
+    "average_fitness": 0.5069444444444444
+  },
+  "improvement": {
+    "baseline_to_initial": {
+      "initial": 0.6111111111111112,
+      "final": 0.5555555555555556,
+      "absolute_improvement": -0.05555555555555558,
+      "relative_improvement": -0.09090909090909094
+    },
+    "baseline_to_evolved": {
+      "initial": 0.6111111111111112,
+      "final": 0.5069444444444444,
+      "absolute_improvement": -0.10416666666666674,
+      "relative_improvement": -0.17045454545454555
+    },
+    "initial_to_evolved": {
+      "initial": 0.5555555555555556,
+      "final": 0.5069444444444444,
+      "absolute_improvement": -0.04861111111111116,
+      "relative_improvement": -0.08750000000000009
+    }
+  },
+  "repeated_runs": {
+    "count": 3,
+    "run_seeds": [
+      42,
+      43,
+      44
+    ],
+    "evolved_best_fitness": {
+      "count": 3,
+      "mean": 0.5555555555555556,
+      "stdev": 0.0
+    },
+    "evolved_final_fitness": {
+      "count": 3,
+      "mean": 0.5555555555555556,
+      "stdev": 0.0
+    }
+  },
+  "notes": [
+    "No improvement claim is made: this report only records scores",
+    "and supports comparison of baseline, initial, and evolved",
+    "populations after experiments are actually run.",
+    "A fixed seed controls evolutionary randomness only; LLM",
+    "provider outputs are non-deterministic."
+  ]
+}

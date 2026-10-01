@@ -29,12 +29,12 @@ pytest -q --ignore=tests/repo/test_evaluation.py
 **Expected output:**
 
 ```text
-336 passed in 4.21s
+348 passed
 ```
 
-> `pytest -q` without the ignore flag raises a pre-existing, documented collection error in `tests/repo/test_evaluation.py` (module-basename collision with `tests/evaluation/test_evaluation.py`); it is unchanged since Phase 11. The 336 passing tests use deterministic fakes and stubs with zero external LLM calls. Earlier README/demo text quoted 251 passed; the count drifted across phases (251 → 310 → 319 → 329 → 336) and should always be verified by running the suite.
+> `pytest -q` without the ignore flag raises a pre-existing, documented collection error in `tests/repo/test_evaluation.py` (module-basename collision with `tests/evaluation/test_evaluation.py`). The 348 passing tests use deterministic fakes and stubs with zero external LLM calls. Earlier README/demo text quoted 251/336 passed; the count drifted across phases (251 → 310 → 319 → 329 → 336 → 348) and should always be verified by running the suite.
 
-**What to explain to the reviewer:** All 336 tests pass using deterministic fakes and stubs. Zero external LLM calls are made. The test suite covers: genome behavior, population generation, benchmark loading, execution, evaluation, fitness calculation, selection, mutation, elitism, the evolution engine, the experiment runner, the real LLM executor layer (with cache/budget/retry stubs), Phase 6B smoke experiment behavior, Phase 6C real-LLM experiment wiring, Phase 7A benchmark foundation (schema, all six categories, deterministic scoring modes, partial credit, benchmark integrity, Review 1 regression), Phase 7B code-capability benchmark (10 tasks / 8 categories, `code_ai` tags, deterministic discrimination, partial-credit and malformed-output scoring, cross-benchmark id integrity, Review 1 regression), Phases 9–11 (mutation strategies, diversity, repository scaffolding, dashboard/API), and Phase 12 pilot entry-point tests.
+**What to explain to the reviewer:** All 348 tests pass using deterministic fakes and stubs. Zero external LLM calls are made. The test suite covers: genome behavior, population generation, benchmark loading, execution, evaluation, fitness calculation, selection, mutation, elitism, the evolution engine, the experiment runner, the real LLM executor layer (with cache/budget/retry stubs), Phase 6B smoke experiment behavior, Phase 6C real-LLM experiment wiring, Phase 7A benchmark foundation (schema, all six categories, deterministic scoring modes, partial credit, benchmark integrity, Review 1 regression), Phase 7B code-capability benchmark (10 tasks / 8 categories, `code_ai` tags, deterministic discrimination, partial-credit and malformed-output scoring, cross-benchmark id integrity, Review 1 regression), Phases 9–11 (mutation strategies, diversity, repository scaffolding, dashboard/API), and the Phase 12 pilot entry-point tests (12/12).
 
 ---
 
@@ -180,7 +180,7 @@ Key guardrails (Phase 6A):
 - `timeout_seconds` — per-run timeout override
 - `LLMExecutor.execution_stats()` — reports `successful_calls`, `failed_calls`, `retries`, `cache_hits`, `cache_misses`, `budget_max_calls`, `budget_used_calls`, `budget_remaining`, and `budget_exhausted`
 
-The default experiment and all deterministic tests use `MockExecutor`. Real LLM execution is optional, requires **explicit per-session user authorization** (`docs/authorization.md`), and is triggered via `python -m evoagent.smoke`, `python -m evoagent.real_llm`, or the Phase 12 pilot entry point with the appropriate local (Ollama) environment variables. Cloud/paid providers are forbidden.
+The default experiment and all deterministic tests use `MockExecutor`. Real LLM execution is optional, requires **explicit per-session user authorization** (`docs/authorization.md`) — which was first used successfully for the Phase 12 OpenCode pilot on 2026-09-22 — and is triggered via `python -m evoagent.smoke`, `python -m evoagent.real_llm`, or the Phase 12 pilot entry point with the appropriate local (Ollama) environment variables. Cloud/paid providers are forbidden.
 
 ---
 
@@ -192,7 +192,7 @@ The default experiment and all deterministic tests use `MockExecutor`. Real LLM 
 
 - `ResearchExperimentConfig` — defaults: research benchmark, seed 42, population 10, generations 5, one run; all parameters configurable
 - `BaselineConfig` — fixed manual reference genome (strategy-neutral: `direct` planning, `concise` reasoning, no verification, temperature 0.0); documented comparison reference only
-- `build_research_llm_guardrails()` — budget covers `runs × population × tasks × generations + runs × tasks + probe + retry headroom`; `max_retries=2`; `use_cache=True`; `timeout_seconds=60`
+- `build_research_llm_guardrails()` — budget covers `runs × population × tasks × generations + tasks + probe + retry headroom` (the manual baseline is evaluated **once for the whole study**, not once per run — matching the current 669-call E1 design: `3·4·18·3 + 18 + 1 + 2 = 669`); `max_retries=2`; `use_cache=True`; `timeout_seconds=60`
 - `run_research_experiment()` — orchestrates the full protocol: resolves model from `EVOAGENT_LLM_MODEL`, probes provider, runs evolutionary evolution, evaluates manual baseline, computes per-category analysis, improvement metrics, and repeated-run summaries
 - `benchmark_identifier()` — combines filename + SHA-256 digest of file bytes for change detection
 - `aggregate_per_category()` — returns per-category task count and mean score
@@ -215,7 +215,7 @@ The protocol enables rigorous, repeated research experiments comparing baseline,
 
 A direct NVIDIA API request was historically reported as returning `PHASE8_OK` (HTTP 200) and the `LLMExecutor.from_env()` chain also returned `PHASE8_OK`. However, a high-volume Phase 8 run (3 runs × 3 population × 18 tasks × 2 generations + baseline evaluations = 378 nominal provider calls, with 381 max_calls budget including 1 probe allowance + 2 retry headroom) experienced transient NVIDIA HTTP 503/429 errors. The pipeline correctly recorded 376 failed provider calls and rejected the run as incomplete — infrastructure validation only, **not** a completed research experiment.
 
-The recorded smoke and real-LLM artifacts (`results/smoke_llm_result.json`, `results/real_llm_result.json`) are **cache-only** (`successful_calls: 0`, `cache_hits: 13`/`21`), so they must not be presented as evidence of live provider execution. Going forward, **no cloud or paid API (including NVIDIA) may be used**; only the local Ollama provider at `http://localhost:11434` may be used, under explicit per-session user authorization (`docs/authorization.md`).
+The recorded smoke and real-LLM artifacts (`results/smoke_llm_result.json`, `results/real_llm_result.json`) are **cache-only** (`successful_calls: 0`, `cache_hits: 13`/`21`), so they must not be presented as evidence of live provider execution. Going forward, **no cloud or paid API (including NVIDIA) may be used**; only the local Ollama provider at `http://localhost:11434` may be used, under explicit per-session user authorization per run (`docs/authorization.md`) — the first such authorized run (Phase 12 pilot) completed on 2026-09-22.
 
 The documentation explicitly states that no scientifically supported evolutionary improvement claim is currently established: "Phase 8 establishes the experimental infrastructure and validates real-LLM execution, but the available completed artifacts do not establish a research conclusion that evolution improves performance." The fixed seed controls only evolutionary randomness; LLM provider outputs are non-deterministic, so a fixed seed does NOT make a research run fully deterministic.
 
@@ -231,6 +231,6 @@ The one genuinely-executed live artifact is `results/research_result.json` (54 s
 
 ### 10. Conclusion
 
-**Explanation to the reviewer:** The Review 1 demonstration shows a complete, deterministic evolutionary optimization framework that works entirely without external LLM calls. The architecture is sound, the tests pass, and the documentation is accurate. The real-LLM layer is implemented, but genuine live execution is **BLOCKED pending explicit per-session user authorization** (`docs/authorization.md`) and permits only the local Ollama provider — infrastructure validation is distinct from scientific evidence of evolutionary improvement, and no improvement claim is made.
+**Explanation to the reviewer:** The Review 1 demonstration shows a complete, deterministic evolutionary optimization framework that works entirely without external LLM calls. The architecture is sound, the tests pass (348), and the documentation is accurate. The real-LLM layer is implemented and guarded; a separate authorized Phase 12 pilot completed on local Ollama (2026-09-22: 3/0 calls, fitness 0.0 — plumbing proof only). Multi-generation research experiments (matrix E0–E16) remain unperformed pending engineering A1–A14 and fresh per-batch authorization (`docs/authorization.md`); infrastructure validation is distinct from scientific evidence of evolutionary improvement, and no improvement claim is made.
 
 ---

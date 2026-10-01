@@ -1,0 +1,393 @@
+{
+  "experiment_id": "e13_robustness",
+  "experiment": "E13",
+  "authorization_batch": "B5",
+  "status": "COMPLETED",
+  "timestamp": "2026-09-29T10:20:08.689949+00:00",
+  "authorization": {
+    "granted": true,
+    "session_date": "2026-09-29T10:15:58.304689+00:00",
+    "confirmation_string": "I authorize this exact E13 robustness experiment (batch B5, single fixed target genome, k=3 re-evaluations): Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Benchmark: T18 exactly (all 18 tasks from benchmarks/research_tasks.yaml: instr_001, instr_002, instr_003, reas_001, reas_002, reas_003, struct_001, struct_002, struct_003, ver_001, ver_002, ver_003, plan_001, plan_002, plan_003, code_001, code_002, code_003). Target genome (fixed; identical across all repetitions; no tuning between repetitions): model qwen2.5:1.5b, system prompt \"You are a coding assistant.\", planning direct, reasoning concise, verification self_check, temperature 0.24 \u2014 the reconstructed seed-42 primary evolved elite from E1 (final evolved fitness 0.5556; the three seeds' evolved elites tie at 0.5556 with no documented tie-break; selected because E13's ~55-call estimate specifies one genome repeated k=3 times; recorded 2026-09-29 as a pre-specified E13 design clarification, not an existing earlier rule and not a claim that seed 42 was empirically superior; reconstructed evidence, not a persisted E1 genome artifact; the manual baseline 0.6111 is not eligible because E13 targets the evolved E1 best genome). Protocol: k=3 identical re-evaluations of that one genome over T18, cache OFF (independent samples, no cache file), same evaluator and executor configuration across repetitions, R = max(0, 1 - 2 x SD(f_i)), recording each repetition's raw fitness, per-task fitness, mean, standard deviation, robustness_R, per-task consistency, failures/retries telemetry and limitations (k=3, no statistical significance). Guardrails recomputed from source: maximum 57 provider calls (3 x 18 = 54 evaluations + 1 probe + 2 retry headroom), expected 55 (54 + 1 probe), retries 2, timeout 60 seconds. Output: fresh results/final/e13_robustness/ (config.json before any call, then result.json; failure.json only on an incomplete run). Cloud fallback FORBIDDEN; paid fallback FORBIDDEN; no model pulls. E1, E2, E4, E8, E0 and every historical artifact and cache are never modified, overwritten or reused; E1's result.json and all protected artifacts stay byte-identical. No E13 execution has occurred: this string has never been typed and gate E13_AUTHORIZATION_GRANTED stays False until it is confirmed verbatim in the session that executes.",
+    "user_confirmation_received": "I authorize this exact E13 robustness experiment (batch B5, single fixed target genome, k=3 re-evaluations): Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Benchmark: T18 exactly (all 18 tasks from benchmarks/research_tasks.yaml: instr_001, instr_002, instr_003, reas_001, reas_002, reas_003, struct_001, struct_002, struct_003, ver_001, ver_002, ver_003, plan_001, plan_002, plan_003, code_001, code_002, code_003). Target genome (fixed; identical across all repetitions; no tuning between repetitions): model qwen2.5:1.5b, system prompt \"You are a coding assistant.\", planning direct, reasoning concise, verification self_check, temperature 0.24 \u2014 the reconstructed seed-42 primary evolved elite from E1 (final evolved fitness 0.5556; the three seeds' evolved elites tie at 0.5556 with no documented tie-break; selected because E13's ~55-call estimate specifies one genome repeated k=3 times; recorded 2026-09-29 as a pre-specified E13 design clarification, not an existing earlier rule and not a claim that seed 42 was empirically superior; reconstructed evidence, not a persisted E1 genome artifact; the manual baseline 0.6111 is not eligible because E13 targets the evolved E1 best genome). Protocol: k=3 identical re-evaluations of that one genome over T18, cache OFF (independent samples, no cache file), same evaluator and executor configuration across repetitions, R = max(0, 1 - 2 x SD(f_i)), recording each repetition's raw fitness, per-task fitness, mean, standard deviation, robustness_R, per-task consistency, failures/retries telemetry and limitations (k=3, no statistical significance). Guardrails recomputed from source: maximum 57 provider calls (3 x 18 = 54 evaluations + 1 probe + 2 retry headroom), expected 55 (54 + 1 probe), retries 2, timeout 60 seconds. Output: fresh results/final/e13_robustness/ (config.json before any call, then result.json; failure.json only on an incomplete run). Cloud fallback FORBIDDEN; paid fallback FORBIDDEN; no model pulls. E1, E2, E4, E8, E0 and every historical artifact and cache are never modified, overwritten or reused; E1's result.json and all protected artifacts stay byte-identical. No E13 execution has occurred: this string has never been typed and gate E13_AUTHORIZATION_GRANTED stays False until it is confirmed verbatim in the session that executes.",
+    "requirement": "Explicit per-session confirmation of the exact E13 robustness sheet in docs/authorization.md \u00a719.",
+    "sheet": "docs/authorization.md \u00a719",
+    "batch": "B5",
+    "experiment": "E13"
+  },
+  "sheet_status": "PREPARED_UNPERFORMED",
+  "target": {
+    "genome": {
+      "model": "qwen2.5:1.5b",
+      "system_prompt": "You are a coding assistant.",
+      "planning_strategy": "direct",
+      "reasoning_strategy": "concise",
+      "verification_strategy": "self_check",
+      "temperature": 0.24
+    },
+    "reconstructed": true,
+    "source": "reconstructed seed-42 primary evolved elite from E1: model qwen2.5:1.5b, system_prompt \"You are a coding assistant.\", planning direct, reasoning concise, verification self_check, temperature 0.24 (final evolved fitness 0.5556)",
+    "evidence": {
+      "evidence_status": "RECONSTRUCTED_FROM_E1_LINEAGE",
+      "target_genome_persisted_in_e1": false,
+      "e1_artifact": "results/final/e1_research_fresh/result.json",
+      "e1_configuration": {
+        "run_seeds": [
+          42,
+          43,
+          44
+        ],
+        "model": "qwen2.5:1.5b",
+        "temperature_range": [
+          0.0,
+          1.0
+        ],
+        "record_best_genomes": true,
+        "best_genomes_persisted": false
+      },
+      "seed42_elite_chain": [
+        {
+          "generation": 0,
+          "best_agent_id": "agent_001",
+          "best_fitness": 0.5555555555555556
+        },
+        {
+          "generation": 1,
+          "best_agent_id": "agent_001",
+          "best_fitness": 0.5555555555555556
+        },
+        {
+          "generation": 2,
+          "best_agent_id": "agent_001",
+          "best_fitness": 0.5555555555555556
+        }
+      ],
+      "tie": {
+        "seeds": [
+          42,
+          43,
+          44
+        ],
+        "final_evolved_fitness_mean": 0.5555555555555556,
+        "final_evolved_fitness_stdev": 0.0,
+        "reconstructed_elites": {
+          "42": {
+            "planning_strategy": "direct",
+            "reasoning_strategy": "concise",
+            "verification_strategy": "self_check",
+            "temperature": 0.24
+          },
+          "43": {
+            "planning_strategy": "plan_first",
+            "reasoning_strategy": "concise",
+            "verification_strategy": "self_check",
+            "temperature": 0.6
+          },
+          "44": {
+            "planning_strategy": "plan_first",
+            "reasoning_strategy": "concise",
+            "verification_strategy": "none",
+            "temperature": 0.12
+          }
+        },
+        "documented_tie_break_rule": null
+      },
+      "reconstruction_check": "PopulationFactory(seed=42, model=qwen2.5:1.5b, temperature 0.0-1.0).create(4)['agent_001'].genome equals the declared target genome byte-for-byte",
+      "selection_basis": "E13 design clarification 2026-09-29: E13's ~55-call plan (3 x 18 + 1 probe) specifies one genome repeated k=3 times; seed 42 is E1's primary run. Not an earlier documented rule; not a claim seed 42 was empirically superior.",
+      "manual_baseline_not_eligible": {
+        "genome": {
+          "model": "qwen2.5:1.5b",
+          "system_prompt": "You are a coding assistant.",
+          "planning_strategy": "direct",
+          "reasoning_strategy": "concise",
+          "verification_strategy": "none",
+          "temperature": 0.0
+        },
+        "fitness": 0.6111111111111112,
+        "reason": "E13 targets the evolved E1 best genome; the manual baseline is not an evolved genome."
+      }
+    }
+  },
+  "protocol": {
+    "k": 3,
+    "formula": "R = max(0, 1 - 2 * SD(f_i))",
+    "task_set": "T18",
+    "task_ids": [
+      "instr_001",
+      "instr_002",
+      "instr_003",
+      "reas_001",
+      "reas_002",
+      "reas_003",
+      "struct_001",
+      "struct_002",
+      "struct_003",
+      "ver_001",
+      "ver_002",
+      "ver_003",
+      "plan_001",
+      "plan_002",
+      "plan_003",
+      "code_001",
+      "code_002",
+      "code_003"
+    ],
+    "cache": "OFF",
+    "identical_configuration_across_repetitions": true,
+    "parameter_tuning_between_repetitions": false
+  },
+  "robustness": {
+    "raw_fitness": [
+      0.5,
+      0.5555555555555556,
+      0.5555555555555556
+    ],
+    "mean": 0.5370370370370371,
+    "stdev": 0.03207501495497923,
+    "robustness_R": 0.9358499700900416,
+    "per_task_consistency": 0.9444444444444444,
+    "per_task_scores": {
+      "instr_001": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "instr_002": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "instr_003": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "reas_001": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "reas_002": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "reas_003": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "struct_001": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "struct_002": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "struct_003": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "ver_001": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ver_002": [
+        0.0,
+        1.0,
+        1.0
+      ],
+      "ver_003": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "plan_001": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "plan_002": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "plan_003": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "code_001": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "code_002": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "code_003": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "per_task_correct": {
+      "instr_001": [
+        true,
+        true,
+        true
+      ],
+      "instr_002": [
+        true,
+        true,
+        true
+      ],
+      "instr_003": [
+        true,
+        true,
+        true
+      ],
+      "reas_001": [
+        true,
+        true,
+        true
+      ],
+      "reas_002": [
+        true,
+        true,
+        true
+      ],
+      "reas_003": [
+        false,
+        false,
+        false
+      ],
+      "struct_001": [
+        false,
+        false,
+        false
+      ],
+      "struct_002": [
+        false,
+        false,
+        false
+      ],
+      "struct_003": [
+        false,
+        false,
+        false
+      ],
+      "ver_001": [
+        true,
+        true,
+        true
+      ],
+      "ver_002": [
+        false,
+        true,
+        true
+      ],
+      "ver_003": [
+        false,
+        false,
+        false
+      ],
+      "plan_001": [
+        false,
+        false,
+        false
+      ],
+      "plan_002": [
+        false,
+        false,
+        false
+      ],
+      "plan_003": [
+        true,
+        true,
+        true
+      ],
+      "code_001": [
+        true,
+        true,
+        true
+      ],
+      "code_002": [
+        false,
+        false,
+        false
+      ],
+      "code_003": [
+        true,
+        true,
+        true
+      ]
+    },
+    "k": 3,
+    "limitations": [
+      "Measures stability under provider nondeterminism, not adversarial robustness.",
+      "Coarse with k=3 (planned minimum k=3).",
+      "Descriptive only; no significance tests.",
+      "Single-model limitation."
+    ]
+  },
+  "llm_guardrails": {
+    "max_calls": 57,
+    "max_retries": 2,
+    "retry_delay_seconds": 1.0,
+    "use_cache": false,
+    "cache_path": null,
+    "timeout_seconds": 60.0
+  },
+  "llm_execution": {
+    "successful_calls": 55,
+    "failed_calls": 0,
+    "retries": 0,
+    "cache_hits": 0,
+    "cache_misses": 0,
+    "budget_max_calls": 57,
+    "budget_used_calls": 55,
+    "budget_remaining": 2,
+    "budget_exhausted": false,
+    "failure_events": [],
+    "failure_counts": {},
+    "latency": {
+      "count": 55,
+      "mean_ms": 4546.565,
+      "median_ms": 2338.039,
+      "p95_ms": 20342.051,
+      "max_ms": 36838.982,
+      "total_ms": 250061.064
+    },
+    "tokens": {
+      "available": true,
+      "prompt_tokens": 3669,
+      "completion_tokens": 1401,
+      "total_tokens": 5070,
+      "unavailable_reason": null
+    }
+  },
+  "provider": "local Ollama only",
+  "endpoint": "http://localhost:11434/v1",
+  "model": "qwen2.5:1.5b",
+  "cost_convention": "not_applicable_local_ollama",
+  "limitations": [
+    "Measures stability under provider nondeterminism, not adversarial robustness.",
+    "Coarse with k=3 (planned minimum k=3).",
+    "Descriptive only; no significance tests.",
+    "Single-model limitation.",
+    "Single fixed target genome; no evolution in E13 itself.",
+    "Target genome is reconstructed evidence from E1, not a persisted E1 genome artifact.",
+    "k=3 gives a coarse SD estimate; no statistical significance is claimed from one robustness run."
+  ],
+  "notes": [
+    "Pre-specified E13 design clarification (2026-09-29): the seed-42 primary evolved elite is the deterministic target because the seeds tie at 0.5556 and E13's budget specifies one genome x k=3; not a claim seed 42 was empirically superior.",
+    "Cache OFF by design: every repetition is an independent sample under provider nondeterminism."
+  ]
+}

@@ -1,4 +1,5 @@
 import random
+from collections.abc import Callable
 
 from evoagent.agents.genome import (
     AgentGenome,
@@ -7,7 +8,13 @@ from evoagent.agents.genome import (
     VerificationStrategy,
 )
 from evoagent.evolution.individual import Individual
+from evoagent.evolution.mutation import validate_frozen_genes
 from evoagent.evolution.population import Population
+
+# Generation-dependent seed offset for diversity-preservation immigrants.
+# Distinct generations must draw from distinct random streams, and the
+# derivation must never collide with the experiment's own base seed.
+IMMIGRANT_SEED_STRIDE = 1_000_003
 
 
 class PopulationFactory:
@@ -22,6 +29,7 @@ class PopulationFactory:
         model: str = "mock-model",
         temperature_min: float = 0.0,
         temperature_max: float = 1.0,
+        fixed_genes: dict | None = None,
     ) -> None:
         if not 0.0 <= temperature_min <= 2.0:
             raise ValueError(
@@ -36,10 +44,12 @@ class PopulationFactory:
                 "temperature_min cannot exceed temperature_max."
             )
 
+        validate_frozen_genes(fixed_genes)
         self._random = random.Random(seed)
         self._model = model
         self._temperature_min = temperature_min
         self._temperature_max = temperature_max
+        self.fixed_genes = dict(fixed_genes) if fixed_genes else {}
 
     def create(
         self,
@@ -71,28 +81,75 @@ class PopulationFactory:
         )
 
     def _create_individual(self, index: int) -> Individual:
-        genome = AgentGenome(
-            model=self._model,
-            system_prompt="You are a coding assistant.",
-            planning_strategy=self._random.choice(
-                list(PlanningStrategy)
-            ),
-            reasoning_strategy=self._random.choice(
-                list(ReasoningStrategy)
-            ),
-            verification_strategy=self._random.choice(
-                list(VerificationStrategy)
-            ),
-            temperature=round(
+        planning = self.fixed_genes.get(
+            "planning_strategy",
+            self._random.choice(list(PlanningStrategy)),
+        )
+        reasoning = self.fixed_genes.get(
+            "reasoning_strategy",
+            self._random.choice(list(ReasoningStrategy)),
+        )
+        verification = self.fixed_genes.get(
+            "verification_strategy",
+            self._random.choice(list(VerificationStrategy)),
+        )
+        if "temperature" in self.fixed_genes:
+            temperature = float(self.fixed_genes["temperature"])
+        else:
+            temperature = round(
                 self._random.uniform(
                     self._temperature_min,
                     self._temperature_max,
                 ),
                 2,
-            ),
+            )
+
+        genome = AgentGenome(
+            model=self._model,
+            system_prompt="You are a coding assistant.",
+            planning_strategy=planning,
+            reasoning_strategy=reasoning,
+            verification_strategy=verification,
+            temperature=temperature,
         )
 
         return Individual(
             id=f"agent_{index + 1:03d}",
             genome=genome,
         )
+
+
+def immigrant_factory_builder(
+    base_seed: int,
+    *,
+    model: str = "mock-model",
+    temperature_min: float = 0.0,
+    temperature_max: float = 1.0,
+    fixed_genes: dict | None = None,
+) -> Callable[[int], PopulationFactory]:
+    """
+    Build the factory used for diversity-preservation immigrants (E8).
+
+    Returns a callable that, given the generation being created, yields a
+    fresh ``PopulationFactory`` seeded with the documented derived seed::
+
+        seed(generation) = base_seed + IMMIGRANT_SEED_STRIDE * (generation + 1)
+
+    so every generation draws from its own deterministic stream (the offset
+    guarantees the derived seed never equals ``base_seed``). Immigrants are
+    therefore reproducible under a fixed seed, generation-dependent, and
+    built by the same factory that creates the initial population — no
+    second genome-generation implementation. The factory performs no LLM
+    calls.
+    """
+
+    def build(generation: int) -> PopulationFactory:
+        return PopulationFactory(
+            seed=base_seed + IMMIGRANT_SEED_STRIDE * (generation + 1),
+            model=model,
+            temperature_min=temperature_min,
+            temperature_max=temperature_max,
+            fixed_genes=fixed_genes,
+        )
+
+    return build

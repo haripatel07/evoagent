@@ -1,8 +1,11 @@
 import time
-from typing import Callable
+from typing import TYPE_CHECKING, Callable
 from urllib import error as url_error
 
 from evoagent.llm.client import LLMClient, LLMError
+
+if TYPE_CHECKING:
+    from evoagent.llm.failures import FailureRecorder
 
 
 def is_retryable(error: Exception) -> bool:
@@ -27,6 +30,9 @@ class RetryingLLMClient(LLMClient):
     max_retries is the number of retry attempts after the initial call.
     Permanent errors are re-raised immediately, never retried. The delay
     between attempts is configurable and injectable for tests.
+
+    When a FailureRecorder is provided, each retry decision is recorded
+    as a RETRY_EVENT / RETRYABLE_ATTEMPT failure event (A6).
     """
 
     def __init__(
@@ -35,6 +41,7 @@ class RetryingLLMClient(LLMClient):
         max_retries: int = 0,
         retry_delay_seconds: float = 0.0,
         sleep_fn: Callable[[float], None] = time.sleep,
+        failure_recorder: "FailureRecorder | None" = None,
     ) -> None:
         if max_retries < 0:
             raise ValueError("max_retries must be >= 0")
@@ -44,6 +51,7 @@ class RetryingLLMClient(LLMClient):
         self.max_retries = max_retries
         self.retry_delay_seconds = retry_delay_seconds
         self.sleep_fn = sleep_fn
+        self.failure_recorder = failure_recorder
         self.retries = 0
 
     def complete(
@@ -72,6 +80,21 @@ class RetryingLLMClient(LLMClient):
 
                 self.retries += 1
                 attempts += 1
+
+                if self.failure_recorder is not None:
+                    from evoagent.llm.failures import (
+                        FailureCategory,
+                        FailureLayer,
+                    )
+
+                    self.failure_recorder.record(
+                        layer=FailureLayer.RETRY_EVENT,
+                        category=FailureCategory.RETRYABLE_ATTEMPT,
+                        error_class=type(exc).__name__,
+                        message=str(exc),
+                        retryable=True,
+                        attempt=attempts,
+                    )
 
                 if self.retry_delay_seconds > 0:
                     self.sleep_fn(self.retry_delay_seconds)

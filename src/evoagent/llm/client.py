@@ -67,6 +67,7 @@ class OpenAICompatibleClient(LLMClient):
         settings: LLMSettings | None = None,
     ) -> None:
         self.settings = settings or LLMSettings()
+        self.last_response_data: dict | None = None
 
     def complete(
         self,
@@ -77,6 +78,24 @@ class OpenAICompatibleClient(LLMClient):
         temperature: float,
         max_tokens: int,
     ) -> str:
+        text, data = self.complete_with_metadata(
+            model=model,
+            system_prompt=system_prompt,
+            user_prompt=user_prompt,
+            temperature=temperature,
+            max_tokens=max_tokens,
+        )
+        return text
+
+    def complete_with_metadata(
+        self,
+        *,
+        model: str,
+        system_prompt: str,
+        user_prompt: str,
+        temperature: float,
+        max_tokens: int,
+    ) -> tuple[str, dict | None]:
         payload = {
             "model": model,
             "messages": [
@@ -88,6 +107,7 @@ class OpenAICompatibleClient(LLMClient):
         }
 
         data = self._post(payload)
+        self.last_response_data = data
 
         try:
             content = data["choices"][0]["message"]["content"]
@@ -101,7 +121,7 @@ class OpenAICompatibleClient(LLMClient):
                 "LLM provider returned a non-text response."
             )
 
-        return content
+        return content, data
 
     def _post(self, payload: dict[str, Any]) -> dict[str, Any]:
         body = json.dumps(payload).encode("utf-8")

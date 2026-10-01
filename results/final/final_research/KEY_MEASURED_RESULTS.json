@@ -1,0 +1,342 @@
+{
+  "generated": "2026-09-30",
+  "project": "EvoAgent",
+  "phase": "Final Research Synthesis",
+  "total_provider_calls_e0_e15": 1720,
+  "e12_analyzed_subset": 1546,
+  "e12_analyzed_artifacts": 23,
+  "e12_excluded_artifacts": ["E8_FOLLOWUP2", "E15"],
+  "e16_status": "BLOCKED / UNPERFORMED",
+  "experiments": {
+    "E0": {
+      "batch": "B0",
+      "status": "COMPLETED",
+      "calls_used": 12,
+      "calls_max": 20,
+      "fitness_best": 0.8333333333333334,
+      "purpose": "instrumentation calibration"
+    },
+    "E1": {
+      "batch": "B1",
+      "status": "COMPLETED_VIA_RECOVERY",
+      "calls_used": 417,
+      "calls_max": 669,
+      "fitness_best": 0.5555555555555556,
+      "fitness_final_evolved_mean": 0.5069444444444444,
+      "baseline_mean": 0.6111111111111112,
+      "purpose": "research protocol (primary)"
+    },
+    "E2": {
+      "batch": "B2",
+      "status": "COMPLETED",
+      "calls_used": 19,
+      "calls_max": 21,
+      "fitness": 0.6111111111111112,
+      "purpose": "static baseline"
+    },
+    "E3": {
+      "batch": "B1",
+      "status": "COMPLETED (inside E1)",
+      "calls_used": 18,
+      "purpose": "manual baseline (shared control)"
+    },
+    "E4": {
+      "batch": "B2",
+      "status": "COMPLETED (via §12 resume)",
+      "calls_used": 217,
+      "calls_max": 219,
+      "fitness_best": 0.6111111111111112,
+      "fitness_mean": 0.5239197546296296,
+      "purpose": "random search K=12"
+    },
+    "E5_arm_a": {
+      "batch": "B3A",
+      "status": "COMPLETED",
+      "calls_used": 24,
+      "calls_max": 75,
+      "fitness_best": 0.8333333333333334,
+      "fitness_final_gen_mean": 0.8333333333333334,
+      "fitness_mean_over_generations": 0.8055555555555557,
+      "purpose": "mutation rate 0.0"
+    },
+    "E5_arm_b": {
+      "batch": "B3A",
+      "status": "COMPLETED",
+      "calls_used": 42,
+      "calls_max": 75,
+      "fitness_best": 1.0,
+      "fitness_final_gen_mean": 0.8333333333333334,
+      "fitness_mean_over_generations": 0.8333333333333334,
+      "purpose": "mutation rate 0.2 (shared control)"
+    },
+    "E6": {
+      "batch": "B3A",
+      "status": "COMPLETED",
+      "calls_used": 51,
+      "calls_max": 85,
+      "fitness_best": 0.8333333333333334,
+      "fitness_final_gen_mean": 0.75,
+      "fitness_mean_over_generations": 0.7361111111111112,
+      "guided_mutation_calls": 9,
+      "guided_fallbacks": 2,
+      "purpose": "LLM-guided mutation"
+    },
+    "E7_arm_b": {
+      "batch": "B3A",
+      "status": "COMPLETED",
+      "calls_used": 42,
+      "calls_max": 75,
+      "fitness_best": 0.8333333333333334,
+      "fitness_final_gen_mean": 0.7916666666666667,
+      "fitness_mean_over_generations": 0.7777777777777778,
+      "purpose": "crossover ON"
+    },
+    "E8_ctrl": {
+      "batch": "E8",
+      "status": "COMPLETED",
+      "calls_used": 48,
+      "calls_max": 75,
+      "fitness_best": 0.8333333333333334,
+      "fitness_final_gen_mean": 0.75,
+      "fitness_mean_over_generations": 0.763888888888889,
+      "diversity_gen1": 1.0,
+      "diversity_gen2": 1.0,
+      "preservation_triggered": null,
+      "immigrants": 0,
+      "purpose": "diversity preservation OFF (seed 42)"
+    },
+    "E8_treat": {
+      "batch": "E8",
+      "status": "COMPLETED",
+      "calls_used": 48,
+      "calls_max": 75,
+      "fitness_best": 0.8333333333333334,
+      "fitness_final_gen_mean": 0.75,
+      "fitness_mean_over_generations": 0.7916666666666666,
+      "diversity_gen1": 0.75,
+      "diversity_gen2": 0.75,
+      "preservation_triggered": false,
+      "immigrants": 0,
+      "purpose": "diversity preservation ON (seed 42)"
+    },
+    "E8_FU_ctrl": {
+      "batch": "E8_FOLLOWUP",
+      "status": "COMPLETED",
+      "calls_used": 54,
+      "calls_max": 75,
+      "fitness_best": 0.8333333333333334,
+      "fitness_final_gen_mean": 0.5833333333333334,
+      "fitness_mean_over_generations": 0.6111111111111112,
+      "diversity_gen1": 1.0,
+      "diversity_gen2": 1.0,
+      "preservation_triggered": null,
+      "immigrants": null,
+      "purpose": "E8 follow-up control (seed 43)"
+    },
+    "E8_FU_treat": {
+      "batch": "E8_FOLLOWUP",
+      "status": "COMPLETED",
+      "calls_used": 48,
+      "calls_max": 75,
+      "fitness_best": 0.8333333333333334,
+      "fitness_final_gen_mean": 0.6666666666666666,
+      "fitness_mean_over_generations": 0.6666666666666666,
+      "diversity_gen1": 0.5,
+      "diversity_gen2": 1.0,
+      "preservation_triggered": false,
+      "immigrants": 0,
+      "purpose": "E8 follow-up treatment (seed 43)"
+    },
+    "E8_FU2_ctrl": {
+      "batch": "E8_FOLLOWUP2",
+      "status": "COMPLETED",
+      "calls_used": 48,
+      "calls_max": 75,
+      "fitness_best": 0.8333333333333334,
+      "fitness_final_gen_mean": 0.7916666666666667,
+      "fitness_mean_over_generations": 0.763888888888889,
+      "diversity_gen1": 0.75,
+      "diversity_gen2": 0.75,
+      "preservation_triggered": null,
+      "immigrants": null,
+      "purpose": "E8 follow-up 2 control (seed 44)"
+    },
+    "E8_FU2_treat": {
+      "batch": "E8_FOLLOWUP2",
+      "status": "COMPLETED",
+      "calls_used": 42,
+      "calls_max": 75,
+      "fitness_best": 0.8333333333333334,
+      "fitness_final_gen_mean": 0.75,
+      "fitness_mean_over_generations": 0.7083333333333334,
+      "diversity_gen1": 1.0,
+      "diversity_gen2": 1.0,
+      "preservation_triggered": false,
+      "immigrants": 0,
+      "purpose": "E8 follow-up 2 treatment (seed 44)"
+    },
+    "E9_rate_0_4": {
+      "batch": "B3A",
+      "status": "COMPLETED",
+      "calls_used": 54,
+      "calls_max": 75,
+      "fitness_best": 0.8333333333333334,
+      "fitness_final_gen_mean": 0.7083333333333334,
+      "fitness_mean_over_generations": 0.7222222222222223,
+      "purpose": "mutation rate 0.4"
+    },
+    "E10_elite_0": {
+      "batch": "B3A",
+      "status": "COMPLETED",
+      "calls_used": 42,
+      "calls_max": 75,
+      "fitness_best": 0.8333333333333334,
+      "fitness_final_gen_mean": 0.7916666666666667,
+      "fitness_mean_over_generations": 0.7916666666666666,
+      "purpose": "elite count 0"
+    },
+    "E10_elite_2": {
+      "batch": "B3A",
+      "status": "COMPLETED",
+      "calls_used": 36,
+      "calls_max": 75,
+      "fitness_best": 0.8333333333333334,
+      "fitness_final_gen_mean": 0.8333333333333334,
+      "fitness_mean_over_generations": 0.763888888888889,
+      "purpose": "elite count 2"
+    },
+    "E11_pop_2": {
+      "batch": "B3A",
+      "status": "COMPLETED",
+      "calls_used": 24,
+      "calls_max": 39,
+      "fitness_best": 0.8333333333333334,
+      "fitness_final_gen_mean": 0.8333333333333334,
+      "fitness_mean_over_generations": 0.6944444444444445,
+      "purpose": "population size 2"
+    },
+    "E11_pop_6": {
+      "batch": "B3A",
+      "status": "COMPLETED_VIA_RECOVERY",
+      "calls_used": 73,
+      "calls_max": 111,
+      "fitness_best": 0.8333333333333334,
+      "fitness_final_gen_mean": 0.8333333333333334,
+      "fitness_mean_over_generations": 0.7685185185185186,
+      "purpose": "population size 6 (recovered)"
+    },
+    "E12": {
+      "batch": "B4",
+      "status": "COMPLETED",
+      "calls_used": 0,
+      "calls_max": 0,
+      "artifacts_analyzed": 23,
+      "total_calls_analyzed": 1546,
+      "full_e0_e15_total": 1720,
+      "excluded_artifacts": ["E8_FOLLOWUP2", "E15"],
+      "purpose": "efficiency analysis (analysis-only)"
+    },
+    "E13": {
+      "batch": "B5",
+      "status": "COMPLETED",
+      "calls_used": 55,
+      "calls_max": 57,
+      "robustness_R": 0.9358499700900416,
+      "mean_fitness": 0.5370370370370371,
+      "stdev_fitness": 0.03207501495497923,
+      "raw_fitness": [0.5, 0.5555555555555556, 0.5555555555555556],
+      "per_task_consistency": 0.9444444444444444,
+      "k": 3,
+      "purpose": "robustness (cache OFF)"
+    },
+    "E14_control": {
+      "batch": "B5",
+      "status": "COMPLETED",
+      "calls_used": 54,
+      "calls_max": 99,
+      "fitness_best": 0.8333333333333334,
+      "fitness_final_gen_mean": 0.8333333333333334,
+      "fitness_mean_over_generations": 0.7916666666666667,
+      "purpose": "ablation control (unfrozen)"
+    },
+    "E14_freeze_planning": {
+      "batch": "B5",
+      "status": "COMPLETED",
+      "calls_used": 48,
+      "calls_max": 99,
+      "fitness_best": 0.8333333333333334,
+      "fitness_final_gen_mean": 0.7916666666666667,
+      "fitness_mean_over_generations": 0.78125,
+      "purpose": "ablation freeze planning"
+    },
+    "E14_freeze_reasoning": {
+      "batch": "B5",
+      "status": "COMPLETED",
+      "calls_used": 54,
+      "calls_max": 99,
+      "fitness_best": 0.8333333333333334,
+      "fitness_final_gen_mean": 0.75,
+      "fitness_mean_over_generations": 0.7604166666666667,
+      "purpose": "ablation freeze reasoning"
+    },
+    "E14_freeze_verification": {
+      "batch": "B5",
+      "status": "COMPLETED",
+      "calls_used": 48,
+      "calls_max": 99,
+      "fitness_best": 0.8333333333333334,
+      "fitness_final_gen_mean": 0.5833333333333334,
+      "fitness_mean_over_generations": 0.6354166666666667,
+      "purpose": "ablation freeze verification"
+    },
+    "E14_freeze_temperature": {
+      "batch": "B5",
+      "status": "COMPLETED",
+      "calls_used": 36,
+      "calls_max": 99,
+      "fitness_best": 0.8333333333333334,
+      "fitness_final_gen_mean": 0.7083333333333334,
+      "fitness_mean_over_generations": 0.7291666666666667,
+      "purpose": "ablation freeze temperature"
+    },
+    "E15": {
+      "batch": "B5",
+      "status": "COMPLETED",
+      "calls_used": 84,
+      "calls_max": 243,
+      "fitness_best": 0.8333333333333334,
+      "fitness_final_gen_mean": 0.6666666666666667,
+      "fitness_mean_over_generations": 0.7416666666666667,
+      "diversity_progression": [1.0, 1.0, 1.0, 0.5, 0.75, 0.75, 0.5, 0.75, 0.5, 0.75],
+      "preservation_triggered": null,
+      "immigrants": 0,
+      "purpose": "10-generation experiment"
+    },
+    "E16": {
+      "batch": "B6",
+      "status": "BLOCKED / UNPERFORMED",
+      "reason": "Second model (qwen2.5:3b or llama3.2:3b) not installed locally; model pull requires explicit user approval; no arbitrary substitution allowed; no infrastructure exists",
+      "purpose": "cross-model comparison"
+    }
+  },
+  "rq_synthesis": {
+    "RQ-1": {
+      "question": "Can evolutionary optimization discover better agent configurations than manual design?",
+      "evidence": "E1 evolved mean 0.5069 < baseline 0.6111; E4 best=baseline; E5-b best=1.0 but descriptive; all single-seed descriptive",
+      "conclusion": "No consistent reproducible improvement over manual baseline demonstrated under tested configurations",
+      "limitations": "Single seed, no significance tests, descriptive only"
+    },
+    "RQ-S4_EXP-D": {
+      "question": "Does preserving population diversity improve evolutionary search? / Diversity — does diversity affect convergence?",
+      "evidence": "Three replications (seeds 42, 43, 44): diversity never < 0.5; trigger condition (strict < 0.5) never met; preservation mechanism implemented but empirically unexercised",
+      "conclusion": "UNANSWERED — preservation never triggered in documented replications",
+      "limitations": "Only 3 seeds tested; qwen2.5:1.5b; T6; pop=4; gens=3; trigger threshold 0.5"
+    },
+    "RQ-S7_EXP-F": {
+      "question": "Is fitness stable under provider nondeterminism for the E1 best evolved genome?",
+      "evidence": "E13: raw=[0.5, 0.5556, 0.5556], mean=0.5370, SD=0.0321, R=0.9358, 17/18 tasks consistent",
+      "conclusion": "High stability for this genome under k=3 (R=0.9358); only ver_002 varied",
+      "limitations": "k=3 coarse, single model, reconstructed target, descriptive only"
+    }
+  }
+}

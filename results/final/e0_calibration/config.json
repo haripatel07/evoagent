@@ -1,0 +1,45 @@
+{
+  "experiment": "E0",
+  "batch": "B0",
+  "status": "prepared_authorized",
+  "authorization": {
+    "granted": true,
+    "session_date": "2026-09-22T11:39:23.514931+00:00",
+    "confirmation_string": "I authorize this exact E0 local Ollama calibration run: Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Tasks: instr_001, reas_001, struct_001, ver_001, plan_001, code_001; Population: 2; Generations: 1; Seed: 42; Mutation strategy: independent; Mutation rate: 0.2; Crossover: false; Diversity recording: true; Diversity preservation: false; Lineage recording: true; Elite count: 1; Maximum calls: 20; Timeout: 60 seconds; Maximum retries: 2; Cache: ON; Cache path: results/final/e0_calibration/e0_cache.json; Output: results/final/e0_calibration/; Cloud fallback: FORBIDDEN; Paid API fallback: FORBIDDEN; Purpose: instrumentation calibration, not a research conclusion. No cloud or paid fallback is permitted.",
+    "requirement": "Explicit per-session user confirmation of the exact authorization sheet (docs/authorization.md)."
+  },
+  "sheet": {
+    "provider": "local Ollama only",
+    "endpoint": "http://localhost:11434/v1",
+    "model": "qwen2.5:1.5b",
+    "tasks": [
+      "instr_001",
+      "reas_001",
+      "struct_001",
+      "ver_001",
+      "plan_001",
+      "code_001"
+    ],
+    "population": 2,
+    "generations": 1,
+    "seed": 42,
+    "mutation_strategy": "independent",
+    "mutation_rate": 0.2,
+    "crossover": false,
+    "diversity_recording": true,
+    "diversity_preservation": false,
+    "lineage_recording": true,
+    "elite_count": 1,
+    "maximum_calls": 20,
+    "timeout_seconds": 60,
+    "maximum_retries": 2,
+    "cache": true,
+    "cache_path": "results/final/e0_calibration/e0_cache.json",
+    "output": "results/final/e0_calibration/",
+    "cloud_fallback": "FORBIDDEN",
+    "paid_fallback": "FORBIDDEN",
+    "purpose": "instrumentation calibration, not a research conclusion"
+  },
+  "external_classifier": "NOT PRESENT",
+  "cloud_or_paid_fallback": "forbidden"
+}

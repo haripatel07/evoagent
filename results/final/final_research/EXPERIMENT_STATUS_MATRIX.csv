@@ -1,0 +1,27 @@
+Exp,Batch,Purpose,Tasks,Status,Calls_Used,Calls_Max,Best_Fitness,Final_Gen_Mean,Key_Note
+E0,B0,Instrumentation calibration,T6,COMPLETED,12,20,0.8333,0.75,"Smoke test, not a research conclusion"
+E1,B1,Research protocol (primary),T18,COMPLETED_VIA_RECOVERY,417,669,0.5069,0.5069,"Baseline 0.6111 > evolved 0.5069 (descriptive)"
+E2,B2,Static baseline,T18,COMPLETED,19,21,0.6111,0.6111,"Manual genome, no evolution"
+E3,B1,Manual baseline (shared),T18,Inside E1,18,—,"0.6111","0.6111","Billed once inside E1 (not additional)"
+E4,B2,Random search (K=12),T18,COMPLETED,217,219,0.6111,0.5239,"Best=baseline, mean=0.5239"
+E5-a,B3A,Mutation rate 0.0,T6,COMPLETED,24,75,0.8333,0.8333,"Best 0.8333, mean 0.8056"
+E5-b,B3A,Mutation rate 0.2 (control),T6,COMPLETED,42,75,1.0000,0.8333,"Best 1.0000, mean 0.8333"
+E6,B3A,LLM-guided mutation,T6,COMPLETED,51,85,0.8333,0.7500,"42 eval + 9 guided (2 fallbacks)"
+E7-b,B3A,Crossover ON,T6,COMPLETED,42,75,0.8333,0.7917,"Crossover ON vs OFF"
+E8,B2,Diversity preservation (seed 42),T6,COMPLETED,48,75,0.8333,0.7500,"NON-TRIGGERING: div 0.75/0.75"
+E8_FU,—,Replication 1 (seed 43),T6,COMPLETED,102,150,0.8333,0.6250/0.6667,"NON-TRIGGERING: treat div 0.5/1.0"
+E8_FU2,—,Replication 2 (seed 44),T6,COMPLETED,90,150,0.8333,0.7917/0.7500,"NON-TRIGGERING: treat div 1.0/1.0"
+E9-0.4,B3A,Mutation rate 0.4,T6,COMPLETED,54,75,0.8333,0.7083,"Rate 0.4"
+E10-0,B3A,Elite 0,T6,COMPLETED,42,75,0.8333,0.7917,"No elitism"
+E10-2,B3A,Elite 2,T6,COMPLETED,36,75,0.8333,0.8333,"Two elites"
+E11-2,B3A,Pop 2,T6,COMPLETED,24,39,0.8333,0.8333,"Small population"
+E11-6,B3A,Pop 6 (recovered),T6,COMPLETED_VIA_RECOVERY,73,111,0.8333,0.8333,"Recovered 1 call"
+E12,B4,Efficiency analysis,—,COMPLETED,0,0,—,—,"0 new calls; 1,546 analyzed (23 artifacts); 1,720 total E0–E15"
+E13,B5,Robustness (k=3),T18,COMPLETED,55,57,0.5556,0.5370,"R=0.9358, SD=0.0321, 17/18 consistent"
+E14,B5,Ablation (5 arms),T6,COMPLETED,240,495,0.8333,0.6667-0.8333,"All best=0.8333; ver freeze lowest mean"
+E15,B5,10-generation,T6,COMPLETED,84,243,0.8333,0.6667,"10-gen, best flat from gen 0; div 1.0->0.75; 0 immigrants"
+E16,B6,Cross-model,T6,BLOCKED/UNPERFORMED,—,—,—,—,"Second model not installed; qwen2.5:3b/llama3.2:3b unavailable"
+
+# TOTAL_UNIQUE_PROVIDER_CALLS_E0_E15: 1720
+# E12_ANALYZED_SUBSET: 1546 (23 artifacts; excludes E8_FOLLOWUP2 and E15)
+# E16_STATUS: BLOCKED/UNPERFORMED

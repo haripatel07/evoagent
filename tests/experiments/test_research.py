@@ -61,6 +61,7 @@ def make_llm_executor(
     *,
     max_calls: int = 5000,
     use_cache: bool = False,
+    cache_path: str | None = None,
     api_key: str | None = None,
 ) -> LLMExecutor:
     return LLMExecutor(
@@ -75,6 +76,7 @@ def make_llm_executor(
             max_retries=1,
             retry_delay_seconds=0.0,
             use_cache=use_cache,
+            cache_path=cache_path,
         ),
     )
 
@@ -331,3 +333,159 @@ def test_default_experiment_config_unchanged_by_research_fields():
     assert config.record_evaluations is False
     assert config.record_best_genomes is False
     assert config.executor_name == "mock"
+
+
+def test_seed_and_baseline_cache_path_derivation():
+    from evoagent.experiments.research import (
+        _baseline_cache_path,
+        _seed_cache_path,
+    )
+
+    base = "results/final/e1_research/e1_cache.json"
+
+    assert _seed_cache_path(base, 42) == (
+        "results/final/e1_research/e1_cache_seed_42.json"
+    )
+    assert _seed_cache_path(base, 43) == (
+        "results/final/e1_research/e1_cache_seed_43.json"
+    )
+    assert _seed_cache_path(base, 44) == (
+        "results/final/e1_research/e1_cache_seed_44.json"
+    )
+    assert _baseline_cache_path(base) == (
+        "results/final/e1_research/e1_cache_baseline.json"
+    )
+
+    assert _seed_cache_path(None, 42) is None
+    assert _baseline_cache_path(None) is None
+
+
+def test_llm_executor_set_cache_path_isolates_phases(tmp_path: Path):
+    client = StubLLMClient()
+    executor = make_llm_executor(
+        client,
+        use_cache=True,
+        cache_path=str(tmp_path / "phase_a.json"),
+    )
+
+    call = dict(
+        model="m",
+        system_prompt="s",
+        user_prompt="u",
+        temperature=0.5,
+        max_tokens=10,
+    )
+
+    executor.client.complete(**call)  # miss in phase A
+    executor.client.complete(**call)  # hit in phase A
+    assert client.calls == 1
+
+    executor.set_cache_path(str(tmp_path / "phase_b.json"))
+    executor.client.complete(**call)  # miss: phase B cannot see phase A
+    assert client.calls == 2
+    executor.client.complete(**call)  # hit in phase B
+    assert client.calls == 2
+
+    assert (tmp_path / "phase_a.json").exists()
+    assert (tmp_path / "phase_b.json").exists()
+
+    stats = executor.execution_stats()
+    assert stats["cache_hits"] == 2
+    assert stats["cache_misses"] == 2
+    assert stats["budget_used_calls"] == 2
+
+
+def test_set_cache_path_is_noop_when_cache_disabled():
+    executor = make_llm_executor(StubLLMClient(), use_cache=False)
+
+    executor.set_cache_path("unused.json")  # must not raise
+
+
+def test_run_research_isolates_cache_per_seed_with_shared_baseline(
+    tmp_path: Path,
+):
+    from evoagent.agents.agent import Agent
+    from evoagent.agents.prompts import (
+        build_system_prompt,
+        build_user_prompt,
+    )
+    from evoagent.benchmarks.loader import load_research_benchmark
+    from evoagent.evolution.factory import PopulationFactory
+    from evoagent.llm.cache import cache_key
+
+    base = str(tmp_path / "e1_cache.json")
+    client = StubLLMClient()
+    executor = make_llm_executor(
+        client,
+        use_cache=True,
+        cache_path=base,
+    )
+
+    config = ResearchExperimentConfig(
+        population_size=2,
+        generations=2,
+        seed=42,
+        runs=3,
+    )
+
+    report = run_research_experiment(
+        config=config,
+        executor=executor,
+        model="research-test-model",
+        environment={},
+    )
+
+    assert report["repeated_runs"]["run_seeds"] == [42, 43, 44]
+
+    # One physical cache file per seed, plus one shared-baseline file.
+    seed_entries: dict[int, dict] = {}
+    for seed in (42, 43, 44):
+        path = tmp_path / f"e1_cache_seed_{seed}.json"
+        assert path.exists(), f"missing per-seed cache file for seed {seed}"
+        seed_entries[seed] = json.loads(path.read_text(encoding="utf-8"))
+        assert len(seed_entries[seed]) > 0
+
+    baseline_path = tmp_path / "e1_cache_baseline.json"
+    assert baseline_path.exists()
+    baseline_entries = json.loads(baseline_path.read_text(encoding="utf-8"))
+    tasks = load_research_benchmark()
+    assert len(baseline_entries) == len(tasks)
+
+    # The preflight probe (seed 42's first genome x first task) must live
+    # only in seed 42's file — never in another seed's or the baseline's.
+    probe_genome = PopulationFactory(
+        seed=42,
+        model="research-test-model",
+        temperature_min=config.temperature_min,
+        temperature_max=config.temperature_max,
+    ).create(size=1).individuals[0].genome
+    probe_agent = Agent.from_genome("probe", probe_genome)
+    probe_key = cache_key(
+        model="research-test-model",
+        system_prompt=build_system_prompt(probe_agent.config),
+        user_prompt=build_user_prompt(tasks[0]),
+        temperature=probe_genome.temperature,
+        max_tokens=(
+            probe_agent.config.max_tokens
+            if probe_agent.config.max_tokens is not None
+            else executor.settings.default_max_tokens
+        ),
+    )
+
+    assert probe_key in seed_entries[42]
+    assert probe_key not in seed_entries[43]
+    assert probe_key not in seed_entries[44]
+    assert probe_key not in baseline_entries
+
+    # Within-seed reuse (elite re-evaluations / probe overlap) still works.
+    stats = executor.execution_stats()
+    assert stats["cache_hits"] > 0
+    assert stats["failed_calls"] == 0
+    assert stats["budget_exhausted"] is False
+    assert executor.execution.max_calls == 5000
+
+    # Metadata reports the auto-built study guardrail (baseline once):
+    # runs × pop × T × gens + T + probe + headroom = 3·2·18·2 + 18 + 3.
+    assert report["metadata"]["llm_guardrails"]["max_calls"] == (
+        3 * 2 * 18 * 2 + 18 + 3
+    )

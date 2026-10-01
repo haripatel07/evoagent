@@ -301,6 +301,8 @@ def _build_metadata(
             "model": config.model,
             "temperature_min": config.temperature_min,
             "temperature_max": config.temperature_max,
+            "mutation_strategy": config.mutation_strategy,
+            "frozen_genes": config.frozen_genes,
             "benchmark_path": config.benchmark_path,
         },
         "llm_guardrails": guardrails,

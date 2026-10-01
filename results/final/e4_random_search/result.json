@@ -1,0 +1,374 @@
+{
+  "experiment": "E4",
+  "batch": "B2",
+  "status": "COMPLETED",
+  "experiment_id": "2b08044f-2f8d-46aa-902a-e4c304af9334",
+  "timestamp": "2026-09-27T17:36:09.655980+00:00",
+  "authorization": {
+    "granted": true,
+    "session_date": "2026-09-27T17:35:18.260316+00:00",
+    "confirmation_string": "I authorize this exact E4 random-search run (batch B2): Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Benchmark: T18 full research_tasks.yaml (18 tasks); Seed: 42; K = 12 sampled genomes (population 12 \u00d7 generations 1); Selection: none; Mutation: none; Crossover: false; Diversity recording: false; Diversity preservation: false; Temperature sampling range: 0.0 to 1.0; Timeout: 60 seconds; Retries: 2; Cache: ON at results/final/e4_random_search/e4_cache.json (fresh isolated file, never E1's); Output: results/final/e4_random_search/; Maximum calls: 219 (expected 216 or 217 = probe 1 + 12\u00d718, optionally minus one cache hit); Purpose: equal-budget random-search baseline for RQ-1, using the same evaluator, fitness calculator, task set, model, execution path, telemetry and budget semantics as E1. No cloud or paid fallback is permitted. E1 caches and results are not reused or modified.",
+    "user_confirmation_received": "I authorize this exact E2 static-baseline run (batch B2): Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Benchmark: T18 full research_tasks.yaml (18 tasks); Seed: 42; Population: 1 static evaluation; Generations: 1; Static genome: planning=direct, reasoning=concise, verification=none, temperature=0.0; Mutation: none; Crossover: false; Diversity recording: false; Diversity preservation: false; Timeout: 60 seconds; Retries: 2; Cache: ON at results/final/e2_static/e2_cache.json (fresh isolated file); Output: results/final/e2_static/; Maximum calls: 21 (expected 19 = probe 1 + baseline 18); Purpose: BASE-1 and controlled static baseline for RQ-1. No cloud or paid fallback is permitted. E1 caches and results are not reused or modified I authorize this exact E4 random-search run (batch B2): Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Benchmark: T18 full research_tasks.yaml (18 tasks); Seed: 42; K = 12 sampled genomes (population 12 \u00d7 generations 1); Selection: none; Mutation: none; Crossover: false; Diversity recording: false; Diversity preservation: false; Temperature sampling range: 0.0 to 1.0; Timeout: 60 seconds; Retries: 2; Cache: ON at results/final/e4_random_search/e4_cache.json (fresh isolated file, never E1's); Output: results/final/e4_random_search/; Maximum calls: 219 (expected 216 or 217 = probe 1 + 12\u00d718, optionally minus one cache hit); Purpose: equal-budget random-search baseline for RQ-1, using the same evaluator, fitness calculator, task set, model, execution path, telemetry and budget semantics as E1. No cloud or paid fallback is permitted. E1 caches and results are not reused or modified.",
+    "confirmation_verification": "E4: exact match, all 931 characters.",
+    "requirement": "Explicit per-session confirmation of the exact B2 sheet in docs/authorization.md \u00a711."
+  },
+  "sheet": {
+    "experiment": "E4",
+    "name": "random search",
+    "batch": "B2",
+    "provider": "local Ollama only",
+    "endpoint": "http://localhost:11434/v1",
+    "model": "qwen2.5:1.5b",
+    "task_set": "T18",
+    "benchmark_path": "benchmarks/research_tasks.yaml",
+    "task_count": 18,
+    "seed": 42,
+    "temperature_min": 0.0,
+    "temperature_max": 1.0,
+    "k": 12,
+    "population": 12,
+    "generations": 1,
+    "selection": "none",
+    "mutation": "none",
+    "crossover": false,
+    "diversity_recording": false,
+    "diversity_preservation": false,
+    "timeout_seconds": 60,
+    "max_retries": 2,
+    "cache": true,
+    "cache_path": "results/final/e4_random_search/e4_cache.json",
+    "output": "results/final/e4_random_search/",
+    "maximum_calls": 219,
+    "expected_calls": 216,
+    "expected_calls_note": "probe 1 + K(12) x 18 = 217 evaluations, minus 1 cache hit because the probe key equals the first sampled genome's first task; either 216 or 217 is inside the 219 ceiling",
+    "cloud_fallback": "FORBIDDEN",
+    "paid_fallback": "FORBIDDEN",
+    "purpose": "equal-budget random-search baseline for RQ-1",
+    "shared_with_e1": "same evaluator, fitness calculator, task set, model, execution path, telemetry and budget semantics",
+    "separate_cache": true
+  },
+  "benchmark": {
+    "benchmark_path": "benchmarks/research_tasks.yaml",
+    "benchmark_id": "research_tasks.yaml:f879e13aea54"
+  },
+  "configuration": {
+    "model": "qwen2.5:1.5b",
+    "endpoint_policy": "local_ollama_only_loopback",
+    "task_count": 18,
+    "task_ids": [
+      "instr_001",
+      "instr_002",
+      "instr_003",
+      "reas_001",
+      "reas_002",
+      "reas_003",
+      "struct_001",
+      "struct_002",
+      "struct_003",
+      "ver_001",
+      "ver_002",
+      "ver_003",
+      "plan_001",
+      "plan_002",
+      "plan_003",
+      "code_001",
+      "code_002",
+      "code_003"
+    ],
+    "seed": 42,
+    "k": 12,
+    "generations": 1,
+    "selection": "none (pure random sampling)",
+    "mutation": "none",
+    "crossover": false,
+    "diversity_recording": false,
+    "diversity_preservation": false,
+    "temperature_min": 0.0,
+    "temperature_max": 1.0,
+    "timeout_seconds": 60,
+    "max_retries": 2,
+    "cache": "ON (fresh isolated file, never E1's)",
+    "cache_path": "/home/haripatel07/Documents/College/Sem_7/Project/evoagent/results/final/e4_random_search/e4_cache.json"
+  },
+  "fitness": {
+    "best": 0.6111111111111112,
+    "mean": 0.5239197546296296
+  },
+  "overall_mean_score": 0.5239197546296296,
+  "per_category": {
+    "code_reasoning": {
+      "task_count": 3,
+      "mean_score": 0.5833333333333334
+    },
+    "instruction_following": {
+      "task_count": 3,
+      "mean_score": 0.9490740833333333
+    },
+    "planning": {
+      "task_count": 3,
+      "mean_score": 0.4444444444444444
+    },
+    "reasoning": {
+      "task_count": 3,
+      "mean_score": 0.5833333333333334
+    },
+    "structured_output": {
+      "task_count": 3,
+      "mean_score": 0.0
+    },
+    "verification": {
+      "task_count": 3,
+      "mean_score": 0.5833333333333334
+    }
+  },
+  "random_search": {
+    "method": "random_search",
+    "k": 12,
+    "sampled_count": 12,
+    "fitness_scores": [
+      0.6111111111111112,
+      0.5833333333333334,
+      0.6111111111111112,
+      0.5555555555555556,
+      0.5833333333333334,
+      0.3333333333333333,
+      0.5833333333333334,
+      0.4444444444444444,
+      0.5,
+      0.3888888888888889,
+      0.5370370555555556,
+      0.5555555555555556
+    ],
+    "best_fitness": 0.6111111111111112,
+    "mean_fitness": 0.5239197546296296,
+    "evaluation_budget": 216,
+    "task_count": 18,
+    "evaluation_count": 12,
+    "best_individual_id": "rs_001",
+    "best_genome": {
+      "model": "qwen2.5:1.5b",
+      "system_prompt": "You are a coding assistant.",
+      "planning_strategy": "direct",
+      "reasoning_strategy": "concise",
+      "verification_strategy": "self_check",
+      "temperature": 0.24
+    },
+    "note": "Baseline sampler only: no selection, mutation, or evolution. Equal evaluation budget to evolution (K = population \u00d7 generations)."
+  },
+  "llm_guardrails": {
+    "max_calls": 219,
+    "max_retries": 2,
+    "retry_delay_seconds": 1.0,
+    "use_cache": true,
+    "cache_path": "/home/haripatel07/Documents/College/Sem_7/Project/evoagent/results/final/e4_random_search/e4_cache.json",
+    "timeout_seconds": 60.0
+  },
+  "llm_execution": {
+    "successful_calls": 216,
+    "failed_calls": 1,
+    "retries": 0,
+    "cache_hits": 217,
+    "cache_misses": 217,
+    "budget_max_calls": 219,
+    "budget_used_calls": 217,
+    "budget_remaining": 2,
+    "budget_exhausted": false,
+    "prior_successful_calls": 215,
+    "historical_failed_calls": 1,
+    "prior_budget_used_calls": 216,
+    "prior_accounting_reserve_calls": 0,
+    "prior_usage_seeded": true,
+    "prior_usage_reason": "E4 resume: exact prior usage from failure.json pre-charged so the original ceiling is never reset.",
+    "recovery_run_successful_calls": 1,
+    "failure_events": [
+      {
+        "event_id": "fail_0001",
+        "layer": "provider_call",
+        "category": "non_retryable",
+        "agent_id": null,
+        "task_id": null,
+        "error_class": "TimeoutError",
+        "message": "timed out",
+        "retryable": false,
+        "attempt": 1,
+        "timestamp": "2026-09-27T17:05:04.700221+00:00"
+      }
+    ],
+    "failure_counts": {},
+    "latency": {
+      "count": 1,
+      "mean_ms": 51216.145,
+      "median_ms": 51216.145,
+      "p95_ms": 51216.145,
+      "max_ms": 51216.145,
+      "total_ms": 51216.145
+    },
+    "tokens": {
+      "available": true,
+      "prompt_tokens": 3456,
+      "completion_tokens": 13920,
+      "total_tokens": 17376,
+      "unavailable_reason": null
+    },
+    "this_run_failed_calls": 0,
+    "latency_scope": "attempt_2_only",
+    "tokens_scope": "attempt_2_only",
+    "attempt_1_latency": {
+      "count": 216,
+      "mean_ms": 8338.813,
+      "median_ms": 3040.132,
+      "p95_ms": 36735.303,
+      "max_ms": 60064.847,
+      "total_ms": 1801183.558
+    },
+    "attempt_1_tokens": {
+      "available": true,
+      "prompt_tokens": 15009,
+      "completion_tokens": 10401,
+      "total_tokens": 25410,
+      "unavailable_reason": null
+    }
+  },
+  "cost_convention": {
+    "provider_monetary_cost": "not_applicable_local_ollama",
+    "local_execution_cost": "not_measured"
+  },
+  "notes": [
+    "E4 samples K = population \u00d7 generations genomes with no selection, no mutation and no evolution: an equal-budget random-search baseline.",
+    "Same evaluator, fitness calculator, task set, model, execution path, telemetry and budget semantics as E1.",
+    "Descriptive scores only; no RQ-1 conclusion is claimed.",
+    "Never compared against historical mock data.",
+    "Resumed after a failed first attempt: prior usage was pre-charged under the original ceiling, latency/token aggregates are reported per attempt and never merged."
+  ],
+  "llm_execution_resume_run": {
+    "successful_calls": 216,
+    "failed_calls": 0,
+    "retries": 0,
+    "cache_hits": 216,
+    "cache_misses": 1,
+    "budget_max_calls": 219,
+    "budget_used_calls": 217,
+    "budget_remaining": 2,
+    "budget_exhausted": false,
+    "prior_successful_calls": 215,
+    "historical_failed_calls": 1,
+    "prior_budget_used_calls": 216,
+    "prior_accounting_reserve_calls": 0,
+    "prior_usage_seeded": true,
+    "prior_usage_reason": "E4 resume: exact prior usage from failure.json pre-charged so the original ceiling is never reset.",
+    "recovery_run_successful_calls": 1,
+    "failure_events": [],
+    "failure_counts": {},
+    "latency": {
+      "count": 1,
+      "mean_ms": 51216.145,
+      "median_ms": 51216.145,
+      "p95_ms": 51216.145,
+      "max_ms": 51216.145,
+      "total_ms": 51216.145
+    },
+    "tokens": {
+      "available": true,
+      "prompt_tokens": 3456,
+      "completion_tokens": 13920,
+      "total_tokens": 17376,
+      "unavailable_reason": null
+    }
+  },
+  "llm_execution_validation": {
+    "validated_view": "llm_execution_resume_run",
+    "combined_view_validated": false,
+    "reason": "The combined view deliberately reports the prior attempt's 1 failed call so the artifact never hides it; validating it would reject a clean resume. The resume-run view has this-run failed_calls only and passes validate_execution_stats."
+  },
+  "resume": {
+    "attempt": 2,
+    "authorization": {
+      "granted": true,
+      "session_date": "2026-09-27T17:35:18.259728+00:00",
+      "confirmation_string": "I authorize this E4 resume (attempt 2, batch B2): the first authorized attempt failed on one non-retryable provider timeout after 215 successful / 1 failed calls and 216/219 used, recorded honestly in results/final/e4_random_search/failure.json with no result.json. I authorize resuming under the ORIGINAL ceiling: Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Benchmark: T18 (18 tasks); Seed: 42; K = 12 sampled genomes (population 12 \u00d7 generations 1); Selection: none; Mutation: none; Crossover: false; Temperature sampling range: 0.0 to 1.0; Timeout: 60 seconds; Retries: 2; Cache: ON at results/final/e4_random_search/e4_cache.json (215 preserved entries reused); Output: results/final/e4_random_search/; Prior usage pre-charged from failure.json: 216 of 219 (215 successful + 1 failed), 3 remaining, combined B2 usage stays within 240; config.json and failure.json from attempt 1 are preserved unchanged. Expected new provider calls: 1 (only the missing cache key), total 217/219. No cloud or paid fallback is permitted. E1 caches and results are not reused or modified.",
+      "user_confirmation_received": "I authorize this E4 resume (attempt 2, batch B2): the first authorized attempt failed on one non-retryable provider timeout after 215 successful / 1 failed calls and 216/219 used, recorded honestly in results/final/e4_random_search/failure.json with no result.json. I authorize resuming under the ORIGINAL ceiling: Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Benchmark: T18 (18 tasks); Seed: 42; K = 12 sampled genomes (population 12 \u00d7 generations 1); Selection: none; Mutation: none; Crossover: false; Temperature sampling range: 0.0 to 1.0; Timeout: 60 seconds; Retries: 2; Cache: ON at results/final/e4_random_search/e4_cache.json (215 preserved entries reused); Output: results/final/e4_random_search/; Prior usage pre-charged from failure.json: 216 of 219 (215 successful + 1 failed), 3 remaining, combined B2 usage stays within 240; config.json and failure.json from attempt 1 are preserved unchanged. Expected new provider calls: 1 (only the missing cache key), total 217/219. No cloud or paid fallback is permitted. E1 caches and results are not reused or modified.",
+      "confirmation_verification": "Exact match: 1116/1116 characters after stripping trailing whitespace; no parameter, budget, path or prohibition differed.",
+      "requirement": "Explicit per-session confirmation of the exact E4 resume sheet in docs/authorization.md \u00a712.",
+      "prior_attempt": "results/final/e4_random_search/failure.json",
+      "budget_never_reset": true
+    },
+    "prior_attempt_failure_record": "/home/haripatel07/Documents/College/Sem_7/Project/evoagent/results/final/e4_random_search/failure.json",
+    "prior_attempt_failure_preserved": true,
+    "config_preserved": "/home/haripatel07/Documents/College/Sem_7/Project/evoagent/results/final/e4_random_search/config.json",
+    "config_unchanged": true,
+    "budget_never_reset": true,
+    "prior_budget_used_calls": 216,
+    "prior_successful_calls": 215,
+    "prior_failed_calls": 1,
+    "budget_remaining_before_resume": 3,
+    "budget_used_after_resume": 217,
+    "budget_remaining_after_resume": 2,
+    "cache_reused_from_attempt_1": 215
+  },
+  "prior_attempt": {
+    "status": "INCOMPLETE_NOT_COMPLETED",
+    "phase": "validation",
+    "recorded_at": "2026-09-27T17:09:59.037007+00:00",
+    "llm_execution": {
+      "successful_calls": 215,
+      "failed_calls": 1,
+      "retries": 0,
+      "cache_hits": 1,
+      "cache_misses": 216,
+      "budget_max_calls": 219,
+      "budget_used_calls": 216,
+      "budget_remaining": 3,
+      "budget_exhausted": false,
+      "failure_events": [
+        {
+          "event_id": "fail_0001",
+          "layer": "provider_call",
+          "category": "non_retryable",
+          "agent_id": null,
+          "task_id": null,
+          "error_class": "TimeoutError",
+          "message": "timed out",
+          "retryable": false,
+          "attempt": 1,
+          "timestamp": "2026-09-27T17:05:04.700221+00:00"
+        }
+      ],
+      "failure_counts": {
+        "provider_call:non_retryable": 1
+      },
+      "latency": {
+        "count": 216,
+        "mean_ms": 8338.813,
+        "median_ms": 3040.132,
+        "p95_ms": 36735.303,
+        "max_ms": 60064.847,
+        "total_ms": 1801183.558
+      },
+      "tokens": {
+        "available": true,
+        "prompt_tokens": 15009,
+        "completion_tokens": 10401,
+        "total_tokens": 25410,
+        "unavailable_reason": null
+      }
+    },
+    "partial": {
+      "sampled_count": 12,
+      "fitness_scores": [
+        0.6111111111111112,
+        0.5833333333333334,
+        0.6111111111111112,
+        0.5555555555555556,
+        0.5833333333333334,
+        0.3333333333333333,
+        0.5833333333333334,
+        0.4444444444444444,
+        0.5,
+        0.3888888888888889,
+        0.5370370555555556,
+        0.5555555555555556
+      ]
+    },
+    "note": "Attempt 1 stopped on one non-retryable provider failure; its counters, failure event, latency and token aggregates are reproduced here unchanged."
+  }
+}

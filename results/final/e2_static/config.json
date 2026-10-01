@@ -1,0 +1,70 @@
+{
+  "status": "PREPARED_NOT_EXECUTED",
+  "phase": "config_persisted",
+  "persisted_at": "2026-09-27T16:36:32.828580+00:00",
+  "sheet": {
+    "experiment": "E2",
+    "name": "static baseline",
+    "batch": "B2",
+    "provider": "local Ollama only",
+    "endpoint": "http://localhost:11434/v1",
+    "model": "qwen2.5:1.5b",
+    "task_set": "T18",
+    "benchmark_path": "benchmarks/research_tasks.yaml",
+    "task_count": 18,
+    "seed": 42,
+    "temperature_min": 0.0,
+    "temperature_max": 1.0,
+    "population": 1,
+    "generations": 1,
+    "static_genome": {
+      "planning_strategy": "direct",
+      "reasoning_strategy": "concise",
+      "verification_strategy": "none",
+      "temperature": 0.0
+    },
+    "mutation": "none",
+    "crossover": false,
+    "diversity_recording": false,
+    "diversity_preservation": false,
+    "timeout_seconds": 60,
+    "max_retries": 2,
+    "cache": true,
+    "cache_path": "results/final/e2_static/e2_cache.json",
+    "output": "results/final/e2_static/",
+    "maximum_calls": 21,
+    "expected_calls": 19,
+    "cloud_fallback": "FORBIDDEN",
+    "paid_fallback": "FORBIDDEN",
+    "purpose": "BASE-1 and controlled static baseline for RQ-1"
+  },
+  "authorization": {
+    "granted": true,
+    "session_date": "2026-09-27T16:36:32.827869+00:00",
+    "confirmation_string": "I authorize this exact E2 static-baseline run (batch B2): Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Benchmark: T18 full research_tasks.yaml (18 tasks); Seed: 42; Population: 1 static evaluation; Generations: 1; Static genome: planning=direct, reasoning=concise, verification=none, temperature=0.0; Mutation: none; Crossover: false; Diversity recording: false; Diversity preservation: false; Timeout: 60 seconds; Retries: 2; Cache: ON at results/final/e2_static/e2_cache.json (fresh isolated file); Output: results/final/e2_static/; Maximum calls: 21 (expected 19 = probe 1 + baseline 18); Purpose: BASE-1 and controlled static baseline for RQ-1. No cloud or paid fallback is permitted. E1 caches and results are not reused or modified.",
+    "user_confirmation_received": "I authorize this exact E2 static-baseline run (batch B2): Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Benchmark: T18 full research_tasks.yaml (18 tasks); Seed: 42; Population: 1 static evaluation; Generations: 1; Static genome: planning=direct, reasoning=concise, verification=none, temperature=0.0; Mutation: none; Crossover: false; Diversity recording: false; Diversity preservation: false; Timeout: 60 seconds; Retries: 2; Cache: ON at results/final/e2_static/e2_cache.json (fresh isolated file); Output: results/final/e2_static/; Maximum calls: 21 (expected 19 = probe 1 + baseline 18); Purpose: BASE-1 and controlled static baseline for RQ-1. No cloud or paid fallback is permitted. E1 caches and results are not reused or modified I authorize this exact E4 random-search run (batch B2): Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Benchmark: T18 full research_tasks.yaml (18 tasks); Seed: 42; K = 12 sampled genomes (population 12 \u00d7 generations 1); Selection: none; Mutation: none; Crossover: false; Diversity recording: false; Diversity preservation: false; Temperature sampling range: 0.0 to 1.0; Timeout: 60 seconds; Retries: 2; Cache: ON at results/final/e4_random_search/e4_cache.json (fresh isolated file, never E1's); Output: results/final/e4_random_search/; Maximum calls: 219 (expected 216 or 217 = probe 1 + 12\u00d718, optionally minus one cache hit); Purpose: equal-budget random-search baseline for RQ-1, using the same evaluator, fitness calculator, task set, model, execution path, telemetry and budget semantics as E1. No cloud or paid fallback is permitted. E1 caches and results are not reused or modified.",
+    "confirmation_verification": "E2: identical for the first 779/780 characters; the only difference is the terminal period dropped at the paste join between the two strings. No parameter, budget, path or prohibition differs.",
+    "requirement": "Explicit per-session confirmation of the exact B2 sheet in docs/authorization.md \u00a711."
+  },
+  "llm_guardrails": {
+    "max_calls": 21,
+    "max_retries": 2,
+    "retry_delay_seconds": 1.0,
+    "use_cache": true,
+    "cache_path": "/home/haripatel07/Documents/College/Sem_7/Project/evoagent/results/final/e2_static/e2_cache.json",
+    "timeout_seconds": 60.0
+  },
+  "benchmark": {
+    "benchmark_path": "benchmarks/research_tasks.yaml",
+    "benchmark_id": "research_tasks.yaml:f879e13aea54"
+  },
+  "experiment": "E2",
+  "genome": {
+    "model": "qwen2.5:1.5b",
+    "system_prompt": "You are a coding assistant.",
+    "planning_strategy": "direct",
+    "reasoning_strategy": "concise",
+    "verification_strategy": "none",
+    "temperature": 0.0
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "experiment": "E11",
+  "status": "INCOMPLETE_NOT_COMPLETED",
+  "phase": "validation",
+  "error_type": "B3BatchError",
+  "error": "Experiment run recorded 1 failed provider calls; the pipeline did not complete cleanly.",
+  "recorded_at": "2026-09-28T07:01:33.130456+00:00",
+  "llm_execution": {
+    "successful_calls": 71,
+    "failed_calls": 1,
+    "retries": 0,
+    "cache_hits": 37,
+    "cache_misses": 72,
+    "budget_max_calls": 111,
+    "budget_used_calls": 72,
+    "budget_remaining": 39,
+    "budget_exhausted": false,
+    "failure_events": [
+      {
+        "event_id": "fail_0001",
+        "layer": "provider_call",
+        "category": "non_retryable",
+        "agent_id": null,
+        "task_id": null,
+        "error_class": "TimeoutError",
+        "message": "timed out",
+        "retryable": false,
+        "attempt": 1,
+        "timestamp": "2026-09-28T07:00:40.470156+00:00"
+      }
+    ],
+    "failure_counts": {
+      "provider_call:non_retryable": 1
+    },
+    "latency": {
+      "count": 72,
+      "mean_ms": 4018.15,
+      "median_ms": 901.348,
+      "p95_ms": 22357.544,
+      "max_ms": 60066.875,
+      "total_ms": 289306.786
+    },
+    "tokens": {
+      "available": true,
+      "prompt_tokens": 6541,
+      "completion_tokens": 1254,
+      "total_tokens": 7795,
+      "unavailable_reason": null
+    }
+  },
+  "partial": {
+    "generations_completed": 3,
+    "fitness_progression": [
+      {
+        "generation": 0,
+        "best_fitness": 0.8333333333333334,
+        "average_fitness": 0.6944444444444445,
+        "diversity": 1.0
+      },
+      {
+        "generation": 1,
+        "best_fitness": 0.8333333333333334,
+        "average_fitness": 0.7777777777777778,
+        "diversity": 0.8333333333333334
+      },
+      {
+        "generation": 2,
+        "best_fitness": 0.8333333333333334,
+        "average_fitness": 0.8333333333333334,
+        "diversity": 0.6666666666666666
+      }
+    ]
+  },
+  "result_written": false,
+  "cache_path": "/home/haripatel07/Documents/College/Sem_7/Project/evoagent/results/final/e11_popsize/pop_6/e11_pop_6_cache.json",
+  "note": "Execution did not complete cleanly. This attempt never wrote result.json, the experiment is never marked COMPLETED, and the recorded call counters are the actual in-process counters at the moment of failure."
+}

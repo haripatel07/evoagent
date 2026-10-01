@@ -1,0 +1,328 @@
+{
+  "experiment": "E8_FOLLOWUP2",
+  "batch": "E8_FOLLOWUP2",
+  "arm_id": "e8_followup2_ctrl_off",
+  "arm_label": "diversity preservation OFF (follow-up 2 control, seed 44)",
+  "status": "COMPLETED",
+  "experiment_id": "2d5e1e8a-444b-42b0-b979-a81fad11fe62",
+  "timestamp": "2026-09-30T06:19:05.775689+00:00",
+  "authorization": {
+    "granted": true,
+    "session_date": "2026-09-30T06:16:36.400829+00:00",
+    "confirmation_string": "I authorize this exact E8 follow-up 2 batch (diversity preservation OFF vs ON, both arms fresh runs, seed 44 replication): Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Benchmark: T6 exactly (instr_001, reas_001, struct_001, ver_001, plan_001, code_001) from benchmarks/research_tasks.yaml; Shared defaults for both arms: population 4, generations 3, seed 44, tournament 3, elite count 1, mutation strategy independent at rate 0.2, crossover false, diversity recording true, lineage recording true, timeout 60 seconds, retries 2, cache ON at a fresh isolated per-arm file, temperature range 0.0-1.0, cloud fallback FORBIDDEN, paid fallback FORBIDDEN. Two arms, each with its own isolated output directory and cache, and no historical B3, E5, E8, or E8_FOLLOWUP artifact used as a substitute: E8 follow-up 2 control diversity preservation OFF -> results/final/e8_preservation_followup2/control_off/ (cache results/final/e8_preservation_followup2/control_off/e8_followup2_control_off_cache.json), maximum 75, expected 60; E8 follow-up 2 treatment diversity preservation ON with diversity_threshold 0.5 and immigrant_rate 0.25 -> results/final/e8_preservation_followup2/treatment_on/ (cache results/final/e8_preservation_followup2/treatment_on/e8_followup2_treatment_on_cache.json), maximum 75, expected 60. Combined enforced maximum for E8 follow-up 2: 150 provider calls (expected 120); no arm may exceed its own ceiling. Research question RQ-S4: Does preserving population diversity improve evolutionary search? Experiment purpose EXP-D: Diversity \u2014 does diversity affect convergence? The only intended variable between the arms is diversity preservation (OFF vs ON); model, benchmark, tasks, seed, population, generations, mutation, crossover, elite count, evaluator, fitness definition, timeout and retries are identical. No cloud or paid fallback is permitted. E0, E1, E2 and E4 results and caches are never reused, modified or overwritten; the original E8 results (results/final/e8_preservation/control_off/ and treatment_on/) are never reused, modified or overwritten; the first E8 follow-up (seed 43) results (results/final/e8_preservation_followup/control_off/ and treatment_on/) are never reused, modified or overwritten; the blocked B3 e8_arm_b arm is never used as a research result.",
+    "user_confirmation_received": "I authorize this exact E8 follow-up 2 batch (diversity preservation OFF vs ON, both arms fresh runs, seed 44 replication): Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Benchmark: T6 exactly (instr_001, reas_001, struct_001, ver_001, plan_001, code_001) from benchmarks/research_tasks.yaml; Shared defaults for both arms: population 4, generations 3, seed 44, tournament 3, elite count 1, mutation strategy independent at rate 0.2, crossover false, diversity recording true, lineage recording true, timeout 60 seconds, retries 2, cache ON at a fresh isolated per-arm file, temperature range 0.0-1.0, cloud fallback FORBIDDEN, paid fallback FORBIDDEN. Two arms, each with its own isolated output directory and cache, and no historical B3, E5, E8, or E8_FOLLOWUP artifact used as a substitute: E8 follow-up 2 control diversity preservation OFF -> results/final/e8_preservation_followup2/control_off/ (cache results/final/e8_preservation_followup2/control_off/e8_followup2_control_off_cache.json), maximum 75, expected 60; E8 follow-up 2 treatment diversity preservation ON with diversity_threshold 0.5 and immigrant_rate 0.25 -> results/final/e8_preservation_followup2/treatment_on/ (cache results/final/e8_preservation_followup2/treatment_on/e8_followup2_treatment_on_cache.json), maximum 75, expected 60. Combined enforced maximum for E8 follow-up 2: 150 provider calls (expected 120); no arm may exceed its own ceiling. Research question RQ-S4: Does preserving population diversity improve evolutionary search? Experiment purpose EXP-D: Diversity \u2014 does diversity affect convergence? The only intended variable between the arms is diversity preservation (OFF vs ON); model, benchmark, tasks, seed, population, generations, mutation, crossover, elite count, evaluator, fitness definition, timeout and retries are identical. No cloud or paid fallback is permitted. E0, E1, E2 and E4 results and caches are never reused, modified or overwritten; the original E8 results (results/final/e8_preservation/control_off/ and treatment_on/) are never reused, modified or overwritten; the first E8 follow-up (seed 43) results (results/final/e8_preservation_followup/control_off/ and treatment_on/) are never reused, modified or overwritten; the blocked B3 e8_arm_b arm is never used as a research result.",
+    "requirement": "Explicit per-session confirmation of the exact E8 follow-up 2 sheet in docs/authorization.md.",
+    "batch": "E8_FOLLOWUP2",
+    "batch_ceiling": 150,
+    "research_question": "RQ-S4: Does preserving population diversity improve evolutionary search?"
+  },
+  "sheet": {
+    "batch": "E8_FOLLOWUP2",
+    "experiment": "E8_FOLLOWUP2",
+    "arm_id": "e8_followup2_ctrl_off",
+    "label": "diversity preservation OFF (follow-up 2 control, seed 44)",
+    "status": "executable",
+    "b3a_group": "excluded",
+    "purpose": "E8 follow-up 2 control arm: RQ-S4/EXP-D second replication \u2014 diversity preservation OFF, fresh run, seed 44, nothing reused from E8, E8_FOLLOWUP or B3/E5",
+    "provider": "local Ollama only",
+    "endpoint": "http://localhost:11434/v1",
+    "model": "qwen2.5:1.5b",
+    "task_set": "T6",
+    "benchmark_path": "benchmarks/research_tasks.yaml",
+    "tasks": [
+      "instr_001",
+      "reas_001",
+      "struct_001",
+      "ver_001",
+      "plan_001",
+      "code_001"
+    ],
+    "task_count": 6,
+    "population": 4,
+    "generations": 3,
+    "seed": 44,
+    "temperature_min": 0.0,
+    "temperature_max": 1.0,
+    "tournament_size": 3,
+    "mutation_strategy": "independent",
+    "mutation_rate": 0.2,
+    "crossover": false,
+    "diversity_recording": true,
+    "diversity_preservation": false,
+    "diversity_threshold": null,
+    "immigrant_rate": null,
+    "lineage_recording": true,
+    "elite_count": 1,
+    "timeout_seconds": 60,
+    "max_retries": 2,
+    "cache": true,
+    "cache_path": "results/final/e8_preservation_followup2/control_off/e8_followup2_control_off_cache.json",
+    "output": "results/final/e8_preservation_followup2/control_off/",
+    "cloud_fallback": "FORBIDDEN",
+    "paid_fallback": "FORBIDDEN",
+    "maximum_calls": 75,
+    "expected_calls": 60,
+    "llm_guardrails": {
+      "max_calls": 75,
+      "max_retries": 2,
+      "retry_delay_seconds": 1.0,
+      "use_cache": true,
+      "cache_path": "results/final/e8_preservation_followup2/control_off/e8_followup2_control_off_cache.json",
+      "timeout_seconds": 60.0
+    },
+    "runs_new_provider_calls": true
+  },
+  "arm": {
+    "experiment": "E8_FOLLOWUP2",
+    "arm_id": "e8_followup2_ctrl_off",
+    "label": "diversity preservation OFF (follow-up 2 control, seed 44)",
+    "population": 4,
+    "generations": 3,
+    "seed": 44,
+    "mutation_strategy": "independent",
+    "mutation_rate": 0.2,
+    "crossover": false,
+    "record_diversity": true,
+    "diversity_preservation": false,
+    "record_lineage": true,
+    "elite_count": 1,
+    "status": "executable",
+    "purpose": "E8 follow-up 2 control arm: RQ-S4/EXP-D second replication \u2014 diversity preservation OFF, fresh run, seed 44, nothing reused from E8, E8_FOLLOWUP or B3/E5",
+    "output_dir": "results/final/e8_preservation_followup2/control_off",
+    "cache_name": "e8_followup2_control_off_cache.json",
+    "cache_path": "results/final/e8_preservation_followup2/control_off/e8_followup2_control_off_cache.json",
+    "reuse_of": null,
+    "blocked_reason": null,
+    "diversity_threshold": null,
+    "immigrant_rate": null
+  },
+  "control_fingerprint": {
+    "provider": "local Ollama only",
+    "endpoint": "http://localhost:11434/v1",
+    "model": "qwen2.5:1.5b",
+    "benchmark_path": "benchmarks/research_tasks.yaml",
+    "task_ids": [
+      "instr_001",
+      "reas_001",
+      "struct_001",
+      "ver_001",
+      "plan_001",
+      "code_001"
+    ],
+    "population": 4,
+    "generations": 3,
+    "seed": 44,
+    "mutation_strategy": "independent",
+    "mutation_rate": 0.2,
+    "crossover": false,
+    "record_diversity": true,
+    "diversity_preservation": false,
+    "record_lineage": true,
+    "elite_count": 1,
+    "tournament_size": 3,
+    "temperature_min": 0.0,
+    "temperature_max": 1.0,
+    "timeout_seconds": 60,
+    "max_retries": 2,
+    "cache_policy": "ON_isolated_per_arm",
+    "max_calls": 75
+  },
+  "benchmark": {
+    "benchmark_path": "benchmarks/research_tasks.yaml",
+    "benchmark_id": "research_tasks.yaml:f879e13aea54"
+  },
+  "configuration": {
+    "model": "qwen2.5:1.5b",
+    "endpoint": "http://localhost:11434/v1",
+    "endpoint_policy": "local_ollama_only_loopback",
+    "task_set": "T6",
+    "task_ids": [
+      "instr_001",
+      "reas_001",
+      "struct_001",
+      "ver_001",
+      "plan_001",
+      "code_001"
+    ],
+    "task_count": 6,
+    "population": 4,
+    "generations": 3,
+    "seed": 44,
+    "tournament_size": 3,
+    "mutation_strategy": "independent",
+    "mutation_rate": 0.2,
+    "frozen_genes": null,
+    "crossover": false,
+    "record_diversity": true,
+    "diversity_preservation": false,
+    "diversity_threshold": 0.5,
+    "immigrant_rate": 0.25,
+    "record_lineage": true,
+    "elite_count": 1,
+    "temperature_min": 0.0,
+    "temperature_max": 1.0,
+    "timeout_seconds": 60,
+    "max_retries": 2,
+    "cache": "ON (fresh isolated file, never another arm's)",
+    "cache_path": "results/final/e8_preservation_followup2/control_off/e8_followup2_control_off_cache.json"
+  },
+  "fitness_progression": [
+    {
+      "generation": 0,
+      "best_fitness": 0.8333333333333334,
+      "average_fitness": 0.7083333333333333,
+      "best_agent_id": "agent_003",
+      "diversity": 1.0,
+      "diversity_population_size": 4,
+      "preservation_triggered": null,
+      "immigrant_count": null,
+      "diversity_before": null,
+      "diversity_after": null
+    },
+    {
+      "generation": 1,
+      "best_fitness": 0.8333333333333334,
+      "average_fitness": 0.7916666666666667,
+      "best_agent_id": "agent_001",
+      "diversity": 0.75,
+      "diversity_population_size": 4,
+      "preservation_triggered": null,
+      "immigrant_count": null,
+      "diversity_before": null,
+      "diversity_after": null
+    },
+    {
+      "generation": 2,
+      "best_fitness": 0.8333333333333334,
+      "average_fitness": 0.7916666666666667,
+      "best_agent_id": "agent_001",
+      "diversity": 0.75,
+      "diversity_population_size": 4,
+      "preservation_triggered": null,
+      "immigrant_count": null,
+      "diversity_before": null,
+      "diversity_after": null
+    }
+  ],
+  "fitness": {
+    "best": 0.8333333333333334,
+    "final_generation_best": 0.8333333333333334,
+    "final_generation_mean": 0.7916666666666667,
+    "mean_over_generations": 0.763888888888889
+  },
+  "diversity": [
+    {
+      "generation": 0,
+      "diversity": 1.0,
+      "diversity_population_size": 4,
+      "preservation_triggered": null,
+      "immigrant_count": null,
+      "diversity_before": null,
+      "diversity_after": null
+    },
+    {
+      "generation": 1,
+      "diversity": 0.75,
+      "diversity_population_size": 4,
+      "preservation_triggered": null,
+      "immigrant_count": null,
+      "diversity_before": null,
+      "diversity_after": null
+    },
+    {
+      "generation": 2,
+      "diversity": 0.75,
+      "diversity_population_size": 4,
+      "preservation_triggered": null,
+      "immigrant_count": null,
+      "diversity_before": null,
+      "diversity_after": null
+    }
+  ],
+  "lineage": {
+    "recorded": true,
+    "total_records": 12,
+    "origin_counts": {
+      "initial": 4,
+      "elitism": 2,
+      "mutation": 6
+    },
+    "parent_count_histogram": {
+      "0": 6,
+      "1": 6
+    },
+    "crossover_origin_records": 0,
+    "immigrant_events": 0,
+    "per_generation": [
+      {
+        "generation": 0,
+        "lineage_count": 4,
+        "origin_counts": {
+          "initial": 4
+        }
+      },
+      {
+        "generation": 1,
+        "lineage_count": 4,
+        "origin_counts": {
+          "elitism": 1,
+          "mutation": 3
+        }
+      },
+      {
+        "generation": 2,
+        "lineage_count": 4,
+        "origin_counts": {
+          "elitism": 1,
+          "mutation": 3
+        }
+      }
+    ]
+  },
+  "llm_guided_mutation": null,
+  "llm_guardrails": {
+    "max_calls": 75,
+    "max_retries": 2,
+    "retry_delay_seconds": 1.0,
+    "use_cache": true,
+    "cache_path": "/home/haripatel07/Documents/College/Sem_7/Project/evoagent/results/final/e8_preservation_followup2/control_off/e8_followup2_control_off_cache.json",
+    "timeout_seconds": 60.0
+  },
+  "llm_execution": {
+    "successful_calls": 48,
+    "failed_calls": 0,
+    "retries": 0,
+    "cache_hits": 25,
+    "cache_misses": 48,
+    "budget_max_calls": 75,
+    "budget_used_calls": 48,
+    "budget_remaining": 27,
+    "budget_exhausted": false,
+    "failure_events": [],
+    "failure_counts": {},
+    "latency": {
+      "count": 48,
+      "mean_ms": 3106.676,
+      "median_ms": 2038.017,
+      "p95_ms": 16200.791,
+      "max_ms": 21358.91,
+      "total_ms": 149120.445
+    },
+    "tokens": {
+      "available": true,
+      "prompt_tokens": 4429,
+      "completion_tokens": 684,
+      "total_tokens": 5113,
+      "unavailable_reason": null
+    }
+  },
+  "cost_convention": {
+    "provider_monetary_cost": "not_applicable_local_ollama",
+    "local_execution_cost": "not_measured"
+  },
+  "notes": [
+    "E8_FOLLOWUP2 arm run: identical model, evaluator, fitness definition, task set and telemetry as every other arm in the same comparison and as E1/E2/E4.",
+    "Single seed (42): descriptive comparisons only, no significance claim.",
+    "Never compared against historical mock data."
+  ]
+}

@@ -244,7 +244,7 @@ Create Next Generation
 
 ## Later Phases (7A–12) — overview
 
-This file originally ended at Phase 6C; the overview below covers Phases 7A–12. Details and per-phase status labels (VERIFIED / INCOMPLETE / UNPERFORMED / BLOCKED / FUTURE WORK) live in `context.md`.
+This file originally ended at Phase 6C; the overview below covers Phases 7A–12. Details and per-phase status labels (VERIFIED / INCOMPLETE / UNPERFORMED / BLOCKED / FUTURE WORK) live in `context.md`. The pilot's authorized completion (2026-09-22) and the planned A1–A14 engineering architecture are recorded at the end of this file.
 
 ### Phase 7A / 7B — Additive deterministic benchmarks
 
@@ -274,10 +274,33 @@ This file originally ended at Phase 6C; the overview below covers Phases 7A–12
 - `src/evoagent/dashboard/`: `result_loader.py` (bounded, read-only, path-safe), `registry.py`, `api_server.py` (stdlib `http.server`, GET-only: `/health`, `/experiments`, `/experiments/{id}`, `/experiments/{id}/summary`), `static/` frontend rendering only verified fields.
 - Start: `python -m evoagent.dashboard.api_server` (local dev only).
 
-### Phase 12 — Finalization, audit, stopped pilot, authorization gateway
+### Phase 12 — Finalization, audit, stopped first attempt, authorized pilot COMPLETED
 
-- Stage 1 audit **VERIFIED**; Stage 2 small pilot **BLOCKED before any call** (`results/phase12_stage2_pilot/` records 0 calls and the preserved reason `security_classifier_denied_execution_authorization_not_established`); Stage 4A auth-gate diagnosis **VERIFIED** (no in-repo classifier, no auth workflow, only the provider `Authorization` Bearer header in `llm/client.py`).
-- Live real-LLM execution is **BLOCKED pending explicit per-session user authorization** — see `docs/authorization.md`. Only the local Ollama provider (`http://localhost:11434`) is permitted; no cloud/paid fallback.
-- The Phase 6B/6C result artifacts are **cache-only** (`successful_calls: 0`); they do not evidence live runs.
-- The smallest next permitted run: the dedicated pilot entry point (`src/evoagent/experiments/pilot.py`) — task `coding_001` (arithmetic → `14`), population 2, generations 1, seed 42, budget 5, timeout 30 s, retries 1, cache disabled, output `results/phase12_opencode_pilot/`, exactly as specified in `docs/authorization.md` §8. Execution remains blocked until the user confirms the authorization sheet in a fresh session.
+- Stage 1 audit **VERIFIED**; Stage 2 first attempt **BLOCKED before any call** (`results/phase12_stage2_pilot/` records 0 calls and the preserved reason `security_classifier_denied_execution_authorization_not_established`); Stage 4A auth-gate diagnosis **VERIFIED** (no in-repo classifier, no auth workflow, only the provider `Authorization` Bearer header in `llm/client.py`); Stage 4B authorization workflow design **VERIFIED** (`docs/authorization.md`).
+- **Stage 5 pilot entry-point repair + authorized execution COMPLETED (2026-09-22):** `src/evoagent/experiments/pilot.py` repaired (5 edits restoring `_run_authorized_experiment`, `write_honest_probe_failure`, honest-failure gating, real call-counts); attempt 3 under explicit per-session authorization succeeded — local Ollama only (`http://localhost:11434/v1`), model `qwen2.5:1.5b`, task `coding_001` (arithmetic → `14`), population 2, generations 1, seed 42, budget 5, timeout 30 s, retries 1, cache disabled, output `results/phase12_opencode_pilot/`. Result: `status=COMPLETED`, 3 successful / 0 failed calls, budget 3/5 used, best fitness 0.0 honestly recorded, `authorization.granted=true`. No cloud/paid fallback. See `docs/authorization.md` and `results/phase12_opencode_pilot/result.json`.
+- The Phase 6B/6C result artifacts remain **cache-only** (`successful_calls: 0`); they do not evidence live runs.
+- Further real-LLM research runs (matrix E0–E16, `docs/experiment.md`) require a **new** per-session authorization per batch; cross-model comparison (E16) is **BLOCKED** until a second local model is installed with user approval.
+
+## Planned Engineering Architecture (A1–A14) — Phase D status labels
+
+Labels for everything below: **IMPLEMENTED + TESTED** = in source and covered by offline tests (Phase D); **EMPIRICALLY UNVERIFIED** = no live-LLM run has exercised the feature; **NOT IMPLEMENTED** = designed only. **Status labels corrected 2026-09-22:** A4 = diversity recording/preservation; A5 = lineage (Phase D numbering).
+
+| Item | Design summary | Label |
+|---|---|---|
+| A1 Crossover | `GenomeCrossover` uniform per-gene crossover; off by default; config flag | IMPLEMENTED + TESTED (D2); EMPIRICALLY UNVERIFIED |
+| A2 LLM-guided mutation | `LLGuidedMutator` charged against call budget; documented random fallback; never silent | IMPLEMENTED + TESTED (D4); EMPIRICALLY UNVERIFIED |
+| A3 Mutation-strategy config | `ExperimentConfig.mutation_strategy: independent\|block\|single\|llm_guided`; none = rate 0.0 | IMPLEMENTED + TESTED (D1); EMPIRICALLY UNVERIFIED |
+| A4 Diversity recording/preservation | `GenerationResult.diversity` + `diversity_population_size` (`unique_genome_ratio`); optional preservation (immigrants): `EvolutionEngine` immigrant path + `ExperimentConfig.diversity_preservation` / `diversity_threshold` / `immigrant_rate` (2026-09-28), remains out of A1–A14 critical path (off by default) | Recording IMPLEMENTED + TESTED (D1); preservation IMPLEMENTED + TESTED (2026-09-28, offline suite); EMPIRICALLY UNVERIFIED — never run against a real provider; E8 therefore stays BLOCKED / UNPERFORMED |
+| A5 Lineage | `parent_ids`, `origin`, qualified ids `g{gen}:{id}`; `record_lineage` flag | IMPLEMENTED + TESTED (D1); EMPIRICALLY UNVERIFIED |
+| A6 Failure analysis | Layer/category `FailureEvent` taxonomy; task failure ≠ infra failure | IMPLEMENTED + TESTED (D2); EMPIRICALLY UNVERIFIED |
+| A7 Robustness | `R = max(0, 1 − 2·SD(f_i))`, k=3 re-evaluations + per-task consistency | IMPLEMENTED + TESTED (D5); EMPIRICALLY UNVERIFIED |
+| A8 Latency | `perf_counter` at client boundary; mean/median/p95/max aggregates | IMPLEMENTED + TESTED (D3); EMPIRICALLY UNVERIFIED |
+| A9 Token usage | Capture `data.get("usage")` at client; if absent → `available=false`, never estimated; native Ollama API has `prompt_eval_count`/`eval_count` but executor speaks `/v1` only; compat `stream_options.include_usage` documented, presence unverified until first live call | IMPLEMENTED + TESTED (D3); EMPIRICALLY UNVERIFIED |
+| A10 Cost convention | `provider_monetary_cost: not_applicable_local_ollama`; `local_execution_cost: not_measured`; wall-clock only | IMPLEMENTED + TESTED (D3); EMPIRICALLY UNVERIFIED |
+| A11 Tool usage | **NOT EVALUABLE** — no tools in genome/prompts/executor; documented as out of scope | IMPLEMENTED + TESTED as NOT EVALUABLE (D3) |
+| A12 Random-search baseline | K = pop×gens sampled genomes, equal evaluation budget | IMPLEMENTED + TESTED (D4); EMPIRICALLY UNVERIFIED |
+| A13 Ablation / frozen genes | Control + frozen-gene arms over mutable genes (planning/reasoning/verification/temperature; model+system_prompt fixed per experiment) | IMPLEMENTED + TESTED (D4); empirically exercised — experiment E14 EXECUTED / COMPLETED (§20, 2026-09-29; 5/5 arms, 240/495 calls, 0 failed; single-seed descriptive, no significance claims) |
+| A14 10-generation readiness | Structural support for 10-gen experiment on T6 (config/engine/diversity/lineage/guardrails/serialization) | IMPLEMENTED + TESTED (D5); EMPIRICALLY EXERCISED — experiment E15 EXECUTED / COMPLETED (§21, 2026-09-29, in-session confirmation, 84/243 calls, 0 failed; 10 generations recorded; single-seed descriptive) |
+
+Current evolution path: tournament selection → configurable mutation → optional crossover → elitism → next generation. Genome genes: `model`, `system_prompt`, `planning_strategy`, `reasoning_strategy`, `verification_strategy`, `temperature` (4 mutable: planning, reasoning, verification, temperature).
 

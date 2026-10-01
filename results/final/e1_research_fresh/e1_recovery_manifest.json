@@ -1,0 +1,184 @@
+{
+  "authorization_sheet": {
+    "benchmark": "full T18 (benchmarks/research_tasks.yaml, 18 tasks)",
+    "cache": true,
+    "cloud_fallback": "FORBIDDEN",
+    "crossover": false,
+    "diversity_preservation": false,
+    "diversity_recording": true,
+    "elite_count": 1,
+    "endpoint": "http://localhost:11434/v1",
+    "generations": 3,
+    "lineage_recording": true,
+    "maximum_calls": 669,
+    "maximum_retries": 2,
+    "model": "qwen2.5:1.5b",
+    "mutation_rate": 0.2,
+    "mutation_strategy": "independent",
+    "output": "results/final/e1_research_fresh/",
+    "paid_fallback": "FORBIDDEN",
+    "population": 4,
+    "provider": "local Ollama only",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "timeout_seconds": 60
+  },
+  "cache_files": [
+    {
+      "entry_count": 144,
+      "exists": true,
+      "md5": "7eba3590ec76d1403ac512ef30ad5866",
+      "path": "/home/haripatel07/Documents/College/Sem_7/Project/evoagent/results/final/e1_research_fresh/e1_cache_seed_42.json"
+    },
+    {
+      "entry_count": 126,
+      "exists": true,
+      "md5": "e0350e165f8bb2909f2ea89909bd4616",
+      "path": "/home/haripatel07/Documents/College/Sem_7/Project/evoagent/results/final/e1_research_fresh/e1_cache_seed_43.json"
+    },
+    {
+      "entry_count": 126,
+      "exists": true,
+      "md5": "f3862dc01ba6d0cda9c85e4d0faff5f7",
+      "path": "/home/haripatel07/Documents/College/Sem_7/Project/evoagent/results/final/e1_research_fresh/e1_cache_seed_44.json"
+    },
+    {
+      "entry_count": 0,
+      "exists": false,
+      "md5": null,
+      "path": "/home/haripatel07/Documents/College/Sem_7/Project/evoagent/results/final/e1_research_fresh/e1_cache_baseline.json"
+    }
+  ],
+  "classification": "AUTHORIZED_RUN_FAILED",
+  "completed_seeds": [
+    42,
+    43,
+    44
+  ],
+  "created_at": "2026-09-27T15:45:18.679582+00:00",
+  "historical_attempt_failures": [
+    {
+      "budget_charged": true,
+      "category": "http_error",
+      "error_class": "LLMError",
+      "evidence": "Ollama journal HTTP 500 + validate_execution_stats error reporting failed provider calls.",
+      "http_status": 500,
+      "layer": "provider_call",
+      "message": "Ollama GIN HTTP 500 on POST /v1/chat/completions during seed 43 (mid-run); validate_execution_stats then rejected the attempt with 1 failed provider call.",
+      "source": "PROVEN",
+      "timestamp": "2026-09-23T12:27:52+05:30"
+    }
+  ],
+  "notes": [
+    "Recovery execution is PREPARED / NOT EXECUTED.",
+    "Prior budget usage is never reset; recovery charges new calls on top of prior_budget_used.",
+    "Conservative accounting rule: budget units that cannot be proven either way are charged as accounting_reserve_calls, so the 669-call ceiling holds under worst-case prior usage.",
+    "Historical failures are preserved separately from recovery-run failures and are not erased.",
+    "Cache files are read-only inputs for replay."
+  ],
+  "pending_phases": [
+    "baseline"
+  ],
+  "planned_recovery_calls": 24,
+  "prior_attempt": {
+    "accounting_reserve_calls": {
+      "evidence": "budget_used_upper_bound - budget_used: budget units charged to the ceiling but not provable as either a success or a failure.",
+      "source": "RECONSTRUCTED",
+      "value": 2
+    },
+    "budget_invariant": "budget_used == successful_calls + failed_calls (BudgetedLLMClient: every consume is followed by success or failure)",
+    "budget_remaining": {
+      "evidence": "max_budget_calls - budget_used (point estimate).",
+      "source": "RECONSTRUCTED",
+      "value": 272
+    },
+    "budget_remaining_lower_bound": {
+      "evidence": "max_budget_calls - budget_used_upper_bound; the only remaining figure recovery execution may plan against.",
+      "source": "RECONSTRUCTED",
+      "value": 270
+    },
+    "budget_used": {
+      "evidence": "BudgetedLLMClient invariant applied to the point estimates: budget_used == successful_calls + failed_calls (396 + 1). Budget was not exhausted (failure mode was failed_calls > 0, not BudgetExhausted).",
+      "source": "RECONSTRUCTED",
+      "value": 397
+    },
+    "budget_used_upper_bound": {
+      "evidence": "successful_calls + failed_calls_upper_bound; this worst-case figure, not the point estimate, is what recovery safety checks are measured against.",
+      "source": "RECONSTRUCTED",
+      "value": 399
+    },
+    "failed_calls": {
+      "evidence": "Point estimate: the recorded validation rejection reported 1 failed provider call (WORKLOG 2026-09-23) and the journal shows exactly 1x HTTP 500. The in-process counter itself was lost, so this is a reconstruction, not a direct observation.",
+      "source": "RECONSTRUCTED",
+      "value": 1
+    },
+    "failed_calls_lower_bound": {
+      "evidence": "Ollama journal records 1x HTTP 500; an HTTP >= 500 is retryable, so BudgetedLLMClient charged at least one budget unit for it. Failed attempts are never cached.",
+      "source": "PROVEN",
+      "value": 1
+    },
+    "failed_calls_upper_bound": {
+      "evidence": "failed_lower (1) + unexplained HTTP 200 delta (2); each unexplained journal HTTP 200 could be an application response the client rejected, which would charge one more budget unit.",
+      "source": "RECONSTRUCTED",
+      "value": 3
+    },
+    "max_budget_calls": {
+      "evidence": "E1 sheet maximum_calls / build_research_llm_guardrails.",
+      "source": "PROVEN",
+      "value": 669
+    },
+    "retries": {
+      "evidence": "In-process retry counter was lost with the failed process; not present in cache files or preserved artifacts.",
+      "source": "UNKNOWN",
+      "value": null
+    },
+    "successful_calls": {
+      "evidence": "Cache entries across 3 seed files (successes only): 396.",
+      "source": "PROVEN",
+      "value": 396
+    }
+  },
+  "provider_log_evidence": {
+    "cache_entry_total": {
+      "evidence": "Sum of seed-cache entries; only successful outputs are cached (LLMCache stores successes only).",
+      "source": "PROVEN",
+      "value": 396
+    },
+    "discrepancy_notes": [
+      "http_200_total (398) - cache_entries (396) = 2. Source audit: EvoAgent issues only POST /v1/chat/completions (llm/client.py); it never sends GET/HEAD, and ensure_loopback_provider performs no network I/O. The residual HTTP 200s therefore did NOT come from EvoAgent health checks. Their origin (non-application traffic in the journal window, or application responses the client did not accept) is UNKNOWN from preserved artifacts. The conservative accounting reserves 1 budget charge per unexplained HTTP 200."
+    ],
+    "http_200_minus_cache": {
+      "evidence": "Arithmetic difference; interpretation UNKNOWN.",
+      "source": "RECONSTRUCTED",
+      "value": 2
+    },
+    "http_200_total": {
+      "evidence": "Ollama GIN journal HTTP 200 count for the failed attempt.",
+      "source": "PROVEN",
+      "value": 398
+    },
+    "http_500_total": {
+      "evidence": "Ollama GIN journal HTTP 500 count for the failed attempt.",
+      "source": "PROVEN",
+      "value": 1
+    }
+  },
+  "recovery_execution": {
+    "accounting_rule": "Recovery pre-charges conservative prior usage (point estimate + accounting reserve) measured against budget_used_upper_bound, not the favorable point estimate.",
+    "requirement": "Fresh explicit recovery authorization sheet required before any LLM/Ollama execution; budget is never reset.",
+    "status": "PREPARED_NOT_EXECUTED"
+  },
+  "recovery_status": "PREPARED_NOT_EXECUTED",
+  "schema_version": "1.0",
+  "unknowns": [
+    "prior retry count (in-process counter lost)",
+    "whether the HTTP 500 was followed by a successful retry for the same logical call (retry relationship not provable from logs and caches alone)",
+    "origin of the unexplained HTTP 200 responses (EvoAgent sends only POST /v1/chat/completions, so these are not EvoAgent health checks; non-application journal traffic cannot be confirmed or excluded from preserved artifacts)",
+    "exact in-process failed_calls / budget_used for the historical attempt (lost with the process; lower bound 1 from the journal HTTP 500, point estimate from the recorded validation rejection, upper bound from the unexplained HTTP 200 delta)",
+    "exact per-call latencies and token usage for historical attempts (not stored in cache files)",
+    "in-process failure event list for the historical attempt (only the aggregate failed_calls point estimate and one journal HTTP 500 are evidenced)"
+  ]
+}

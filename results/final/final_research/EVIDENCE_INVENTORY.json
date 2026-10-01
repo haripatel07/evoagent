@@ -1,0 +1,441 @@
+{
+  "generated": "2026-09-30",
+  "project": "EvoAgent",
+  "phase": "Final Research Synthesis",
+  "evidence_inventory": [
+    {
+      "id": "E0",
+      "path": "results/final/e0_calibration/result.json",
+      "type": "result",
+      "status": "COMPLETED",
+      "batch": "B0",
+      "authorization_sheet": "docs/authorization.md §9",
+      "calls": 12,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T6",
+      "notes": "Instrumentation calibration only"
+    },
+    {
+      "id": "E1",
+      "path": "results/final/e1_research_fresh/result.json",
+      "type": "result",
+      "status": "COMPLETED_VIA_RECOVERY",
+      "batch": "B1",
+      "authorization_sheet": "docs/authorization.md §10",
+      "calls": 417,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T18",
+      "seeds": [42, 43, 44],
+      "notes": "Recovery from AUTHORIZED_RUN_FAILED; conservative accounting"
+    },
+    {
+      "id": "E1_seed_caches",
+      "paths": [
+        "results/final/e1_research_fresh/e1_cache_seed_42.json",
+        "results/final/e1_research_fresh/e1_cache_seed_43.json",
+        "results/final/e1_research_fresh/e1_cache_seed_44.json"
+      ],
+      "type": "cache",
+      "status": "PRESERVED",
+      "md5_checksums": [
+        "7eba3590ec76d1403ac512ef30ad5866",
+        "e0350e165f8bb2909f2ea89909bd4616",
+        "f3862dc01ba6d0cda9c85e4d0faff5f7"
+      ],
+      "notes": "Byte-identical post-recovery"
+    },
+    {
+      "id": "E1_baseline_cache",
+      "path": "results/final/e1_research_fresh/e1_cache_baseline.json",
+      "type": "cache",
+      "status": "PRESERVED",
+      "md5_checksum": "8192e2a15dc1f88b708a3de101386264",
+      "notes": "Shared baseline cache"
+    },
+    {
+      "id": "E1_recovery_manifest",
+      "path": "results/final/e1_research_fresh/e1_recovery_manifest.json",
+      "type": "manifest",
+      "md5_checksum": "13488e65f0a13d442ea1dec27c8d418b"
+    },
+    {
+      "id": "E2",
+      "path": "results/final/e2_static/result.json",
+      "type": "result",
+      "status": "COMPLETED",
+      "batch": "B2",
+      "authorization_sheet": "docs/authorization.md §11",
+      "calls": 19,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T18"
+    },
+    {
+      "id": "E2_artifacts",
+      "paths": [
+        "results/final/e2_static/config.json",
+        "results/final/e2_static/e2_cache.json",
+        "results/final/e2_static/state.json"
+      ],
+      "type": "artifacts",
+      "status": "PRESERVED"
+    },
+    {
+      "id": "E4",
+      "path": "results/final/e4_random_search/result.json",
+      "type": "result",
+      "status": "COMPLETED",
+      "batch": "B2",
+      "authorization_sheet": "docs/authorization.md §11/§12",
+      "calls": 217,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T18",
+      "notes": "Completed via §12 resume after timeout"
+    },
+    {
+      "id": "E4_artifacts",
+      "paths": [
+        "results/final/e4_random_search/config.json",
+        "results/final/e4_random_search/e4_cache.json",
+        "results/final/e4_random_search/state.json",
+        "results/final/e4_random_search/resume.json",
+        "results/final/e4_random_search/failure.json"
+      ],
+      "type": "artifacts",
+      "status": "PRESERVED"
+    },
+    {
+      "id": "E5_arm_a",
+      "path": "results/final/e5_mutation_arms/arm_a_rate_0_0/result.json",
+      "type": "result",
+      "status": "COMPLETED",
+      "batch": "B3A",
+      "authorization_sheet": "docs/authorization.md §14",
+      "calls": 24,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T6"
+    },
+    {
+      "id": "E5_arm_b",
+      "path": "results/final/e5_mutation_arms/arm_b_rate_0_2/result.json",
+      "type": "result",
+      "status": "COMPLETED",
+      "batch": "B3A",
+      "authorization_sheet": "docs/authorization.md §14",
+      "calls": 42,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T6",
+      "notes": "Shared control for E7-a, E8-a, E9-0.2, E10-1, E11-4"
+    },
+    {
+      "id": "E6",
+      "path": "results/final/e6_llm_guided/result.json",
+      "type": "result",
+      "status": "COMPLETED",
+      "batch": "B3A",
+      "authorization_sheet": "docs/authorization.md §14",
+      "calls": 51,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T6",
+      "notes": "LLM-guided mutation (9 guided + 2 fallbacks)"
+    },
+    {
+      "id": "E7_arm_b",
+      "path": "results/final/e7_crossover/arm_b_crossover/result.json",
+      "type": "result",
+      "status": "COMPLETED",
+      "batch": "B3A",
+      "authorization_sheet": "docs/authorization.md §14",
+      "calls": 42,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T6"
+    },
+    {
+      "id": "E8_ctrl",
+      "path": "results/final/e8_preservation/control_off/result.json",
+      "type": "result",
+      "status": "COMPLETED",
+      "batch": "E8",
+      "authorization_sheet": "docs/authorization.md §17",
+      "calls": 48,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T6",
+      "seed": 42
+    },
+    {
+      "id": "E8_treat",
+      "path": "results/final/e8_preservation/treatment_on/result.json",
+      "type": "result",
+      "status": "COMPLETED",
+      "batch": "E8",
+      "authorization_sheet": "docs/authorization.md §17",
+      "calls": 48,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T6",
+      "seed": 42,
+      "notes": "NON-TRIGGERING: diversity 0.75/0.75"
+    },
+    {
+      "id": "E8_FU_ctrl",
+      "path": "results/final/e8_preservation_followup/control_off/result.json",
+      "type": "result",
+      "status": "COMPLETED",
+      "batch": "E8_FOLLOWUP",
+      "authorization_sheet": "docs/authorization.md §18",
+      "calls": 54,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T6",
+      "seed": 43,
+      "notes": "Executed despite §18 PREPARED status; discrepancy noted by E12"
+    },
+    {
+      "id": "E8_FU_treat",
+      "path": "results/final/e8_preservation_followup/treatment_on/result.json",
+      "type": "result",
+      "status": "COMPLETED",
+      "batch": "E8_FOLLOWUP",
+      "authorization_sheet": "docs/authorization.md §18",
+      "calls": 48,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T6",
+      "seed": 43,
+      "notes": "Executed despite §18 PREPARED status; div gen1=0.5 (exactly at threshold)"
+    },
+    {
+      "id": "E8_FU2_ctrl",
+      "path": "results/final/e8_preservation_followup2/control_off/result.json",
+      "type": "result",
+      "status": "COMPLETED",
+      "batch": "E8_FOLLOWUP2",
+      "authorization_sheet": "docs/authorization.md §19",
+      "calls": 48,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T6",
+      "seed": 44
+    },
+    {
+      "id": "E8_FU2_treat",
+      "path": "results/final/e8_preservation_followup2/treatment_on/result.json",
+      "type": "result",
+      "status": "COMPLETED",
+      "batch": "E8_FOLLOWUP2",
+      "authorization_sheet": "docs/authorization.md §19",
+      "calls": 42,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T6",
+      "seed": 44,
+      "notes": "NON-TRIGGERING: diversity 1.0/1.0"
+    },
+    {
+      "id": "E9_rate_0_4",
+      "path": "results/final/e9_mutation_rate/rate_0_4/result.json",
+      "type": "result",
+      "status": "COMPLETED",
+      "batch": "B3A",
+      "authorization_sheet": "docs/authorization.md §14",
+      "calls": 54,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T6"
+    },
+    {
+      "id": "E10_elite_0",
+      "path": "results/final/e10_elitism/elite_0/result.json",
+      "type": "result",
+      "status": "COMPLETED",
+      "batch": "B3A",
+      "authorization_sheet": "docs/authorization.md §14",
+      "calls": 42,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T6"
+    },
+    {
+      "id": "E10_elite_2",
+      "path": "results/final/e10_elitism/elite_2/result.json",
+      "type": "result",
+      "status": "COMPLETED",
+      "batch": "B3A",
+      "authorization_sheet": "docs/authorization.md §14",
+      "calls": 36,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T6"
+    },
+    {
+      "id": "E11_pop_2",
+      "path": "results/final/e11_popsize/pop_2/result.json",
+      "type": "result",
+      "status": "COMPLETED",
+      "batch": "B3A",
+      "authorization_sheet": "docs/authorization.md §14",
+      "calls": 24,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T6"
+    },
+    {
+      "id": "E11_pop_6",
+      "path": "results/final/e11_popsize/pop_6/result.json",
+      "type": "result",
+      "status": "COMPLETED_VIA_RECOVERY",
+      "batch": "B3A",
+      "authorization_sheet": "docs/authorization.md §15",
+      "calls": 73,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T6",
+      "notes": "Recovered 1 call after timeout"
+    },
+    {
+      "id": "E12",
+      "path": "results/final/e12_efficiency/result.json",
+      "type": "result",
+      "status": "COMPLETED",
+      "batch": "B4",
+      "calls": 0,
+      "notes": "Analysis-only over 23 artifacts (E0-E11, E13, E14); 1546 calls analyzed; full E0-E15 total 1720; excludes E8_FOLLOWUP2 and E15 (174 calls)"
+    },
+    {
+      "id": "E13",
+      "path": "results/final/e13_robustness/result.json",
+      "type": "result",
+      "status": "COMPLETED",
+      "batch": "B5",
+      "authorization_sheet": "docs/authorization.md §19",
+      "calls": 55,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T18",
+      "notes": "k=3, cache OFF; R=0.9358"
+    },
+    {
+      "id": "E14_control",
+      "path": "results/final/e14_ablation/control/result.json",
+      "type": "result",
+      "status": "COMPLETED",
+      "batch": "B5",
+      "authorization_sheet": "docs/authorization.md §20",
+      "calls": 54,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T6",
+      "seed": 42
+    },
+    {
+      "id": "E14_freeze_planning",
+      "path": "results/final/e14_ablation/freeze_planning/result.json",
+      "type": "result",
+      "status": "COMPLETED",
+      "batch": "B5",
+      "authorization_sheet": "docs/authorization.md §20",
+      "calls": 48,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T6",
+      "seed": 42
+    },
+    {
+      "id": "E14_freeze_reasoning",
+      "path": "results/final/e14_ablation/freeze_reasoning/result.json",
+      "type": "result",
+      "status": "COMPLETED",
+      "batch": "B5",
+      "authorization_sheet": "docs/authorization.md §20",
+      "calls": 54,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T6",
+      "seed": 42
+    },
+    {
+      "id": "E14_freeze_verification",
+      "path": "results/final/e14_ablation/freeze_verification/result.json",
+      "type": "result",
+      "status": "COMPLETED",
+      "batch": "B5",
+      "authorization_sheet": "docs/authorization.md §20",
+      "calls": 48,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T6",
+      "seed": 42
+    },
+    {
+      "id": "E14_freeze_temperature",
+      "path": "results/final/e14_ablation/freeze_temperature/result.json",
+      "type": "result",
+      "status": "COMPLETED",
+      "batch": "B5",
+      "authorization_sheet": "docs/authorization.md §20",
+      "calls": 36,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T6",
+      "seed": 42
+    },
+    {
+      "id": "E15",
+      "path": "results/final/e15_ten_gen/result.json",
+      "type": "result",
+      "status": "COMPLETED",
+      "batch": "B5",
+      "authorization_sheet": "docs/authorization.md §21",
+      "calls": 84,
+      "model": "qwen2.5:1.5b",
+      "tasks": "T6",
+      "seed": 42,
+      "notes": "10 generations; best flat from gen 0"
+    },
+    {
+      "id": "E16",
+      "path": "N/A",
+      "type": "planned",
+      "status": "BLOCKED / UNPERFORMED",
+      "batch": "B6",
+      "reason": "Second model (qwen2.5:3b / llama3.2:3b) not installed; no pull approval",
+      "authorization_sheet": "docs/authorization.md §23"
+    },
+    {
+      "id": "PROTECTED_ARTIFACTS",
+      "paths": [
+        "results/final/e1_research_fresh/result.json",
+        "results/final/e1_research_fresh/e1_cache_seed_42.json",
+        "results/final/e1_research_fresh/e1_cache_seed_43.json",
+        "results/final/e1_research_fresh/e1_cache_seed_44.json",
+        "results/final/e1_research_fresh/e1_cache_baseline.json",
+        "results/final/e1_research_fresh/e1_recovery_manifest.json",
+        "results/final/e0_calibration/result.json",
+        "results/final/e0_calibration/config.json",
+        "results/final/e0_calibration/e0_cache.json",
+        "results/final/e2_static/result.json",
+        "results/final/e2_static/config.json",
+        "results/final/e2_static/e2_cache.json",
+        "results/final/e2_static/state.json",
+        "results/final/e4_random_search/result.json",
+        "results/final/e4_random_search/config.json",
+        "results/final/e4_random_search/e4_cache.json",
+        "results/final/e4_random_search/state.json",
+        "results/final/e4_random_search/resume.json",
+        "results/final/e4_random_search/failure.json",
+        "results/review1_result.json",
+        "benchmarks/review1_tasks.yaml",
+        "results/diagnostic_result.json",
+        "results/research_result.json",
+        "results/phase12_opencode_pilot/result.json"
+      ],
+      "type": "protected",
+      "count": 24,
+      "status": "ALL_INTACT_MD5_IDENTICAL",
+      "verification": "tests/experiments/test_b3_batch.py::test_protected_artifacts_intact (2 passed)"
+    },
+    {
+      "id": "FROZEN_BENCHMARKS",
+      "paths": [
+        "benchmarks/research_tasks.yaml",
+        "benchmarks/review1_tasks.yaml"
+      ],
+      "type": "benchmark",
+      "status": "FROZEN_READ_ONLY"
+    }
+  ],
+  "totals": {
+    "result_artifacts": 27,
+    "cache_artifacts": 5,
+    "other_artifacts": 20,
+    "protected_artifacts": 24,
+    "total_provider_calls_e0_e15": 1720,
+    "e12_analyzed_subset": 1546,
+    "e12_analyzed_artifacts": 23,
+    "e12_excluded_artifacts": ["E8_FOLLOWUP2", "E15"],
+    "e16_status": "BLOCKED"
+  }
+}

@@ -1,0 +1,301 @@
+{
+  "experiment": "E5",
+  "batch": "B3",
+  "arm_id": "e5_arm_b",
+  "arm_label": "mutation ON (rate 0.2, independent)",
+  "status": "COMPLETED",
+  "experiment_id": "acf178ae-bb2c-48b7-a985-9cecb586132e",
+  "timestamp": "2026-09-28T06:44:27.522055+00:00",
+  "authorization": {
+    "granted": true,
+    "session_date": "2026-09-28T06:41:33.643592+00:00",
+    "confirmation_string": "I authorize this exact B3A batch (E5, E6, E7, E9, E10, E11 \u2014 Group A only; E8 excluded): Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Benchmark: T6 exactly (instr_001, reas_001, struct_001, ver_001, plan_001, code_001) from benchmarks/research_tasks.yaml; Shared defaults for every arm: population 4, generations 3, seed 42, tournament 3, elite 1, mutation strategy independent at rate 0.2 unless the arm says otherwise, crossover false unless the arm says otherwise, diversity recording true, diversity preservation false, lineage recording true, timeout 60 seconds, retries 2, cache ON at a fresh isolated per-arm file, temperature range 0.0-1.0, cloud fallback FORBIDDEN, paid fallback FORBIDDEN. Group A arms (9), each with its own isolated output and cache: E5 arm A mutation rate 0.0 -> results/final/e5_mutation_arms/arm_a_rate_0_0/ (cache e5_arm_a_cache.json), maximum 75, expected 24 (its genomes never change, so later generations are served from cache); E5 arm B mutation rate 0.2 -> results/final/e5_mutation_arms/arm_b_rate_0_2/ (cache e5_arm_b_cache.json), maximum 75, expected 60; E6 LLM-guided mutation rate 0.2 -> results/final/e6_llm_guided/ (cache e6_llm_guided_cache.json), maximum 85 = 75 evaluations + 9 guided-mutation calls + 1 extra headroom, expected 69, and I understand LLM-guided mutation itself makes 9 additional real LLM calls charged to the same run budget with mutation caching OFF and retries 2; E7 arm B crossover true -> results/final/e7_crossover/arm_b_crossover/ (cache e7_arm_b_cache.json), maximum 75, expected 60; E9 mutation rate 0.4 -> results/final/e9_mutation_rate/rate_0_4/ (cache e9_rate_0_4_cache.json), maximum 75, expected 60; E10 elite count 0 -> results/final/e10_elitism/elite_0/ (cache e10_elite_0_cache.json), maximum 75, expected 72; E10 elite count 2 -> results/final/e10_elitism/elite_2/ (cache e10_elite_2_cache.json), maximum 75, expected 48; E11 population 2 -> results/final/e11_popsize/pop_2/ (cache e11_pop_2_cache.json), maximum 39, expected 24; E11 population 6 -> results/final/e11_popsize/pop_6/ (cache e11_pop_6_cache.json), maximum 111, expected 96. Combined enforced B3A maximum: 685 provider calls (expected 513); this ceiling is the worst case of every call B3A can authorize and no arm may exceed its own ceiling. Group B is NOT authorized by this sheet: e7_arm_a, e9_rate_0_0, e9_rate_0_2, e10_elite_1 and e11_pop_4 are reuse arms whose control artifacts (results/final/e5_mutation_arms/arm_a_rate_0_0/result.json and results/final/e5_mutation_arms/arm_b_rate_0_2/result.json) do not exist yet and are therefore MISSING \u2014 each needs its own later authorization, 0 new calls if the control is COMPLETED with an exact control-fingerprint match, otherwise up to 375 (cumulative 1060 with this sheet, which this sheet does NOT cover), and never a silent fresh run inside the 685. E8 is excluded entirely and stays BLOCKED: e8_arm_a is not authorized and e8_arm_b (diversity preservation ON, threshold 0.5, immigrant rate 0.25) is not implemented, so there is no OFF-vs-OFF substitution and no fabricated immigrant events; RQ-S4 / EXP-D remain unanswered until that engineering prerequisite exists. No E1, E2 or E4 result or cache is reused, modified or overwritten. No cloud or paid fallback is permitted.",
+    "user_confirmation_received": "I authorize this exact B3A batch (E5, E6, E7, E9, E10, E11 \u2014 Group A only; E8 excluded): Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Benchmark: T6 exactly (instr_001, reas_001, struct_001, ver_001, plan_001, code_001) from benchmarks/research_tasks.yaml; Shared defaults for every arm: population 4, generations 3, seed 42, tournament 3, elite 1, mutation strategy independent at rate 0.2 unless the arm says otherwise, crossover false unless the arm says otherwise, diversity recording true, diversity preservation false, lineage recording true, timeout 60 seconds, retries 2, cache ON at a fresh isolated per-arm file, temperature range 0.0-1.0, cloud fallback FORBIDDEN, paid fallback FORBIDDEN. Group A arms (9), each with its own isolated output and cache: E5 arm A mutation rate 0.0 -> results/final/e5_mutation_arms/arm_a_rate_0_0/ (cache e5_arm_a_cache.json), maximum 75, expected 24 (its genomes never change, so later generations are served from cache); E5 arm B mutation rate 0.2 -> results/final/e5_mutation_arms/arm_b_rate_0_2/ (cache e5_arm_b_cache.json), maximum 75, expected 60; E6 LLM-guided mutation rate 0.2 -> results/final/e6_llm_guided/ (cache e6_llm_guided_cache.json), maximum 85 = 75 evaluations + 9 guided-mutation calls + 1 extra headroom, expected 69, and I understand LLM-guided mutation itself makes 9 additional real LLM calls charged to the same run budget with mutation caching OFF and retries 2; E7 arm B crossover true -> results/final/e7_crossover/arm_b_crossover/ (cache e7_arm_b_cache.json), maximum 75, expected 60; E9 mutation rate 0.4 -> results/final/e9_mutation_rate/rate_0_4/ (cache e9_rate_0_4_cache.json), maximum 75, expected 60; E10 elite count 0 -> results/final/e10_elitism/elite_0/ (cache e10_elite_0_cache.json), maximum 75, expected 72; E10 elite count 2 -> results/final/e10_elitism/elite_2/ (cache e10_elite_2_cache.json), maximum 75, expected 48; E11 population 2 -> results/final/e11_popsize/pop_2/ (cache e11_pop_2_cache.json), maximum 39, expected 24; E11 population 6 -> results/final/e11_popsize/pop_6/ (cache e11_pop_6_cache.json), maximum 111, expected 96. Combined enforced B3A maximum: 685 provider calls (expected 513); this ceiling is the worst case of every call B3A can authorize and no arm may exceed its own ceiling. Group B is NOT authorized by this sheet: e7_arm_a, e9_rate_0_0, e9_rate_0_2, e10_elite_1 and e11_pop_4 are reuse arms whose control artifacts (results/final/e5_mutation_arms/arm_a_rate_0_0/result.json and results/final/e5_mutation_arms/arm_b_rate_0_2/result.json) do not exist yet and are therefore MISSING \u2014 each needs its own later authorization, 0 new calls if the control is COMPLETED with an exact control-fingerprint match, otherwise up to 375 (cumulative 1060 with this sheet, which this sheet does NOT cover), and never a silent fresh run inside the 685. E8 is excluded entirely and stays BLOCKED: e8_arm_a is not authorized and e8_arm_b (diversity preservation ON, threshold 0.5, immigrant rate 0.25) is not implemented, so there is no OFF-vs-OFF substitution and no fabricated immigrant events; RQ-S4 / EXP-D remain unanswered until that engineering prerequisite exists. No E1, E2 or E4 result or cache is reused, modified or overwritten. No cloud or paid fallback is permitted.",
+    "requirement": "Explicit per-session confirmation of the exact B3A (Group A) sheet in docs/authorization.md \u00a714.",
+    "batch": "B3A",
+    "group": "A",
+    "batch_ceiling": 685
+  },
+  "sheet": {
+    "batch": "B3",
+    "experiment": "E5",
+    "arm_id": "e5_arm_b",
+    "label": "mutation ON (rate 0.2, independent)",
+    "status": "executable",
+    "b3a_group": "A",
+    "purpose": "E5 Arm B: random independent mutation at rate 0.2 \u2014 the B3 shared control arm",
+    "provider": "local Ollama only",
+    "endpoint": "http://localhost:11434/v1",
+    "model": "qwen2.5:1.5b",
+    "task_set": "T6",
+    "benchmark_path": "benchmarks/research_tasks.yaml",
+    "tasks": [
+      "instr_001",
+      "reas_001",
+      "struct_001",
+      "ver_001",
+      "plan_001",
+      "code_001"
+    ],
+    "task_count": 6,
+    "population": 4,
+    "generations": 3,
+    "seed": 42,
+    "temperature_min": 0.0,
+    "temperature_max": 1.0,
+    "tournament_size": 3,
+    "mutation_strategy": "independent",
+    "mutation_rate": 0.2,
+    "crossover": false,
+    "diversity_recording": true,
+    "diversity_preservation": false,
+    "diversity_threshold": null,
+    "immigrant_rate": null,
+    "lineage_recording": true,
+    "elite_count": 1,
+    "timeout_seconds": 60,
+    "max_retries": 2,
+    "cache": true,
+    "cache_path": "results/final/e5_mutation_arms/arm_b_rate_0_2/e5_arm_b_cache.json",
+    "output": "results/final/e5_mutation_arms/arm_b_rate_0_2/",
+    "cloud_fallback": "FORBIDDEN",
+    "paid_fallback": "FORBIDDEN",
+    "maximum_calls": 75,
+    "expected_calls": 60,
+    "llm_guardrails": {
+      "max_calls": 75,
+      "max_retries": 2,
+      "retry_delay_seconds": 1.0,
+      "use_cache": true,
+      "cache_path": "results/final/e5_mutation_arms/arm_b_rate_0_2/e5_arm_b_cache.json",
+      "timeout_seconds": 60.0
+    },
+    "runs_new_provider_calls": true
+  },
+  "arm": {
+    "experiment": "E5",
+    "arm_id": "e5_arm_b",
+    "label": "mutation ON (rate 0.2, independent)",
+    "population": 4,
+    "generations": 3,
+    "seed": 42,
+    "mutation_strategy": "independent",
+    "mutation_rate": 0.2,
+    "crossover": false,
+    "record_diversity": true,
+    "diversity_preservation": false,
+    "record_lineage": true,
+    "elite_count": 1,
+    "status": "executable",
+    "purpose": "E5 Arm B: random independent mutation at rate 0.2 \u2014 the B3 shared control arm",
+    "output_dir": "results/final/e5_mutation_arms/arm_b_rate_0_2",
+    "cache_name": "e5_arm_b_cache.json",
+    "cache_path": "results/final/e5_mutation_arms/arm_b_rate_0_2/e5_arm_b_cache.json",
+    "reuse_of": null,
+    "blocked_reason": null,
+    "diversity_threshold": null,
+    "immigrant_rate": null
+  },
+  "control_fingerprint": {
+    "provider": "local Ollama only",
+    "endpoint": "http://localhost:11434/v1",
+    "model": "qwen2.5:1.5b",
+    "benchmark_path": "benchmarks/research_tasks.yaml",
+    "task_ids": [
+      "instr_001",
+      "reas_001",
+      "struct_001",
+      "ver_001",
+      "plan_001",
+      "code_001"
+    ],
+    "population": 4,
+    "generations": 3,
+    "seed": 42,
+    "mutation_strategy": "independent",
+    "mutation_rate": 0.2,
+    "crossover": false,
+    "record_diversity": true,
+    "diversity_preservation": false,
+    "record_lineage": true,
+    "elite_count": 1,
+    "tournament_size": 3,
+    "temperature_min": 0.0,
+    "temperature_max": 1.0,
+    "timeout_seconds": 60,
+    "max_retries": 2,
+    "cache_policy": "ON_isolated_per_arm",
+    "max_calls": 75
+  },
+  "benchmark": {
+    "benchmark_path": "benchmarks/research_tasks.yaml",
+    "benchmark_id": "research_tasks.yaml:f879e13aea54"
+  },
+  "configuration": {
+    "model": "qwen2.5:1.5b",
+    "endpoint": "http://localhost:11434/v1",
+    "endpoint_policy": "local_ollama_only_loopback",
+    "task_set": "T6",
+    "task_ids": [
+      "instr_001",
+      "reas_001",
+      "struct_001",
+      "ver_001",
+      "plan_001",
+      "code_001"
+    ],
+    "task_count": 6,
+    "population": 4,
+    "generations": 3,
+    "seed": 42,
+    "tournament_size": 3,
+    "mutation_strategy": "independent",
+    "mutation_rate": 0.2,
+    "crossover": false,
+    "record_diversity": true,
+    "diversity_preservation": false,
+    "record_lineage": true,
+    "elite_count": 1,
+    "temperature_min": 0.0,
+    "temperature_max": 1.0,
+    "timeout_seconds": 60,
+    "max_retries": 2,
+    "cache": "ON (fresh isolated file, never another arm's)",
+    "cache_path": "results/final/e5_mutation_arms/arm_b_rate_0_2/e5_arm_b_cache.json"
+  },
+  "fitness_progression": [
+    {
+      "generation": 0,
+      "best_fitness": 1.0,
+      "average_fitness": 0.7916666666666666,
+      "best_agent_id": "agent_004",
+      "diversity": 1.0,
+      "diversity_population_size": 4
+    },
+    {
+      "generation": 1,
+      "best_fitness": 1.0,
+      "average_fitness": 0.875,
+      "best_agent_id": "agent_001",
+      "diversity": 0.75,
+      "diversity_population_size": 4
+    },
+    {
+      "generation": 2,
+      "best_fitness": 1.0,
+      "average_fitness": 0.8333333333333334,
+      "best_agent_id": "agent_001",
+      "diversity": 0.75,
+      "diversity_population_size": 4
+    }
+  ],
+  "fitness": {
+    "best": 1.0,
+    "final_generation_best": 1.0,
+    "final_generation_mean": 0.8333333333333334,
+    "mean_over_generations": 0.8333333333333334
+  },
+  "diversity": [
+    {
+      "generation": 0,
+      "diversity": 1.0,
+      "diversity_population_size": 4
+    },
+    {
+      "generation": 1,
+      "diversity": 0.75,
+      "diversity_population_size": 4
+    },
+    {
+      "generation": 2,
+      "diversity": 0.75,
+      "diversity_population_size": 4
+    }
+  ],
+  "lineage": {
+    "recorded": true,
+    "total_records": 12,
+    "origin_counts": {
+      "initial": 4,
+      "elitism": 2,
+      "mutation": 6
+    },
+    "parent_count_histogram": {
+      "0": 6,
+      "1": 6
+    },
+    "crossover_origin_records": 0,
+    "immigrant_events": 0,
+    "per_generation": [
+      {
+        "generation": 0,
+        "lineage_count": 4,
+        "origin_counts": {
+          "initial": 4
+        }
+      },
+      {
+        "generation": 1,
+        "lineage_count": 4,
+        "origin_counts": {
+          "elitism": 1,
+          "mutation": 3
+        }
+      },
+      {
+        "generation": 2,
+        "lineage_count": 4,
+        "origin_counts": {
+          "elitism": 1,
+          "mutation": 3
+        }
+      }
+    ]
+  },
+  "llm_guided_mutation": null,
+  "llm_guardrails": {
+    "max_calls": 75,
+    "max_retries": 2,
+    "retry_delay_seconds": 1.0,
+    "use_cache": true,
+    "cache_path": "/home/haripatel07/Documents/College/Sem_7/Project/evoagent/results/final/e5_mutation_arms/arm_b_rate_0_2/e5_arm_b_cache.json",
+    "timeout_seconds": 60.0
+  },
+  "llm_execution": {
+    "successful_calls": 42,
+    "failed_calls": 0,
+    "retries": 0,
+    "cache_hits": 31,
+    "cache_misses": 42,
+    "budget_max_calls": 75,
+    "budget_used_calls": 42,
+    "budget_remaining": 33,
+    "budget_exhausted": false,
+    "failure_events": [],
+    "failure_counts": {},
+    "latency": {
+      "count": 42,
+      "mean_ms": 4133.5,
+      "median_ms": 925.884,
+      "p95_ms": 20910.818,
+      "max_ms": 26941.678,
+      "total_ms": 173606.981
+    },
+    "tokens": {
+      "available": true,
+      "prompt_tokens": 3935,
+      "completion_tokens": 902,
+      "total_tokens": 4837,
+      "unavailable_reason": null
+    }
+  },
+  "cost_convention": {
+    "provider_monetary_cost": "not_applicable_local_ollama",
+    "local_execution_cost": "not_measured"
+  },
+  "notes": [
+    "B3 arm run: identical model, evaluator, fitness definition, task set and telemetry as every other B3 arm and as E1/E2/E4.",
+    "Single seed (42): descriptive comparisons only, no significance claim.",
+    "Never compared against historical mock data."
+  ]
+}

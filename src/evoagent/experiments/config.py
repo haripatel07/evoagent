@@ -1,7 +1,8 @@
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
+from evoagent.evolution.mutation import validate_frozen_genes
 from evoagent.llm.config import LLMExecutionConfig
 
 
@@ -59,7 +60,84 @@ class ExperimentConfig(BaseModel):
             "so the deterministic baseline output is unchanged."
         ),
     )
+    mutation_strategy: Literal[
+        "independent", "block", "single", "llm_guided"
+    ] = Field(
+        default="independent",
+        description=(
+            "Mutation strategy passed to GenomeMutator. 'llm_guided' is "
+            "validated and recorded but requires an injected authorized "
+            "executor/client; it never executes without one."
+        ),
+    )
+    record_diversity: bool = Field(
+        default=False,
+        description=(
+            "Compute unique_genome_ratio diversity every generation and "
+            "record it on GenerationResult. Disabled by default."
+        ),
+    )
+    record_lineage: bool = Field(
+        default=False,
+        description=(
+            "Record per-individual lineage (origin, parent_ids, qualified_id) "
+            "on GenerationResult. Disabled by default."
+        ),
+    )
+    diversity_preservation: bool = Field(
+        default=False,
+        description=(
+            "Immigrant-based diversity preservation (E8 / RQ-S4): after the "
+            "next generation is built by the normal selection/crossover/"
+            "mutation pipeline, if its unique_genome_ratio is below "
+            "diversity_threshold the worst non-elite slots are replaced with "
+            "fresh PopulationFactory immigrants (lineage origin 'immigrant', "
+            "no parents). Off by default so existing behavior is unchanged."
+        ),
+    )
+    diversity_threshold: float = Field(
+        default=0.5,
+        ge=0.0,
+        le=1.0,
+        description=(
+            "unique_genome_ratio strictly below this value triggers "
+            "preservation. The diversity ratio domain is [0.0, 1.0], so any "
+            "value outside it is rejected."
+        ),
+    )
+    immigrant_rate: float = Field(
+        default=0.25,
+        ge=0.0,
+        le=1.0,
+        description=(
+            "Fraction of the population requested as immigrants when "
+            "preservation triggers: k = max(1, round(rate x population)), "
+            "clamped to the available non-elite slots. Bounded to [0.0, "
+            "1.0] because it is a population fraction."
+        ),
+    )
+    crossover_enabled: bool = Field(
+        default=False,
+        description=(
+            "Enable uniform per-gene crossover between selected parents "
+            "before mutation. Disabled by default so existing behavior is "
+            "unchanged."
+        ),
+    )
+    frozen_genes: dict | None = Field(
+        default=None,
+        description=(
+            "Optional mapping of gene name -> fixed value. Frozen genes "
+            "initialize to the specified value and never mutate. Used for "
+            "ablation studies (A13)."
+        ),
+    )
     llm: LLMExecutionConfig = Field(
         default_factory=LLMExecutionConfig,
         description="Guardrails for real LLM runs.",
     )
+
+    @model_validator(mode="after")
+    def _check_frozen_genes(self) -> "ExperimentConfig":
+        validate_frozen_genes(self.frozen_genes)
+        return self

@@ -1,0 +1,2243 @@
+{
+  "experiment": "E12",
+  "batch": "B4",
+  "status": "COMPLETED",
+  "analysis_only": true,
+  "provider_calls_made_by_e12": 0,
+  "model_pulls": 0,
+  "cloud_or_paid_usage": "none (no network access performed)",
+  "authorization_sheet": null,
+  "authorization_note": "Analysis-only; no authorization sheet exists or is required (0 provider calls by construction).",
+  "scope": {
+    "pre_registered": "E0\u2013E11 (docs/experiment.md E12 row, batch B4, 0 new calls)",
+    "extension": "E13 and E14 completed artifacts added per the executing instruction (labeled as extension everywhere)"
+  },
+  "inventory": [
+    {
+      "id": "e0",
+      "experiment": "E0",
+      "kind": "result",
+      "path": "results/final/e0_calibration/result.json",
+      "analyzed": true,
+      "scope": "instrumentation calibration (metadata.llm_execution)",
+      "doc_discrepancy": null
+    },
+    {
+      "id": "e1",
+      "experiment": "E1",
+      "kind": "result",
+      "path": "results/final/e1_research_fresh/result.json",
+      "analyzed": true,
+      "scope": "COMPLETED_VIA_RECOVERY; latency/tokens cover the recovery run only (metadata.llm_execution accounting_note: historical aggregates not reconstructable)",
+      "doc_discrepancy": null
+    },
+    {
+      "id": "e2",
+      "experiment": "E2",
+      "kind": "result",
+      "path": "results/final/e2_static/result.json",
+      "analyzed": true,
+      "scope": "static-genome T18 evaluation",
+      "doc_discrepancy": null
+    },
+    {
+      "id": "e4",
+      "experiment": "E4",
+      "kind": "result",
+      "path": "results/final/e4_random_search/result.json",
+      "analyzed": true,
+      "scope": "COMPLETED via \u00a712 resume; top-level latency/tokens are attempt_2_only (artifact latency_scope/tokens_scope), attempt 1 recorded separately",
+      "doc_discrepancy": null
+    },
+    {
+      "id": "e5_arm_a",
+      "experiment": "E5",
+      "kind": "result",
+      "path": "results/final/e5_mutation_arms/arm_a_rate_0_0/result.json",
+      "analyzed": true,
+      "scope": "mutation rate 0.0 arm",
+      "doc_discrepancy": null
+    },
+    {
+      "id": "e5_arm_b",
+      "experiment": "E5",
+      "kind": "result",
+      "path": "results/final/e5_mutation_arms/arm_b_rate_0_2/result.json",
+      "analyzed": true,
+      "scope": "mutation rate 0.2 arm (many arms' control)",
+      "doc_discrepancy": null
+    },
+    {
+      "id": "e6",
+      "experiment": "E6",
+      "kind": "result",
+      "path": "results/final/e6_llm_guided/result.json",
+      "analyzed": true,
+      "scope": "LLM-guided mutation (mutation cache OFF, recorded)",
+      "doc_discrepancy": null
+    },
+    {
+      "id": "e7_arm_b",
+      "experiment": "E7",
+      "kind": "result",
+      "path": "results/final/e7_crossover/arm_b_crossover/result.json",
+      "analyzed": true,
+      "scope": "crossover ON arm",
+      "doc_discrepancy": null
+    },
+    {
+      "id": "e8_off",
+      "experiment": "E8",
+      "kind": "result",
+      "path": "results/final/e8_preservation/control_off/result.json",
+      "analyzed": true,
+      "scope": "\u00a717 diversity preservation OFF",
+      "doc_discrepancy": null
+    },
+    {
+      "id": "e8_on",
+      "experiment": "E8",
+      "kind": "result",
+      "path": "results/final/e8_preservation/treatment_on/result.json",
+      "analyzed": true,
+      "scope": "\u00a717 diversity preservation ON",
+      "doc_discrepancy": null
+    },
+    {
+      "id": "e8f_off",
+      "experiment": "E8_FOLLOWUP",
+      "kind": "result",
+      "path": "results/final/e8_preservation_followup/control_off/result.json",
+      "analyzed": true,
+      "scope": "seed-43 follow-up control (artifact claims COMPLETED)",
+      "doc_discrepancy": "Artifact authorization.granted=true (session 2026-09-28T14:16) while docs/authorization.md \u00a718 and docs/experiment.md still state PREPARED / NOT AUTHORIZED / NOT EXECUTED (UNPERFORMED); flagged, not modified by E12."
+    },
+    {
+      "id": "e8f_on",
+      "experiment": "E8_FOLLOWUP",
+      "kind": "result",
+      "path": "results/final/e8_preservation_followup/treatment_on/result.json",
+      "analyzed": true,
+      "scope": "seed-43 follow-up treatment (artifact claims COMPLETED)",
+      "doc_discrepancy": "Artifact authorization.granted=true (session 2026-09-28T14:20) while docs/authorization.md \u00a718 and docs/experiment.md still state PREPARED / NOT AUTHORIZED / NOT EXECUTED (UNPERFORMED); flagged, not modified by E12."
+    },
+    {
+      "id": "e9_rate_0_4",
+      "experiment": "E9",
+      "kind": "result",
+      "path": "results/final/e9_mutation_rate/rate_0_4/result.json",
+      "analyzed": true,
+      "scope": "mutation rate 0.4 arm",
+      "doc_discrepancy": null
+    },
+    {
+      "id": "e10_elite_0",
+      "experiment": "E10",
+      "kind": "result",
+      "path": "results/final/e10_elitism/elite_0/result.json",
+      "analyzed": true,
+      "scope": "elitism 0 arm",
+      "doc_discrepancy": null
+    },
+    {
+      "id": "e10_elite_2",
+      "experiment": "E10",
+      "kind": "result",
+      "path": "results/final/e10_elitism/elite_2/result.json",
+      "analyzed": true,
+      "scope": "elitism 2 arm",
+      "doc_discrepancy": null
+    },
+    {
+      "id": "e11_pop_2",
+      "experiment": "E11",
+      "kind": "result",
+      "path": "results/final/e11_popsize/pop_2/result.json",
+      "analyzed": true,
+      "scope": "population 2 arm",
+      "doc_discrepancy": null
+    },
+    {
+      "id": "e11_pop_6",
+      "experiment": "E11",
+      "kind": "result",
+      "path": "results/final/e11_popsize/pop_6/result.json",
+      "analyzed": true,
+      "scope": "COMPLETED_VIA_RECOVERY (\u00a715); top-level llm_execution is the recovery-run view, llm_execution_combined adds attempt-1 counters, attempt-1 latency/tokens live in failure.json",
+      "doc_discrepancy": null
+    },
+    {
+      "id": "e13",
+      "experiment": "E13",
+      "kind": "result",
+      "path": "results/final/e13_robustness/result.json",
+      "analyzed": true,
+      "scope": "k=3 \u00d7 T18 robustness re-evaluation, cache OFF",
+      "doc_discrepancy": null
+    },
+    {
+      "id": "e14_control",
+      "experiment": "E14",
+      "kind": "result",
+      "path": "results/final/e14_ablation/control/result.json",
+      "analyzed": true,
+      "scope": "ablation control (unfrozen)",
+      "doc_discrepancy": null
+    },
+    {
+      "id": "e14_freeze_planning",
+      "experiment": "E14",
+      "kind": "result",
+      "path": "results/final/e14_ablation/freeze_planning/result.json",
+      "analyzed": true,
+      "scope": "ablation arm (planning frozen)",
+      "doc_discrepancy": null
+    },
+    {
+      "id": "e14_freeze_reasoning",
+      "experiment": "E14",
+      "kind": "result",
+      "path": "results/final/e14_ablation/freeze_reasoning/result.json",
+      "analyzed": true,
+      "scope": "ablation arm (reasoning frozen)",
+      "doc_discrepancy": null
+    },
+    {
+      "id": "e14_freeze_verification",
+      "experiment": "E14",
+      "kind": "result",
+      "path": "results/final/e14_ablation/freeze_verification/result.json",
+      "analyzed": true,
+      "scope": "ablation arm (verification frozen)",
+      "doc_discrepancy": null
+    },
+    {
+      "id": "e14_freeze_temperature",
+      "experiment": "E14",
+      "kind": "result",
+      "path": "results/final/e14_ablation/freeze_temperature/result.json",
+      "analyzed": true,
+      "scope": "ablation arm (temperature frozen)",
+      "doc_discrepancy": null
+    },
+    {
+      "id": "e1_partial_caches",
+      "experiment": "E1",
+      "kind": "cache_only",
+      "path": "results/final/e1_research/e1_cache_seed_42.json",
+      "analyzed": false,
+      "scope": "abandoned 2026-09-22 attempt: 295 cached responses, no result.json \u2014 preserved incident evidence, excluded from telemetry analysis",
+      "doc_discrepancy": null
+    },
+    {
+      "id": "e4_attempt1_failure",
+      "experiment": "E4",
+      "kind": "failure",
+      "path": "results/final/e4_random_search/failure.json",
+      "analyzed": false,
+      "scope": "attempt-1 record (read as e4 extra, not a separate row)",
+      "doc_discrepancy": null
+    },
+    {
+      "id": "e11_pop_6_attempt1_failure",
+      "experiment": "E11",
+      "kind": "failure",
+      "path": "results/final/e11_popsize/pop_6/failure.json",
+      "analyzed": false,
+      "scope": "attempt-1 record (read as e11_pop_6 extra, not a separate row)",
+      "doc_discrepancy": null
+    },
+    {
+      "id": "group_b_reuse_arms",
+      "experiment": "E7/E9/E10/E11",
+      "kind": "reuse_reference",
+      "path": null,
+      "analyzed": false,
+      "scope": "e7_arm_a, e9_rate_0_0, e9_rate_0_2, e10_elite_1, e11_pop_4 are \u00a716 finalized in-place references to e5_arm_a / e5_arm_b \u2014 no separate artifacts exist; never double-counted",
+      "doc_discrepancy": null
+    },
+    {
+      "id": "historical_research_result",
+      "experiment": "historical",
+      "kind": "excluded",
+      "path": "results/research_result.json",
+      "analyzed": false,
+      "scope": "54 calls, oc/big-pickle \u2014 historical context only, never pooled (docs/experiment.md shared-controls rule)",
+      "doc_discrepancy": null
+    }
+  ],
+  "verified_paths": [
+    "e0",
+    "e1",
+    "e2",
+    "e4",
+    "e5_arm_a",
+    "e5_arm_b",
+    "e6",
+    "e7_arm_b",
+    "e8_off",
+    "e8_on",
+    "e8f_off",
+    "e8f_on",
+    "e9_rate_0_4",
+    "e10_elite_0",
+    "e10_elite_2",
+    "e11_pop_2",
+    "e11_pop_6",
+    "e13",
+    "e14_control",
+    "e14_freeze_planning",
+    "e14_freeze_reasoning",
+    "e14_freeze_verification",
+    "e14_freeze_temperature",
+    "e1_partial_caches",
+    "e4_attempt1_failure",
+    "e11_pop_6_attempt1_failure",
+    "historical_research_result"
+  ],
+  "measured_records": [
+    {
+      "id": "e0",
+      "experiment": "E0",
+      "arm": null,
+      "artifact": "results/final/e0_calibration/result.json",
+      "status": "COMPLETED",
+      "scope": "instrumentation calibration (metadata.llm_execution)",
+      "doc_discrepancy": null,
+      "measured": {
+        "provider_calls": {
+          "budget_used_calls": 12,
+          "successful_calls": 12,
+          "failed_calls": 0,
+          "retries": 0,
+          "cache_hits": 1,
+          "cache_misses": 12,
+          "budget_max_calls": 20
+        },
+        "latency": {
+          "count": 12,
+          "mean_ms": 3918.306,
+          "median_ms": 2350.597,
+          "p95_ms": 3811.739,
+          "max_ms": 20076.411,
+          "total_ms": 47019.675
+        },
+        "latency_scope": "run_as_recorded",
+        "tokens": {
+          "available": true,
+          "prompt_tokens": 733,
+          "completion_tokens": 79,
+          "total_tokens": 812,
+          "unavailable_reason": null
+        },
+        "tokens_scope": "run_as_recorded",
+        "token_integrity": "stale_duplicate_possible",
+        "fitness": {
+          "kind": "calibration_best",
+          "value": 0.8333333333333334,
+          "also_recorded": null
+        },
+        "task_evaluations": {
+          "count": 12,
+          "basis": "derived: population 2 \u00d7 generations 1 \u00d7 tasks 6"
+        },
+        "timestamp": null,
+        "wall_clock": null
+      },
+      "unavailable": {
+        "wall_clock": "E0 artifact has no persisted_at/timestamp pair"
+      }
+    },
+    {
+      "id": "e1",
+      "experiment": "E1",
+      "arm": null,
+      "artifact": "results/final/e1_research_fresh/result.json",
+      "status": "COMPLETED_VIA_RECOVERY",
+      "scope": "COMPLETED_VIA_RECOVERY; latency/tokens cover the recovery run only (metadata.llm_execution accounting_note: historical aggregates not reconstructable)",
+      "doc_discrepancy": null,
+      "measured": {
+        "provider_calls": {
+          "budget_used_calls": 417,
+          "successful_calls": 414,
+          "failed_calls": 1,
+          "retries": 0,
+          "cache_hits": 649,
+          "cache_misses": 18,
+          "budget_max_calls": 669
+        },
+        "latency": {
+          "count": 18,
+          "mean_ms": 7130.909,
+          "median_ms": 3503.175,
+          "p95_ms": 19106.286,
+          "max_ms": 39810.969,
+          "total_ms": 128356.357
+        },
+        "latency_scope": "run_as_recorded",
+        "tokens": {
+          "available": true,
+          "prompt_tokens": 1064,
+          "completion_tokens": 517,
+          "total_tokens": 1581,
+          "unavailable_reason": null
+        },
+        "tokens_scope": "run_as_recorded",
+        "token_integrity": "stale_duplicate_possible",
+        "fitness": {
+          "kind": "evolved_best_fitness_mean_over_seeds",
+          "value": 0.5555555555555556,
+          "also_recorded": {
+            "count": 3,
+            "run_seeds": [
+              42,
+              43,
+              44
+            ],
+            "evolved_best_fitness": {
+              "count": 3,
+              "mean": 0.5555555555555556,
+              "stdev": 0.0
+            },
+            "evolved_final_fitness": {
+              "count": 3,
+              "mean": 0.5555555555555556,
+              "stdev": 0.0
+            }
+          }
+        },
+        "task_evaluations": {
+          "count": null,
+          "basis": "not recorded; historical attempt structure not reconstructable (artifact accounting_note)"
+        },
+        "timestamp": "2026-09-27T16:00:37.357012+00:00",
+        "wall_clock": null,
+        "accounting_note": "Combined view: prior AUTHORIZED_RUN_FAILED attempt plus recovery run. Budget usage includes the conservative accounting reserve, so the 669-call ceiling holds under worst-case prior accounting. Recovery-run failures were validated separately before this merge. Historical failures are never discarded. Historical latency/token aggregates are not reconstructable and are reported only for the recovery run."
+      },
+      "unavailable": {
+        "wall_clock": "no persisted_at/timestamp pair for the recovery run start",
+        "historical_latency_tokens": "artifact accounting_note: historical latency/token aggregates not reconstructable; recorded latency/tokens cover the 18-call recovery run only"
+      }
+    },
+    {
+      "id": "e2",
+      "experiment": "E2",
+      "arm": null,
+      "artifact": "results/final/e2_static/result.json",
+      "status": "COMPLETED",
+      "scope": "static-genome T18 evaluation",
+      "doc_discrepancy": null,
+      "measured": {
+        "provider_calls": {
+          "budget_used_calls": 19,
+          "successful_calls": 19,
+          "failed_calls": 0,
+          "retries": 0,
+          "cache_hits": 0,
+          "cache_misses": 19,
+          "budget_max_calls": 21
+        },
+        "latency": {
+          "count": 19,
+          "mean_ms": 8222.376,
+          "median_ms": 4206.409,
+          "p95_ms": 22635.264,
+          "max_ms": 48042.134,
+          "total_ms": 156225.144
+        },
+        "latency_scope": "run_as_recorded",
+        "tokens": {
+          "available": true,
+          "prompt_tokens": 1109,
+          "completion_tokens": 519,
+          "total_tokens": 1628,
+          "unavailable_reason": null
+        },
+        "tokens_scope": "run_as_recorded",
+        "token_integrity": "exact",
+        "fitness": {
+          "kind": "fitness",
+          "value": 0.6111111111111112,
+          "also_recorded": null
+        },
+        "task_evaluations": {
+          "count": 18,
+          "basis": "derived: single static genome \u00d7 tasks 18"
+        },
+        "timestamp": "2026-09-27T16:39:09.175752+00:00",
+        "wall_clock": {
+          "start_recorded": "2026-09-27T16:36:32.828580+00:00",
+          "end_recorded": "2026-09-27T16:39:09.175752+00:00",
+          "span_seconds_derived": 156.347,
+          "derivation": "config.persisted_at \u2192 result.timestamp"
+        }
+      },
+      "unavailable": {}
+    },
+    {
+      "id": "e4",
+      "experiment": "E4",
+      "arm": null,
+      "artifact": "results/final/e4_random_search/result.json",
+      "status": "COMPLETED",
+      "scope": "COMPLETED via \u00a712 resume; top-level latency/tokens are attempt_2_only (artifact latency_scope/tokens_scope), attempt 1 recorded separately",
+      "doc_discrepancy": null,
+      "measured": {
+        "provider_calls": {
+          "budget_used_calls": 217,
+          "successful_calls": 216,
+          "failed_calls": 1,
+          "retries": 0,
+          "cache_hits": 217,
+          "cache_misses": 217,
+          "budget_max_calls": 219
+        },
+        "latency": {
+          "count": 1,
+          "mean_ms": 51216.145,
+          "median_ms": 51216.145,
+          "p95_ms": 51216.145,
+          "max_ms": 51216.145,
+          "total_ms": 51216.145
+        },
+        "latency_scope": "attempt_2_only",
+        "tokens": {
+          "available": true,
+          "prompt_tokens": 3456,
+          "completion_tokens": 13920,
+          "total_tokens": 17376,
+          "unavailable_reason": null
+        },
+        "tokens_scope": "attempt_2_only",
+        "token_integrity": "stale_duplicate_possible",
+        "fitness": {
+          "kind": "best",
+          "value": 0.6111111111111112,
+          "also_recorded": {
+            "best": 0.6111111111111112,
+            "mean": 0.5239197546296296
+          }
+        },
+        "task_evaluations": {
+          "count": 216,
+          "basis": "recorded evaluation_budget = k 12 \u00d7 tasks 18"
+        },
+        "timestamp": "2026-09-27T17:36:09.655980+00:00",
+        "wall_clock": {
+          "start_recorded": "2026-09-27T16:39:57.004945+00:00",
+          "end_recorded": "2026-09-27T17:36:09.655980+00:00",
+          "span_seconds_derived": 3372.651,
+          "attempt_1_seconds_derived": 1802.032,
+          "inter_attempt_gap_seconds_derived": 1519.224,
+          "attempt_2_seconds_derived": 51.395,
+          "derivation": "config.persisted_at \u2192 failure.recorded_at \u2192 resume.persisted_at \u2192 result.timestamp",
+          "caveat": "total span includes the inter-attempt idle gap"
+        },
+        "attempt_1": {
+          "recorded_at": "2026-09-27T17:09:59.037007+00:00",
+          "provider_calls": {
+            "budget_used_calls": 216,
+            "successful_calls": 215,
+            "failed_calls": 1,
+            "retries": 0,
+            "cache_hits": 1,
+            "cache_misses": 216,
+            "budget_max_calls": 219
+          },
+          "latency": {
+            "count": 216,
+            "mean_ms": 8338.813,
+            "median_ms": 3040.132,
+            "p95_ms": 36735.303,
+            "max_ms": 60064.847,
+            "total_ms": 1801183.558
+          },
+          "tokens": {
+            "available": true,
+            "prompt_tokens": 15009,
+            "completion_tokens": 10401,
+            "total_tokens": 25410,
+            "unavailable_reason": null
+          },
+          "token_integrity": "stale_duplicate_possible"
+        },
+        "recovery_run": {
+          "successful_calls": 1,
+          "this_run_failed_calls": 0,
+          "prior_budget_used_calls": 216,
+          "note": "attempt-2 run: 1 new provider call (cache served the other 215 evaluations); top-level budget_used_calls (217) is the combined view"
+        }
+      },
+      "unavailable": {
+        "combined_latency_tokens": "artifact stores attempt-scoped latency/tokens (latency_scope/tokens_scope = attempt_2_only) plus attempt_1_latency/attempt_1_tokens; no stored combined aggregate \u2014 E12 derives sums only in the derived section"
+      }
+    },
+    {
+      "id": "e5_arm_a",
+      "experiment": "E5",
+      "arm": "e5_arm_a",
+      "artifact": "results/final/e5_mutation_arms/arm_a_rate_0_0/result.json",
+      "status": "COMPLETED",
+      "scope": "mutation rate 0.0 arm",
+      "doc_discrepancy": null,
+      "measured": {
+        "provider_calls": {
+          "budget_used_calls": 24,
+          "successful_calls": 24,
+          "failed_calls": 0,
+          "retries": 0,
+          "cache_hits": 49,
+          "cache_misses": 24,
+          "budget_max_calls": 75
+        },
+        "latency": {
+          "count": 24,
+          "mean_ms": 3085.97,
+          "median_ms": 2133.639,
+          "p95_ms": 5790.693,
+          "max_ms": 24130.927,
+          "total_ms": 74063.281
+        },
+        "latency_scope": "run_as_recorded",
+        "tokens": {
+          "available": true,
+          "prompt_tokens": 3869,
+          "completion_tokens": 252,
+          "total_tokens": 4121,
+          "unavailable_reason": null
+        },
+        "tokens_scope": "run_as_recorded",
+        "token_integrity": "stale_duplicate_possible",
+        "fitness": {
+          "kind": "best",
+          "value": 0.8333333333333334,
+          "also_recorded": {
+            "best": 0.8333333333333334,
+            "final_generation_best": 0.8333333333333334,
+            "final_generation_mean": 0.8333333333333334,
+            "mean_over_generations": 0.8055555555555557
+          }
+        },
+        "task_evaluations": {
+          "count": 72,
+          "basis": "derived: population 4 \u00d7 generations 3 \u00d7 tasks 6"
+        },
+        "timestamp": "2026-09-28T06:39:20.940458+00:00",
+        "wall_clock": {
+          "start_recorded": "2026-09-28T06:38:06.750609+00:00",
+          "end_recorded": "2026-09-28T06:39:20.940458+00:00",
+          "span_seconds_derived": 74.19,
+          "derivation": "config.persisted_at \u2192 result.timestamp"
+        }
+      },
+      "unavailable": {}
+    },
+    {
+      "id": "e5_arm_b",
+      "experiment": "E5",
+      "arm": "e5_arm_b",
+      "artifact": "results/final/e5_mutation_arms/arm_b_rate_0_2/result.json",
+      "status": "COMPLETED",
+      "scope": "mutation rate 0.2 arm (many arms' control)",
+      "doc_discrepancy": null,
+      "measured": {
+        "provider_calls": {
+          "budget_used_calls": 42,
+          "successful_calls": 42,
+          "failed_calls": 0,
+          "retries": 0,
+          "cache_hits": 31,
+          "cache_misses": 42,
+          "budget_max_calls": 75
+        },
+        "latency": {
+          "count": 42,
+          "mean_ms": 4133.5,
+          "median_ms": 925.884,
+          "p95_ms": 20910.818,
+          "max_ms": 26941.678,
+          "total_ms": 173606.981
+        },
+        "latency_scope": "run_as_recorded",
+        "tokens": {
+          "available": true,
+          "prompt_tokens": 3935,
+          "completion_tokens": 902,
+          "total_tokens": 4837,
+          "unavailable_reason": null
+        },
+        "tokens_scope": "run_as_recorded",
+        "token_integrity": "stale_duplicate_possible",
+        "fitness": {
+          "kind": "best",
+          "value": 1.0,
+          "also_recorded": {
+            "best": 1.0,
+            "final_generation_best": 1.0,
+            "final_generation_mean": 0.8333333333333334,
+            "mean_over_generations": 0.8333333333333334
+          }
+        },
+        "task_evaluations": {
+          "count": 72,
+          "basis": "derived: population 4 \u00d7 generations 3 \u00d7 tasks 6"
+        },
+        "timestamp": "2026-09-28T06:44:27.522055+00:00",
+        "wall_clock": {
+          "start_recorded": "2026-09-28T06:41:33.644257+00:00",
+          "end_recorded": "2026-09-28T06:44:27.522055+00:00",
+          "span_seconds_derived": 173.878,
+          "derivation": "config.persisted_at \u2192 result.timestamp"
+        }
+      },
+      "unavailable": {}
+    },
+    {
+      "id": "e6",
+      "experiment": "E6",
+      "arm": "e6_llm_guided",
+      "artifact": "results/final/e6_llm_guided/result.json",
+      "status": "COMPLETED",
+      "scope": "LLM-guided mutation (mutation cache OFF, recorded)",
+      "doc_discrepancy": null,
+      "measured": {
+        "provider_calls": {
+          "budget_used_calls": 51,
+          "successful_calls": 42,
+          "failed_calls": 0,
+          "retries": 0,
+          "cache_hits": 31,
+          "cache_misses": 42,
+          "budget_max_calls": 85
+        },
+        "latency": {
+          "count": 51,
+          "mean_ms": 3059.177,
+          "median_ms": 853.102,
+          "p95_ms": 10779.684,
+          "max_ms": 17144.569,
+          "total_ms": 156018.049
+        },
+        "latency_scope": "run_as_recorded",
+        "tokens": {
+          "available": true,
+          "prompt_tokens": 6515,
+          "completion_tokens": 2418,
+          "total_tokens": 8933,
+          "unavailable_reason": null
+        },
+        "tokens_scope": "run_as_recorded",
+        "token_integrity": "stale_duplicate_possible",
+        "fitness": {
+          "kind": "best",
+          "value": 0.8333333333333334,
+          "also_recorded": {
+            "best": 0.8333333333333334,
+            "final_generation_best": 0.8333333333333334,
+            "final_generation_mean": 0.75,
+            "mean_over_generations": 0.7361111111111112
+          }
+        },
+        "task_evaluations": {
+          "count": 42,
+          "basis": "recorded llm_guided_mutation.evaluation_provider_calls"
+        },
+        "timestamp": "2026-09-28T06:47:05.239056+00:00",
+        "wall_clock": {
+          "start_recorded": "2026-09-28T06:44:29.001718+00:00",
+          "end_recorded": "2026-09-28T06:47:05.239056+00:00",
+          "span_seconds_derived": 156.237,
+          "derivation": "config.persisted_at \u2192 result.timestamp"
+        },
+        "llm_guided_mutation": {
+          "llm_guided_mutation_calls": 9,
+          "llm_guided_mutation_fallbacks": 2,
+          "random_mutation_calls": 2,
+          "mutation_provider_calls": 9,
+          "mutation_successful_calls": 9,
+          "mutation_failed_calls": 0,
+          "mutation_retries": 0,
+          "mutation_cache": "OFF",
+          "evaluation_provider_calls": 42,
+          "total_provider_calls": 51,
+          "allowance": 9
+        }
+      },
+      "unavailable": {}
+    },
+    {
+      "id": "e7_arm_b",
+      "experiment": "E7",
+      "arm": "e7_arm_b",
+      "artifact": "results/final/e7_crossover/arm_b_crossover/result.json",
+      "status": "COMPLETED",
+      "scope": "crossover ON arm",
+      "doc_discrepancy": null,
+      "measured": {
+        "provider_calls": {
+          "budget_used_calls": 42,
+          "successful_calls": 42,
+          "failed_calls": 0,
+          "retries": 0,
+          "cache_hits": 31,
+          "cache_misses": 42,
+          "budget_max_calls": 75
+        },
+        "latency": {
+          "count": 42,
+          "mean_ms": 2370.044,
+          "median_ms": 600.783,
+          "p95_ms": 13445.888,
+          "max_ms": 22164.266,
+          "total_ms": 99541.866
+        },
+        "latency_scope": "run_as_recorded",
+        "tokens": {
+          "available": true,
+          "prompt_tokens": 3983,
+          "completion_tokens": 640,
+          "total_tokens": 4623,
+          "unavailable_reason": null
+        },
+        "tokens_scope": "run_as_recorded",
+        "token_integrity": "stale_duplicate_possible",
+        "fitness": {
+          "kind": "best",
+          "value": 0.8333333333333334,
+          "also_recorded": {
+            "best": 0.8333333333333334,
+            "final_generation_best": 0.8333333333333334,
+            "final_generation_mean": 0.7916666666666667,
+            "mean_over_generations": 0.7777777777777778
+          }
+        },
+        "task_evaluations": {
+          "count": 72,
+          "basis": "derived: population 4 \u00d7 generations 3 \u00d7 tasks 6"
+        },
+        "timestamp": "2026-09-28T06:49:06.489244+00:00",
+        "wall_clock": {
+          "start_recorded": "2026-09-28T06:47:26.820933+00:00",
+          "end_recorded": "2026-09-28T06:49:06.489244+00:00",
+          "span_seconds_derived": 99.668,
+          "derivation": "config.persisted_at \u2192 result.timestamp"
+        }
+      },
+      "unavailable": {}
+    },
+    {
+      "id": "e8_off",
+      "experiment": "E8",
+      "arm": "control_off",
+      "artifact": "results/final/e8_preservation/control_off/result.json",
+      "status": "COMPLETED",
+      "scope": "\u00a717 diversity preservation OFF",
+      "doc_discrepancy": null,
+      "measured": {
+        "provider_calls": {
+          "budget_used_calls": 48,
+          "successful_calls": 48,
+          "failed_calls": 0,
+          "retries": 0,
+          "cache_hits": 25,
+          "cache_misses": 48,
+          "budget_max_calls": 75
+        },
+        "latency": {
+          "count": 48,
+          "mean_ms": 3141.539,
+          "median_ms": 1803.109,
+          "p95_ms": 19658.716,
+          "max_ms": 21832.103,
+          "total_ms": 150793.885
+        },
+        "latency_scope": "run_as_recorded",
+        "tokens": {
+          "available": true,
+          "prompt_tokens": 4045,
+          "completion_tokens": 775,
+          "total_tokens": 4820,
+          "unavailable_reason": null
+        },
+        "tokens_scope": "run_as_recorded",
+        "token_integrity": "stale_duplicate_possible",
+        "fitness": {
+          "kind": "best",
+          "value": 0.8333333333333334,
+          "also_recorded": {
+            "best": 0.8333333333333334,
+            "final_generation_best": 0.8333333333333334,
+            "final_generation_mean": 0.75,
+            "mean_over_generations": 0.763888888888889
+          }
+        },
+        "task_evaluations": {
+          "count": 72,
+          "basis": "derived: population 4 \u00d7 generations 3 \u00d7 tasks 6"
+        },
+        "timestamp": "2026-09-28T12:49:15.384202+00:00",
+        "wall_clock": {
+          "start_recorded": "2026-09-28T12:46:44.404009+00:00",
+          "end_recorded": "2026-09-28T12:49:15.384202+00:00",
+          "span_seconds_derived": 150.98,
+          "derivation": "config.persisted_at \u2192 result.timestamp"
+        }
+      },
+      "unavailable": {}
+    },
+    {
+      "id": "e8_on",
+      "experiment": "E8",
+      "arm": "treatment_on",
+      "artifact": "results/final/e8_preservation/treatment_on/result.json",
+      "status": "COMPLETED",
+      "scope": "\u00a717 diversity preservation ON",
+      "doc_discrepancy": null,
+      "measured": {
+        "provider_calls": {
+          "budget_used_calls": 48,
+          "successful_calls": 48,
+          "failed_calls": 0,
+          "retries": 0,
+          "cache_hits": 25,
+          "cache_misses": 48,
+          "budget_max_calls": 75
+        },
+        "latency": {
+          "count": 48,
+          "mean_ms": 2234.339,
+          "median_ms": 557.675,
+          "p95_ms": 15285.303,
+          "max_ms": 22235.411,
+          "total_ms": 107248.26
+        },
+        "latency_scope": "run_as_recorded",
+        "tokens": {
+          "available": true,
+          "prompt_tokens": 3997,
+          "completion_tokens": 888,
+          "total_tokens": 4885,
+          "unavailable_reason": null
+        },
+        "tokens_scope": "run_as_recorded",
+        "token_integrity": "stale_duplicate_possible",
+        "fitness": {
+          "kind": "best",
+          "value": 0.8333333333333334,
+          "also_recorded": {
+            "best": 0.8333333333333334,
+            "final_generation_best": 0.8333333333333334,
+            "final_generation_mean": 0.75,
+            "mean_over_generations": 0.7916666666666666
+          }
+        },
+        "task_evaluations": {
+          "count": 72,
+          "basis": "derived: population 4 \u00d7 generations 3 \u00d7 tasks 6"
+        },
+        "timestamp": "2026-09-28T12:53:29.352864+00:00",
+        "wall_clock": {
+          "start_recorded": "2026-09-28T12:51:41.994225+00:00",
+          "end_recorded": "2026-09-28T12:53:29.352864+00:00",
+          "span_seconds_derived": 107.359,
+          "derivation": "config.persisted_at \u2192 result.timestamp"
+        }
+      },
+      "unavailable": {}
+    },
+    {
+      "id": "e8f_off",
+      "experiment": "E8_FOLLOWUP",
+      "arm": "control_off",
+      "artifact": "results/final/e8_preservation_followup/control_off/result.json",
+      "status": "COMPLETED",
+      "scope": "seed-43 follow-up control (artifact claims COMPLETED)",
+      "doc_discrepancy": "Artifact authorization.granted=true (session 2026-09-28T14:16) while docs/authorization.md \u00a718 and docs/experiment.md still state PREPARED / NOT AUTHORIZED / NOT EXECUTED (UNPERFORMED); flagged, not modified by E12.",
+      "measured": {
+        "provider_calls": {
+          "budget_used_calls": 54,
+          "successful_calls": 54,
+          "failed_calls": 0,
+          "retries": 0,
+          "cache_hits": 19,
+          "cache_misses": 54,
+          "budget_max_calls": 75
+        },
+        "latency": {
+          "count": 54,
+          "mean_ms": 4035.505,
+          "median_ms": 2014.196,
+          "p95_ms": 15839.408,
+          "max_ms": 30550.758,
+          "total_ms": 217917.267
+        },
+        "latency_scope": "run_as_recorded",
+        "tokens": {
+          "available": true,
+          "prompt_tokens": 4649,
+          "completion_tokens": 1393,
+          "total_tokens": 6042,
+          "unavailable_reason": null
+        },
+        "tokens_scope": "run_as_recorded",
+        "token_integrity": "stale_duplicate_possible",
+        "fitness": {
+          "kind": "best",
+          "value": 0.8333333333333334,
+          "also_recorded": {
+            "best": 0.8333333333333334,
+            "final_generation_best": 0.8333333333333334,
+            "final_generation_mean": 0.5833333333333334,
+            "mean_over_generations": 0.6111111111111112
+          }
+        },
+        "task_evaluations": {
+          "count": 72,
+          "basis": "derived: population 4 \u00d7 generations 3 \u00d7 tasks 6"
+        },
+        "timestamp": "2026-09-28T14:20:35.234417+00:00",
+        "wall_clock": {
+          "start_recorded": "2026-09-28T14:16:56.825208+00:00",
+          "end_recorded": "2026-09-28T14:20:35.234417+00:00",
+          "span_seconds_derived": 218.409,
+          "derivation": "config.persisted_at \u2192 result.timestamp"
+        }
+      },
+      "unavailable": {}
+    },
+    {
+      "id": "e8f_on",
+      "experiment": "E8_FOLLOWUP",
+      "arm": "treatment_on",
+      "artifact": "results/final/e8_preservation_followup/treatment_on/result.json",
+      "status": "COMPLETED",
+      "scope": "seed-43 follow-up treatment (artifact claims COMPLETED)",
+      "doc_discrepancy": "Artifact authorization.granted=true (session 2026-09-28T14:20) while docs/authorization.md \u00a718 and docs/experiment.md still state PREPARED / NOT AUTHORIZED / NOT EXECUTED (UNPERFORMED); flagged, not modified by E12.",
+      "measured": {
+        "provider_calls": {
+          "budget_used_calls": 48,
+          "successful_calls": 48,
+          "failed_calls": 0,
+          "retries": 0,
+          "cache_hits": 25,
+          "cache_misses": 48,
+          "budget_max_calls": 75
+        },
+        "latency": {
+          "count": 48,
+          "mean_ms": 4891.723,
+          "median_ms": 1628.682,
+          "p95_ms": 23773.627,
+          "max_ms": 51017.336,
+          "total_ms": 234802.715
+        },
+        "latency_scope": "run_as_recorded",
+        "tokens": {
+          "available": true,
+          "prompt_tokens": 4623,
+          "completion_tokens": 1658,
+          "total_tokens": 6281,
+          "unavailable_reason": null
+        },
+        "tokens_scope": "run_as_recorded",
+        "token_integrity": "stale_duplicate_possible",
+        "fitness": {
+          "kind": "best",
+          "value": 0.8333333333333334,
+          "also_recorded": {
+            "best": 0.8333333333333334,
+            "final_generation_best": 0.8333333333333334,
+            "final_generation_mean": 0.6666666666666666,
+            "mean_over_generations": 0.6666666666666666
+          }
+        },
+        "task_evaluations": {
+          "count": 72,
+          "basis": "derived: population 4 \u00d7 generations 3 \u00d7 tasks 6"
+        },
+        "timestamp": "2026-09-28T14:24:36.485902+00:00",
+        "wall_clock": {
+          "start_recorded": "2026-09-28T14:20:41.569422+00:00",
+          "end_recorded": "2026-09-28T14:24:36.485902+00:00",
+          "span_seconds_derived": 234.916,
+          "derivation": "config.persisted_at \u2192 result.timestamp"
+        }
+      },
+      "unavailable": {}
+    },
+    {
+      "id": "e9_rate_0_4",
+      "experiment": "E9",
+      "arm": "e9_rate_0_4",
+      "artifact": "results/final/e9_mutation_rate/rate_0_4/result.json",
+      "status": "COMPLETED",
+      "scope": "mutation rate 0.4 arm",
+      "doc_discrepancy": null,
+      "measured": {
+        "provider_calls": {
+          "budget_used_calls": 54,
+          "successful_calls": 54,
+          "failed_calls": 0,
+          "retries": 0,
+          "cache_hits": 19,
+          "cache_misses": 54,
+          "budget_max_calls": 75
+        },
+        "latency": {
+          "count": 54,
+          "mean_ms": 2826.038,
+          "median_ms": 872.833,
+          "p95_ms": 5248.249,
+          "max_ms": 31222.501,
+          "total_ms": 152606.057
+        },
+        "latency_scope": "run_as_recorded",
+        "tokens": {
+          "available": true,
+          "prompt_tokens": 4359,
+          "completion_tokens": 827,
+          "total_tokens": 5186,
+          "unavailable_reason": null
+        },
+        "tokens_scope": "run_as_recorded",
+        "token_integrity": "stale_duplicate_possible",
+        "fitness": {
+          "kind": "best",
+          "value": 0.8333333333333334,
+          "also_recorded": {
+            "best": 0.8333333333333334,
+            "final_generation_best": 0.8333333333333334,
+            "final_generation_mean": 0.7083333333333334,
+            "mean_over_generations": 0.7222222222222223
+          }
+        },
+        "task_evaluations": {
+          "count": 72,
+          "basis": "derived: population 4 \u00d7 generations 3 \u00d7 tasks 6"
+        },
+        "timestamp": "2026-09-28T06:51:40.290650+00:00",
+        "wall_clock": {
+          "start_recorded": "2026-09-28T06:49:07.284389+00:00",
+          "end_recorded": "2026-09-28T06:51:40.290650+00:00",
+          "span_seconds_derived": 153.006,
+          "derivation": "config.persisted_at \u2192 result.timestamp"
+        }
+      },
+      "unavailable": {}
+    },
+    {
+      "id": "e10_elite_0",
+      "experiment": "E10",
+      "arm": "e10_elite_0",
+      "artifact": "results/final/e10_elitism/elite_0/result.json",
+      "status": "COMPLETED",
+      "scope": "elitism 0 arm",
+      "doc_discrepancy": null,
+      "measured": {
+        "provider_calls": {
+          "budget_used_calls": 42,
+          "successful_calls": 42,
+          "failed_calls": 0,
+          "retries": 0,
+          "cache_hits": 31,
+          "cache_misses": 42,
+          "budget_max_calls": 75
+        },
+        "latency": {
+          "count": 42,
+          "mean_ms": 2463.485,
+          "median_ms": 639.79,
+          "p95_ms": 14267.313,
+          "max_ms": 24641.202,
+          "total_ms": 103466.356
+        },
+        "latency_scope": "run_as_recorded",
+        "tokens": {
+          "available": true,
+          "prompt_tokens": 4247,
+          "completion_tokens": 662,
+          "total_tokens": 4909,
+          "unavailable_reason": null
+        },
+        "tokens_scope": "run_as_recorded",
+        "token_integrity": "stale_duplicate_possible",
+        "fitness": {
+          "kind": "best",
+          "value": 0.8333333333333334,
+          "also_recorded": {
+            "best": 0.8333333333333334,
+            "final_generation_best": 0.8333333333333334,
+            "final_generation_mean": 0.7916666666666667,
+            "mean_over_generations": 0.7916666666666666
+          }
+        },
+        "task_evaluations": {
+          "count": 72,
+          "basis": "derived: population 4 \u00d7 generations 3 \u00d7 tasks 6"
+        },
+        "timestamp": "2026-09-28T06:53:33.060077+00:00",
+        "wall_clock": {
+          "start_recorded": "2026-09-28T06:51:49.450468+00:00",
+          "end_recorded": "2026-09-28T06:53:33.060077+00:00",
+          "span_seconds_derived": 103.61,
+          "derivation": "config.persisted_at \u2192 result.timestamp"
+        }
+      },
+      "unavailable": {}
+    },
+    {
+      "id": "e10_elite_2",
+      "experiment": "E10",
+      "arm": "e10_elite_2",
+      "artifact": "results/final/e10_elitism/elite_2/result.json",
+      "status": "COMPLETED",
+      "scope": "elitism 2 arm",
+      "doc_discrepancy": null,
+      "measured": {
+        "provider_calls": {
+          "budget_used_calls": 36,
+          "successful_calls": 36,
+          "failed_calls": 0,
+          "retries": 0,
+          "cache_hits": 37,
+          "cache_misses": 36,
+          "budget_max_calls": 75
+        },
+        "latency": {
+          "count": 36,
+          "mean_ms": 2889.947,
+          "median_ms": 688.684,
+          "p95_ms": 14297.441,
+          "max_ms": 29205.723,
+          "total_ms": 104038.099
+        },
+        "latency_scope": "run_as_recorded",
+        "tokens": {
+          "available": true,
+          "prompt_tokens": 3765,
+          "completion_tokens": 764,
+          "total_tokens": 4529,
+          "unavailable_reason": null
+        },
+        "tokens_scope": "run_as_recorded",
+        "token_integrity": "stale_duplicate_possible",
+        "fitness": {
+          "kind": "best",
+          "value": 0.8333333333333334,
+          "also_recorded": {
+            "best": 0.8333333333333334,
+            "final_generation_best": 0.8333333333333334,
+            "final_generation_mean": 0.8333333333333334,
+            "mean_over_generations": 0.763888888888889
+          }
+        },
+        "task_evaluations": {
+          "count": 72,
+          "basis": "derived: population 4 \u00d7 generations 3 \u00d7 tasks 6"
+        },
+        "timestamp": "2026-09-28T06:55:18.024343+00:00",
+        "wall_clock": {
+          "start_recorded": "2026-09-28T06:53:33.831584+00:00",
+          "end_recorded": "2026-09-28T06:55:18.024343+00:00",
+          "span_seconds_derived": 104.193,
+          "derivation": "config.persisted_at \u2192 result.timestamp"
+        }
+      },
+      "unavailable": {}
+    },
+    {
+      "id": "e11_pop_2",
+      "experiment": "E11",
+      "arm": "e11_pop_2",
+      "artifact": "results/final/e11_popsize/pop_2/result.json",
+      "status": "COMPLETED",
+      "scope": "population 2 arm",
+      "doc_discrepancy": null,
+      "measured": {
+        "provider_calls": {
+          "budget_used_calls": 24,
+          "successful_calls": 24,
+          "failed_calls": 0,
+          "retries": 0,
+          "cache_hits": 13,
+          "cache_misses": 24,
+          "budget_max_calls": 39
+        },
+        "latency": {
+          "count": 24,
+          "mean_ms": 2550.36,
+          "median_ms": 647.37,
+          "p95_ms": 16423.73,
+          "max_ms": 18028.26,
+          "total_ms": 61208.629
+        },
+        "latency_scope": "run_as_recorded",
+        "tokens": {
+          "available": true,
+          "prompt_tokens": 2009,
+          "completion_tokens": 465,
+          "total_tokens": 2474,
+          "unavailable_reason": null
+        },
+        "tokens_scope": "run_as_recorded",
+        "token_integrity": "stale_duplicate_possible",
+        "fitness": {
+          "kind": "best",
+          "value": 0.8333333333333334,
+          "also_recorded": {
+            "best": 0.8333333333333334,
+            "final_generation_best": 0.8333333333333334,
+            "final_generation_mean": 0.8333333333333334,
+            "mean_over_generations": 0.6944444444444445
+          }
+        },
+        "task_evaluations": {
+          "count": 36,
+          "basis": "derived: population 2 \u00d7 generations 3 \u00d7 tasks 6"
+        },
+        "timestamp": "2026-09-28T06:56:41.913264+00:00",
+        "wall_clock": {
+          "start_recorded": "2026-09-28T06:55:40.605355+00:00",
+          "end_recorded": "2026-09-28T06:56:41.913264+00:00",
+          "span_seconds_derived": 61.308,
+          "derivation": "config.persisted_at \u2192 result.timestamp"
+        }
+      },
+      "unavailable": {}
+    },
+    {
+      "id": "e11_pop_6",
+      "experiment": "E11",
+      "arm": "e11_pop_6",
+      "artifact": "results/final/e11_popsize/pop_6/result.json",
+      "status": "COMPLETED_VIA_RECOVERY",
+      "scope": "COMPLETED_VIA_RECOVERY (\u00a715); top-level llm_execution is the recovery-run view, llm_execution_combined adds attempt-1 counters, attempt-1 latency/tokens live in failure.json",
+      "doc_discrepancy": null,
+      "measured": {
+        "provider_calls": {
+          "budget_used_calls": 73,
+          "successful_calls": 72,
+          "failed_calls": 1,
+          "retries": 0,
+          "cache_hits": 145,
+          "cache_misses": 73,
+          "budget_max_calls": 111
+        },
+        "latency": {
+          "count": 1,
+          "mean_ms": 28035.76,
+          "median_ms": 28035.76,
+          "p95_ms": 28035.76,
+          "max_ms": 28035.76,
+          "total_ms": 28035.76
+        },
+        "latency_scope": "recovery run only (count 1); attempt-1 latency lives in failure.json \u2014 summed only under derived",
+        "tokens": {
+          "available": true,
+          "prompt_tokens": 2240,
+          "completion_tokens": 840,
+          "total_tokens": 3080,
+          "unavailable_reason": null
+        },
+        "tokens_scope": "run_as_recorded",
+        "token_integrity": "stale_duplicate_possible",
+        "fitness": {
+          "kind": "best",
+          "value": 0.8333333333333334,
+          "also_recorded": {
+            "best": 0.8333333333333334,
+            "final_generation_best": 0.8333333333333334,
+            "final_generation_mean": 0.8333333333333334,
+            "mean_over_generations": 0.7685185185185186
+          }
+        },
+        "task_evaluations": {
+          "count": 108,
+          "basis": "derived: population 6 \u00d7 generations 3 \u00d7 tasks 6"
+        },
+        "timestamp": "2026-09-28T08:47:59.257117+00:00",
+        "wall_clock": {
+          "start_recorded": "2026-09-28T06:56:43.495624+00:00",
+          "end_recorded": "2026-09-28T08:47:59.257117+00:00",
+          "span_seconds_derived": 6675.761,
+          "attempt_1_seconds_derived": 289.635,
+          "gap_plus_recovery_seconds_derived": 6386.127,
+          "derivation": "config.persisted_at \u2192 failure.recorded_at \u2192 result.timestamp",
+          "caveat": "recovery-run start time is not recorded; the second segment mixes the authorization wait and the recovery run"
+        },
+        "attempt_1": {
+          "recorded_at": "2026-09-28T07:01:33.130456+00:00",
+          "provider_calls": {
+            "budget_used_calls": 72,
+            "successful_calls": 71,
+            "failed_calls": 1,
+            "retries": 0,
+            "cache_hits": 37,
+            "cache_misses": 72,
+            "budget_max_calls": 111
+          },
+          "latency": {
+            "count": 72,
+            "mean_ms": 4018.15,
+            "median_ms": 901.348,
+            "p95_ms": 22357.544,
+            "max_ms": 60066.875,
+            "total_ms": 289306.786
+          },
+          "tokens": {
+            "available": true,
+            "prompt_tokens": 6541,
+            "completion_tokens": 1254,
+            "total_tokens": 7795,
+            "unavailable_reason": null
+          },
+          "token_integrity": "stale_duplicate_possible"
+        },
+        "recovery_view_counters": {
+          "budget_used_calls": 73,
+          "successful_calls": 72,
+          "failed_calls": 0,
+          "retries": 0,
+          "cache_hits": 108,
+          "cache_misses": 1,
+          "budget_max_calls": 111
+        }
+      },
+      "unavailable": {
+        "historical_attempt_latency_tokens_in_result": "result.json combined view records only the recovery call's latency/tokens; attempt-1 aggregates are read from failure.json (kept separate, summed only under derived)"
+      }
+    },
+    {
+      "id": "e13",
+      "experiment": "E13",
+      "arm": null,
+      "artifact": "results/final/e13_robustness/result.json",
+      "status": "COMPLETED",
+      "scope": "k=3 \u00d7 T18 robustness re-evaluation, cache OFF",
+      "doc_discrepancy": null,
+      "measured": {
+        "provider_calls": {
+          "budget_used_calls": 55,
+          "successful_calls": 55,
+          "failed_calls": 0,
+          "retries": 0,
+          "cache_hits": 0,
+          "cache_misses": 0,
+          "budget_max_calls": 57
+        },
+        "latency": {
+          "count": 55,
+          "mean_ms": 4546.565,
+          "median_ms": 2338.039,
+          "p95_ms": 20342.051,
+          "max_ms": 36838.982,
+          "total_ms": 250061.064
+        },
+        "latency_scope": "run_as_recorded",
+        "tokens": {
+          "available": true,
+          "prompt_tokens": 3669,
+          "completion_tokens": 1401,
+          "total_tokens": 5070,
+          "unavailable_reason": null
+        },
+        "tokens_scope": "run_as_recorded",
+        "token_integrity": "exact",
+        "fitness": {
+          "kind": "robustness_mean_over_k3",
+          "value": 0.5370370370370371,
+          "also_recorded": {
+            "raw_fitness": [
+              0.5,
+              0.5555555555555556,
+              0.5555555555555556
+            ],
+            "robustness_R": 0.9358499700900416
+          }
+        },
+        "task_evaluations": {
+          "count": 54,
+          "basis": "derived: k 3 \u00d7 tasks 18 (cache-OFF re-evaluations)"
+        },
+        "timestamp": "2026-09-29T10:20:08.689949+00:00",
+        "wall_clock": {
+          "start_recorded": "2026-09-29T10:15:58.309303+00:00",
+          "end_recorded": "2026-09-29T10:20:08.689949+00:00",
+          "span_seconds_derived": 250.381,
+          "derivation": "config.persisted_at \u2192 result.timestamp"
+        }
+      },
+      "unavailable": {}
+    },
+    {
+      "id": "e14_control",
+      "experiment": "E14",
+      "arm": "control",
+      "artifact": "results/final/e14_ablation/control/result.json",
+      "status": "COMPLETED",
+      "scope": "ablation control (unfrozen)",
+      "doc_discrepancy": null,
+      "measured": {
+        "provider_calls": {
+          "budget_used_calls": 54,
+          "successful_calls": 54,
+          "failed_calls": 0,
+          "retries": 0,
+          "cache_hits": 43,
+          "cache_misses": 54,
+          "budget_max_calls": 99
+        },
+        "latency": {
+          "count": 54,
+          "mean_ms": 2270.8,
+          "median_ms": 1191.815,
+          "p95_ms": 12954.24,
+          "max_ms": 18954.762,
+          "total_ms": 122623.173
+        },
+        "latency_scope": "run_as_recorded",
+        "tokens": {
+          "available": true,
+          "prompt_tokens": 5655,
+          "completion_tokens": 838,
+          "total_tokens": 6493,
+          "unavailable_reason": null
+        },
+        "tokens_scope": "run_as_recorded",
+        "token_integrity": "stale_duplicate_possible",
+        "fitness": {
+          "kind": "best",
+          "value": 0.8333333333333334,
+          "also_recorded": {
+            "best": 0.8333333333333334,
+            "final_generation_best": 0.8333333333333334,
+            "final_generation_mean": 0.8333333333333334,
+            "mean_over_generations": 0.7916666666666667
+          }
+        },
+        "task_evaluations": {
+          "count": 96,
+          "basis": "derived: population 4 \u00d7 generations 4 \u00d7 tasks 6"
+        },
+        "timestamp": "2026-09-29T13:00:30.741818+00:00",
+        "wall_clock": {
+          "start_recorded": "2026-09-29T12:58:28.019284+00:00",
+          "end_recorded": "2026-09-29T13:00:30.741818+00:00",
+          "span_seconds_derived": 122.723,
+          "derivation": "config.persisted_at \u2192 result.timestamp"
+        }
+      },
+      "unavailable": {}
+    },
+    {
+      "id": "e14_freeze_planning",
+      "experiment": "E14",
+      "arm": "freeze_planning",
+      "artifact": "results/final/e14_ablation/freeze_planning/result.json",
+      "status": "COMPLETED",
+      "scope": "ablation arm (planning frozen)",
+      "doc_discrepancy": null,
+      "measured": {
+        "provider_calls": {
+          "budget_used_calls": 48,
+          "successful_calls": 48,
+          "failed_calls": 0,
+          "retries": 0,
+          "cache_hits": 49,
+          "cache_misses": 48,
+          "budget_max_calls": 99
+        },
+        "latency": {
+          "count": 48,
+          "mean_ms": 2319.363,
+          "median_ms": 503.096,
+          "p95_ms": 17268.094,
+          "max_ms": 26807.982,
+          "total_ms": 111329.405
+        },
+        "latency_scope": "run_as_recorded",
+        "tokens": {
+          "available": true,
+          "prompt_tokens": 5557,
+          "completion_tokens": 1512,
+          "total_tokens": 7069,
+          "unavailable_reason": null
+        },
+        "tokens_scope": "run_as_recorded",
+        "token_integrity": "stale_duplicate_possible",
+        "fitness": {
+          "kind": "best",
+          "value": 0.8333333333333334,
+          "also_recorded": {
+            "best": 0.8333333333333334,
+            "final_generation_best": 0.8333333333333334,
+            "final_generation_mean": 0.7916666666666667,
+            "mean_over_generations": 0.78125
+          }
+        },
+        "task_evaluations": {
+          "count": 96,
+          "basis": "derived: population 4 \u00d7 generations 4 \u00d7 tasks 6"
+        },
+        "timestamp": "2026-09-29T13:02:22.188786+00:00",
+        "wall_clock": {
+          "start_recorded": "2026-09-29T13:00:30.760626+00:00",
+          "end_recorded": "2026-09-29T13:02:22.188786+00:00",
+          "span_seconds_derived": 111.428,
+          "derivation": "config.persisted_at \u2192 result.timestamp"
+        }
+      },
+      "unavailable": {}
+    },
+    {
+      "id": "e14_freeze_reasoning",
+      "experiment": "E14",
+      "arm": "freeze_reasoning",
+      "artifact": "results/final/e14_ablation/freeze_reasoning/result.json",
+      "status": "COMPLETED",
+      "scope": "ablation arm (reasoning frozen)",
+      "doc_discrepancy": null,
+      "measured": {
+        "provider_calls": {
+          "budget_used_calls": 54,
+          "successful_calls": 54,
+          "failed_calls": 0,
+          "retries": 0,
+          "cache_hits": 43,
+          "cache_misses": 54,
+          "budget_max_calls": 99
+        },
+        "latency": {
+          "count": 54,
+          "mean_ms": 1154.582,
+          "median_ms": 487.444,
+          "p95_ms": 2788.717,
+          "max_ms": 11857.328,
+          "total_ms": 62347.437
+        },
+        "latency_scope": "run_as_recorded",
+        "tokens": {
+          "available": true,
+          "prompt_tokens": 5595,
+          "completion_tokens": 515,
+          "total_tokens": 6110,
+          "unavailable_reason": null
+        },
+        "tokens_scope": "run_as_recorded",
+        "token_integrity": "stale_duplicate_possible",
+        "fitness": {
+          "kind": "best",
+          "value": 0.8333333333333334,
+          "also_recorded": {
+            "best": 0.8333333333333334,
+            "final_generation_best": 0.8333333333333334,
+            "final_generation_mean": 0.75,
+            "mean_over_generations": 0.7604166666666667
+          }
+        },
+        "task_evaluations": {
+          "count": 96,
+          "basis": "derived: population 4 \u00d7 generations 4 \u00d7 tasks 6"
+        },
+        "timestamp": "2026-09-29T13:03:24.681705+00:00",
+        "wall_clock": {
+          "start_recorded": "2026-09-29T13:02:22.206489+00:00",
+          "end_recorded": "2026-09-29T13:03:24.681705+00:00",
+          "span_seconds_derived": 62.475,
+          "derivation": "config.persisted_at \u2192 result.timestamp"
+        }
+      },
+      "unavailable": {}
+    },
+    {
+      "id": "e14_freeze_verification",
+      "experiment": "E14",
+      "arm": "freeze_verification",
+      "artifact": "results/final/e14_ablation/freeze_verification/result.json",
+      "status": "COMPLETED",
+      "scope": "ablation arm (verification frozen)",
+      "doc_discrepancy": null,
+      "measured": {
+        "provider_calls": {
+          "budget_used_calls": 48,
+          "successful_calls": 48,
+          "failed_calls": 0,
+          "retries": 0,
+          "cache_hits": 49,
+          "cache_misses": 48,
+          "budget_max_calls": 99
+        },
+        "latency": {
+          "count": 48,
+          "mean_ms": 1914.883,
+          "median_ms": 476.107,
+          "p95_ms": 11024.686,
+          "max_ms": 18505.229,
+          "total_ms": 91914.396
+        },
+        "latency_scope": "run_as_recorded",
+        "tokens": {
+          "available": true,
+          "prompt_tokens": 6289,
+          "completion_tokens": 887,
+          "total_tokens": 7176,
+          "unavailable_reason": null
+        },
+        "tokens_scope": "run_as_recorded",
+        "token_integrity": "stale_duplicate_possible",
+        "fitness": {
+          "kind": "best",
+          "value": 0.8333333333333334,
+          "also_recorded": {
+            "best": 0.8333333333333334,
+            "final_generation_best": 0.8333333333333334,
+            "final_generation_mean": 0.5833333333333334,
+            "mean_over_generations": 0.6354166666666667
+          }
+        },
+        "task_evaluations": {
+          "count": 96,
+          "basis": "derived: population 4 \u00d7 generations 4 \u00d7 tasks 6"
+        },
+        "timestamp": "2026-09-29T13:04:56.707318+00:00",
+        "wall_clock": {
+          "start_recorded": "2026-09-29T13:03:24.695844+00:00",
+          "end_recorded": "2026-09-29T13:04:56.707318+00:00",
+          "span_seconds_derived": 92.011,
+          "derivation": "config.persisted_at \u2192 result.timestamp"
+        }
+      },
+      "unavailable": {}
+    },
+    {
+      "id": "e14_freeze_temperature",
+      "experiment": "E14",
+      "arm": "freeze_temperature",
+      "artifact": "results/final/e14_ablation/freeze_temperature/result.json",
+      "status": "COMPLETED",
+      "scope": "ablation arm (temperature frozen)",
+      "doc_discrepancy": null,
+      "measured": {
+        "provider_calls": {
+          "budget_used_calls": 36,
+          "successful_calls": 36,
+          "failed_calls": 0,
+          "retries": 0,
+          "cache_hits": 61,
+          "cache_misses": 36,
+          "budget_max_calls": 99
+        },
+        "latency": {
+          "count": 36,
+          "mean_ms": 2323.59,
+          "median_ms": 515.144,
+          "p95_ms": 10937.204,
+          "max_ms": 18741.677,
+          "total_ms": 83649.253
+        },
+        "latency_scope": "run_as_recorded",
+        "tokens": {
+          "available": true,
+          "prompt_tokens": 5637,
+          "completion_tokens": 821,
+          "total_tokens": 6458,
+          "unavailable_reason": null
+        },
+        "tokens_scope": "run_as_recorded",
+        "token_integrity": "stale_duplicate_possible",
+        "fitness": {
+          "kind": "best",
+          "value": 0.8333333333333334,
+          "also_recorded": {
+            "best": 0.8333333333333334,
+            "final_generation_best": 0.8333333333333334,
+            "final_generation_mean": 0.7083333333333334,
+            "mean_over_generations": 0.7291666666666667
+          }
+        },
+        "task_evaluations": {
+          "count": 96,
+          "basis": "derived: population 4 \u00d7 generations 4 \u00d7 tasks 6"
+        },
+        "timestamp": "2026-09-29T13:06:20.677759+00:00",
+        "wall_clock": {
+          "start_recorded": "2026-09-29T13:04:56.724604+00:00",
+          "end_recorded": "2026-09-29T13:06:20.677759+00:00",
+          "span_seconds_derived": 83.953,
+          "derivation": "config.persisted_at \u2192 result.timestamp"
+        }
+      },
+      "unavailable": {}
+    }
+  ],
+  "derived": {
+    "e0": {
+      "cache_lookups_derived": 13,
+      "cache_hit_rate_derived": 0.076923,
+      "task_evaluations": {
+        "count": 12,
+        "basis": "derived: population 2 \u00d7 generations 1 \u00d7 tasks 6"
+      },
+      "provider_calls_per_task_evaluation_derived": 1.0,
+      "successful_calls_per_task_evaluation_derived": 1.0,
+      "tokens_per_task_evaluation_derived": null,
+      "tokens_per_provider_call_derived": null,
+      "provider_latency_share_of_wall_clock_derived": null,
+      "attempt_sums": null,
+      "notes": [
+        "tokens_per_* left null: token scope stale_duplicate_possible (cache-ON stale-duplicate caveat) or no evaluation count"
+      ]
+    },
+    "e1": {
+      "cache_lookups_derived": 667,
+      "cache_hit_rate_derived": 0.973013,
+      "task_evaluations": {
+        "count": null,
+        "basis": "not recorded; historical attempt structure not reconstructable (artifact accounting_note)"
+      },
+      "provider_calls_per_task_evaluation_derived": null,
+      "successful_calls_per_task_evaluation_derived": null,
+      "tokens_per_task_evaluation_derived": null,
+      "tokens_per_provider_call_derived": null,
+      "provider_latency_share_of_wall_clock_derived": null,
+      "attempt_sums": null,
+      "notes": [
+        "task-evaluation count unavailable \u2192 per-evaluation rates null",
+        "tokens_per_* left null: token scope stale_duplicate_possible (cache-ON stale-duplicate caveat) or no evaluation count"
+      ]
+    },
+    "e2": {
+      "cache_lookups_derived": 19,
+      "cache_hit_rate_derived": 0.0,
+      "task_evaluations": {
+        "count": 18,
+        "basis": "derived: single static genome \u00d7 tasks 18"
+      },
+      "provider_calls_per_task_evaluation_derived": 1.055556,
+      "successful_calls_per_task_evaluation_derived": 1.055556,
+      "tokens_per_task_evaluation_derived": 90.444444,
+      "tokens_per_provider_call_derived": 85.684211,
+      "provider_latency_share_of_wall_clock_derived": 0.999221,
+      "attempt_sums": null,
+      "notes": []
+    },
+    "e4": {
+      "cache_lookups_derived": 434,
+      "cache_hit_rate_derived": 0.5,
+      "task_evaluations": {
+        "count": 216,
+        "basis": "recorded evaluation_budget = k 12 \u00d7 tasks 18"
+      },
+      "provider_calls_per_task_evaluation_derived": 1.00463,
+      "successful_calls_per_task_evaluation_derived": 1.0,
+      "tokens_per_task_evaluation_derived": null,
+      "tokens_per_provider_call_derived": null,
+      "provider_latency_share_of_wall_clock_derived": 0.015186,
+      "attempt_sums": {
+        "provider_calls_combined_recorded": 217,
+        "latency_total_ms_derived": 1852399.703,
+        "latency_count_derived": 217,
+        "tokens_total_derived": 42786,
+        "formula": "attempt_1 (failure.json) + attempt_2 (result)",
+        "caveat": "attempt scopes recorded separately; budget_used_calls is already the combined 217 and is NOT re-summed; sum of latency/tokens is E12-derived"
+      },
+      "notes": [
+        "tokens_per_* left null: token scope stale_duplicate_possible (cache-ON stale-duplicate caveat) or no evaluation count"
+      ]
+    },
+    "e5_arm_a": {
+      "cache_lookups_derived": 73,
+      "cache_hit_rate_derived": 0.671233,
+      "task_evaluations": {
+        "count": 72,
+        "basis": "derived: population 4 \u00d7 generations 3 \u00d7 tasks 6"
+      },
+      "provider_calls_per_task_evaluation_derived": 0.333333,
+      "successful_calls_per_task_evaluation_derived": 0.333333,
+      "tokens_per_task_evaluation_derived": null,
+      "tokens_per_provider_call_derived": null,
+      "provider_latency_share_of_wall_clock_derived": 0.998292,
+      "attempt_sums": null,
+      "notes": [
+        "tokens_per_* left null: token scope stale_duplicate_possible (cache-ON stale-duplicate caveat) or no evaluation count"
+      ]
+    },
+    "e5_arm_b": {
+      "cache_lookups_derived": 73,
+      "cache_hit_rate_derived": 0.424658,
+      "task_evaluations": {
+        "count": 72,
+        "basis": "derived: population 4 \u00d7 generations 3 \u00d7 tasks 6"
+      },
+      "provider_calls_per_task_evaluation_derived": 0.583333,
+      "successful_calls_per_task_evaluation_derived": 0.583333,
+      "tokens_per_task_evaluation_derived": null,
+      "tokens_per_provider_call_derived": null,
+      "provider_latency_share_of_wall_clock_derived": 0.998441,
+      "attempt_sums": null,
+      "notes": [
+        "tokens_per_* left null: token scope stale_duplicate_possible (cache-ON stale-duplicate caveat) or no evaluation count"
+      ]
+    },
+    "e6": {
+      "cache_lookups_derived": 73,
+      "cache_hit_rate_derived": 0.424658,
+      "task_evaluations": {
+        "count": 42,
+        "basis": "recorded llm_guided_mutation.evaluation_provider_calls"
+      },
+      "provider_calls_per_task_evaluation_derived": 1.214286,
+      "successful_calls_per_task_evaluation_derived": 1.0,
+      "tokens_per_task_evaluation_derived": null,
+      "tokens_per_provider_call_derived": null,
+      "provider_latency_share_of_wall_clock_derived": 0.998599,
+      "attempt_sums": null,
+      "notes": [
+        "tokens_per_* left null: token scope stale_duplicate_possible (cache-ON stale-duplicate caveat) or no evaluation count"
+      ]
+    },
+    "e7_arm_b": {
+      "cache_lookups_derived": 73,
+      "cache_hit_rate_derived": 0.424658,
+      "task_evaluations": {
+        "count": 72,
+        "basis": "derived: population 4 \u00d7 generations 3 \u00d7 tasks 6"
+      },
+      "provider_calls_per_task_evaluation_derived": 0.583333,
+      "successful_calls_per_task_evaluation_derived": 0.583333,
+      "tokens_per_task_evaluation_derived": null,
+      "tokens_per_provider_call_derived": null,
+      "provider_latency_share_of_wall_clock_derived": 0.998734,
+      "attempt_sums": null,
+      "notes": [
+        "tokens_per_* left null: token scope stale_duplicate_possible (cache-ON stale-duplicate caveat) or no evaluation count"
+      ]
+    },
+    "e8_off": {
+      "cache_lookups_derived": 73,
+      "cache_hit_rate_derived": 0.342466,
+      "task_evaluations": {
+        "count": 72,
+        "basis": "derived: population 4 \u00d7 generations 3 \u00d7 tasks 6"
+      },
+      "provider_calls_per_task_evaluation_derived": 0.666667,
+      "successful_calls_per_task_evaluation_derived": 0.666667,
+      "tokens_per_task_evaluation_derived": null,
+      "tokens_per_provider_call_derived": null,
+      "provider_latency_share_of_wall_clock_derived": 0.998767,
+      "attempt_sums": null,
+      "notes": [
+        "tokens_per_* left null: token scope stale_duplicate_possible (cache-ON stale-duplicate caveat) or no evaluation count"
+      ]
+    },
+    "e8_on": {
+      "cache_lookups_derived": 73,
+      "cache_hit_rate_derived": 0.342466,
+      "task_evaluations": {
+        "count": 72,
+        "basis": "derived: population 4 \u00d7 generations 3 \u00d7 tasks 6"
+      },
+      "provider_calls_per_task_evaluation_derived": 0.666667,
+      "successful_calls_per_task_evaluation_derived": 0.666667,
+      "tokens_per_task_evaluation_derived": null,
+      "tokens_per_provider_call_derived": null,
+      "provider_latency_share_of_wall_clock_derived": 0.998969,
+      "attempt_sums": null,
+      "notes": [
+        "tokens_per_* left null: token scope stale_duplicate_possible (cache-ON stale-duplicate caveat) or no evaluation count"
+      ]
+    },
+    "e8f_off": {
+      "cache_lookups_derived": 73,
+      "cache_hit_rate_derived": 0.260274,
+      "task_evaluations": {
+        "count": 72,
+        "basis": "derived: population 4 \u00d7 generations 3 \u00d7 tasks 6"
+      },
+      "provider_calls_per_task_evaluation_derived": 0.75,
+      "successful_calls_per_task_evaluation_derived": 0.75,
+      "tokens_per_task_evaluation_derived": null,
+      "tokens_per_provider_call_derived": null,
+      "provider_latency_share_of_wall_clock_derived": 0.997749,
+      "attempt_sums": null,
+      "notes": [
+        "tokens_per_* left null: token scope stale_duplicate_possible (cache-ON stale-duplicate caveat) or no evaluation count"
+      ]
+    },
+    "e8f_on": {
+      "cache_lookups_derived": 73,
+      "cache_hit_rate_derived": 0.342466,
+      "task_evaluations": {
+        "count": 72,
+        "basis": "derived: population 4 \u00d7 generations 3 \u00d7 tasks 6"
+      },
+      "provider_calls_per_task_evaluation_derived": 0.666667,
+      "successful_calls_per_task_evaluation_derived": 0.666667,
+      "tokens_per_task_evaluation_derived": null,
+      "tokens_per_provider_call_derived": null,
+      "provider_latency_share_of_wall_clock_derived": 0.999518,
+      "attempt_sums": null,
+      "notes": [
+        "tokens_per_* left null: token scope stale_duplicate_possible (cache-ON stale-duplicate caveat) or no evaluation count"
+      ]
+    },
+    "e9_rate_0_4": {
+      "cache_lookups_derived": 73,
+      "cache_hit_rate_derived": 0.260274,
+      "task_evaluations": {
+        "count": 72,
+        "basis": "derived: population 4 \u00d7 generations 3 \u00d7 tasks 6"
+      },
+      "provider_calls_per_task_evaluation_derived": 0.75,
+      "successful_calls_per_task_evaluation_derived": 0.75,
+      "tokens_per_task_evaluation_derived": null,
+      "tokens_per_provider_call_derived": null,
+      "provider_latency_share_of_wall_clock_derived": 0.997386,
+      "attempt_sums": null,
+      "notes": [
+        "tokens_per_* left null: token scope stale_duplicate_possible (cache-ON stale-duplicate caveat) or no evaluation count"
+      ]
+    },
+    "e10_elite_0": {
+      "cache_lookups_derived": 73,
+      "cache_hit_rate_derived": 0.424658,
+      "task_evaluations": {
+        "count": 72,
+        "basis": "derived: population 4 \u00d7 generations 3 \u00d7 tasks 6"
+      },
+      "provider_calls_per_task_evaluation_derived": 0.583333,
+      "successful_calls_per_task_evaluation_derived": 0.583333,
+      "tokens_per_task_evaluation_derived": null,
+      "tokens_per_provider_call_derived": null,
+      "provider_latency_share_of_wall_clock_derived": 0.998614,
+      "attempt_sums": null,
+      "notes": [
+        "tokens_per_* left null: token scope stale_duplicate_possible (cache-ON stale-duplicate caveat) or no evaluation count"
+      ]
+    },
+    "e10_elite_2": {
+      "cache_lookups_derived": 73,
+      "cache_hit_rate_derived": 0.506849,
+      "task_evaluations": {
+        "count": 72,
+        "basis": "derived: population 4 \u00d7 generations 3 \u00d7 tasks 6"
+      },
+      "provider_calls_per_task_evaluation_derived": 0.5,
+      "successful_calls_per_task_evaluation_derived": 0.5,
+      "tokens_per_task_evaluation_derived": null,
+      "tokens_per_provider_call_derived": null,
+      "provider_latency_share_of_wall_clock_derived": 0.998513,
+      "attempt_sums": null,
+      "notes": [
+        "tokens_per_* left null: token scope stale_duplicate_possible (cache-ON stale-duplicate caveat) or no evaluation count"
+      ]
+    },
+    "e11_pop_2": {
+      "cache_lookups_derived": 37,
+      "cache_hit_rate_derived": 0.351351,
+      "task_evaluations": {
+        "count": 36,
+        "basis": "derived: population 2 \u00d7 generations 3 \u00d7 tasks 6"
+      },
+      "provider_calls_per_task_evaluation_derived": 0.666667,
+      "successful_calls_per_task_evaluation_derived": 0.666667,
+      "tokens_per_task_evaluation_derived": null,
+      "tokens_per_provider_call_derived": null,
+      "provider_latency_share_of_wall_clock_derived": 0.998379,
+      "attempt_sums": null,
+      "notes": [
+        "tokens_per_* left null: token scope stale_duplicate_possible (cache-ON stale-duplicate caveat) or no evaluation count"
+      ]
+    },
+    "e11_pop_6": {
+      "cache_lookups_derived": 218,
+      "cache_hit_rate_derived": 0.665138,
+      "task_evaluations": {
+        "count": 108,
+        "basis": "derived: population 6 \u00d7 generations 3 \u00d7 tasks 6"
+      },
+      "provider_calls_per_task_evaluation_derived": 0.675926,
+      "successful_calls_per_task_evaluation_derived": 0.666667,
+      "tokens_per_task_evaluation_derived": null,
+      "tokens_per_provider_call_derived": null,
+      "provider_latency_share_of_wall_clock_derived": 0.0042,
+      "attempt_sums": {
+        "provider_calls_combined_recorded": 73,
+        "latency_total_ms_derived": 317342.54600000003,
+        "latency_count_derived": 73,
+        "tokens_total_derived": 10875,
+        "formula": "attempt_1 (failure.json) + recovery run (result)",
+        "caveat": "result.json combined view carries whole-study counters; latency/tokens summed by E12"
+      },
+      "notes": [
+        "tokens_per_* left null: token scope stale_duplicate_possible (cache-ON stale-duplicate caveat) or no evaluation count"
+      ]
+    },
+    "e13": {
+      "cache_lookups_derived": 0,
+      "cache_hit_rate_derived": null,
+      "task_evaluations": {
+        "count": 54,
+        "basis": "derived: k 3 \u00d7 tasks 18 (cache-OFF re-evaluations)"
+      },
+      "provider_calls_per_task_evaluation_derived": 1.018519,
+      "successful_calls_per_task_evaluation_derived": 1.018519,
+      "tokens_per_task_evaluation_derived": 93.888889,
+      "tokens_per_provider_call_derived": 92.181818,
+      "provider_latency_share_of_wall_clock_derived": 0.998722,
+      "attempt_sums": null,
+      "notes": []
+    },
+    "e14_control": {
+      "cache_lookups_derived": 97,
+      "cache_hit_rate_derived": 0.443299,
+      "task_evaluations": {
+        "count": 96,
+        "basis": "derived: population 4 \u00d7 generations 4 \u00d7 tasks 6"
+      },
+      "provider_calls_per_task_evaluation_derived": 0.5625,
+      "successful_calls_per_task_evaluation_derived": 0.5625,
+      "tokens_per_task_evaluation_derived": null,
+      "tokens_per_provider_call_derived": null,
+      "provider_latency_share_of_wall_clock_derived": 0.999187,
+      "attempt_sums": null,
+      "notes": [
+        "tokens_per_* left null: token scope stale_duplicate_possible (cache-ON stale-duplicate caveat) or no evaluation count"
+      ]
+    },
+    "e14_freeze_planning": {
+      "cache_lookups_derived": 97,
+      "cache_hit_rate_derived": 0.505155,
+      "task_evaluations": {
+        "count": 96,
+        "basis": "derived: population 4 \u00d7 generations 4 \u00d7 tasks 6"
+      },
+      "provider_calls_per_task_evaluation_derived": 0.5,
+      "successful_calls_per_task_evaluation_derived": 0.5,
+      "tokens_per_task_evaluation_derived": null,
+      "tokens_per_provider_call_derived": null,
+      "provider_latency_share_of_wall_clock_derived": 0.999115,
+      "attempt_sums": null,
+      "notes": [
+        "tokens_per_* left null: token scope stale_duplicate_possible (cache-ON stale-duplicate caveat) or no evaluation count"
+      ]
+    },
+    "e14_freeze_reasoning": {
+      "cache_lookups_derived": 97,
+      "cache_hit_rate_derived": 0.443299,
+      "task_evaluations": {
+        "count": 96,
+        "basis": "derived: population 4 \u00d7 generations 4 \u00d7 tasks 6"
+      },
+      "provider_calls_per_task_evaluation_derived": 0.5625,
+      "successful_calls_per_task_evaluation_derived": 0.5625,
+      "tokens_per_task_evaluation_derived": null,
+      "tokens_per_provider_call_derived": null,
+      "provider_latency_share_of_wall_clock_derived": 0.997958,
+      "attempt_sums": null,
+      "notes": [
+        "tokens_per_* left null: token scope stale_duplicate_possible (cache-ON stale-duplicate caveat) or no evaluation count"
+      ]
+    },
+    "e14_freeze_verification": {
+      "cache_lookups_derived": 97,
+      "cache_hit_rate_derived": 0.505155,
+      "task_evaluations": {
+        "count": 96,
+        "basis": "derived: population 4 \u00d7 generations 4 \u00d7 tasks 6"
+      },
+      "provider_calls_per_task_evaluation_derived": 0.5,
+      "successful_calls_per_task_evaluation_derived": 0.5,
+      "tokens_per_task_evaluation_derived": null,
+      "tokens_per_provider_call_derived": null,
+      "provider_latency_share_of_wall_clock_derived": 0.99895,
+      "attempt_sums": null,
+      "notes": [
+        "tokens_per_* left null: token scope stale_duplicate_possible (cache-ON stale-duplicate caveat) or no evaluation count"
+      ]
+    },
+    "e14_freeze_temperature": {
+      "cache_lookups_derived": 97,
+      "cache_hit_rate_derived": 0.628866,
+      "task_evaluations": {
+        "count": 96,
+        "basis": "derived: population 4 \u00d7 generations 4 \u00d7 tasks 6"
+      },
+      "provider_calls_per_task_evaluation_derived": 0.375,
+      "successful_calls_per_task_evaluation_derived": 0.375,
+      "tokens_per_task_evaluation_derived": null,
+      "tokens_per_provider_call_derived": null,
+      "provider_latency_share_of_wall_clock_derived": 0.996382,
+      "attempt_sums": null,
+      "notes": [
+        "tokens_per_* left null: token scope stale_duplicate_possible (cache-ON stale-duplicate caveat) or no evaluation count"
+      ]
+    }
+  },
+  "aggregate_derived": {
+    "sum_provider_calls_over_analyzed_records": 1546,
+    "record_count": 23,
+    "formula": "sum of each artifact's own budget_used_calls (combined/recovery views already whole; reuse arms add 0 because they have no separate artifacts)"
+  },
+  "missing_telemetry": {
+    "wall_clock_unavailable": [
+      "e0",
+      "e1"
+    ],
+    "latency_unavailable": [],
+    "tokens_unavailable_or_unavailable_flag": [],
+    "token_integrity_caveat_scope": [
+      "e0",
+      "e1",
+      "e4",
+      "e5_arm_a",
+      "e5_arm_b",
+      "e6",
+      "e7_arm_b",
+      "e8_off",
+      "e8_on",
+      "e8f_off",
+      "e8f_on",
+      "e9_rate_0_4",
+      "e10_elite_0",
+      "e10_elite_2",
+      "e11_pop_2",
+      "e11_pop_6",
+      "e14_control",
+      "e14_freeze_planning",
+      "e14_freeze_reasoning",
+      "e14_freeze_verification",
+      "e14_freeze_temperature"
+    ],
+    "task_evaluations_unavailable": [
+      "e1"
+    ],
+    "never_recorded_anywhere": [
+      "monetary cost (cost convention: provider_monetary_cost not_applicable_local_ollama)",
+      "local execution cost (local_execution_cost: not_measured)",
+      "per-call latency distributions beyond the recorded aggregates (count/mean/median/p95/max/total only)",
+      "E1 historical-attempt latency/tokens (explicitly not reconstructable per artifact accounting_note)",
+      "E0 and E1 wall-clock spans (no persisted_at pair)",
+      "cache-ON exact provider token totals (stale-duplicate sample mechanism verified in src/evoagent/agents/llm_executor.py run_agent + src/evoagent/llm/cache.py CachingLLMClient)"
+    ]
+  },
+  "findings": [
+    "Absolute totals across 23 analyzed artifacts: 1546 provider calls (derived sum of recorded budget_used_calls).",
+    "E6 special mode (measured): 42 evaluation calls + 9 guided-mutation calls = 51 provider calls; 2 guided calls fell back to random (2 random mutation calls); mutation cache OFF; guided allowance 9; 0 failed calls.",
+    "E13 efficiency (measured, cache OFF): 55 provider calls (55 ok, 0 failed) for 54 recorded re-evaluations + 1 probe; latency count 55 == provider calls; tokens 5070 with integrity exact (exact); wall clock 250.381 s (derived).",
+    "E14 cache-mediated variation (measured): provider calls per arm {'control': 54, 'freeze_planning': 48, 'freeze_reasoning': 54, 'freeze_verification': 48, 'freeze_temperature': 36} (36\u201354 of 99) while every arm performed the same 96 task evaluations + probe; fewer provider calls reflect cache-hit structure, not inherent efficiency, and must not be read as better or worse efficiency by themselves.",
+    "Per-call mean latency (measured, ms, provider calls only): e14_freeze_reasoning=1154.6, e14_freeze_verification=1914.9, e8_on=2234.3, e14_control=2270.8, e14_freeze_planning=2319.4, e14_freeze_temperature=2323.6, e7_arm_b=2370.0, e10_elite_0=2463.5, e11_pop_2=2550.4, e9_rate_0_4=2826.0, e10_elite_2=2889.9, e6=3059.2, e5_arm_a=3086.0, e8_off=3141.5, e0=3918.3, e8f_off=4035.5, e5_arm_b=4133.5, e13=4546.6, e8f_on=4891.7, e1=7130.9, e2=8222.4, e11_pop_6=28035.8, e4=51216.1 [attempt/recovery-scoped where the artifact records such a scope: e1, e4, e11_pop_6]",
+    "E1 scope caveat (measured): budget 417/669 combined (414 ok / 1 historical failure), but latency/token aggregates cover only the 18-call recovery run; historical aggregates unavailable by the artifact's own note.",
+    "E4 two-attempt efficiency (measured + derived): attempt 1 216 calls / 1801184 ms latency; attempt 2 1 new call(s) / 51216 ms (215 evaluations served from cache); combined budget 217 calls (recorded); derived latency sum 217 calls / 1852400 ms; wall-clock span 3372.651 s includes ~1519.224 s idle authorization gap (derived).",
+    "Cache hit rate (derived = hits / (hits + misses)) extremes: highest e1=0.973, lowest e2=0.000 (recovery views re-look up the full population, e.g. e11_pop_6).",
+    "E8_FOLLOWUP: artifacts record COMPLETED with granted=true while \u00a718/docs remain PREPARED/UNPERFORMED \u2014 flagged discrepancy, left unchanged by E12 (see inventory rows e8f_off/e8f_on doc_discrepancy)."
+  ],
+  "limitations": [
+    "Single-seed descriptive comparisons only; no significance tests (validity rules).",
+    "E12 performs zero provider calls; every number comes from existing artifacts.",
+    "Cache-ON token totals carry the stale-duplicate-sample caveat and are never converted into per-call rates.",
+    "Wall-clock spans are derived from recorded timestamps and include any idle gaps noted per record (E4, e11_pop_6).",
+    "E8_FOLLOWUP artifacts conflict with \u00a718 documentation status; both are reported unchanged and flagged.",
+    "E6 guided-mutation behavior is NON-TRIGGERING-blind here: the recorded fallbacks (2 of 9) are reported as measured; no effectiveness claim is made."
+  ]
+}
