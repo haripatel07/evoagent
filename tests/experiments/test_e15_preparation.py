@@ -751,14 +751,14 @@ def test_loopback_guard_accepts_localhost_rejects_cloud():
 def test_docs_state_e15_executed():
     checks = {
         "docs/experiment.md": [
-            "E15 EXECUTED", "§21", "243 max / 186 expected",
+            "E15 EXECUTED (§22", "243 max / 186 expected",
             "84/243 calls, 0 failed",
         ],
-        "context.md": ["E15 EXECUTED", "§21"],
+        "context.md": ["E15 EXECUTED (§22)"],
         "README.md": ["E15 (10-generation)", "EXECUTED / COMPLETED"],
         "docs/architecture.md": ["A14", "E15 EXECUTED"],
         "docs/authorization.md": [
-            "## 21.",
+            "## 22.",
             "10-generation experiment",
             "EXECUTED / COMPLETED",
             "TYPED ONCE, 2026-09-29",

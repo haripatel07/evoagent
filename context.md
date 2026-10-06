@@ -139,7 +139,7 @@ Labels used throughout this repository: **VERIFIED**, **INCOMPLETE**, **UNPERFOR
 The default deterministic path never contacts any LLM provider:
 
 ```bash
-python -m pytest -q --ignore=tests/repo/test_evaluation.py   # 871 passed (excludes the pre-existing collection error, see §10)
+python -m pytest -q --ignore=tests/repo/test_evaluation.py   # 881 passed (excludes the pre-existing collection error, see §10)
 python -m evoagent                                            # Review 1 deterministic experiment (MockExecutor, seed 42)
 python scripts/plot_review1_results.py                        # fitness chart
 python scripts/analyze_research_results.py                    # research artifact analysis (read-only)
@@ -159,7 +159,7 @@ Older documentation contains claims not supported by the result artifacts. These
 
 - `results/real_llm_result.json`: `successful_calls=0`, `cache_hits=21`, `budget_used_calls=0` while recording fitness 1.00. It does **not** by itself prove a live provider run; earlier text claiming live execution is contradicted by the artifact.
 - `results/smoke_llm_result.json`: `successful_calls=0`, `cache_hits=13`, `budget_used_calls=0`. No live-provider smoke run is evidenced.
-- Test counts changed across phases (251 → 310 → 319 → 329 → 336 → 348 → 372 → 400 → 427 → 514 → 617 → 677 → 845 → 871, excluding the pre-existing `tests/repo/test_evaluation.py` collection error). Always verify by running the suite.
+- Test counts changed across phases (251 → 310 → 319 → 329 → 336 → 348 → 372 → 400 → 427 → 514 → 617 → 677 → 845 → 871 → 881, excluding the pre-existing `tests/repo/test_evaluation.py` collection error). Always verify by running the suite.
 
 ---
 
@@ -181,7 +181,7 @@ The repository must continue to:
 
 ## 10. Known Pre-existing Test Issue (must remain documented)
 
-`tests/repo/test_evaluation.py` cannot be collected by pytest because its module basename `test_evaluation` collides with `tests/evaluation/test_evaluation.py` (import-file mismatch). Running `pytest -q` raises one collection error in `tests/repo/test_evaluation.py`; running with `--ignore=tests/repo/test_evaluation.py` currently yields **871 passed**. This issue is pre-existing, documented across Phases 11–12, and intentionally left unchanged.
+`tests/repo/test_evaluation.py` cannot be collected by pytest because its module basename `test_evaluation` collides with `tests/evaluation/test_evaluation.py` (import-file mismatch). Running `pytest -q` raises one collection error in `tests/repo/test_evaluation.py`; running with `--ignore=tests/repo/test_evaluation.py` currently yields **881 passed**. This issue is pre-existing, documented across Phases 11–12, and intentionally left unchanged.
 
 ---
 
@@ -222,10 +222,12 @@ The original completion plan was tracked as Phases A–I. **The cycle is complet
 | B1 | E1 (3-seed evolution) + E3 baseline + E2/E4 baselines | E1 **COMPLETED_VIA_RECOVERY** (2026-09-27, 417/669 after one partial attempt 2026-09-22 and one authorized-run failure 2026-09-23); E2 **COMPLETED** (19/21); E4 **COMPLETED via §12 resume** (217/219 after an honest attempt-1 `failure.json`) |
 | B2 (authorization label) | E2 + E4 | **COMPLETED** 2026-09-27 — 236/240 combined; see `docs/authorization.md` §11 for the label note |
 | B3 / B3A | E5–E11 ablation arms | **EXECUTED** 2026-09-28 under §14 (ceiling 685): 8/9 Group A arms COMPLETED, `e11_pop_6` **COMPLETED_VIA_RECOVERY** under §15 (73/111); 5 Group B reuse arms **FINALIZED read-only** under §16 (0 new calls); 388/685 total |
-| B3 (E8) | E8 diversity preservation + 2 replications | **COMPLETED** — §17 (seed 42, 2026-09-28), §18 follow-ups (seeds 43 and 44, 2026-09-30); trigger never fired in any replication; `docs/authorization.md` §18 status text was never updated and still reads PREPARED / UNPERFORMED (superseded by the artifacts); RQ-S4 remains **UNANSWERED** |
+| B3 (E8) | E8 diversity preservation + 2 replications | **COMPLETED** — §17 (seed 42, 2026-09-28), §18 follow-up (seed 43, 2026-09-28), §19 follow-up (seed 44, 2026-09-30); trigger never fired in any replication; the `docs/authorization.md` §17, §18 and §19 status text was never updated and still reads PREPARED / UNPERFORMED (superseded by the artifacts); RQ-S4 remains **UNANSWERED** |
 | B4 | E12 efficiency analysis | **COMPLETED** (analysis-only, 0 new calls, 2026-09-29) |
-| B5 | E13 robustness, E14 ablation, E15 10-generation | **COMPLETED** 2026-09-29 — **E13 EXECUTED (§19) / COMPLETED** 55/57 calls (R = 0.9358); **E14 EXECUTED (§20) / COMPLETED** 240/495 calls (5/5 arms); **E15 EXECUTED (§21) / COMPLETED** 84/243 calls (10 generations) |
-| B6 | E16 cross-model | **BLOCKED / UNPERFORMED** — second model not installed; a model pull needs user approval |
+| B5 | E13 robustness, E14 ablation, E15 10-generation | **COMPLETED** 2026-09-29 — **E13 EXECUTED (§20) / COMPLETED** 55/57 calls (R = 0.9358); **E14 EXECUTED (§21) / COMPLETED** 240/495 calls (5/5 arms); **E15 EXECUTED (§22) / COMPLETED** 84/243 calls (10 generations) |
+| B6 | E16 cross-model | **BLOCKED / UNPERFORMED** — alternative second model `llama3.2` pulled 2026-10-06 with user approval; still blocked by the missing E16 module/driver/preflight/test/sheet and by the absence of an authorized batch |
+
+> **§-numbering crosswalk (2026-10-06):** `docs/authorization.md` headings are the current numbers — **E13 = §20, E14 = §21, E15 = §22, E8 follow-ups = §18 and §19** — while the drivers, typed confirmation strings and result artifacts keep the numbers they were executed with (E13 §19, E14 §20, E15 §21) as evidence. The §17, §18 and §19 headings themselves still read PREPARED / NOT AUTHORIZED / NOT EXECUTED although all three batches ran.
 
 ### Engineering items A1–A14
 
@@ -247,7 +249,7 @@ All of **A1–A14 are IMPLEMENTED + TESTED**, and every item has since been **em
 - Never present mock, cache-only, partial, or failed-run output as a completed result.
 - Never fabricate significance; single-seed results are descriptive only.
 - Protected artifacts (`results/final/**`, `benchmarks/**`) are immutable — verified by md5 in `tests/experiments/test_b3_batch.py`.
-- Every gate ships closed; `"continue"` is not approval; ceilings are never reset.
+- Every gate ships closed; `"continue"` is not approval; ceilings are never reset. (Enforced by `tests/experiments/test_driver_gates.py`, added 2026-10-06 together with closing the three gates that had been left open after the authorized 2026-09-27 batches.)
 - Cloud and paid APIs remain forbidden.
 
 **Not applicable / out of scope (unchanged):** co-evolution (not in the original plan); tool usage evaluation (no tool layer exists); monetary cost (local Ollama, `not_measured`); significance testing (single-seed descriptive claims per the validity rules).

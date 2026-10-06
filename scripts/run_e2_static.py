@@ -31,9 +31,17 @@ OUTPUT_DIR = ROOT / "results" / "final" / "e2_static"
 CACHE_NAME = "e2_cache.json"
 CACHE_PATH = f"results/final/e2_static/{CACHE_NAME}"
 
-# Hard gate. Flipping this is only valid together with an explicit
-# in-session confirmation of the exact sheet below.
-B2_AUTHORIZATION_GRANTED = True
+# Hard gate for the §11 E2 sheet. E2 executed once on 2026-09-27
+# (COMPLETED, results/final/e2_static/result.json); the gate is closed
+# again and ships closed. Flipping it is only valid together with typing
+# CONFIRMATION into E2_SESSION_CONFIRMATION_RECEIVED in that same session.
+B2_AUTHORIZATION_GRANTED = False
+
+# Cleared while no authorization session is open. The historical typed
+# receipt (the E2+E4 paste join) stays in USER_CONFIRMATION_RECEIVED and
+# in the result.json authorization block, so closing the gate never
+# destroys evidence.
+E2_SESSION_CONFIRMATION_RECEIVED = ""
 
 SHEET = {
     "experiment": "E2",
@@ -113,6 +121,12 @@ def main() -> int:
         )
         print(f"  sheet: maximum_calls={SHEET['maximum_calls']}", flush=True)
         return 1
+
+    if E2_SESSION_CONFIRMATION_RECEIVED.strip() != CONFIRMATION:
+        raise SystemExit(
+            "E2 confirmation mismatch: the exact §11 string was not "
+            "received in this session."
+        )
 
     ensure_loopback_provider(SHEET["endpoint"])
 

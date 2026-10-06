@@ -116,12 +116,12 @@ pytest -q --ignore=tests/repo/test_evaluation.py
 ```
 
 ```text
-871 passed
+881 passed
 ```
 
 The `--ignore` flag works around one pre-existing, documented collection issue: `tests/repo/test_evaluation.py` shares the module basename `test_evaluation` with `tests/evaluation/test_evaluation.py`, so pytest reports an import-file mismatch. The test file itself is valid and is left in place.
 
-Always verify the count by running the suite — it has grown with each phase (251 → 310 → 348 → 427 → 514 → 617 → 722 → 845 → 871).
+Always verify the count by running the suite — it has grown with each phase (251 → 310 → 348 → 427 → 514 → 617 → 722 → 845 → 871 → 881).
 
 The suite covers genome and population behavior, benchmark loading and scoring, the evolution engine, execution guardrails (budget/cache/retry/stats), every experiment runner, and the dashboard — all with deterministic fakes and stubs, with zero external calls.
 
@@ -241,7 +241,7 @@ Everything below runs offline with no provider access:
 | Test suite | `pytest -q --ignore=tests/repo/test_evaluation.py` |
 | Dashboard UI | `npm --prefix frontend run build && python -m evoagent.dashboard.api_server` |
 
-Real-LLM experiments (E0–E15) were executed under per-batch authorization against a local Ollama instance. Their drivers are retained for reproducibility, but **every driver ships with its authorization flag set to `False`** and refuses to run without a fresh in-session confirmation string. Re-running them is therefore not a copy-paste operation, by design:
+Real-LLM experiments (E0–E15) were executed under per-batch authorization against a local Ollama instance. Their drivers are retained for reproducibility, but **every driver ships with its authorization gate set to `False` and an empty in-session confirmation slot**, and refuses to run until the exact sheet string is typed again in the executing session (asserted for every driver by `tests/experiments/test_driver_gates.py`). Re-running them is therefore not a copy-paste operation, by design:
 
 - Authorization protocol and confirmation records: [`docs/authorization.md`](docs/authorization.md)
 - Experiment methodology, matrix, and status: [`docs/experiment.md`](docs/experiment.md)
@@ -279,7 +279,7 @@ Research is **complete with documented limitations**. Every experiment in the pl
 - **E14 ablation:** all five arms reached best fitness 0.8333; final-generation means ranged 0.5833 (verification frozen) to 0.8333 (control). No gene is claimed to be "important."
 - **E15:** best fitness 0.8333 flat from generation 0; diversity declined 1.0 → 0.75; 0 immigrant events.
 
-**Blocked:** **E16 (cross-model)** — the required second model (`qwen2.5:3b`) is not installed locally, and model pulls are outside project scope. Cross-model conclusions are unavailable.
+**Blocked:** **E16 (cross-model)** — the alternative second model (`llama3.2`, 2.02 GB) was pulled on 2026-10-06 with explicit user approval, but E16 still has no experiment module, driver, preflight, test or authorization sheet, and no batch has been authorized. Cross-model conclusions are unavailable until that infrastructure and a fresh in-session authorization exist.
 
 **Not claimed:** no statistical significance tests were run, no improvement over baseline is asserted, and no result is presented as generalizable beyond the tested configuration (local Ollama `qwen2.5:1.5b`, single seed per experiment).
 

@@ -60,9 +60,17 @@ TASK_IDS = [
 MAX_BUDGET = 669
 SEEDS = [42, 43, 44]
 
-# Set True only after the user replies with the exact recovery confirmation
-# string in the executing session. Engineering sessions must leave this False.
-RECOVERY_AUTHORIZATION_GRANTED = True
+# Hard gate for the §10 E1 recovery sheet. The recovery executed once on
+# 2026-09-27 (COMPLETED_VIA_RECOVERY, results/final/e1_research_fresh/
+# result.json); the gate is closed again and ships closed. Flipping it is
+# only valid together with typing RECOVERY_CONFIRMATION into
+# RECOVERY_SESSION_CONFIRMATION_RECEIVED in that same session.
+RECOVERY_AUTHORIZATION_GRANTED = False
+
+# Cleared while no authorization session is open. The historical typed
+# receipt lives in the result.json authorization block, never here, so
+# closing the gate never destroys evidence.
+RECOVERY_SESSION_CONFIRMATION_RECEIVED = ""
 
 RECOVERY_CONFIRMATION = (
     "I authorize this exact E1 recovery execution described in "
@@ -166,6 +174,12 @@ def main() -> int:
             "E1 recovery is PREPARED / NOT EXECUTED. "
             "Set RECOVERY_AUTHORIZATION_GRANTED only after a fresh "
             "explicit recovery authorization in this session."
+        )
+
+    if RECOVERY_SESSION_CONFIRMATION_RECEIVED.strip() != RECOVERY_CONFIRMATION:
+        raise SystemExit(
+            "E1 recovery confirmation mismatch: the exact §10 string was "
+            "not received in this session."
         )
 
     if RESULT_PATH.exists():

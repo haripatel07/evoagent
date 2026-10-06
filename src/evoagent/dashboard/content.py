@@ -610,7 +610,7 @@ def build_system() -> dict:
         "execution_model": {
             "local_only": True,
             "network": "Loopback Ollama only; cloud and paid providers are forbidden.",
-            "authorization": "Every real-LLM driver ships with its authorization flag set to False and requires a fresh in-session confirmation string.",
+            "authorization": "Every real-LLM driver ships with its authorization gate set to False and an empty in-session confirmation slot, and requires the exact sheet string typed again in the executing session (asserted by tests/experiments/test_driver_gates.py).",
             "fail_closed": "Experiment drivers write config.json first, state.json per phase, result.json only after execution statistics validate, and failure.json (never a result.json) on an honest failure.",
         },
         "dashboard": {

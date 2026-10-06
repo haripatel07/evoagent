@@ -21,16 +21,32 @@
 | §15 | E11_pop_6 Recovery | COMPLETED_VIA_RECOVERY (2026-09-28) | Closed | ✅ Yes |
 | §16 | Group B Reuse | FINALIZED (read-only, 2026-09-28) | N/A | N/A (0 calls) |
 | §17 | E8 (seed 42) | COMPLETED (2026-09-28) | Closed | ✅ Yes |
-| §18 | E8_FOLLOWUP (seed 43) | PREPARED/UNPERFORMED* | Closed (False) | Never |
+| §18 | E8_FOLLOWUP (seed 43) | COMPLETED (2026-09-28)* | Closed (False) | ✅ Yes |
 | §19 | E8_FOLLOWUP2 (seed 44) | COMPLETED (2026-09-30) | Closed | ✅ Yes |
 | §20 | E13 / B5 | COMPLETED (2026-09-29) | Closed | ✅ Yes |
 | §21 | E14 / B5 | COMPLETED (2026-09-29) | Closed | ✅ Yes |
 | §22 | E15 / B5 | COMPLETED (2026-09-29) | Closed | ✅ Yes |
 | §23 | E16 / B6 | **BLOCKED / UNPERFORMED** | Closed (False) | Never |
 
-\* **Note on §18:** The E8_FOLLOWUP arms were executed and are COMPLETED (results exist), but the documentation section §18 remains in PREPARED/UNPERFORMED state. E12 flagged this discrepancy. The authorization gate for E8_FOLLOWUP was opened in-session and the exact confirmation string was typed.
+\* **Note on the §17, §18 and §19 headings (erratum 2026-10-06):** all three sections still read "PREPARED / NOT AUTHORIZED / NOT EXECUTED" although every batch ran — E8 (seed 42) on 2026-09-28, E8_FOLLOWUP (seed 43) on 2026-09-28 and E8_FOLLOWUP2 (seed 44) on 2026-09-30. The headings were never rewritten; the artifacts and this audit supersede them. This row previously printed "PREPARED/UNPERFORMED* / Never", which described the stale heading rather than the run and contradicted its own footnote — corrected here. E12 had flagged the same discrepancy on 2026-09-29. For all three batches the gate was opened in-session and the exact confirmation string was typed (recorded in each `result.json` `authorization` block).
 
 ### 1.2 Gate Reset Verification
+
+> **Errata (2026-10-06).** The inventory below was recorded on 2026-09-30 and
+> was **not accurate when written**. Three drivers were still open after their
+> authorized executions (`RECOVERY_AUTHORIZATION_GRANTED` in E1 recovery,
+> `B2_AUTHORIZATION_GRANTED` in E2, and both E4 gates), and `run_e0_calibration.py`
+> and `run_e1_research.py` declared no gate at all — so five of the twelve
+> lines described a state that did not exist. The E11 line names a variable
+> that does not exist (the driver declares `E11_RECOVERY_AUTHORIZATION_GRANTED`),
+> and the closing sentence is false as stated: the historical E2/E4
+> `USER_CONFIRMATION_RECEIVED` / `USER_RESUME_CONFIRMATION_RECEIVED` receipts
+> are intentionally populated evidence, not cleared strings. The gates were
+> closed, the two missing gates and in-session confirmation slots were added,
+> and every driver was pinned by `tests/experiments/test_driver_gates.py` on
+> 2026-10-06. §1.2.1 is the re-verified state.
+
+*As recorded 2026-09-30 (see errata above):*
 
 All driver scripts have gates reset to `False` and confirmation strings cleared:
 - `scripts/run_e0_calibration.py`: `E0_AUTHORIZATION_GRANTED = False`
@@ -47,6 +63,37 @@ All driver scripts have gates reset to `False` and confirmation strings cleared:
 - `scripts/run_e15.py`: `E15_AUTHORIZATION_GRANTED = False`
 
 All `*_USER_CONFIRMATION_RECEIVED = ""` (empty strings).
+
+#### 1.2.1 Re-verified gate inventory (2026-10-06)
+
+Every gate in `scripts/run_*.py` ships `False` and every
+`*_SESSION_CONFIRMATION_RECEIVED` slot ships `""` (asserted by
+`tests/experiments/test_driver_gates.py`):
+
+| Driver | Gate(s) | Gate state | In-session slot |
+|--------|---------|-----------|-----------------|
+| `run_e0_calibration.py` | `E0_AUTHORIZATION_GRANTED` | `False` (gate added 2026-10-06) | `E0_USER_CONFIRMATION_RECEIVED = ""` |
+| `run_e1_research.py` | `E1_FRESH_AUTHORIZATION_GRANTED` | `False` (gate added 2026-10-06) | `E1_FRESH_USER_CONFIRMATION_RECEIVED = ""` |
+| `run_e1_recovery.py` | `RECOVERY_AUTHORIZATION_GRANTED` | `False` (closed 2026-10-06) | `RECOVERY_SESSION_CONFIRMATION_RECEIVED = ""` |
+| `run_e2_static.py` | `B2_AUTHORIZATION_GRANTED` | `False` (closed 2026-10-06) | `E2_SESSION_CONFIRMATION_RECEIVED = ""` |
+| `run_e4_random_search.py` | `B2_AUTHORIZATION_GRANTED`, `E4_RESUME_AUTHORIZATION_GRANTED` | `False` (both closed 2026-10-06) | `E4_SESSION_CONFIRMATION_RECEIVED = ""`, `E4_RESUME_SESSION_CONFIRMATION_RECEIVED = ""` |
+| `run_b3_arm.py` | `B3A_AUTHORIZATION_GRANTED` | `False` | `B3A_USER_CONFIRMATION_RECEIVED = ""` |
+| `run_e11_pop6_recovery.py` | `E11_RECOVERY_AUTHORIZATION_GRANTED` | `False` | `E11_RECOVERY_USER_CONFIRMATION_RECEIVED = ""` |
+| `run_e8_arm.py` | `E8_AUTHORIZATION_GRANTED` | `False` | `E8_USER_CONFIRMATION_RECEIVED = ""` |
+| `run_e8_followup.py` | `E8_FOLLOWUP_AUTHORIZATION_GRANTED` | `False` | `E8_FOLLOWUP_USER_CONFIRMATION_RECEIVED = ""` (cleared 2026-10-06; it had shipped as a byte-identical duplicate of `E8_FOLLOWUP_CONFIRMATION`, which its own comment and `scripts/preflight_e8_followup.py` both forbade — the executed receipt is in `result.json`) |
+| `run_e8_followup2.py` | `E8_FOLLOWUP2_AUTHORIZATION_GRANTED` | `False` | `E8_FOLLOWUP2_USER_CONFIRMATION_RECEIVED = ""` |
+| `run_e13.py` | `E13_AUTHORIZATION_GRANTED` | `False` | `E13_USER_CONFIRMATION_RECEIVED = ""` |
+| `run_e14.py` | `E14_AUTHORIZATION_GRANTED` | `False` | `E14_USER_CONFIRMATION_RECEIVED = ""` |
+| `run_e15.py` | `E15_AUTHORIZATION_GRANTED` | `False` | `E15_USER_CONFIRMATION_RECEIVED = ""` |
+
+`scripts/run_e12.py` makes no provider calls and declares no gate.
+
+Historical receipts are deliberately **not** cleared: `USER_CONFIRMATION_RECEIVED`
+(E2) and `USER_RESUME_CONFIRMATION_RECEIVED` (E4 attempt 2) stay populated as the
+executed-sheet evidence, each paired with an empty `*_SESSION_CONFIRMATION_RECEIVED`
+slot that a re-run must type; every other slot, and the `authorization` block
+inside each `result.json`, is the rest of that evidence. Both rules are pinned by
+`tests/experiments/test_driver_gates.py`.
 
 ---
 

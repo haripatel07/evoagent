@@ -3,7 +3,7 @@
 Final inventory of the submitted package: what is in it, what it does, how to run it, what is evidence, and what is deliberately absent.
 
 - **Project:** EvoAgent — Evolutionary Framework for Autonomous Generation and Optimization of AI Agents (B.Tech AIML Minor Project, AIML401, AY 2026–27, team of 3)
-- **Package state:** finalized 2026-10-01 after the full test sweep (871 passed) and evidence integrity check (125/125 protected files byte-identical)
+- **Package state:** finalized 2026-10-01 after the full test sweep (871 passed) and evidence integrity check (125/125 protected files byte-identical); re-verified 2026-10-06 after the driver-gate hardening pass (881 passed, 24/24 md5-pinned artifacts byte-identical, see §8.1)
 - **Git state:** branch `main`; the working tree holds the documented modifications of the packaging pass and the final quality pass (§7, §8) — nothing was committed by either pass
 - **Research status:** E0–E15 **COMPLETED** (27 result artifacts, 1,720 provider calls); E16 **BLOCKED**; RQ-1 answered *not demonstrated*; RQ-S4 **unanswered**
 
@@ -28,7 +28,7 @@ Read in this order:
 |---|---|---|
 | `src/evoagent/` | library code (8 subpackages) | 79 files / 20,494 LOC |
 | `frontend/` | read-only dashboard UI (React + TypeScript, Vite) | 27 files (21 source) |
-| `tests/` | test suite (unit + experiment-documentation tests) | 56 files / 18,329 LOC |
+| `tests/` | test suite (unit + experiment-documentation tests) | 58 files / 18,600 LOC |
 | `scripts/` | authorized experiment drivers, preflights, audit and analysis tools | 25 files / 9,618 LOC |
 | `docs/` | documentation (this file included) | 6 files |
 | `benchmarks/` | task sets (Review 1 frozen, smoke, research T18, code/AI T10) | 4 YAML files |
@@ -62,7 +62,7 @@ Top-level entry points (installed as modules): `python -m evoagent`, `python -m 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"                        # library + pytest (what the suite needs)
-pytest -q --ignore=tests/repo/test_evaluation.py   # 871 passed, 4 warnings
+pytest -q --ignore=tests/repo/test_evaluation.py   # 881 passed, 4 warnings
 python -m evoagent                             # deterministic Review 1 run (MockExecutor, seed 42)
 npm --prefix frontend run build               # dashboard UI -> frontend/dist (React + TypeScript)
 python -m evoagent.dashboard.api_server        # read-only dashboard: API + UI (GET, localhost)
@@ -71,7 +71,7 @@ pip install -e ".[dev,plot]"                   # optional: matplotlib for the ch
 python scripts/plot_review1_results.py         # -> results/fitness_progression.png
 ```
 
-Real-LLM execution requires (1) explicit in-session authorization recorded in `docs/authorization.md`, (2) a loopback provider such as Ollama, (3) the guardrails of the chosen runner. Every driver ships with its authorization flag set to `False`. Cloud and paid providers are forbidden.
+Real-LLM execution requires (1) explicit in-session authorization recorded in `docs/authorization.md`, (2) a loopback provider such as Ollama, (3) the guardrails of the chosen runner. Every driver ships with its authorization gate set to `False` and an empty in-session confirmation slot — asserted for every driver by `tests/experiments/test_driver_gates.py`. Cloud and paid providers are forbidden.
 
 ---
 
@@ -82,6 +82,7 @@ Real-LLM execution requires (1) explicit in-session authorization recorded in `d
 - **24 md5-pinned artifacts** asserted unchanged by `tests/experiments/test_b3_batch.py::test_protected_artifacts_are_unchanged`: `benchmarks/review1_tasks.yaml`, `results/review1_result.json`, `results/diagnostic_result.json`, `results/research_result.json`, `results/phase12_opencode_pilot/result.json`, the E0 set, the E1 fresh set (result + 4 caches + recovery manifest), the E2 set, the E4 set (incl. `failure.json` + `resume.json`).
 - **Protected output directories** (never written to by a later batch): `results/final/e0_calibration`, `e1_partial_2026-09-22`, `e1_research`, `e1_research_fresh`, `e2_static`, `e4_random_search`.
 - **Full baseline:** all 125 files under `results/final/**` and `benchmarks/**` were checksummed before packaging and re-verified byte-identical afterwards (125/125 OK).
+- **One documented post-baseline edit (2026-10-06):** `results/final/final_research/INTEGRITY_AUDIT.md` §1.2 received a dated erratum — the gate-reset table it printed had been wrong since 2026-09-30 (§8.1). No result, cache, checksum or authorization sheet changed; all 24 md5-pinned artifacts remain byte-identical.
 
 ### Key artifacts
 
@@ -127,7 +128,7 @@ Total provider calls (E0–E15): **1,720** (measured from the 27 completed artif
 
 ## 6. Known limitations and pre-existing issues
 
-1. **Pre-existing test collection issue (intentionally not "fixed"):** `tests/repo/test_evaluation.py` cannot be collected because its module basename collides with `tests/evaluation/test_evaluation.py`. Run with `--ignore=tests/repo/test_evaluation.py` (871 passed). The test is kept, not deleted.
+1. **Pre-existing test collection issue (intentionally not "fixed"):** `tests/repo/test_evaluation.py` cannot be collected because its module basename collides with `tests/evaluation/test_evaluation.py`. Run with `--ignore=tests/repo/test_evaluation.py` (881 passed). The test is kept, not deleted.
 2. **Single model, single seed:** one local model (`qwen2.5:1.5b`) on local Ollama; almost all arms are single-seed, so all conclusions are descriptive.
 3. **RQ-S4 unanswered:** diversity preservation was implemented, tested, and executed three times but never triggered.
 4. **Optional `[plot]` extra:** `scripts/plot_review1_results.py` needs matplotlib, which is not installed by default.
@@ -181,10 +182,29 @@ command (its `passed` count was re-verified: 871).
 
 ---
 
+## 8.1 What changed in the driver-gate hardening pass (2026-10-06)
+
+Closing the last open authorization gates and making the "every gate ships
+closed" claim executable. No experiment, provider call or authorization sheet
+was touched; `results/final/**` and `benchmarks/**` are unchanged except for the
+dated §1.2 erratum in `INTEGRITY_AUDIT.md` (§4).
+
+| Area | Change |
+|---|---|
+| Gates closed | `scripts/run_e1_recovery.py`, `scripts/run_e2_static.py` and both gates in `scripts/run_e4_random_search.py` — all set `False` again after their authorized 2026-09-27 executions |
+| Gates added | `scripts/run_e0_calibration.py` (`E0_AUTHORIZATION_GRANTED`) and `scripts/run_e1_research.py` (`E1_FRESH_AUTHORIZATION_GRANTED`), which had shipped with no gate at all |
+| Session slots | empty in-session confirmation slots plus strict equality checks on the E0, E1-fresh, E1-recovery, E2 and E4 drivers; `scripts/run_e8_followup.py`'s `E8_FOLLOWUP_USER_CONFIRMATION_RECEIVED` cleared (it was a byte-identical duplicate of `E8_FOLLOWUP_CONFIRMATION`, which its own preflight and comment forbade) |
+| Overwrite guard | `scripts/run_e0_calibration.py` refuses to run when `result.json` already exists (exit 2) and under a test harness (exit 3), and only writes its config after the gate and confirmation pass |
+| Enforcement | new `tests/experiments/test_driver_gates.py` (every `scripts/run_*.py` gate `False`, every confirmation slot empty or a pinned evidence receipt, every live driver declares a gate) and `tests/experiments/test_e0_calibration_driver.py` (6 driver-guard tests) |
+| Claims | README §Reproducing the Supported Experiments, §3, §6 and `context.md` now point at the enforcing test; `INTEGRITY_AUDIT.md` §1.2 carries the erratum |
+| Suite | 871 → **881 passed**, 4 warnings |
+
+---
+
 ## 9. Verifying this package
 
 ```bash
-# 1. Tests (871 passed, 4 warnings)
+# 1. Tests (881 passed, 4 warnings)
 pytest -q --ignore=tests/repo/test_evaluation.py
 
 # 2. Protected artifacts still match their pinned md5s
@@ -193,6 +213,9 @@ pytest -q tests/experiments/test_b3_batch.py::test_protected_artifacts_are_uncha
 # 3. Docs still state the executed-experiment facts
 pytest -q tests/experiments/test_e14_preparation.py tests/experiments/test_e15_preparation.py
 
-# 4. Nothing unexpected in the tree
+# 4. Every driver gate ships closed (also part of step 1)
+pytest -q tests/experiments/test_driver_gates.py
+
+# 5. Nothing unexpected in the tree
 git status --short
 ```

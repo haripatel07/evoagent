@@ -827,12 +827,12 @@ def test_loopback_guard_accepts_localhost_rejects_cloud():
 
 def test_docs_state_e14_executed():
     checks = {
-        "docs/experiment.md": ["E14 EXECUTED", "§20", "STALE", "240/495"],
-        "context.md": ["E14 EXECUTED", "§20"],
+        "docs/experiment.md": ["E14 EXECUTED (§21", "STALE", "240/495"],
+        "context.md": ["E14 EXECUTED (§21)"],
         "README.md": ["E14 (gene ablation)", "EXECUTED / COMPLETED"],
         "docs/architecture.md": ["A13", "E14 EXECUTED"],
         "docs/authorization.md": [
-            "## 20.",
+            "## 21.",
             "gene ablation: control + 4 frozen-gene arms",
             "EXECUTED / COMPLETED",
             "typed **once**",

@@ -119,8 +119,35 @@ CONFIRMATION = (
 
 BENCHMARK_PATH = "benchmarks/research_tasks.yaml"
 
+# Hard gate for the fresh E1 / B1 sheet (docs/authorization.md section 10).
+# E1 completed via the authorized recovery driver, never through this fresh
+# path, so this gate has never been opened. Flipping it is only valid
+# together with an explicit in-session confirmation of the exact sheet
+# below; result.json already exists, so the driver refuses to overwrite the
+# protected artifact regardless.
+E1_FRESH_AUTHORIZATION_GRANTED = False
+
+E1_FRESH_USER_CONFIRMATION_RECEIVED = ""
+
 
 def main() -> int:
+    if not E1_FRESH_AUTHORIZATION_GRANTED:
+        print(
+            "e1_research_fresh: NOT EXECUTED by this invocation — gate "
+            "E1_FRESH_AUTHORIZATION_GRANTED is False (E1 is COMPLETED_VIA_"
+            "RECOVERY under §10; its result.json would also be refused as "
+            "an overwrite). Run only after the exact §10 sheet in "
+            "docs/authorization.md is confirmed in this session.",
+            flush=True,
+        )
+        return 1
+
+    if E1_FRESH_USER_CONFIRMATION_RECEIVED.strip() != CONFIRMATION:
+        raise SystemExit(
+            "e1_research_fresh confirmation mismatch: the exact §10 string "
+            "was not received in this session."
+        )
+
     if RESULT_PATH.exists():
         raise RuntimeError(
             f"Refusing to overwrite existing artifact: {RESULT_PATH}"

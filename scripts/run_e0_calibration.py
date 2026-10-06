@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sys
 import time
 from datetime import datetime, timezone
@@ -67,6 +68,19 @@ AUTHORIZATION_SHEET = {
     "purpose": "instrumentation calibration, not a research conclusion",
 }
 
+# Hard gate for the E0 / B0 sheet (docs/authorization.md section 9).
+# E0 ran once on 2026-09-22 under an in-session confirmation of the exact
+# sheet below; the receipt (string + session date) is recorded in
+# results/final/e0_calibration/result.json -> metadata.authorization.
+# The gate ships closed: re-running would require a fresh §9 confirmation
+# in the executing session, and result.json already exists, so the driver
+# refuses to overwrite the protected artifact anyway.
+E0_AUTHORIZATION_GRANTED = False
+
+# Cleared again now that the execution session is over; the typed string
+# itself is preserved in the artifact, never re-typed from here.
+E0_USER_CONFIRMATION_RECEIVED = ""
+
 CONFIRMATION = (
     "I authorize this exact E0 local Ollama calibration run: "
     "Provider: local Ollama only; Endpoint: http://localhost:11434/v1; "
@@ -117,6 +131,42 @@ def write_config() -> None:
 
 
 def main() -> int:
+    if not E0_AUTHORIZATION_GRANTED:
+        print(
+            "e0_calibration: NOT EXECUTED by this invocation — gate "
+            "E0_AUTHORIZATION_GRANTED is False (E0 was executed once under "
+            "§9 on 2026-09-22; its result.json would also be refused as an "
+            "overwrite). Run only after the exact §9 sheet in "
+            "docs/authorization.md is confirmed in this session.",
+            flush=True,
+        )
+        return 1
+
+    if E0_USER_CONFIRMATION_RECEIVED.strip() != CONFIRMATION:
+        raise SystemExit(
+            "e0_calibration confirmation mismatch: the exact §9 string was "
+            "not received in this session."
+        )
+
+    # Refuse before anything on disk is touched: result.json and config.json
+    # under results/final/e0_calibration/ are protected evidence.
+    if RESULT_PATH.exists():
+        print(
+            "e0_calibration: NOT EXECUTED — refusing to overwrite the "
+            f"existing protected artifact: {RESULT_PATH}",
+            flush=True,
+        )
+        return 2
+
+    # Test harnesses must never reach execution (see module docstring).
+    if os.environ.get("PYTEST_CURRENT_TEST"):
+        print(
+            "e0_calibration: NOT EXECUTED — PYTEST_CURRENT_TEST is set; "
+            "production drivers refuse to execute under a test harness.",
+            flush=True,
+        )
+        return 3
+
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     write_config()
 

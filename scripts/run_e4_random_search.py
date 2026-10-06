@@ -42,13 +42,25 @@ OUTPUT_DIR = ROOT / "results" / "final" / "e4_random_search"
 CACHE_NAME = "e4_cache.json"
 CACHE_PATH = f"results/final/e4_random_search/{CACHE_NAME}"
 
-# Hard gate for attempt 1. Flipping this is only valid together with an
-# explicit in-session confirmation of the exact sheet below.
-B2_AUTHORIZATION_GRANTED = True
+# Hard gate for attempt 1 (§11 sheet). E4 executed once on 2026-09-27
+# (COMPLETED, results/final/e4_random_search/result.json); the gate is
+# closed again and ships closed. Flipping it is only valid together with
+# typing CONFIRMATION into E4_SESSION_CONFIRMATION_RECEIVED in that same
+# session.
+B2_AUTHORIZATION_GRANTED = False
 
-# Hard gate for the resume (attempt 2). Separate from attempt 1: a resume
-# consumes the original budget and therefore needs its own confirmation.
-E4_RESUME_AUTHORIZATION_GRANTED = True
+# Hard gate for the resume (attempt 2, §12 sheet). Separate from attempt
+# 1: a resume consumes the original budget and therefore needs its own
+# in-session confirmation. Also closed; ships closed.
+E4_RESUME_AUTHORIZATION_GRANTED = False
+
+# Cleared while no authorization session is open. The historical typed
+# receipt (the E2+E4 paste join) stays in USER_CONFIRMATION_RECEIVED and
+# USER_RESUME_CONFIRMATION_RECEIVED, so closing the gates never destroys
+# evidence.
+E4_SESSION_CONFIRMATION_RECEIVED = ""
+
+E4_RESUME_SESSION_CONFIRMATION_RECEIVED = ""
 
 SHEET = {
     "experiment": "E4",
@@ -188,6 +200,12 @@ def main() -> int:
         print(f"  sheet: maximum_calls={SHEET['maximum_calls']}", flush=True)
         return 1
 
+    if E4_SESSION_CONFIRMATION_RECEIVED.strip() != CONFIRMATION:
+        raise SystemExit(
+            "E4 confirmation mismatch: the exact §11 string was not "
+            "received in this session."
+        )
+
     ensure_loopback_provider(SHEET["endpoint"])
 
     if SHEET["cloud_fallback"] != "FORBIDDEN" or SHEET["paid_fallback"] != "FORBIDDEN":
@@ -241,6 +259,12 @@ def main() -> int:
                 flush=True,
             )
             return 1
+
+        if E4_RESUME_SESSION_CONFIRMATION_RECEIVED.strip() != RESUME_CONFIRMATION:
+            raise SystemExit(
+                "E4 resume confirmation mismatch: the exact §12 string "
+                "was not received in this session."
+            )
 
         if USER_RESUME_CONFIRMATION_RECEIVED.strip() != RESUME_CONFIRMATION:
             raise SystemExit(

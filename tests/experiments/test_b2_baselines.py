@@ -582,7 +582,8 @@ def test_e2_driver_sheet_matches_authorization():
 
     module = _load_driver("run_e2_static.py")
 
-    assert module.B2_AUTHORIZATION_GRANTED is True
+    assert module.B2_AUTHORIZATION_GRANTED is False
+    assert module.E2_SESSION_CONFIRMATION_RECEIVED == ""
     assert module.SHEET["maximum_calls"] == E2_MAX_CALLS
     assert module.SHEET["expected_calls"] == 19
     assert module.SHEET["static_genome"] == STATIC_GENE_VALUES
@@ -600,7 +601,8 @@ def test_e2_driver_sheet_matches_authorization():
 def test_e4_driver_sheet_matches_authorization():
     module = _load_driver("run_e4_random_search.py")
 
-    assert module.B2_AUTHORIZATION_GRANTED is True
+    assert module.B2_AUTHORIZATION_GRANTED is False
+    assert module.E4_SESSION_CONFIRMATION_RECEIVED == ""
     assert module.SHEET["maximum_calls"] == E4_MAX_CALLS
     assert module.SHEET["expected_calls"] in (216, 217)
     assert module.SHEET["k"] == E4_RANDOM_SEARCH_K
@@ -1070,13 +1072,20 @@ def test_resume_prepays_prior_usage_and_completes(tmp_path: Path):
     assert state["phase"] == "completed"
 
 
-def test_e4_resume_gate_is_open_and_string_is_documented():
-    """Authorized in-session: gate open, verbatim string recorded, no main()."""
+def test_e4_resume_gate_is_closed_and_string_is_documented():
+    """Ships closed: both gates False, session strings empty, evidence intact.
+
+    The §11/§12 strings were typed once in the 2026-09-27 executing
+    session and are preserved in USER_*_CONFIRMATION_RECEIVED and in the
+    result.json authorization block; no main() call here.
+    """
 
     module = _load_driver("run_e4_random_search.py")
 
-    assert module.B2_AUTHORIZATION_GRANTED is True
-    assert module.E4_RESUME_AUTHORIZATION_GRANTED is True
+    assert module.B2_AUTHORIZATION_GRANTED is False
+    assert module.E4_RESUME_AUTHORIZATION_GRANTED is False
+    assert module.E4_SESSION_CONFIRMATION_RECEIVED == ""
+    assert module.E4_RESUME_SESSION_CONFIRMATION_RECEIVED == ""
     assert (
         module.USER_RESUME_CONFIRMATION_RECEIVED.strip()
         == module.RESUME_CONFIRMATION

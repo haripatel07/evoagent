@@ -80,8 +80,11 @@ E8_FOLLOWUP_AUTHORIZATION_GRANTED = False
 
 # Verbatim confirmation received in the authorizing session; empty until
 # the user types the exact confirmation string in the session that
-# executes.
-E8_FOLLOWUP_USER_CONFIRMATION_RECEIVED = """I authorize this exact E8 follow-up batch (diversity preservation OFF vs ON, both arms fresh runs, seed 43 replication): Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: qwen2.5:1.5b; Benchmark: T6 exactly (instr_001, reas_001, struct_001, ver_001, plan_001, code_001) from benchmarks/research_tasks.yaml; Shared defaults for both arms: population 4, generations 3, seed 43, tournament 3, elite count 1, mutation strategy independent at rate 0.2, crossover false, diversity recording true, lineage recording true, timeout 60 seconds, retries 2, cache ON at a fresh isolated per-arm file, temperature range 0.0-1.0, cloud fallback FORBIDDEN, paid fallback FORBIDDEN. Two arms, each with its own isolated output directory and cache, and no historical B3, E5, or E8 artifact used as a substitute: E8 follow-up control diversity preservation OFF -> results/final/e8_preservation_followup/control_off/ (cache results/final/e8_preservation_followup/control_off/e8_followup_control_off_cache.json), maximum 75, expected 60; E8 follow-up treatment diversity preservation ON with diversity_threshold 0.5 and immigrant_rate 0.25 -> results/final/e8_preservation_followup/treatment_on/ (cache results/final/e8_preservation_followup/treatment_on/e8_followup_treatment_on_cache.json), maximum 75, expected 60. Combined enforced maximum for E8 follow-up: 150 provider calls (expected 120); no arm may exceed its own ceiling. Research question RQ-S4: Does preserving population diversity improve evolutionary search? Experiment purpose EXP-D: Diversity — does diversity affect convergence? The only intended variable between the arms is diversity preservation (OFF vs ON); model, benchmark, tasks, seed, population, generations, mutation, crossover, elite count, evaluator, fitness definition, timeout and retries are identical. No cloud or paid fallback is permitted. E0, E1, E2 and E4 results and caches are never reused, modified or overwritten; the original E8 results (results/final/e8_preservation/control_off/ and treatment_on/) are never reused, modified or overwritten; the blocked B3 e8_arm_b arm is never used as a research result."""
+# executes. It shipped populated with a byte-identical copy of
+# E8_FOLLOWUP_CONFIRMATION, which contradicted this comment and the
+# "is not empty" check in scripts/preflight_e8_followup.py; the executed
+# receipt stays in the immutable result.json authorization block.
+E8_FOLLOWUP_USER_CONFIRMATION_RECEIVED = ""
 
 
 
