@@ -46,10 +46,11 @@ dist/
 .eggs/
 
 # =========================
-# IDEs / Editors
+# IDEs / Editors / Agent Tool State
 # =========================
 .vscode/
 .idea/
+.claude/
 *.swp
 *.swo
 
@@ -80,6 +81,13 @@ logs/
 # Jupyter
 # =========================
 .ipynb_checkpoints/
+
+# =========================
+# Frontend (dashboard)
+# =========================
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
 
 # =========================
 # Temporary Files

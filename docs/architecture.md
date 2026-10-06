@@ -57,25 +57,28 @@ EvoAgent is an evolutionary AI-agent framework in which candidate agent configur
                                    |
                                    v
                               Evaluation
+```
 
-Major Components
-Agent Genome
+## Major Components
+
+### Agent Genome
 
 Represents the configurable properties of an AI agent.
 
-Current genome parameters include:
+Current genome parameters:
 
-Model configuration
-System prompt
-Planning strategy
-Reasoning strategy
-Verification strategy
-Temperature
-Population
+- Model configuration
+- System prompt
+- Planning strategy
+- Reasoning strategy
+- Verification strategy
+- Temperature
+
+### Population
 
 A population contains multiple candidate agent genomes.
 
-Executor
+### Executor
 
 The executor evaluates a genome against a benchmark task.
 
@@ -93,7 +96,7 @@ AgentExecutor (abstract)
 
 `AgentExecutionResult` is the common output type, so `Evaluator` and `FitnessCalculator` behave identically for both executors.
 
-Agent Abstraction (Phase 5)
+### Agent Abstraction (Phase 5)
 
 ```text
 Agent Genome
@@ -110,7 +113,7 @@ AgentExecutor
 - Prompt builders in `agents/prompts.py` turn the genome's `system_prompt` and active strategies into the final system prompt, and build the user prompt from a benchmark task.
 - `LLMExecutor` keeps agent logic (prompt building, result wrapping) separate from provider implementation (`LLMClient`).
 
-Provider Layer (Phase 5)
+### Provider Layer (Phase 5)
 
 `src/evoagent/llm/`
 
@@ -130,7 +133,7 @@ EVOAGENT_LLM_MAX_TOKENS  (default: 512)
 
 No API key is ever hard-coded.
 
-Execution Infrastructure (Phase 6A)
+### Execution Infrastructure (Phase 6A)
 
 Phase 6A adds safe, observable guardrails around the real LLM path without changing the provider client interface or the evolution engine.
 
@@ -168,7 +171,7 @@ Key design decisions:
 
 All defaults (`max_calls=None`, `max_retries=0`, `use_cache=False`) keep Phase 5 behavior byte-for-byte identical, so the deterministic baseline and the Review 1 experiment are unchanged. Real evolution runs using these guardrails are Phase 6B/6C.
 
-Smoke Experiment (Phase 6B)
+### Smoke Experiment (Phase 6B)
 
 Phase 6B adds a self-contained smoke experiment (`src/evoagent/experiments/smoke.py`, invoked via `python -m evoagent.smoke`) that proves the full real-LLM evolutionary pipeline works end-to-end: provider → LLMClient → LLMExecutor → Agent → tasks → Evaluator → Fitness → EvolutionEngine → next generation → persisted results.
 
@@ -182,7 +185,7 @@ The smoke experiment is entirely opt-in. The default `python -m evoagent` remain
 
 `EvolutionResult` now carries an optional `metadata: dict | None` field. `ExperimentRunner.save_result()` uses `model_dump(exclude_none=True)` so that Review 1 results remain byte-for-byte identical when metadata is absent.
 
-First Real-LLM Experiment (Phase 6C)
+### First Real-LLM Experiment (Phase 6C)
 
 Phase 6C (`src/evoagent/experiments/real_llm.py`, invoked via `python -m evoagent.real_llm`) is the first genuine, cost-controlled real-LLM experiment. It runs the exact same provider-backed pipeline as the smoke experiment at a slightly larger population (default `population_size=5`, `generations=2`, seed `42`), reusing the small LLM benchmark (`benchmarks/smoke_llm_tasks.yaml`).
 
@@ -195,30 +198,31 @@ New wiring introduced for Phase 6C:
 
 Shared runner support (`src/evoagent/experiments/runner_support.py`) holds the model resolution, guardrail builder, preflight probe, and execution validation used by both the Phase 6B smoke and Phase 6C real experiments.
 
-Evaluator
+### Evaluator
 
 Compares the generated output against the expected benchmark output.
 
-Fitness Calculator
+### Fitness Calculator
 
 Aggregates task-level evaluation results into an overall fitness score.
 
-Tournament Selection
+### Tournament Selection
 
 Selects stronger individuals from the population using tournament-based selection.
 
-Mutation
+### Mutation
 
 Modifies genome parameters to produce new candidate agents.
 
-Elitism
+### Elitism
 
 Preserves the highest-performing individual between generations.
 
-Evolution Loop
+### Evolution Loop
 
 The evolutionary loop is:
 
+```text
 Initialize Population
         |
         v
@@ -241,6 +245,44 @@ Create Next Generation
         |
         +----> Repeat
 ```
+
+## Experiment and Evaluation Architecture
+
+Research experiments are built from three layers:
+
+```text
+scripts/run_e*.py            gated driver: authorization flag, loopback guard,
+   |                         preflight probe, config written before any call
+   v
+src/evoagent/experiments/    experiment module: config contract, guardrail
+   |                         builder, run loop, result/failure writers
+   v
+results/final/<experiment>/  config.json  state.json  cache  result.json
+                             (+ failure.json / resume.json when applicable)
+```
+
+Key properties:
+
+- **Task sets.** `T18` is the full research benchmark (18 tasks); `T6` is a fixed one-per-category subset. Task sets are never mixed inside a comparison.
+- **Cache isolation.** Each experiment and each compared arm owns its cache file; seeds in a multi-seed run get separate files. Caches are never shared across arms or seeds, and robustness runs (E13) use cache OFF so repetitions are independent samples.
+- **Budgets.** Guardrail ceilings are recomputed from source (`build_llm_guardrails` / `build_research_llm_guardrails`) rather than carried over from earlier sheets, and are never reset by a recovery run: prior usage is pre-charged via `LLMExecutor.seed_prior_usage()`.
+- **Protected artifacts.** 24 artifacts (E0/E1/E2/E4 results and caches, frozen Review 1 benchmark and result, diagnostic, historical research artifact, pilot result) are md5-pinned and asserted unchanged by `tests/experiments/test_b3_batch.py::test_protected_artifacts_intact`.
+- **Analysis.** E12 is analysis-only (zero provider calls) over the recorded artifacts; `scripts/analyze_research_results.py` is the read-only reporting path.
+
+## Safety and Fail-Closed Design
+
+The project runs against a local LLM provider under an explicit authorization protocol. The safety properties are structural, not advisory:
+
+- **Gates ship closed.** Every real-LLM driver defines its authorization constant as `False` and its confirmation string as empty. Flipping a gate requires typing the exact confirmation string from `docs/authorization.md` in the executing session; the received string is stored in the artifact's `authorization` block. `"continue"` is not approval.
+- **Fail-closed accounting.** `BudgetedLLMClient` raises before any provider call once the budget is spent. Budget ceilings are never reset; a recovery pre-charges prior usage plus an accounting reserve and checks against the conservative upper bound, not the favorable estimate.
+- **Loopback-only.** Drivers verify the endpoint is a loopback address before running; a remote or cloud endpoint is refused. Cloud and paid providers are forbidden outright.
+- **Honest failure records.** A run that fails validation writes `failure.json` with the real counters and partial progress, and never writes `result.json`. An existing `result.json` is never overwritten.
+- **No mock fallback.** Research runners reject a `MockExecutor` explicitly rather than silently degrading to it.
+- **No arbitrary code execution.** The repository layer is allowlisted and bounded; the code/AI benchmark never executes model-generated code.
+- **Read-only surfaces.** The dashboard is GET-only with a bounded, path-safe loader; analysis scripts do not write to `results/`.
+- **No secrets at rest.** An API key is reduced to an `api_key_configured` boolean in persisted metadata.
+
+---
 
 ## Later Phases (7A–12) — overview
 
@@ -266,13 +308,15 @@ This file originally ended at Phase 6C; the overview below covers Phases 7A–12
 
 ### Phase 10 — Repository-level diagnosis/patch scaffolding
 
-- `src/evoagent/repo/`: `inspector`, `context_extractor`, `diagnosis`, `patch`, `patch_evaluator`, `evaluation`, `execution` (allowlisted), `workflow`, `models`.
+- `src/evoagent/repo/`: `inspector`, `context_extractor`, `diagnosis`, `patch`, `patch_evaluator`, `evaluation`, `execution` (allowlisted), `workflow`, `models`. Note: `context_extractor` is Stage-1 scaffolding that is **not yet wired into `workflow` and has no dedicated test** — it is kept, documented, and intentionally not silently deleted.
 - Scaffolding only: does **not** execute arbitrary generated code; bounded/allowlisted; no live repository benchmark.
 
 ### Phase 11 — Read-only dashboard and API
 
-- `src/evoagent/dashboard/`: `result_loader.py` (bounded, read-only, path-safe), `registry.py`, `api_server.py` (stdlib `http.server`, GET-only: `/health`, `/experiments`, `/experiments/{id}`, `/experiments/{id}/summary`), `static/` frontend rendering only verified fields.
-- Start: `python -m evoagent.dashboard.api_server` (local dev only).
+- `src/evoagent/dashboard/`: `result_loader.py` (bounded, read-only, path-safe), `registry.py` (discovery confined to `results/final/**` + a fixed list of historical `results/*.json`; an API id is matched against the discovered set, never joined onto a path), `schema.py` (normalizes heterogeneous `result.json` shapes; missing fields stay `null` = "Not recorded"), `content.py` (documented RQ/limitation text plus figures read from artifacts at request time), `api_server.py` (stdlib `http.server`, GET-only, CORS-open for the local UI, serves the built bundle).
+- API: `/api/health`, `/api/summary`, `/api/experiments`, `/api/experiments/{id}`, `/api/research-questions`, `/api/evidence`, `/api/limitations`, `/api/system` (legacy `/health` and `/experiments*` aliases kept).
+- Frontend: `frontend/` — React + TypeScript, hash routing, Recharts; Vite production build served from `frontend/dist` with an extension allowlist and containment check; unknown paths fall back to `index.html`.
+- Start: `python -m evoagent.dashboard.api_server` (build the UI first with `npm --prefix frontend run build`).
 
 ### Phase 12 — Finalization, audit, stopped first attempt, authorized pilot COMPLETED
 
@@ -301,6 +345,24 @@ Labels for everything below: **IMPLEMENTED + TESTED** = in source and covered by
 | A12 Random-search baseline | K = pop×gens sampled genomes, equal evaluation budget | IMPLEMENTED + TESTED (D4); EMPIRICALLY UNVERIFIED |
 | A13 Ablation / frozen genes | Control + frozen-gene arms over mutable genes (planning/reasoning/verification/temperature; model+system_prompt fixed per experiment) | IMPLEMENTED + TESTED (D4); empirically exercised — experiment E14 EXECUTED / COMPLETED (§20, 2026-09-29; 5/5 arms, 240/495 calls, 0 failed; single-seed descriptive, no significance claims) |
 | A14 10-generation readiness | Structural support for 10-gen experiment on T6 (config/engine/diversity/lineage/guardrails/serialization) | IMPLEMENTED + TESTED (D5); EMPIRICALLY EXERCISED — experiment E15 EXECUTED / COMPLETED (§21, 2026-09-29, in-session confirmation, 84/243 calls, 0 failed; 10 generations recorded; single-seed descriptive) |
+
+**Subsequent empirical exercise (2026-09-27 → 2026-09-29).** The labels above are Phase D labels (2026-09-22). Most items were later exercised by authorized experiments; the row-by-row evidence is in `docs/experiment.md` and the final synthesis:
+
+| Item | Exercised by | Outcome |
+|---|---|---|
+| A1 crossover | E7 | COMPLETED (single seed, descriptive) |
+| A2 LLM-guided mutation | E6 | COMPLETED (2 documented fallbacks to random) |
+| A3 mutation strategy | E5, E9 | COMPLETED |
+| A4 diversity recording | all runs | exercised throughout |
+| A4 diversity preservation | E8, E8_FOLLOWUP, E8_FOLLOWUP2 | executed in 3 replications but **never triggered** — RQ-S4 remains unanswered |
+| A5 lineage | E0 onward | exercised (E0 initial-only; later runs recorded) |
+| A6 failure analysis | E4, E11 pop 6 | exercised via preserved `failure.json` records |
+| A7 robustness | E13 | COMPLETED (R = 0.9358, k=3, descriptive) |
+| A8 latency / A9 tokens / A10 cost | E0, E12 | exercised on the live path; E12 analysis-only |
+| A11 tool usage | — | NOT EVALUABLE (no tool layer exists) |
+| A12 random-search baseline | E4 | COMPLETED |
+| A13 ablation | E14 | COMPLETED (already noted in the table) |
+| A14 10-generation | E15 | COMPLETED (already noted in the table) |
 
 Current evolution path: tournament selection → configurable mutation → optional crossover → elitism → next generation. Genome genes: `model`, `system_prompt`, `planning_strategy`, `reasoning_strategy`, `verification_strategy`, `temperature` (4 mutable: planning, reasoning, verification, temperature).
 

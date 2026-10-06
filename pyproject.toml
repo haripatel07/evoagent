@@ -8,7 +8,6 @@ version = "0.1.0"
 description = "Evolutionary framework for autonomous generation and optimization of AI agents"
 requires-python = ">=3.11"
 dependencies = [
-    "numpy>=1.26,<3",
     "pydantic>=2.0,<3",
     "pyyaml>=6.0,<7",
 ]
@@ -16,6 +15,9 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0,<9",
+]
+plot = [
+    "matplotlib>=3.8",
 ]
 
 [tool.pytest.ini_options]

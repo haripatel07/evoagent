@@ -1,5 +1,8 @@
 # Review 1 Demo Runbook
 
+> **Provenance note (2026-09-30):** this runbook demonstrates the deterministic Review 1 path. Step 2's expected count was updated from 348 to 845 after the final research sweep and to 871 after the single-dashboard quality pass (2026-10-01); no demo step was changed. Research (E0–E16) status is in `docs/experiment.md` and `results/final/final_research/`.
+
+
 **Network-free and deterministic.** No NVIDIA, Ollama, or external LLM calls are made.
 
 ## Demo Sequence
@@ -29,12 +32,12 @@ pytest -q --ignore=tests/repo/test_evaluation.py
 **Expected output:**
 
 ```text
-348 passed
+871 passed
 ```
 
-> `pytest -q` without the ignore flag raises a pre-existing, documented collection error in `tests/repo/test_evaluation.py` (module-basename collision with `tests/evaluation/test_evaluation.py`). The 348 passing tests use deterministic fakes and stubs with zero external LLM calls. Earlier README/demo text quoted 251/336 passed; the count drifted across phases (251 → 310 → 319 → 329 → 336 → 348) and should always be verified by running the suite.
+> `pytest -q` without the ignore flag raises a pre-existing, documented collection error in `tests/repo/test_evaluation.py` (module-basename collision with `tests/evaluation/test_evaluation.py`). The 871 passing tests use deterministic fakes and stubs with zero external LLM calls. The count drifted across phases (251 → 310 → 319 → 329 → 336 → 348 → 372 → 400 → 427 → 514 → 617 → 677 → 845 → 871) and should always be verified by running the suite.
 
-**What to explain to the reviewer:** All 348 tests pass using deterministic fakes and stubs. Zero external LLM calls are made. The test suite covers: genome behavior, population generation, benchmark loading, execution, evaluation, fitness calculation, selection, mutation, elitism, the evolution engine, the experiment runner, the real LLM executor layer (with cache/budget/retry stubs), Phase 6B smoke experiment behavior, Phase 6C real-LLM experiment wiring, Phase 7A benchmark foundation (schema, all six categories, deterministic scoring modes, partial credit, benchmark integrity, Review 1 regression), Phase 7B code-capability benchmark (10 tasks / 8 categories, `code_ai` tags, deterministic discrimination, partial-credit and malformed-output scoring, cross-benchmark id integrity, Review 1 regression), Phases 9–11 (mutation strategies, diversity, repository scaffolding, dashboard/API), and the Phase 12 pilot entry-point tests (12/12).
+**What to explain to the reviewer:** All 871 tests pass using deterministic fakes and stubs. Zero external LLM calls are made. The test suite covers: genome behavior, population generation, benchmark loading, execution, evaluation, fitness calculation, selection, mutation, elitism, the evolution engine, the experiment runner, the real LLM executor layer (with cache/budget/retry stubs), Phase 6B smoke experiment behavior, Phase 6C real-LLM experiment wiring, Phase 7A benchmark foundation (schema, all six categories, deterministic scoring modes, partial credit, benchmark integrity, Review 1 regression), Phase 7B code-capability benchmark (10 tasks / 8 categories, `code_ai` tags, deterministic discrimination, partial-credit and malformed-output scoring, cross-benchmark id integrity, Review 1 regression), Phases 9–11 (mutation strategies, diversity, repository scaffolding, dashboard/API), and the Phase 12 pilot entry-point tests (12/12).
 
 ---
 
@@ -231,6 +234,6 @@ The one genuinely-executed live artifact is `results/research_result.json` (54 s
 
 ### 10. Conclusion
 
-**Explanation to the reviewer:** The Review 1 demonstration shows a complete, deterministic evolutionary optimization framework that works entirely without external LLM calls. The architecture is sound, the tests pass (348), and the documentation is accurate. The real-LLM layer is implemented and guarded; a separate authorized Phase 12 pilot completed on local Ollama (2026-09-22: 3/0 calls, fitness 0.0 — plumbing proof only). Multi-generation research experiments (matrix E0–E16) remain unperformed pending engineering A1–A14 and fresh per-batch authorization (`docs/authorization.md`); infrastructure validation is distinct from scientific evidence of evolutionary improvement, and no improvement claim is made.
+**Explanation to the reviewer:** The Review 1 demonstration shows a complete, deterministic evolutionary optimization framework that works entirely without external LLM calls. The architecture is sound, the tests pass (871), and the documentation is accurate. The real-LLM layer is implemented and guarded; an authorized Phase 12 pilot completed on local Ollama (2026-09-22: 3/0 calls, fitness 0.0 — plumbing proof only). **Update (2026-09-30):** the research matrix E0–E16 has since been executed — E0–E15 COMPLETED (27 artifacts, 1,720 calls), E16 BLOCKED, RQ-S4 unanswered; see `docs/experiment.md` and `results/final/final_research/`. Infrastructure validation is distinct from scientific evidence of evolutionary improvement, and no improvement claim is made.
 
 ---
