@@ -1,3 +1,5 @@
+from concurrent.futures import ThreadPoolExecutor
+import random
 from typing import Callable
 
 from evoagent.agents.executor import AgentExecutor
@@ -46,9 +48,26 @@ class EvolutionEngine:
         immigrant_factory_builder: (
             Callable[[int], PopulationFactory] | None
         ) = None,
+        max_workers: int = 1,
+        fitness_task_sample: int | None = None,
+        minibatch_seed: int = 0,
+        early_stop_flat_generations: int | None = None,
     ) -> None:
         if elite_count < 0:
             raise ValueError("Elite count cannot be negative.")
+        if max_workers < 1:
+            raise ValueError("max_workers must be >= 1.")
+        if fitness_task_sample is not None and fitness_task_sample < 1:
+            raise ValueError(
+                "fitness_task_sample must be >= 1 when given."
+            )
+        if (
+            early_stop_flat_generations is not None
+            and early_stop_flat_generations < 1
+        ):
+            raise ValueError(
+                "early_stop_flat_generations must be >= 1 when given."
+            )
         if not 0.0 <= diversity_threshold <= 1.0:
             raise ValueError(
                 "diversity_threshold must be between 0.0 and 1.0 "
@@ -82,6 +101,30 @@ class EvolutionEngine:
         self.diversity_threshold = diversity_threshold
         self.immigrant_rate = immigrant_rate
         self.immigrant_factory_builder = immigrant_factory_builder
+        # Bounded evaluation parallelism. 1 (default) keeps the exact
+        # historical serial loop: same call order, same accounting, so
+        # every audited artifact and offline replay stays reproducible.
+        # >1 evaluates (individual, task) pairs concurrently on a
+        # ThreadPool; results are regrouped in submission order, so
+        # scores, history, and fitness progression are order-identical
+        # to the serial run. The executor's client chain is thread-safe
+        # (budget/cache/recorders) and holds the real provider calls.
+        self.max_workers = max_workers
+
+        # Case-study fitness minibatching (Day 1). When
+        # fitness_task_sample is set, every individual of a generation is
+        # scored on the SAME random subset of that size (resampled each
+        # generation, seed-keyed by minibatch_seed), so within-generation
+        # comparisons stay fair while total calls drop from
+        # population × 400 to population × 12. None (default) keeps the
+        # historical full-task evaluation.
+        self.fitness_task_sample = fitness_task_sample
+        self.minibatch_seed = minibatch_seed
+
+        # Early stopping (Day 1): stop when the best fitness has not
+        # improved for this many consecutive generations. None (default)
+        # keeps the historical run-to-generations behavior.
+        self.early_stop_flat_generations = early_stop_flat_generations
 
         # Provenance for the current generation's individuals:
         # agent_id -> {"origin": str, "parent_ids": list[str]}
@@ -135,10 +178,16 @@ class EvolutionEngine:
         }
         self._pending_preservation = None
 
+        previous_best: float | None = None
+        flat_generations = 0
+        stopped_early = False
+
         for index in range(generations):
+            generation_tasks = self._generation_tasks(tasks, index)
+
             scores, evaluations = self._evaluate_population(
                 current_population,
-                tasks,
+                generation_tasks,
             )
 
             generation_result = self._build_generation_result(
@@ -151,6 +200,28 @@ class EvolutionEngine:
 
             if on_generation is not None:
                 on_generation(generation_result)
+
+            # Early stop: only meaningful when a further generation
+            # would actually run; stop BEFORE creating the next
+            # population so no wasted (possibly provider-backed)
+            # mutation calls are made.
+            if self.early_stop_flat_generations is not None:
+                best = generation_result.best_fitness
+                if (
+                    previous_best is not None
+                    and abs(best - previous_best) <= 1e-12
+                ):
+                    flat_generations += 1
+                else:
+                    flat_generations = 0
+                previous_best = best
+
+                if (
+                    flat_generations >= self.early_stop_flat_generations
+                    and index < generations - 1
+                ):
+                    stopped_early = True
+                    break
 
             current_population = self._create_next_generation(
                 current_population,
@@ -167,7 +238,36 @@ class EvolutionEngine:
 
         return EvolutionResult(
             generations=history,
+            stopped_early=True if stopped_early else None,
         )
+
+    def _generation_tasks(
+        self,
+        tasks: list[BenchmarkTask],
+        generation: int,
+    ) -> list[BenchmarkTask]:
+        """
+        The task subset this generation is scored on.
+
+        Full task list unless fitness_task_sample is set; then a
+        seed-keyed sample of ``min(sample, len(tasks))`` tasks without
+        replacement, resampled per generation. Every individual in the
+        generation sees the same subset, so fitness is comparable within
+        the generation (and across generations only in expectation —
+        which is why final claims are scored on the held-out split, never
+        on these minibatch numbers).
+        """
+
+        if self.fitness_task_sample is None:
+            return tasks
+
+        subset_size = min(self.fitness_task_sample, len(tasks))
+        if subset_size == len(tasks):
+            return tasks
+
+        rng = random.Random(self.minibatch_seed + generation)
+        indices = rng.sample(range(len(tasks)), subset_size)
+        return [tasks[i] for i in indices]
 
     def _evaluate_population(
         self,
@@ -180,7 +280,17 @@ class EvolutionEngine:
         Returns a list of fitness scores and, aligned to the same individual
         order, the raw per-task evaluation results used by research
         experiments that need per-category analysis.
+
+        When ``max_workers > 1`` the (individual, task) pairs are
+        evaluated on a bounded ThreadPool. Results are gathered with
+        ``ThreadPoolExecutor.map``, which yields outcomes in submission
+        order, so the returned scores/evaluations (and everything derived
+        from them: fitness progression, selection, history) are identical
+        to a serial run of the same population and tasks.
         """
+
+        if self.max_workers > 1:
+            return self._evaluate_population_parallel(population, tasks)
 
         scores: list[IndividualScore] = []
         evaluations: list[list[EvaluationResult]] = []
@@ -206,6 +316,66 @@ class EvolutionEngine:
                 evaluation_results
             )
 
+            scores.append(
+                IndividualScore(
+                    individual_id=individual.id,
+                    fitness=fitness,
+                )
+            )
+            evaluations.append(evaluation_results)
+
+        return scores, evaluations
+
+    def _evaluate_population_parallel(
+        self,
+        population: Population,
+        tasks: list[BenchmarkTask],
+    ) -> tuple[list[IndividualScore], list[list[EvaluationResult]]]:
+        """
+        Thread-pool evaluation path (see ``_evaluate_population``).
+        """
+
+        individuals = population.individuals
+
+        # Flatten to (individual_index, task) pairs in (individual,
+        # task) order so map() yields results in the exact serial order.
+        pairs = [
+            (index, task)
+            for index, _individual in enumerate(individuals)
+            for task in tasks
+        ]
+
+        def _evaluate_pair(pair: tuple[int, BenchmarkTask]):
+            index, task = pair
+            individual = individuals[index]
+            execution = self.executor.execute(
+                agent_id=individual.id,
+                genome=individual.genome,
+                task=task,
+            )
+            evaluation = self.evaluator.evaluate(
+                execution_result=execution,
+                task=task,
+            )
+            return index, evaluation
+
+        with ThreadPoolExecutor(max_workers=self.max_workers) as pool:
+            flat_results = list(pool.map(_evaluate_pair, pairs))
+
+        per_individual: list[list[EvaluationResult]] = [
+            [] for _ in individuals
+        ]
+        for index, evaluation in flat_results:
+            per_individual[index].append(evaluation)
+
+        scores: list[IndividualScore] = []
+        evaluations: list[list[EvaluationResult]] = []
+
+        for index, individual in enumerate(individuals):
+            evaluation_results = per_individual[index]
+            fitness = self.fitness_calculator.calculate(
+                evaluation_results
+            )
             scores.append(
                 IndividualScore(
                     individual_id=individual.id,

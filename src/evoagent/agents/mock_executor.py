@@ -18,7 +18,10 @@ class MockExecutor(AgentExecutor):
         agent_id: str,
         genome: AgentGenome,
         task: BenchmarkTask,
+        seed: int | None = None,
     ) -> AgentExecutionResult:
+        # seed is accepted for interface parity with LLMExecutor; the mock
+        # is fully deterministic and does not sample.
         output = self._generate_output(genome, task)
 
         return AgentExecutionResult(

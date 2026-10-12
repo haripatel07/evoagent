@@ -1,0 +1,238 @@
+{
+  "audit": "EvoAgent Real-World Validability Audit",
+  "date": "2026-10-08",
+  "scope": "10 phases: functionality, benchmark/fitness semantics, output quality, use cases, workflows, dashboard truthfulness, claim audit, impact, weak points, recommendations",
+  "constraints_observed": {
+    "provider_calls": 0,
+    "historical_result_json_modified": false,
+    "evaluator_modified": false,
+    "model_pulls": 0,
+    "cloud_or_paid_apis": 0,
+    "authorization_gates_opened": false,
+    "commits_or_pushes": 0,
+    "new_files_location": "results/final/real_world_audit/ only"
+  },
+
+  "phase_status": {
+    "1_functionality": "COMPLETE",
+    "2_benchmark_fitness_semantics": "COMPLETE",
+    "3_output_quality": "COMPLETE",
+    "4_use_cases": "COMPLETE",
+    "5_workflows": "COMPLETE",
+    "6_dashboard_truthfulness": "COMPLETE",
+    "7_research_claim_audit": "COMPLETE",
+    "8_impact": "COMPLETE",
+    "9_weak_points": "COMPLETE",
+    "10_recommendations": "COMPLETE"
+  },
+
+  "reports": [
+    "01_functionality_audit.md",
+    "02_benchmark_fitness_semantics.md",
+    "03_output_quality.md",
+    "04_use_cases_and_workflows.md",
+    "05_dashboard_truthfulness.md",
+    "06_research_claim_audit.md",
+    "07_impact_weaknesses_recommendations.md",
+    "AUDIT_SUMMARY.json",
+    "FINAL_ANSWER_A_TO_Q.md"
+  ],
+
+  "key_measurements": {
+    "label": "MEASURED",
+    "components_pass_rate": "10/11",
+    "test_suite_documented_command": 928,
+    "test_suite_full_collection": 931,
+    "frontend_typecheck": "PASS",
+    "frontend_tests": 23,
+    "dashboard_endpoints_http_200": "8/8 GET",
+    "dashboard_post_method": "405",
+    "dashboard_path_traversal": "404",
+    "headless_routes_rendered": "7/7",
+    "e2e_deterministic_run_md5": "930630393618d801032eec055f37b13f",
+    "e2e_matches_pinned_value": true,
+    "protected_artifacts_pinned": 24,
+    "protected_artifacts_verified_unchanged": 24,
+    "api_vs_artifact_agreement": "28/28",
+    "registry_artifacts_discovered": 28
+  },
+
+  "evaluator_findings": {
+    "label": "MEASURED / DERIVED",
+    "scoring_modes": { "accepted": 12, "contains": 3, "json_keys": 3, "total_tasks": 18 },
+    "constructed_false_positives": 4,
+    "constructed_false_negative_cases": 10,
+    "real_outputs_mapped": 355,
+    "real_cache_entries_total": 780,
+    "real_outputs_correct_and_accepted": 291,
+    "real_outputs_false_negatives": 60,
+    "real_false_negative_rate_of_correct": 0.169,
+    "real_outputs_correct_rejects": 4,
+    "real_outputs_false_positives_observed": 0,
+    "shipped_mean_score": 0.8197,
+    "format_tolerant_mean_score_derived": 0.9380,
+    "format_noise_share_derived": 0.1183,
+    "t6_shipped_mean": 0.8926,
+    "t6_format_tolerant_mean": 0.9669,
+    "t6_format_noise_derived": 0.0744,
+    "evaluator_modified": false,
+    "counterfactual_label": "DERIVED"
+  },
+
+  "workflow_results": {
+    "label": "MEASURED",
+    "workflow1_config_comparison": {
+      "provider_calls": 0,
+      "configurations_covering_t18": 12,
+      "fitness_spread_min": 0.333,
+      "fitness_spread_max": 1.0,
+      "configs_tied_at_1_0_on_t6": 7,
+      "top_two_tied_on_t18": true
+    },
+    "workflow2_arm_comparison": {
+      "provider_calls": 0,
+      "arms": "E14 control vs freeze_verification",
+      "best_control": 0.8333333333333334,
+      "best_freeze_verification": 0.8333333333333334,
+      "final_mean_control": 0.8333333333333334,
+      "final_mean_freeze_verification": 0.5833333333333334,
+      "delta_final_mean": 0.25,
+      "delta_best": 0.0,
+      "caveat_emitted": "single seed 42, descriptive only - no causal claim"
+    },
+    "workflow3_provenance": {
+      "provider_calls": 0,
+      "artifact": "results/final/e15_ten_gen/result.json",
+      "field_matches": "3/3",
+      "status_match": true,
+      "best_fitness_match": true,
+      "calls_used_match": true
+    }
+  },
+
+  "claim_audit_scorecard": {
+    "label": "MEASURED (recomputed from artifacts)",
+    "supported_by_evidence": 24,
+    "descriptive_only": 6,
+    "unanswered_or_blocked_correctly": 4,
+    "imprecise_or_overstated": 4,
+    "citation_defect_clusters": 1,
+    "citation_defect_documents": 4,
+    "plausible_but_untested": 1,
+    "unsupported_false": 10,
+    "unsupported_clusters": [
+      { "topic": "E16 execution state / 0 provider calls", "count": 7 },
+      { "topic": "test count 845 / 910", "count": 3 }
+    ],
+    "experiment_numbers_recomputed_exactly": "12/13",
+    "headline_conclusion_recomputed": "RQ-1 not demonstrated (baseline 0.6111 > evolved 0.5069) - SUPPORTED"
+  },
+
+  "e16_ground_truth": {
+    "label": "OBSERVED (authoritative: docs/authorization.md section 24-25)",
+    "authorization_status": "EXECUTED 2026-10-06",
+    "confirmation_string_24": "SPENT",
+    "confirmation_string_25_recovery": "NEVER TYPED",
+    "arm1_qwen1_5b": { "status": "COMPLETED", "calls_used": 48, "calls_max": 99, "best_fitness": 0.8333333333333334, "mean_over_generations": 0.7604166666666667 },
+    "arm2_llama3_2": { "status": "INCOMPLETE_NOT_COMPLETED", "calls_used": 54, "calls_max": 99, "successful": 51, "failed": 3, "failed_error_class": "TimeoutError", "generations_completed": 4, "result_written": false },
+    "cross_model_conclusion_available": false,
+    "documents_claiming_never_authorized": [
+      "README.md",
+      "docs/experiment.md",
+      "context.md",
+      "docs/PACKAGE_MANIFEST.md",
+      "results/final/final_research/RQ_EVIDENCE_SYNTHESIS.md"
+    ],
+    "documents_correct": [
+      "docs/authorization.md",
+      "src/evoagent/dashboard/content.py (lines 92-96, 285, 296 only)"
+    ]
+  },
+
+  "call_totals": {
+    "label": "DERIVED (verified by summation)",
+    "e0_e15": 1720,
+    "e0_e15_records": 27,
+    "e16_arm1": 48,
+    "e16_arm2_failure_json": 54,
+    "grand_total": 1822,
+    "dashboard_summary_field": 1768,
+    "dashboard_summary_field_problem": "mislabeled total_provider_calls_e0_e15; includes E16 arm1 48, excludes arm2 54",
+    "evidence_endpoint_field": 1720,
+    "evidence_endpoint_generated": "2026-09-30"
+  },
+
+  "use_case_matrix": {
+    "demonstrated": 7,
+    "plausible": 3,
+    "not_yet_supported": 6,
+    "demonstrated_ids": ["U1", "U2", "U3", "U4", "U5", "U6", "U7"],
+    "plausible_ids": ["U8", "U9", "U10"],
+    "not_yet_supported_ids": ["U11", "U12", "U13", "U14", "U15", "U16"]
+  },
+
+  "weak_points": {
+    "confirmed": 12,
+    "structural": 4,
+    "potential": 2,
+    "total": 18,
+    "critical_three": [
+      "W-01/W-02/W-03: fitness gameable, punishing, and saturating",
+      "W-05/W-08: four API endpoints and five documents disagree about E16",
+      "W-06: 54 real provider calls invisible to every dashboard total"
+    ]
+  },
+
+  "recommendations": {
+    "tier1_record_correctness": [
+      { "id": "R-01", "title": "Make scorer format-tolerant (versioned, never recompute history)", "effort": "1-2 d", "priority": "P0" },
+      { "id": "R-02", "title": "Repair E16 record in 5 docs + 3 content.py strings", "effort": "2-4 h", "priority": "P0" },
+      { "id": "R-03", "title": "Fix call totals, discover failure.json, fix test count", "effort": "1-2 h", "priority": "P0" },
+      { "id": "R-04", "title": "Rebuild frontend/dist", "effort": "5 min", "priority": "P0" },
+      { "id": "R-05", "title": "Fix test_protected_artifacts_intact citation (4 docs)", "effort": "30 min", "priority": "P1" }
+    ],
+    "tier2_evidence": [
+      { "id": "R-06", "title": "Run E16 section 25 recovery (requires authorization)", "priority": "P1" },
+      { "id": "R-07", "title": "One task set, >=5 seeds, evolution vs manual vs random, with significance", "priority": "P2" },
+      { "id": "R-08", "title": "Per-generation distinct-fitness + saturation warning", "priority": "P2" },
+      { "id": "R-09", "title": "Manifest-based artifact discovery instead of bare rglob", "priority": "P1" }
+    ],
+    "tier3_usability": [
+      { "id": "R-10", "title": "Single-config evaluation CLI with 0 provider calls", "priority": "P2" },
+      { "id": "R-11", "title": "Add a tool layer or narrow the stated scope", "priority": "P3" },
+      { "id": "R-12", "title": "Include seed in the cache key", "priority": "P3" }
+    ],
+    "explicitly_not_recommended": [
+      "Do not re-run E0-E15 to change numbers",
+      "Do not re-score historical artifacts with a new evaluator and overwrite them",
+      "Do not present 0.8333 vs 0.6111 as an improvement (different task sets)",
+      "Do not remove the authorization gates",
+      "Do not delete failure.json or the superseded authorization sections"
+    ]
+  },
+
+  "impact_verdict": {
+    "better_agent_configuration_produced": false,
+    "useful_measurement_capability_built": true,
+    "honest_scientific_result": true,
+    "negative_result_reported_without_spin": true,
+    "behaviour_change_outside_repo": "none yet",
+    "real_world_value_channel": "rigorous, fully auditable measurement harness and an honestly reported negative result"
+  },
+
+  "evidence_labels_used": ["MEASURED", "DERIVED", "OBSERVED", "INFERRED", "POTENTIAL", "UNSUPPORTED"],
+
+  "probe_inventory": [
+    "probes/phase1_components.py",
+    "probes/phase1_components.json",
+    "probes/evaluator_probe.txt",
+    "probes/cache_mapping_report.txt",
+    "probes/output_quality_scan.txt",
+    "probes/output_quality_scan.json",
+    "probes/format_sensitivity_counterfactual.txt",
+    "probes/workflow1_config_comparison.py",
+    "probes/workflow1_config_comparison.json",
+    "probes/workflow2_and_3.py",
+    "probes/workflow2_and_3.json"
+  ]
+}

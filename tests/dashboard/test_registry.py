@@ -73,7 +73,11 @@ def registry():
 
 def test_discovers_all_completed_artifacts(registry):
     records = registry.discover()
-    assert len(records) == 27
+    # 28 completed result.json + 1 incomplete failure.json that no result.json
+    # ever superseded (E16 llama3_2). Recovered attempts (e4, e11 pop_6) keep
+    # their result.json only and are never double counted.
+    assert len(records) == 29
+    assert len([r for r in records if r["artifact_path"].endswith("failure.json")]) == 1
     ids = [record["id"] for record in records]
     assert len(ids) == len(set(ids)), "ids must be unique"
 
@@ -84,7 +88,9 @@ def test_discovery_order_is_stable(registry):
     assert first == second
     experiments = [record["experiment"] for record in registry.discover()]
     assert experiments[0] == "E0"
-    assert experiments.index("E15") == len(experiments) - 1
+    # E0..E15, then both E16 arms.
+    assert experiments[-2:] == ["E16", "E16"]
+    assert experiments.index("E15") == len(experiments) - 3
 
 
 def test_every_record_normalizes(registry):
@@ -92,8 +98,70 @@ def test_every_record_normalizes(registry):
         assert record["id"]
         assert record["experiment"]
         assert record["artifact_path"].startswith("results/final/")
-        assert record["status"] in {"COMPLETED", "COMPLETED_VIA_RECOVERY", "ANALYSIS_ONLY"}
+        assert record["status"] in {
+            "COMPLETED",
+            "COMPLETED_VIA_RECOVERY",
+            "ANALYSIS_ONLY",
+            "INCOMPLETE_NOT_COMPLETED",
+        }
         assert "read_only" not in record  # added by the API layer, not the schema
+
+
+def test_incomplete_failure_json_is_discovered_without_its_superseded_twins(registry):
+    """Only an unsuperseded failure.json becomes a record."""
+    by_path = {r["artifact_path"]: r for r in registry.discover()}
+    incomplete = "results/final/e16_crossmodel/llama3_2/failure.json"
+    assert incomplete in by_path
+    # Superseded by a later result.json in the same directory: not surfaced.
+    assert "results/final/e4_random_search/failure.json" not in by_path
+    assert "results/final/e11_popsize/pop_6/failure.json" not in by_path
+    # ...but their completed artifacts are.
+    assert "results/final/e4_random_search/result.json" in by_path
+    assert "results/final/e11_popsize/pop_6/result.json" in by_path
+
+
+def test_incomplete_record_carries_its_own_config_not_its_status(registry):
+    """config.json supplies configuration; the artifact keeps its own status."""
+    record = registry.get("e16_crossmodel__llama3_2")
+    assert record is not None
+    assert record["status"] == "INCOMPLETE_NOT_COMPLETED"
+    assert record["model"] == "llama3.2:latest"
+    assert record["endpoint"] == "http://localhost:11434/v1"
+    assert record["task_set"] == "T6"
+    assert record["batch"] == "B6"
+    assert record["timestamp"] == "2026-10-06T13:03:06.324857+00:00"
+    # Pre-execution snapshots in config.json must not leak into the record.
+    assert record["status"] != "PREPARED_NOT_EXECUTED"
+    # Real telemetry from the failed attempt, not synthesized.
+    assert record["calls"] == {
+        "used": 54,
+        "max": 99,
+        "successful": 51,
+        "failed": 3,
+        "retries": 0,
+        "cache_hits": 43,
+        "cache_misses": 54,
+        "budget_exhausted": False,
+        "analysis_only": False,
+    }
+    # No completed fitness block, but the partial generations are surfaced.
+    assert record["fitness"] is None
+    assert record["partial"]["generations_completed"] == 4
+    assert record["partial"]["fitness_progression"][-1]["best_fitness"] == 0.8333333333333334
+    assert record["authorization"]["granted"] is True
+
+
+def test_call_totals_cover_every_discovered_artifact(registry):
+    records = registry.discover()
+    e0_e15 = sum(
+        (r.get("calls") or {}).get("used") or 0
+        for r in records
+        if r["experiment"] != "E16"
+    )
+    e16 = sum((r.get("calls") or {}).get("used") or 0 for r in records if r["experiment"] == "E16")
+    assert e0_e15 == 1720
+    assert e16 == 102
+    assert e0_e15 + e16 == 1822
 
 
 def test_get_returns_only_discovered_ids(registry):

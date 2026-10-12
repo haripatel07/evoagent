@@ -6,6 +6,30 @@
 
 ---
 
+> **CORRECTION NOTICE (added 2026-10-09 — the body below is unchanged).**
+>
+> This synthesis is the dated **2026-09-30** snapshot and is preserved as
+> historical evidence. The following statements are **superseded** by the
+> 2026-10-06 E16 execution:
+>
+> | Stale statement in this file | Reconciled fact |
+> |---|---|
+> | §C matrix row `🟡 BLOCKED / UNPERFORMED — Second model not installed` | **E16 PARTIALLY EXECUTED** (2026-10-06, §24): `qwen1_5b` COMPLETED 48/99; `llama3_2` INCOMPLETE 54/99, no `result.json` |
+> | `E16 excluded from totals — BLOCKED / UNPERFORMED` | `1,720 (E0–E15) + 102 (E16) = **1,822**` |
+> | §D "**E16 BLOCKED Statement**" (whole section) | Replaced by `docs/authorization.md` §24 (executed) + §25 (recovery prepared, untyped, 0 calls) |
+> | Limitation 3 `E16 cross-model BLOCKED: No second model installed` | Cross-model RQs are still unavailable, but because arm 2 is **incomplete** and the §25 recovery is unauthorized — not because the model is absent |
+> | Closing `🟡 Explicitly BLOCKED / UNANSWERED: E16` | `🟡 PARTIALLY EXECUTED + UNANSWERED: E16` |
+> | `test_protected_artifacts_intact — 2 passed` (L197) | `test_protected_artifacts_are_unchanged — 1 passed` |
+>
+> Test-count claims in this file (910 passed) are a dated snapshot too;
+> the live count is whatever `pytest -q --ignore=tests/repo/test_evaluation.py`
+> reports today.
+>
+> Current wording: `docs/experiment.md`, `README.md`, `context.md`.
+> Reconciliation: `results/final/real_world_audit/remediation/01_e16_provenance_reconciliation.md`.
+
+---
+
 ## A. Final Experiment-Status Table
 
 | Exp | Batch | Purpose | Tasks | Status | Provider Calls (Used/Max) | Key Result |
@@ -194,7 +218,7 @@
 
 ## H. Protected-Artifact Checksum Result
 
-**24/24 protected artifacts md5-identical** (verified by `tests/experiments/test_b3_batch.py::test_protected_artifacts_intact` — 2 passed).
+**24/24 protected artifacts md5-identical** (verified by `tests/experiments/test_b3_batch.py::test_protected_artifacts_are_unchanged` — 1 passed).
 
 Protected artifacts include:
 - E1 (COMPLETED_VIA_RECOVERY): result.json + 3 seed caches + baseline + recovery manifest

@@ -1,3 +1,4 @@
+import threading
 import time
 from typing import Callable
 
@@ -66,6 +67,7 @@ class LLMExecutor(AgentExecutor):
         self._failure_recorder = FailureRecorder()
         self._latency_recorder = LatencyRecorder()
         self._token_usages: list[TokenUsage] = []
+        self._token_lock = threading.Lock()
 
         budgeted = BudgetedLLMClient(
             client,
@@ -252,6 +254,7 @@ class LLMExecutor(AgentExecutor):
         agent_id: str,
         genome: AgentGenome,
         task: BenchmarkTask,
+        seed: int | None = None,
     ) -> AgentExecutionResult:
         """
         Execute a genome-based agent against a benchmark task.
@@ -259,15 +262,20 @@ class LLMExecutor(AgentExecutor):
 
         agent = Agent.from_genome(agent_id, genome)
 
-        return self.run_agent(agent, task)
+        return self.run_agent(agent, task, seed=seed)
 
     def run_agent(
         self,
         agent: Agent,
         task: BenchmarkTask,
+        seed: int | None = None,
     ) -> AgentExecutionResult:
         """
         Execute a pre-constructed Agent against a benchmark task.
+
+        ``seed``, when provided, is forwarded to the provider and
+        participates in the response cache key, making sampling
+        reproducible per (genome, task, seed).
         """
 
         try:
@@ -278,27 +286,33 @@ class LLMExecutor(AgentExecutor):
                 else self.settings.default_max_tokens
             )
 
-            output = self.client.complete(
-                model=config.model,
-                system_prompt=build_system_prompt(config),
-                user_prompt=build_user_prompt(task),
-                temperature=config.temperature,
-                max_tokens=max_tokens,
-            )
+            complete_kwargs = {
+                "model": config.model,
+                "system_prompt": build_system_prompt(config),
+                "user_prompt": build_user_prompt(task),
+                "temperature": config.temperature,
+                "max_tokens": max_tokens,
+            }
+            if seed is not None:
+                complete_kwargs["seed"] = seed
+
+            output = self.client.complete(**complete_kwargs)
 
             # Attempt to capture token usage from the raw client if it
             # supports complete_with_metadata. Never fabricate tokens.
             raw = getattr(self, "_raw_client", None)
             if raw is not None and hasattr(raw, "last_response_data"):
                 usage = extract_usage(getattr(raw, "last_response_data", None))
-                self._token_usages.append(usage)
+                with self._token_lock:
+                    self._token_usages.append(usage)
             else:
-                self._token_usages.append(
-                    TokenUsage(
-                        available=False,
-                        unavailable_reason="provider_response_missing_usage",
+                with self._token_lock:
+                    self._token_usages.append(
+                        TokenUsage(
+                            available=False,
+                            unavailable_reason="provider_response_missing_usage",
+                        )
                     )
-                )
 
             return AgentExecutionResult(
                 agent_id=agent.id,
@@ -320,7 +334,8 @@ class LLMExecutor(AgentExecutor):
         """
         Record a TokenUsage sample (used by instrumented callers/tests).
         """
-        self._token_usages.append(usage)
+        with self._token_lock:
+            self._token_usages.append(usage)
 
     def execution_stats(self) -> dict:
         """
@@ -370,7 +385,9 @@ class LLMExecutor(AgentExecutor):
         stats["latency"] = self._latency_recorder.aggregate()
 
         # A9: token usage aggregate.
-        token_agg = aggregate_token_usage(self._token_usages)
+        with self._token_lock:
+            token_samples = list(self._token_usages)
+        token_agg = aggregate_token_usage(token_samples)
         stats["tokens"] = token_agg.model_dump()
 
         return stats

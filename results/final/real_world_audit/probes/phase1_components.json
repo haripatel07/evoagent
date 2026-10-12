@@ -1,0 +1,90 @@
+[
+  {
+    "component": "Python package import",
+    "action": "import evoagent and 8 submodules",
+    "expected": "all imports succeed",
+    "actual": "imported evoagent + 8 submodules",
+    "verdict": "PASS",
+    "evidence": "python -c 'import evoagent'"
+  },
+  {
+    "component": "Benchmark loading",
+    "action": "load_research_benchmark()",
+    "expected": "18 tasks, 6 categories",
+    "actual": "T18=18 tasks / 6 categories; review1=5",
+    "verdict": "PASS",
+    "evidence": "benchmarks/research_tasks.yaml"
+  },
+  {
+    "component": "Genome creation",
+    "action": "AgentGenome(valid) + AgentGenome(empty prompt)",
+    "expected": "built / rejected",
+    "actual": "valid genome built; empty prompt rejected via ValidationError",
+    "verdict": "PASS",
+    "evidence": ""
+  },
+  {
+    "component": "Population creation",
+    "action": "PopulationFactory(seed=42).create(4)",
+    "expected": "4 individuals",
+    "actual": "population size=4 temps=[0.22, 0.24, 0.59]",
+    "verdict": "PASS",
+    "evidence": ""
+  },
+  {
+    "component": "Evaluator",
+    "action": "5 scoring-contract probes",
+    "expected": "all scoring contracts behave",
+    "actual": "5/5 scoring contracts behave",
+    "verdict": "PASS",
+    "evidence": ""
+  },
+  {
+    "component": "Fitness calculation",
+    "action": "FitnessCalculator.calculate on empty / all-correct / half",
+    "expected": "0.0 / 1.0 / 0.5",
+    "actual": "empty=0.0 all-correct=1.0 half=0.5",
+    "verdict": "PASS",
+    "evidence": ""
+  },
+  {
+    "component": "Evolution loop",
+    "action": "ExperimentRunner(mock, pop=4, gens=3)",
+    "expected": "3 generations with fitness in [0,1]",
+    "actual": "3 generations [(0, 0.0), (1, 0.0), (2, 0.8)], best=0.80 over 5 tasks",
+    "verdict": "PASS",
+    "evidence": "MockExecutor; run inside results/final/real_world_audit/e2e_ws"
+  },
+  {
+    "component": "Result persistence",
+    "action": "ExperimentRunner.save_result(...)",
+    "expected": "JSON written with generations block",
+    "actual": "wrote demo_run.json (297 bytes), keys=['generations']",
+    "verdict": "PASS",
+    "evidence": "/home/haripatel07/Documents/College/Sem_7/Project/evoagent/results/final/real_world_audit/e2e_ws/audit_run"
+  },
+  {
+    "component": "Experiment artifact loading",
+    "action": "ExperimentRegistry.discover() + get('e15_ten_gen')",
+    "expected": "matches raw result.json",
+    "actual": "28 artifacts discovered; e15 best=0.8333333333333334",
+    "verdict": "PASS",
+    "evidence": "results/final/e15_ten_gen/result.json"
+  },
+  {
+    "component": "Dashboard API",
+    "action": "GET 7 list endpoints + 1 detail endpoint",
+    "expected": "all HTTP 200",
+    "actual": "GET codes={'health': 200, 'summary': 200, 'experiments': 200, 'research-questions': 200, 'evidence': 200, 'limitations': 200, 'system': 200} detail=200",
+    "verdict": "PASS",
+    "evidence": ""
+  },
+  {
+    "component": "React frontend build",
+    "action": "compare frontend/dist mtime vs frontend/src mtime",
+    "expected": "bundle newer than every source file",
+    "actual": "dist index=yes, bundle mtime < OverviewPage.tsx mtime: True",
+    "verdict": "FAIL",
+    "evidence": "frontend/dist/assets/index-*.js vs frontend/src/pages/OverviewPage.tsx"
+  }
+]

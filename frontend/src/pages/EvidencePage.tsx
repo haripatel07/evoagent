@@ -20,15 +20,43 @@ export function EvidencePage() {
   if (!data) return <EmptyState title="No evidence inventory available" />;
 
   const totals = data.totals ?? {};
+  const live = data.live_totals ?? null;
 
   return (
     <>
       <ReadOnlyBanner />
 
       <Section
-        title="Evidence inventory"
+        title="Current totals"
+        description="Recomputed from the artifacts on every request."
+      >
+        {live ? (
+          <>
+            <div className="stat-grid">
+              <StatCard
+                label="Artifacts"
+                value={`${formatInteger(live.completed_artifacts)} completed / ${formatInteger(live.total_artifacts)} total`}
+                hint={`${formatInteger(live.incomplete_artifacts)} incomplete (failure.json with no result.json)`}
+              />
+              <StatCard
+                label="Provider calls"
+                value={formatInteger(live.provider_calls_total)}
+                hint={`E0–E15 ${formatInteger(live.provider_calls_e0_e15)} · E16 ${formatInteger(live.provider_calls_e16)}`}
+              />
+              <StatCard label="E16 status" value={live.e16_status} tone="warn" />
+            </div>
+            <p className="note">Computed from: {live.computed_from}</p>
+          </>
+        ) : (
+          <EmptyState title="Live totals not reported by this API version" />
+        )}
+      </Section>
+
+      <Section
+        title="Frozen inventory snapshot"
         description={
-          data.generated ? `Recorded at ${data.generated}. ` : ""
+          (data.generated ? `Recorded at ${data.generated}. ` : "") +
+          (data.totals_note ?? "")
         }
       >
         <div className="stat-grid">
@@ -45,7 +73,7 @@ export function EvidencePage() {
 
       <Section
         title="Experiment artifacts"
-        description="Completed result files discovered under results/final/**."
+        description="Every result file discovered under results/final/**, completed and incomplete."
       >
         <div className="table-wrap">
           <table className="table table-compact">
@@ -110,7 +138,10 @@ export function EvidencePage() {
         </Section>
       ) : null}
 
-      <Section title="Key measured results">
+      <Section
+        title="Key measured results"
+        description={data.key_measured_results_note ?? undefined}
+      >
         <div className="table-wrap">
           <table className="table table-compact">
             <tbody>

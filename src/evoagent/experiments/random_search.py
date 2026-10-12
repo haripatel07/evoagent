@@ -10,6 +10,9 @@ K = population_size * generations
 This module never makes network calls when used with MockExecutor.
 """
 
+from __future__ import annotations
+
+import random
 from collections.abc import Callable
 
 from evoagent.agents.executor import AgentExecutor
@@ -98,6 +101,8 @@ def run_random_search(
     temperature_min: float = 0.0,
     temperature_max: float = 1.0,
     on_evaluated: Callable[[Individual, float], None] | None = None,
+    task_sample: int | None = None,
+    task_ids: list[str] | None = None,
 ) -> RandomSearchResult:
     """
     Run the random-search baseline.
@@ -114,11 +119,31 @@ def run_random_search(
         on_evaluated: Optional progress hook invoked after each sampled
             genome is evaluated, so callers can persist partial progress
             and report an interrupted run honestly.
+        task_sample: Optional minibatch size. When set, each sampled
+            genome is scored on a seed-keyed random subset of this many
+            tasks (mirroring evolution's fitness_task_sample), so the
+            control's per-genome cost matches evolution's per-candidate
+            cost rather than the full task list. ``None`` (default)
+            scores every task, matching the historical baseline.
+        task_ids: Optional subset of task ids to restrict the benchmark
+            to. When set, only those tasks are loaded/evaluated; the
+            seed-keyed minibatch then samples from this restricted set.
+            ``None`` (default) uses every task, matching the historical
+            baseline.
 
     Returns:
         RandomSearchResult with K sampled genomes and their fitness.
     """
     tasks: list[BenchmarkTask] = load_benchmark(benchmark_path)
+    if task_ids is not None:
+        wanted = set(task_ids)
+        tasks = [t for t in tasks if t.id in wanted]
+        if len(tasks) != len(wanted):
+            found = {t.id for t in tasks}
+            missing = sorted(wanted - found)
+            raise ValueError(
+                f"task_ids not present in {benchmark_path}: {missing}"
+            )
     if executor is None:
         executor = MockExecutor()
 
@@ -150,9 +175,22 @@ def run_random_search(
         ],
     )
 
-    for individual in sampled_population.individuals:
+    for genome_index, individual in enumerate(
+        sampled_population.individuals
+    ):
+        if task_sample is not None and task_sample < len(tasks):
+            # Seed-keyed per-genome subset: deterministic, budget-matched
+            # to evolution's per-candidate minibatch cost. Each genome
+            # gets its own stream (seed, genome_index) so the control is
+            # not biased toward any one fixed subset.
+            rng_seed = hash((seed, "rs_task_sample", genome_index)) & 0x7FFFFFFF
+            rng = random.Random(rng_seed)
+            subset = rng.sample(tasks, task_sample)
+        else:
+            subset = tasks
+
         evaluation_results = []
-        for task in tasks:
+        for task in subset:
             execution = executor.execute(
                 agent_id=individual.id,
                 genome=individual.genome,

@@ -1,0 +1,119 @@
+{
+  "workflows": [
+    {
+      "workflow": "2 \u2014 compare two existing arms (E14 control vs freeze_verification)",
+      "input": "results/final/e14_ablation/{control,freeze_verification}/result.json",
+      "arms": {
+        "control (genes free)": {
+          "status": "COMPLETED",
+          "task_set": "T6",
+          "seed": 42,
+          "fitness_best": 0.8333333333333334,
+          "fitness_final_gen_mean": 0.8333333333333334,
+          "fitness_mean_over_generations": 0.7916666666666667,
+          "best_by_generation": [
+            0.8333333333333334,
+            0.8333333333333334,
+            0.8333333333333334,
+            0.8333333333333334
+          ],
+          "mean_by_generation": [
+            0.7916666666666667,
+            0.7916666666666667,
+            0.75,
+            0.8333333333333334
+          ],
+          "diversity_by_generation": [
+            1.0,
+            1.0,
+            1.0,
+            0.5
+          ],
+          "calls_used": 54,
+          "calls_max": 99
+        },
+        "freeze_verification": {
+          "status": "COMPLETED",
+          "task_set": "T6",
+          "seed": 42,
+          "fitness_best": 0.8333333333333334,
+          "fitness_final_gen_mean": 0.5833333333333334,
+          "fitness_mean_over_generations": 0.6354166666666667,
+          "best_by_generation": [
+            0.8333333333333334,
+            0.8333333333333334,
+            0.8333333333333334,
+            0.8333333333333334
+          ],
+          "mean_by_generation": [
+            0.7083333333333333,
+            0.5833333333333334,
+            0.6666666666666667,
+            0.5833333333333334
+          ],
+          "diversity_by_generation": [
+            0.75,
+            1.0,
+            0.5,
+            1.0
+          ],
+          "calls_used": 48,
+          "calls_max": 99
+        }
+      },
+      "delta": {
+        "final_gen_mean_control_minus_freeze": 0.25,
+        "mean_over_generations_control_minus_freeze": 0.15625,
+        "best_equal": true,
+        "human_reading": "Both arms reached the same best fitness; only the population means differ. Single seed 42, descriptive only - no causal claim about the gene."
+      }
+    },
+    {
+      "workflow": "3 \u2014 load a completed experiment and explain it from the dashboard",
+      "input": "GET /api/experiments/e15_ten_gen (registry over results/final/e15_ten_gen/result.json)",
+      "what_happened": {
+        "experiment": "E15",
+        "batch": "B5",
+        "status": "COMPLETED",
+        "task_set": "T6",
+        "task_ids": [
+          "instr_001",
+          "reas_001",
+          "struct_001",
+          "ver_001",
+          "plan_001",
+          "code_001"
+        ],
+        "population": 4,
+        "generations": 10,
+        "seed": 42,
+        "best_fitness": 0.8333333333333334,
+        "final_generation_mean": 0.6666666666666667,
+        "calls_used": 84,
+        "calls_max": 243
+      },
+      "how_measured": {
+        "evaluator": "deterministic scoring contract per task (accepted/contains/json_keys)",
+        "fitness": "mean of per-task scores in [0,1]",
+        "telemetry": "budget_used_calls / budget_max_calls recorded by the runner"
+      },
+      "where_number_came_from": {
+        "artifact_path": "results/final/e15_ten_gen/result.json",
+        "fitness_sources": {
+          "best": "fitness.best",
+          "final_generation_mean": "fitness.final_generation_mean",
+          "mean_over_generations": "fitness.mean_over_generations"
+        },
+        "status_note": {
+          "text": "10 generations: best flat from generation 0; diversity declined; 0 immigrants.",
+          "source": "results/final/final_research/RQ_EVIDENCE_SYNTHESIS.md section E15"
+        },
+        "dashboard_matches_artifact": {
+          "status": true,
+          "best_fitness": true,
+          "calls_used": true
+        }
+      }
+    }
+  ]
+}

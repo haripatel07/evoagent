@@ -1,4 +1,5 @@
 import json
+import threading
 from abc import ABC, abstractmethod
 from typing import Any
 from urllib import error as url_error
@@ -40,9 +41,13 @@ class LLMClient(ABC):
         user_prompt: str,
         temperature: float,
         max_tokens: int,
+        seed: int | None = None,
     ) -> str:
         """
         Generate a completion from the provider.
+
+        ``seed``, when provided, is forwarded to the provider so sampling
+        is reproducible, and participates in the response cache key.
 
         Returns:
             The raw text response from the model.
@@ -67,7 +72,17 @@ class OpenAICompatibleClient(LLMClient):
         settings: LLMSettings | None = None,
     ) -> None:
         self.settings = settings or LLMSettings()
-        self.last_response_data: dict | None = None
+        # Thread-local so concurrent pool evaluations never read another
+        # thread's response metadata (usage extraction).
+        self._local = threading.local()
+
+    @property
+    def last_response_data(self) -> dict | None:
+        return getattr(self._local, "response_data", None)
+
+    @last_response_data.setter
+    def last_response_data(self, value: dict | None) -> None:
+        self._local.response_data = value
 
     def complete(
         self,
@@ -77,6 +92,7 @@ class OpenAICompatibleClient(LLMClient):
         user_prompt: str,
         temperature: float,
         max_tokens: int,
+        seed: int | None = None,
     ) -> str:
         text, data = self.complete_with_metadata(
             model=model,
@@ -84,6 +100,7 @@ class OpenAICompatibleClient(LLMClient):
             user_prompt=user_prompt,
             temperature=temperature,
             max_tokens=max_tokens,
+            seed=seed,
         )
         return text
 
@@ -95,6 +112,7 @@ class OpenAICompatibleClient(LLMClient):
         user_prompt: str,
         temperature: float,
         max_tokens: int,
+        seed: int | None = None,
     ) -> tuple[str, dict | None]:
         payload = {
             "model": model,
@@ -105,6 +123,9 @@ class OpenAICompatibleClient(LLMClient):
             "temperature": temperature,
             "max_tokens": max_tokens,
         }
+
+        if seed is not None:
+            payload["seed"] = seed
 
         data = self._post(payload)
         self.last_response_data = data
@@ -153,6 +174,16 @@ class OpenAICompatibleClient(LLMClient):
                     or exc.code == 429
                     or exc.code >= 500
                 ),
+            ) from exc
+        except TimeoutError as exc:
+            # urlopen raises a bare TimeoutError (socket.timeout is an
+            # alias since 3.10) on read timeouts; without this handler the
+            # error escaped the LLMError retry path as a non-retryable
+            # failure (the defect that killed E16's llama arm).
+            raise LLMError(
+                "LLM provider request timed out "
+                f"after {self.settings.timeout_seconds}s.",
+                retryable=True,
             ) from exc
         except url_error.URLError as exc:
             raise LLMError(

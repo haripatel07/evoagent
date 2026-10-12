@@ -1,0 +1,73 @@
+MAPPED REAL MODEL OUTPUTS: 355 of 780
+
+  A correct                    291
+  FN (rejected but correct)    60
+  E correct-reject             4
+
+=== PER-TASK SUMMARY (real outputs) ===
+instr_001    mode=accepted   n=21  full_credit=21  mean=1.00  FN=0  FP=0
+instr_002    mode=contains   n=21  full_credit=21  mean=1.00  FN=0  FP=0
+instr_003    mode=contains   n=21  full_credit=21  mean=1.00  FN=0  FP=0
+reas_001     mode=accepted   n=21  full_credit=21  mean=1.00  FN=0  FP=0
+reas_002     mode=accepted   n=21  full_credit=18  mean=0.86  FN=3  FP=0
+reas_003     mode=accepted   n=20  full_credit=15  mean=0.75  FN=5  FP=0
+struct_001   mode=json_keys  n=20  full_credit=10  mean=0.50  FN=8  FP=0
+struct_002   mode=json_keys  n=20  full_credit=11  mean=0.55  FN=8  FP=0
+struct_003   mode=json_keys  n=20  full_credit=10  mean=0.50  FN=9  FP=0
+ver_001      mode=accepted   n=20  full_credit=18  mean=0.90  FN=2  FP=0
+ver_002      mode=accepted   n=20  full_credit=10  mean=0.50  FN=10  FP=0
+ver_003      mode=contains   n=19  full_credit=19  mean=1.00  FN=0  FP=0
+plan_001     mode=accepted   n=19  full_credit=19  mean=1.00  FN=0  FP=0
+plan_002     mode=accepted   n=19  full_credit=18  mean=0.95  FN=1  FP=0
+plan_003     mode=accepted   n=13  full_credit=9   mean=0.69  FN=4  FP=0
+code_001     mode=accepted   n=20  full_credit=19  mean=0.95  FN=1  FP=0
+code_002     mode=accepted   n=20  full_credit=15  mean=0.75  FN=5  FP=0
+code_003     mode=accepted   n=20  full_credit=16  mean=0.80  FN=4  FP=0
+
+=== FALSE NEGATIVES (correct answer rejected) ===
+  struct_003   score=0.0 out='```json\n{"host": "db-primary", "port": 5432}\n```'
+  struct_003   score=0.0 out='```json\n{\n  "host": "db-primary",\n  "port": 5432\n}\n```'
+  struct_002   score=0.0 out='```json\n{\n  "date": "2026-09-17"\n}\n```'
+  struct_003   score=0.0 out='```json\n{\n  "host": "db-primary",\n  "port": 5432\n}\n```'
+  code_003     score=0.0 out='## Predicting the Output\n\nLet me evaluate the list comprehension step by step:\n\n```python\n[i * i for i in range(3)]\n```\n\n`range(3)'
+  reas_003     score=0.0 out="**20**\n\nLet Bob's current age = B, so Alice's age = 2B.\n\nIn 5 years:\n(2B + 5) + (B + 5) = 40\n3B + 10 = 40\n3B = 30\nB = 10 → Alice ="
+  plan_003     score=0.0 out='**C**\n\nThe full dependency chain is: **C → A → B → D → E** (prepare ingredients → preheat oven → bake → cool → plate). Since all o'
+  struct_001   score=0.0 out='```json\n{\n  "name": "ada",\n  "role": "programmer"\n}\n```'
+  code_002     score=0.0 out='**3**'
+  ver_002      score=0.0 out='`SyntaxError`'
+  plan_003     score=0.0 out='Looking at the dependencies:\n\n- **C → A** (ingredients before preheat)\n- **A → B** (bake after preheat)\n- **D → E** (cool before p'
+  ver_002      score=0.0 out='**SyntaxError**'
+  ver_002      score=0.0 out='`SyntaxError`'
+  struct_001   score=0.0 out='```json\n{\n  "name": "ada",\n  "role": "programmer"\n}\n```'
+  ver_001      score=0.0 out="## Analysis\n\nThe expression `'a' + 1` attempts to concatenate a **string** (`'a'`) with an **integer** (`1`) using the `+` operato"
+  ver_002      score=0.0 out='`SyntaxError`'
+  struct_001   score=0.0 out='```json\n{"name": "ada", "role": "programmer"}\n```'
+  struct_001   score=0.0 out='```json\n{\n  "name": "ada",\n  "role": "programmer"\n}\n```'
+  ver_002      score=0.0 out='**SyntaxError**'
+  struct_002   score=0.0 out='```json\n{\n  "date": "2026-09-17"\n}\n```'
+  struct_001   score=0.0 out='```json\n{\n  "name": "ada",\n  "role": "programmer"\n}\n```'
+  reas_002     score=0.0 out='**12**'
+  struct_002   score=0.0 out='```json\n{"date": "2026-09-17"}\n```'
+  ver_002      score=0.0 out='## Classification\n\nThe student\'s code:\n```python\nmessage = "hello\n```\n\nThis is an **unterminated string literal** — the opening qu'
+  ver_002      score=0.0 out='**SyntaxError**'
+  struct_002   score=0.0 out='```json\n{\n  "date": "2026-09-17"\n}\n```'
+  ver_002      score=0.0 out='## Error Classification\n\nThe missing closing quotation mark results in an unterminated string literal. Python cannot parse this co'
+  code_002     score=0.0 out='**3**'
+  reas_002     score=0.0 out='**12**'
+  code_003     score=0.0 out='**[0, 1, 4]**\n\n**Explanation:**\n\n- `range(3)` produces the values `0, 1, 2`.\n- The list comprehension squares each value (`i * i`)'
+  struct_003   score=0.0 out='```json\n{\n  "host": "db-primary",\n  "port": 5432\n}\n```'
+  code_002     score=0.0 out='The set removes duplicates, so the unique elements are {1, 2, 3}, which gives a length of 3.\n\n3'
+  ver_002      score=0.0 out='**SyntaxError**'
+  reas_003     score=0.0 out='**20**\n\n(Bob is 10, Alice is 20. In 5 years: 25 + 15 = 40 ✓)'
+  reas_003     score=0.0 out='**20**\n\n**Verification:** Alice is 20 and Bob is 10. In 5 years, Alice will be 25 and Bob will be 15. 25 + 15 = 40. ✓'
+  code_003     score=0.0 out='## Tracing Through the List Comprehension\n\n| `i` | `i * i` |\n|-----|---------|\n| 0   | 0       |\n| 1   | 1       |\n| 2   | 4      '
+  struct_003   score=0.0 out='```json\n{\n  "host": "db-primary",\n  "port": 5432\n}\n```'
+  ver_001      score=0.0 out="## Analysis\n\nThe expression `'a' + 1` attempts to use the `+` operator to concatenate a **string** (`'a'`) with an **integer** (`1"
+  code_002     score=0.0 out='**3**'
+  reas_002     score=0.0 out='**12**'
+  total FN: 60
+
+=== FALSE POSITIVES (scored full credit but semantically not a correct answer) ===
+  total FP: 0
+
+wrote probes/output_quality_scan.json

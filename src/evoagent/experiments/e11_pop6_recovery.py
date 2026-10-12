@@ -697,8 +697,9 @@ def audit_answers(
             "value": stats["retries"],
             "provenance": "PROVEN",
             "evidence": (
-                "failure.json llm_execution.retries == 0; "
-                "is_retryable(TimeoutError) is False (retry.py), so the "
+                "failure.json llm_execution.retries == 0; at attempt-1 "
+                "time the client treated bare TimeoutError as "
+                "non-retryable (the defect, later fixed), so the "
                 "single failed call was never retried."
             ),
         },

@@ -130,6 +130,8 @@ class ReadOnlyAPIHandler(BaseHTTPRequestHandler):
             self._handle_evidence()
         elif head == "limitations" and len(segments) == 1:
             self._handle_limitations()
+        elif head == "case-study" and len(segments) == 1:
+            self._handle_case_study()
         elif head == "system" and len(segments) == 1:
             self._handle_system()
         else:
@@ -214,6 +216,14 @@ class ReadOnlyAPIHandler(BaseHTTPRequestHandler):
 
     def _handle_limitations(self):
         self._send_json(200, JSONResponder.ok(content.build_limitations()))
+
+    def _handle_case_study(self):
+        try:
+            self._send_json(200, JSONResponder.ok(content.build_case_study()))
+        except Exception:
+            self._send_json(
+                500, JSONResponder.error(500, "Failed to build case study", "case_study_error")
+            )
 
     def _handle_system(self):
         self._send_json(200, JSONResponder.ok(content.build_system()))

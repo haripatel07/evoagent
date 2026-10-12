@@ -33,7 +33,7 @@ export function OverviewPage() {
           <StatCard
             label="Completed experiments"
             value={formatInteger(data.completed_experiments)}
-            hint={`${data.completed_artifacts} result artifacts under results/final/`}
+            hint={`${formatInteger(data.completed_artifacts)} of ${formatInteger(data.total_artifacts)} artifacts under results/final/`}
             tone="ok"
           />
           <StatCard
@@ -43,15 +43,19 @@ export function OverviewPage() {
             tone={data.unanswered_rq_count > 0 ? "warn" : "ok"}
           />
           <StatCard
-            label="Blocked experiments"
-            value={formatInteger(data.blocked_count)}
-            hint={`${data.blocked_experiments.join(", ")} — second model not installed`}
-            tone="warn"
+            label="Incomplete experiments"
+            value={formatInteger(data.incomplete_count)}
+            hint={
+              data.incomplete_experiments.length
+                ? `${data.incomplete_experiments.join(", ")} — executed but never wrote result.json; see provider_calls for the calls it spent`
+                : "None"
+            }
+            tone={data.incomplete_count > 0 ? "warn" : "ok"}
           />
           <StatCard
-            label="Provider calls (E0–E15)"
-            value={formatInteger(data.total_provider_calls_e0_e15)}
-            hint="Sum of budget_used_calls across all completed artifacts"
+            label="Provider calls (all artifacts)"
+            value={formatInteger(data.provider_calls.total)}
+            hint={`E0–E15 ${formatInteger(data.provider_calls.e0_e15)} · E16 ${formatInteger(data.provider_calls.e16_total)} (${formatInteger(data.provider_calls.e16_completed_arm)} completed + ${formatInteger(data.provider_calls.e16_incomplete_arm)} incomplete)`}
           />
           <StatCard
             label="Test suite"
@@ -61,8 +65,8 @@ export function OverviewPage() {
           />
           <StatCard
             label="Research status"
-            value="Complete"
-            hint="With documented limitations; E16 blocked by design"
+            value={data.incomplete_count > 0 ? "Partially executed" : "Complete"}
+            hint={data.research_status}
             tone="info"
           />
         </div>
@@ -70,11 +74,16 @@ export function OverviewPage() {
 
       <Section title="Model and provider">
         <FieldGrid>
-          <Field label="Model" value={data.models.join(", ") || "Not recorded"} mono />
+          <Field label="Model (completed)" value={data.completed_models.join(", ") || "Not recorded"} mono />
+          <Field label="Models (all artifacts)" value={data.models.join(", ") || "Not recorded"} mono />
           <Field label="Endpoint" value={data.endpoints.join(", ") || "Not recorded"} mono />
           <Field label="Endpoint policy" value={data.endpoint_policy} mono />
           <Field label="Task sets" value={data.task_sets.join(", ") || "Not recorded"} />
           <Field label="Completed experiments" value={data.distinct_experiments.join(", ")} />
+          <Field
+            label="Incomplete experiments"
+            value={data.incomplete_experiments.join(", ") || "None"}
+          />
         </FieldGrid>
       </Section>
 

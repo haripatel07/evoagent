@@ -915,6 +915,10 @@ def arm_experiment_config(
     *,
     cache_path: str | None = None,
     frozen_genes: dict | None = None,
+    model: str = MODEL,
+    benchmark_path: str | None = None,
+    task_ids: list[str] | None = None,
+    llm_config: LLMExecutionConfig | None = None,
 ) -> ExperimentConfig:
     """
     Build the ``ExperimentConfig`` for an arm.
@@ -928,6 +932,26 @@ def arm_experiment_config(
     mapping applied at population initialization and held through
     mutation. It defaults to ``None``: every historical B3 arm runs with
     nothing frozen, exactly as before this parameter existed.
+
+    ``model`` (E16 cross-model) selects the model the arm's population,
+    guided mutator and every provider request are built with. It defaults
+    to the project model so every historical arm is configured exactly
+    as before; only a caller that deliberately runs a second local model
+    passes anything else, and it must pass the model its authorization
+    sheet records.
+
+    ``benchmark_path`` and ``task_ids`` (case study, optional) select an
+    alternate benchmark and task subset. They default to the T6 research
+    benchmark so every historical B3 arm is configured exactly as before;
+    a case-study driver passes the case-study benchmark and its own task
+    subset. When given, the caller is responsible for the corresponding
+    authorization sheet (the B3 sheet's ceilings were computed for T6).
+
+    ``llm_config`` (case study, optional) replaces the arm's recomputed
+    guardrails wholesale — for alternate timeouts, per-phase token caps
+    or max-calls ceilings that do not follow the ``population × tasks ×
+    generations`` rule. When ``None`` the historical recomputed
+    guardrails are used unchanged.
     """
 
     if arm.is_blocked:
@@ -941,6 +965,11 @@ def arm_experiment_config(
             f"{arm.arm_id} has no cache path; only executable arms run."
         )
 
+    guardrails = (
+        llm_config if llm_config is not None
+        else arm_guardrails(arm, path)
+    )
+
     return ExperimentConfig(
         frozen_genes=frozen_genes,
         population_size=arm.population,
@@ -949,11 +978,12 @@ def arm_experiment_config(
         tournament_size=DEFAULT_TOURNAMENT_SIZE,
         elite_count=arm.elite_count,
         seed=arm.seed,
-        model=MODEL,
+        model=model,
         temperature_min=DEFAULT_TEMPERATURE_MIN,
         temperature_max=DEFAULT_TEMPERATURE_MAX,
-        benchmark_path=BENCHMARK_PATH,
-        task_ids=list(T6_TASK_IDS),
+        benchmark_path=benchmark_path or BENCHMARK_PATH,
+        task_ids=list(task_ids) if task_ids is not None
+        else list(T6_TASK_IDS),
         executor_name="llm",
         record_best_genomes=True,
         record_evaluations=False,
@@ -969,7 +999,7 @@ def arm_experiment_config(
         immigrant_rate=(
             arm.immigrant_rate if arm.immigrant_rate is not None else 0.25
         ),
-        llm=arm_guardrails(arm, path),
+        llm=guardrails,
     )
 
 
@@ -1015,17 +1045,22 @@ def validate_all_arms() -> dict[str, ExperimentConfig]:
     return configs
 
 
-def control_fingerprint(arm: ArmSpec) -> dict:
+def control_fingerprint(arm: ArmSpec, *, model: str = MODEL) -> dict:
     """
     Every field that must match for one arm's artifact to be reused as
     another arm's control. Cache path and output directory are excluded on
     purpose: caches are per-arm by design and never shared.
+
+    ``model`` defaults to the project model so every historical
+    fingerprint is unchanged; an E16 cross-model arm passes its own
+    sheet's model, which is the one field the paired arms are designed
+    to differ in (reuse across models is therefore refused).
     """
 
     return {
         "provider": PROVIDER_POLICY,
         "endpoint": ENDPOINT,
-        "model": MODEL,
+        "model": model,
         "benchmark_path": BENCHMARK_PATH,
         "task_ids": list(T6_TASK_IDS),
         "population": arm.population,
@@ -1592,6 +1627,7 @@ def run_b3_arm(
     benchmark_path: str = BENCHMARK_PATH,
     batch: str = B3_BATCH,
     frozen_genes: dict | None = None,
+    model: str = MODEL,
 ) -> dict:
     """
     Execute one arm and persist a validated ``result.json``.
@@ -1608,6 +1644,15 @@ def run_b3_arm(
     ``configuration`` block and is applied at population initialization
     and held through mutation. It is the only scientific field an E14
     ablation arm may change relative to the control.
+
+    ``model`` (E16 cross-model) is the model this arm runs: it is passed
+    to the arm configuration (population, guided mutator, every provider
+    request), to the probe, to the recorded control fingerprint and to
+    the result's ``configuration.model``. It defaults to the project
+    model, so every historical arm is recorded exactly as before. A
+    caller running a second local model must pass the model its own
+    sheet records — ``run_e16_arm`` refuses a mismatch before this
+    function is reached.
     """
 
     if not arm.is_executable:
@@ -1651,7 +1696,9 @@ def run_b3_arm(
                 "batch": batch,
                 "arm": arm.as_dict(),
                 "frozen_genes": frozen_genes,
-                "control_fingerprint": control_fingerprint(arm),
+                "control_fingerprint": control_fingerprint(
+                    arm, model=model
+                ),
                 "expected_calls": expected_provider_calls(arm),
             },
         )
@@ -1659,10 +1706,12 @@ def run_b3_arm(
             paths, root=root, protected_dirs=B3_PROTECTED_OUTPUT_DIRS
         )
 
-        config = arm_experiment_config(arm, frozen_genes=frozen_genes)
+        config = arm_experiment_config(
+            arm, frozen_genes=frozen_genes, model=model
+        )
 
         phase = "probe"
-        b2._probe(executor, sheet, MODEL, tasks)
+        b2._probe(executor, sheet, model, tasks)
         b2._write_state(
             paths, "probe_completed", experiment=experiment, arm_id=arm.arm_id
         )
@@ -1771,6 +1820,21 @@ def run_b3_arm(
         final = fitness_progression[-1]["best_fitness"]
         mean_last_generation = fitness_progression[-1]["average_fitness"]
 
+        # The comparison note must stay true for every arm: a paired arm
+        # running a different local model (E16) may not be described as
+        # sharing the model with its pair.
+        comparison_note = (
+            f"{batch} arm run: identical model, evaluator, fitness "
+            "definition, task set and telemetry as every other arm "
+            "in the same comparison and as E1/E2/E4."
+            if model == MODEL
+            else f"{batch} arm run: this arm ran model {model} (the "
+            "model recorded in configuration and in this arm's own "
+            "sheet); evaluator, fitness definition, task set and "
+            "telemetry are identical to every other arm in the same "
+            "comparison and as E1/E2/E4."
+        )
+
         report = {
             "experiment": experiment,
             "batch": batch,
@@ -1782,10 +1846,10 @@ def run_b3_arm(
             "authorization": authorization,
             "sheet": sheet,
             "arm": arm.as_dict(),
-            "control_fingerprint": control_fingerprint(arm),
+            "control_fingerprint": control_fingerprint(arm, model=model),
             "benchmark": benchmark_identifier(benchmark_path),
             "configuration": {
-                "model": MODEL,
+                "model": model,
                 "endpoint": ENDPOINT,
                 "endpoint_policy": "local_ollama_only_loopback",
                 "task_set": "T6",
@@ -1854,9 +1918,7 @@ def run_b3_arm(
                 "local_execution_cost": "not_measured",
             },
             "notes": [
-                f"{batch} arm run: identical model, evaluator, fitness "
-                "definition, task set and telemetry as every other arm "
-                "in the same comparison and as E1/E2/E4.",
+                comparison_note,
                 "Single seed (42): descriptive comparisons only, no "
                 "significance claim.",
                 "Never compared against historical mock data.",

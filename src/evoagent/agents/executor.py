@@ -35,8 +35,12 @@ class AgentExecutor(ABC):
         agent_id: str,
         genome: AgentGenome,
         task: BenchmarkTask,
+        seed: int | None = None,
     ) -> AgentExecutionResult:
         """
         Execute an agent against a benchmark task.
+
+        ``seed``, when provided, requests reproducible sampling for the
+        underlying provider (ignored by deterministic executors).
         """
         raise NotImplementedError

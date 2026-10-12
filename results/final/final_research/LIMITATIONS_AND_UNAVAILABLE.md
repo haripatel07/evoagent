@@ -5,6 +5,30 @@
 
 ---
 
+> **CORRECTION NOTICE (added 2026-10-09 — the body below is unchanged).**
+>
+> This file is the dated **2026-09-30** snapshot and is preserved as
+> historical evidence. Two classes of statement in it were superseded by
+> events that had not happened when it was generated:
+>
+> 1. **§1.7** "E16 BLOCKED → all cross-model RQs unavailable" and **§4.1**
+>    "E16 BLOCKED — second model not installed" are **stale**. The second
+>    model (`llama3.2:latest`, 2.02 GB) was installed with explicit user
+>    approval on 2026-10-06, and `docs/authorization.md` **§24** was
+>    authorized in-session and **SPENT** the same day: arm `qwen1_5b`
+>    **COMPLETED** (48/99 calls, best 0.8333, mean 0.7604) and arm
+>    `llama3_2` **INCOMPLETE** (54/99 calls, 51 ok / 3 non-retryable
+>    `TimeoutError`, 4/4 generations, no `result.json`).
+> 2. **The conclusion survives.** Cross-model RQs remain **unavailable**,
+>    because the §25 recovery sheet is PREPARED / NOT AUTHORIZED / NOT
+>    EXECUTED (0 calls) and validity rule 7 requires an *executed and
+>    completed* E16 with two finished arms.
+>
+> Current wording: `docs/experiment.md`, `README.md`. Reconciliation:
+> `results/final/real_world_audit/remediation/01_e16_provenance_reconciliation.md`.
+
+---
+
 ## 1. Experimental Design Limitations
 
 ### 1.1 Single-Seed Descriptive Only (Validity Rule 1)

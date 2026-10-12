@@ -1,0 +1,14 @@
+{
+  "seed": 42,
+  "arm": "random",
+  "model": "qwen2.5:1.5b",
+  "endpoint": "http://localhost:11434/v1",
+  "benchmark": "benchmarks/ifeval_train.yaml",
+  "population": 6,
+  "generations": 8,
+  "minibatch": 12,
+  "max_workers": 2,
+  "timeout_seconds": 45.0,
+  "max_tokens": 128,
+  "max_retries": 1
+}

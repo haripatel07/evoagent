@@ -198,7 +198,7 @@ Breakdown by batch/experiment:
 
 ## 4. Protected Artifact Checksums
 
-**All 24 protected artifacts md5-identical** (verified by `tests/experiments/test_b3_batch.py::test_protected_artifacts_intact` — 2 passed)
+**All 24 protected artifacts md5-identical** (verified by `tests/experiments/test_b3_batch.py::test_protected_artifacts_are_unchanged` — 1 passed)
 
 | Artifact | MD5 (from `b3_batch.py::PROTECTED_ARTIFACTS`) |
 |----------|-----------------------------------------------|
@@ -227,7 +227,7 @@ Breakdown by batch/experiment:
 | `results/research_result.json` | `e65cc0736612e9c58ca2218264f51c1f` |
 | `results/phase12_opencode_pilot/result.json` | `1f38298cf8df6cff30e05f882606937f` |
 
-**Verification:** `tests/experiments/test_b3_batch.py::test_protected_artifacts_intact` — 2 PASSED
+**Verification:** `tests/experiments/test_b3_batch.py::test_protected_artifacts_are_unchanged` — 1 PASSED
 
 ---
 

@@ -7,6 +7,7 @@ import {
   hasProgressionData,
   mixesProtocols,
   NOT_RECORDED,
+  statusTone,
 } from "./format";
 import type { ExperimentSummary, Fitness } from "../types/api";
 
@@ -31,6 +32,7 @@ function summary(overrides: Partial<ExperimentSummary>): ExperimentSummary {
     timestamp: null,
     calls: null,
     fitness: null,
+    partial: null,
     fitness_sources: null,
     status_note: { text: null, source: null },
     ...overrides,
@@ -139,5 +141,23 @@ describe("hasProgressionData", () => {
         { series: "a", points: [{ generation: 0, best_fitness: 0.5, average_fitness: null, diversity: null }] },
       ]),
     ).toBe(true);
+  });
+});
+
+describe("statusTone", () => {
+  it("treats a completed arm as ok", () => {
+    expect(statusTone("COMPLETED")).toBe("ok");
+    expect(statusTone("COMPLETED_VIA_RECOVERY")).toBe("warn");
+  });
+
+  it("does not mistake INCOMPLETE_NOT_COMPLETED for a success", () => {
+    // "INCOMPLETE_NOT_COMPLETED" contains the substring "COMPLETED".
+    expect(statusTone("INCOMPLETE_NOT_COMPLETED")).toBe("warn");
+    expect(statusTone("INCOMPLETE_NOT_COMPLETED")).not.toBe("ok");
+  });
+
+  it("keeps genuinely failed and blocked arms red", () => {
+    expect(statusTone("BLOCKED")).toBe("danger");
+    expect(statusTone("FAILED")).toBe("danger");
   });
 });

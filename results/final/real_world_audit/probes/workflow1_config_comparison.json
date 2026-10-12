@@ -1,0 +1,273 @@
+{
+  "workflow": "1 \u2014 offline configuration comparison from persisted outputs",
+  "input": "results/research_cache.json (780 persisted outputs) + benchmarks/research_tasks.yaml",
+  "process": "offline cache-key re-derivation; shipped Evaluator and FitnessCalculator; 0 provider calls",
+  "configurations_fully_covering_t18": 12,
+  "ranked": [
+    {
+      "genome": {
+        "planning": "direct",
+        "reasoning": "concise",
+        "verification": "none",
+        "temperature": 0.55
+      },
+      "fitness_t18_mean_of_task_means": 1.0,
+      "fitness_t6_first_output": 1.0,
+      "outputs_per_task": [
+        1
+      ],
+      "per_category_mean": {
+        "code_reasoning": 1.0,
+        "instruction_following": 1.0,
+        "planning": 1.0,
+        "reasoning": 1.0,
+        "structured_output": 1.0,
+        "verification": 1.0
+      },
+      "weakest_category": "instruction_following"
+    },
+    {
+      "genome": {
+        "planning": "direct",
+        "reasoning": "concise",
+        "verification": "none",
+        "temperature": 0.11
+      },
+      "fitness_t18_mean_of_task_means": 1.0,
+      "fitness_t6_first_output": 1.0,
+      "outputs_per_task": [
+        1
+      ],
+      "per_category_mean": {
+        "code_reasoning": 1.0,
+        "instruction_following": 1.0,
+        "planning": 1.0,
+        "reasoning": 1.0,
+        "structured_output": 1.0,
+        "verification": 1.0
+      },
+      "weakest_category": "reasoning"
+    },
+    {
+      "genome": {
+        "planning": "direct",
+        "reasoning": "structured",
+        "verification": "self_check",
+        "temperature": 0.08
+      },
+      "fitness_t18_mean_of_task_means": 0.944444,
+      "fitness_t6_first_output": 1.0,
+      "outputs_per_task": [
+        1
+      ],
+      "per_category_mean": {
+        "code_reasoning": 0.6667,
+        "instruction_following": 1.0,
+        "planning": 1.0,
+        "reasoning": 1.0,
+        "structured_output": 1.0,
+        "verification": 1.0
+      },
+      "weakest_category": "code_reasoning"
+    },
+    {
+      "genome": {
+        "planning": "direct",
+        "reasoning": "concise",
+        "verification": "none",
+        "temperature": 0.0
+      },
+      "fitness_t18_mean_of_task_means": 0.888889,
+      "fitness_t6_first_output": 1.0,
+      "outputs_per_task": [
+        1
+      ],
+      "per_category_mean": {
+        "code_reasoning": 1.0,
+        "instruction_following": 1.0,
+        "planning": 1.0,
+        "reasoning": 1.0,
+        "structured_output": 0.3333,
+        "verification": 1.0
+      },
+      "weakest_category": "structured_output"
+    },
+    {
+      "genome": {
+        "planning": "direct",
+        "reasoning": "concise",
+        "verification": "none",
+        "temperature": 0.22
+      },
+      "fitness_t18_mean_of_task_means": 0.888889,
+      "fitness_t6_first_output": 1.0,
+      "outputs_per_task": [
+        1
+      ],
+      "per_category_mean": {
+        "code_reasoning": 1.0,
+        "instruction_following": 1.0,
+        "planning": 1.0,
+        "reasoning": 1.0,
+        "structured_output": 0.3333,
+        "verification": 1.0
+      },
+      "weakest_category": "structured_output"
+    },
+    {
+      "genome": {
+        "planning": "direct",
+        "reasoning": "concise",
+        "verification": "self_check",
+        "temperature": 0.22
+      },
+      "fitness_t18_mean_of_task_means": 0.833333,
+      "fitness_t6_first_output": 0.833333,
+      "outputs_per_task": [
+        1
+      ],
+      "per_category_mean": {
+        "code_reasoning": 1.0,
+        "instruction_following": 1.0,
+        "planning": 1.0,
+        "reasoning": 1.0,
+        "structured_output": 0.3333,
+        "verification": 0.6667
+      },
+      "weakest_category": "structured_output"
+    },
+    {
+      "genome": {
+        "planning": "plan_first",
+        "reasoning": "concise",
+        "verification": "none",
+        "temperature": 0.38
+      },
+      "fitness_t18_mean_of_task_means": 0.777778,
+      "fitness_t6_first_output": 0.666667,
+      "outputs_per_task": [
+        1
+      ],
+      "per_category_mean": {
+        "code_reasoning": 1.0,
+        "instruction_following": 1.0,
+        "planning": 0.6667,
+        "reasoning": 1.0,
+        "structured_output": 0.6667,
+        "verification": 0.3333
+      },
+      "weakest_category": "verification"
+    },
+    {
+      "genome": {
+        "planning": "direct",
+        "reasoning": "concise",
+        "verification": "self_check",
+        "temperature": 0.24
+      },
+      "fitness_t18_mean_of_task_means": 0.777778,
+      "fitness_t6_first_output": 0.833333,
+      "outputs_per_task": [
+        1
+      ],
+      "per_category_mean": {
+        "code_reasoning": 1.0,
+        "instruction_following": 1.0,
+        "planning": 1.0,
+        "reasoning": 0.6667,
+        "structured_output": 0.3333,
+        "verification": 0.6667
+      },
+      "weakest_category": "structured_output"
+    },
+    {
+      "genome": {
+        "planning": "plan_first",
+        "reasoning": "concise",
+        "verification": "self_check",
+        "temperature": 0.11
+      },
+      "fitness_t18_mean_of_task_means": 0.777778,
+      "fitness_t6_first_output": 0.666667,
+      "outputs_per_task": [
+        1
+      ],
+      "per_category_mean": {
+        "code_reasoning": 0.6667,
+        "instruction_following": 1.0,
+        "planning": 1.0,
+        "reasoning": 0.6667,
+        "structured_output": 0.6667,
+        "verification": 0.6667
+      },
+      "weakest_category": "structured_output"
+    },
+    {
+      "genome": {
+        "planning": "direct",
+        "reasoning": "concise",
+        "verification": "none",
+        "temperature": 0.59
+      },
+      "fitness_t18_mean_of_task_means": 0.777778,
+      "fitness_t6_first_output": 1.0,
+      "outputs_per_task": [
+        1
+      ],
+      "per_category_mean": {
+        "code_reasoning": 1.0,
+        "instruction_following": 1.0,
+        "planning": 0.6667,
+        "reasoning": 1.0,
+        "structured_output": 0.3333,
+        "verification": 0.6667
+      },
+      "weakest_category": "structured_output"
+    },
+    {
+      "genome": {
+        "planning": "plan_first",
+        "reasoning": "concise",
+        "verification": "none",
+        "temperature": 0.7
+      },
+      "fitness_t18_mean_of_task_means": 0.777778,
+      "fitness_t6_first_output": 0.833333,
+      "outputs_per_task": [
+        1
+      ],
+      "per_category_mean": {
+        "code_reasoning": 1.0,
+        "instruction_following": 1.0,
+        "planning": 0.6667,
+        "reasoning": 1.0,
+        "structured_output": 0.3333,
+        "verification": 0.6667
+      },
+      "weakest_category": "structured_output"
+    },
+    {
+      "genome": {
+        "planning": "plan_first",
+        "reasoning": "structured",
+        "verification": "none",
+        "temperature": 0.22
+      },
+      "fitness_t18_mean_of_task_means": 0.666667,
+      "fitness_t6_first_output": 0.833333,
+      "outputs_per_task": [
+        1
+      ],
+      "per_category_mean": {
+        "code_reasoning": 1.0,
+        "instruction_following": 1.0,
+        "planning": 1.0,
+        "reasoning": 0.3333,
+        "structured_output": 0.0,
+        "verification": 0.6667
+      },
+      "weakest_category": "structured_output"
+    }
+  ],
+  "human_actionable": "Yes: pick a configuration, inspect its weakest category. Caveat: single historical run, one model, deterministic evaluator, n outputs per task as reported."
+}

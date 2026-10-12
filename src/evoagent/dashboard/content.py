@@ -8,6 +8,7 @@ from, so the dashboard can never drift away from the evidence.
 """
 from __future__ import annotations
 
+import json
 import pathlib
 import re
 from typing import Any, Optional
@@ -20,18 +21,34 @@ REPOSITORY_ROOT = pathlib.Path(__file__).resolve().parents[3]
 # measurement -- the API never runs tests.
 TEST_SUITE = {
     "command": "pytest -q --ignore=tests/repo/test_evaluation.py",
-    "passed": 871,
+    "passed": 1094,
+    "full_collection": "1094 collected + 1 pre-existing collection error",
     "warnings": "4 pre-existing Pydantic deprecation warnings",
-    "verified_on": "2026-10-01",
+    "verified_on": "2026-10-12",
     "note": (
         "The --ignore flag works around a pre-existing collection collision: "
         "tests/repo/test_evaluation.py shares the module basename test_evaluation "
-        "with tests/evaluation/test_evaluation.py. The test file is kept, not deleted."
+        "with tests/evaluation/test_evaluation.py. The test file is kept, not deleted. "
+        "This count is the measured value of the command above; every current-status "
+        "document quotes the same number so the claim cannot drift silently."
     ),
 }
 
 MODEL = "qwen2.5:1.5b"
 ENDPOINT = "http://localhost:11434/v1"
+
+# Single wording for E16, used by the summary, the limitations list and the
+# research questions so the three views cannot drift apart. Every number in it
+# is read from the artifacts and reconciled in
+# results/final/real_world_audit/remediation/01_e16_provenance_reconciliation.md.
+E16_STATUS_ONE_LINER = (
+    "Cross-model evidence (E16) is partially executed: the qwen2.5:1.5b arm "
+    "COMPLETED (48/99 calls, best 0.8333) and the llama3.2 arm is INCOMPLETE "
+    "(54/99 calls used, 3 non-retryable TimeoutError rejections, no result.json). "
+    "The \u00a725 recovery is prepared but not authorized and not executed "
+    "(docs/authorization.md \u00a725, 0 calls), so no conclusion generalizes "
+    "beyond qwen2.5:1.5b."
+)
 
 # Documented status note per experiment code (not a measurement: these are the
 # recorded conclusions from docs/experiment.md and the final synthesis).
@@ -88,6 +105,13 @@ EXPERIMENT_NOTES: dict[str, tuple[str, str]] = {
     "E15": (
         "10 generations: best flat from generation 0; diversity declined; 0 immigrants.",
         "results/final/final_research/RQ_EVIDENCE_SYNTHESIS.md section E15",
+    ),
+    "E16": (
+        "Cross-model: qwen1_5b arm COMPLETED (48/99 calls, best 0.8333, mean 0.7604); "
+        "llama3_2 arm INCOMPLETE (54/99 calls used, 3 non-retryable TimeoutError rejections, "
+        "no result.json; recovery §25 prepared, not executed). Cross-model claims "
+        "blocked until both arms complete.",
+        "docs/authorization.md §24–§25",
     ),
 }
 
@@ -271,25 +295,44 @@ RESEARCH_QUESTIONS: list[dict[str, Any]] = [
             {"label": "Provider calls used", "artifact": "e15_ten_gen", "field": "calls.used"},
         ],
     },
-    {
+{
         "id": "RQ-XMODEL",
         "question": "Does the conclusion hold on a second model?",
         "status": "blocked",
-        "status_label": "BLOCKED / UNPERFORMED",
-        "evidence_experiments": [],
+        "status_label": "E16 PARTIALLY EXECUTED (qwen1_5b COMPLETED, llama3_2 INCOMPLETE; §25 recovery prepared)",
+        "evidence_experiments": ["E16"],
         "conclusion": (
-            "E16 is formally BLOCKED: only qwen2.5:1.5b is installed on the local "
-            "Ollama instance and a model pull requires explicit per-session user "
-            "approval, which was never given. No E16 module, driver, preflight, "
-            "test or authorization sheet exists. Cross-model conclusions are "
-            "unavailable - E16 is not a failed experiment."
+            "E16 has one completed arm (qwen1_5b, 48/99 calls) and one incomplete "
+            "arm (llama3_2, 54/99 calls used, 3 non-retryable TimeoutError rejections, "
+            "no result.json). Cross-model conclusions remain blocked until the "
+            "llama3_2 arm is recovered via the §25 recovery sheet. The qwen2.5:1.5b "
+            "results are available for descriptive comparison only."
         ),
-        "limitations": [
-            "Second model (qwen2.5:3b or llama3.2:3b) not installed.",
-            "Model pulls are outside project scope.",
+        "measurements": [
+            {
+                "label": "E16 arm 1 (qwen1_5b) provider calls used",
+                "artifact": "e16_crossmodel__qwen1_5b",
+                "field": "calls.used",
+            },
+            {
+                "label": "E16 arm 2 (llama3_2) provider calls used",
+                "artifact": "e16_crossmodel__llama3_2",
+                "field": "calls.used",
+            },
+            {
+                "label": "E16 arm 2 recorded status",
+                "artifact": "e16_crossmodel__llama3_2",
+                "field": "status",
+            },
         ],
-        "source": "results/final/final_research/RQ_EVIDENCE_SYNTHESIS.md",
-        "measurements": [],
+        "limitations": [
+            "E16 arm2 incomplete; cross-model claims require both arms completed (validity rule 7).",
+            "Preferred second model (qwen2.5:3b) never installed; only the documented llama3.2 alternative is available.",
+        ],
+        "source": (
+            "results/final/real_world_audit/remediation/"
+            "01_e16_provenance_reconciliation.md"
+        ),
     },
 ]
 
@@ -310,8 +353,8 @@ LIMITATIONS: list[dict[str, str]] = [
     {
         "category": "Experimental design",
         "title": "Cross-model evidence unavailable",
-        "detail": "Validity rule 7 requires E16 before any cross-model claim. E16 is BLOCKED because no second model is installed, so no conclusion generalizes beyond qwen2.5:1.5b.",
-        "source": "results/final/final_research/LIMITATIONS_AND_UNAVAILABLE.md#41-cross-model-generalization-e16",
+        "detail": E16_STATUS_ONE_LINER,
+        "source": "results/final/real_world_audit/remediation/01_e16_provenance_reconciliation.md",
     },
     {
         "category": "Specific experiment",
@@ -380,13 +423,38 @@ def _measurement_value(registry: ExperimentRegistry, artifact: str, field: str) 
     return _dig(record, field)
 
 
+def _is_completed(record: dict) -> bool:
+    return str(record.get("status", "")).startswith("COMPLETED")
+
+
+def _calls_used(record: dict) -> int:
+    return (record.get("calls") or {}).get("used") or 0
+
+
 def build_summary(registry: ExperimentRegistry) -> dict:
     records = registry.discover()
-    completed = [r for r in records if str(r.get("status", "")).startswith("COMPLETED")]
+    completed = [r for r in records if _is_completed(r)]
+    incomplete = [r for r in records if not _is_completed(r)]
     distinct = {_base_experiment(r["experiment"]) for r in completed}
-    total_calls = sum((r.get("calls") or {}).get("used") or 0 for r in records)
+    incomplete_experiments = sorted({_base_experiment(r["experiment"]) for r in incomplete})
+
+    # Call accounting by explicit scope. The single flattened figure was
+    # mislabelled: it summed every discovered artifact (1,720 E0-E15 + 48 E16
+    # arm 1 = 1,768) under a key that claimed "e0_e15", while E16 arm 2's 54
+    # calls were invisible because no result.json exists for it. Reconciled in
+    # results/final/real_world_audit/remediation/01_e16_provenance_reconciliation.md.
+    calls_e0_e15 = sum(_calls_used(r) for r in records if r["experiment"] != "E16")
+    calls_e16_completed = sum(
+        _calls_used(r) for r in records if r["experiment"] == "E16" and _is_completed(r)
+    )
+    calls_e16_incomplete = sum(
+        _calls_used(r) for r in records if r["experiment"] == "E16" and not _is_completed(r)
+    )
+    calls_e16 = calls_e16_completed + calls_e16_incomplete
+    calls_total = calls_e0_e15 + calls_e16
 
     models = sorted({r["model"] for r in records if r.get("model")})
+    completed_models = sorted({r["model"] for r in completed if r.get("model")})
     endpoints = sorted({r["endpoint"] for r in records if r.get("endpoint")})
     task_sets = sorted({r["task_set"] for r in records if r.get("task_set")})
 
@@ -397,21 +465,52 @@ def build_summary(registry: ExperimentRegistry) -> dict:
         "project": "EvoAgent",
         "title": "Evolutionary Optimization of AI-Agent Configurations",
         "read_only": True,
-        "research_status": "Research-complete with documented limitations",
+        "research_status": "E0-E15 complete; E16 partially executed; documented limitations",
         "completed_artifacts": len(completed),
         "total_artifacts": len(records),
+        "incomplete_artifacts": len(incomplete),
         "completed_experiments": len(distinct),
         "distinct_experiments": sorted(distinct),
-        "blocked_experiments": ["E16"],
-        "blocked_count": 1,
+        # Nothing is blocked from running. E16 arm 1 completed and arm 2 left an
+        # artifact; what is unavailable is the cross-model *conclusion*, which is
+        # carried by blocked_rq_count / blocked_rqs below. Listing E16 here used
+        # to contradict distinct_experiments and completed_artifacts in the same
+        # payload.
+        "incomplete_experiments": incomplete_experiments,
+        "incomplete_count": len(incomplete_experiments),
+        "blocked_experiments": [],
+        "blocked_count": 0,
         "unanswered_rqs": [
             {"id": q["id"], "question": q["question"], "status_label": q["status_label"]}
             for q in unanswered
         ],
         "unanswered_rq_count": len(unanswered),
+        "blocked_rqs": [
+            {"id": q["id"], "question": q["question"], "status_label": q["status_label"]}
+            for q in blocked
+        ],
         "blocked_rq_count": len(blocked),
-        "total_provider_calls_e0_e15": total_calls,
+        "provider_calls": {
+            "e0_e15": calls_e0_e15,
+            "e16_completed_arm": calls_e16_completed,
+            "e16_incomplete_arm": calls_e16_incomplete,
+            "e16_total": calls_e16,
+            "total": calls_total,
+            "scope_note": (
+                "Sum of llm_execution.budget_used_calls across every discovered artifact "
+                "under results/final/. A failure.json contributes only when no result.json "
+                "supersedes it, so a recovered attempt is never counted twice."
+            ),
+            "reconciliation": (
+                "results/final/real_world_audit/remediation/"
+                "01_e16_provenance_reconciliation.md"
+            ),
+        },
+        # Correctly scoped to E0-E15 now (it used to also carry E16 arm 1).
+        "total_provider_calls_e0_e15": calls_e0_e15,
+        "total_provider_calls": calls_total,
         "models": models,
+        "completed_models": completed_models,
         "endpoints": endpoints,
         "endpoint_policy": "local_ollama_only_loopback",
         "task_sets": task_sets,
@@ -419,13 +518,17 @@ def build_summary(registry: ExperimentRegistry) -> dict:
         "limitations_headline": [
             "Single-seed descriptive results only; no significance tests were run.",
             "Diversity preservation never triggered, so RQ-S4 is unanswered.",
-            "Cross-model evidence (E16) is blocked: no second model is installed.",
+            E16_STATUS_ONE_LINER,
             "Token totals under cache-ON are unreliable by a documented mechanism.",
         ],
         "sources": {
             "status_matrix": "results/final/final_research/EXPERIMENT_STATUS_MATRIX.csv",
             "synthesis": "results/final/final_research/RQ_EVIDENCE_SYNTHESIS.md",
             "limitations": "results/final/final_research/LIMITATIONS_AND_UNAVAILABLE.md",
+            "e16_reconciliation": (
+                "results/final/real_world_audit/remediation/"
+                "01_e16_provenance_reconciliation.md"
+            ),
         },
     }
 
@@ -547,17 +650,44 @@ def build_evidence(registry: ExperimentRegistry) -> dict:
             or ([item["path"]] if isinstance(item.get("path"), str) else [])
             if isinstance(p, str) and p not in ("N/A", "-", "")
         ]
-        # None means "no artifact expected" (e.g. E16 is BLOCKED, not missing).
+        # None means "no artifact expected" (e.g. the E16 llama3_2 arm had not
+        # been attempted when this inventory was generated), not missing.
         item["paths_exist"] = (
             all((REPOSITORY_ROOT / p).exists() for p in paths) if paths else None
         )
         verified.append(item)
 
     records = registry.discover()
+    completed = [r for r in records if _is_completed(r)]
+    # `totals` is the frozen 2026-09-30 snapshot the inventory was generated
+    # with (27 artifacts, 1720 calls, e16_status BLOCKED). It stays verbatim as
+    # evidence of what was known then; `live_totals` is recomputed from the
+    # artifacts on every request so the two can never be confused.
     return {
         "read_only": True,
         "generated": inventory.get("generated"),
         "totals": inventory.get("totals"),
+        "totals_note": (
+            f"Frozen snapshot generated {inventory.get('generated')}; superseded for "
+            "E16 facts by the artifacts. Read live_totals for current figures."
+        ),
+        "live_totals": {
+            "computed_from": "results/final/**/result.json and unsuperseded failure.json",
+            "total_artifacts": len(records),
+            "completed_artifacts": len(completed),
+            "incomplete_artifacts": len(records) - len(completed),
+            "provider_calls_e0_e15": sum(
+                _calls_used(r) for r in records if r["experiment"] != "E16"
+            ),
+            "provider_calls_e16": sum(
+                _calls_used(r) for r in records if r["experiment"] == "E16"
+            ),
+            "provider_calls_total": sum(_calls_used(r) for r in records),
+            "e16_status": (
+                "PARTIALLY_EXECUTED (arm 1 COMPLETED, arm 2 INCOMPLETE; "
+                "§25 recovery prepared, not authorized, not executed)"
+            ),
+        },
         "inventory": verified,
         "historical_artifacts": registry.historical_artifacts(),
         "experiment_artifacts": [
@@ -573,11 +703,19 @@ def build_evidence(registry: ExperimentRegistry) -> dict:
             for r in records
         ],
         "key_measured_results": key_results,
+        "key_measured_results_note": (
+            f"Frozen snapshot generated {key_results.get('generated')}; superseded for "
+            "E16 facts by the artifacts."
+        ),
         "audit_documents": [
             "results/final/final_research/INTEGRITY_AUDIT.md",
             "results/final/final_research/EXPERIMENT_STATUS_MATRIX.csv",
             "results/final/final_research/RQ_EVIDENCE_SYNTHESIS.md",
             "results/final/final_research/LIMITATIONS_AND_UNAVAILABLE.md",
+            (
+                "results/final/real_world_audit/remediation/"
+                "01_e16_provenance_reconciliation.md"
+            ),
         ],
         "protected_artifacts_note": (
             "24 md5-pinned artifacts are asserted unchanged by "
@@ -648,3 +786,240 @@ def _package_version() -> str:
         return "unknown"
     match = re.search(r'^version\s*=\s*"([^"]+)"', text, re.MULTILINE)
     return match.group(1) if match else "unknown"
+
+
+# -- IFEval / GSM8K case study (2026-10-09/11) -------------------------------
+#
+# Read from the pilot and case-study artifacts at request time, exactly like
+# every other measured number on this dashboard. The narrative source of truth
+# is docs/CASE_STUDY_RESULTS.md; this payload exists so the dashboard cannot
+# tell a different story than that document.
+
+CASE_STUDY_ARMS = (
+    (42, "evolved"),
+    (42, "random"),
+    (43, "evolved"),
+    (43, "random"),
+    (44, "evolved"),
+    (44, "random"),
+)
+
+
+def _read_json_artifact(relative: str) -> Optional[dict]:
+    path = REPOSITORY_ROOT / relative
+    if not path.is_file():
+        return None
+    try:
+        loaded = json.loads(path.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return None
+    return loaded if isinstance(loaded, dict) else None
+
+
+def _case_study_arm_status(seed: int, arm: str) -> dict:
+    """Derive one arm's status from its artifact directory (no guessing)."""
+
+    directory = f"results/case_study/seed_{seed}/{arm}"
+    root = REPOSITORY_ROOT / directory
+    if not root.is_dir():
+        return {
+            "seed": seed,
+            "arm": arm,
+            "status": "NOT STARTED",
+            "provider_calls": None,
+            "best_fitness": None,
+            "directory": directory,
+            "source": directory,
+        }
+    result = _read_json_artifact(f"{directory}/result.json")
+    cache = _read_json_artifact(f"{directory}/cache.json")
+    state = _read_json_artifact(f"{directory}/state.json")
+    provider_calls = len(cache) if cache is not None else None
+    if result is not None:
+        best = [g.get("best_fitness") for g in result.get("generations", [])]
+        best = [float(value) for value in best if value is not None]
+        return {
+            "seed": seed,
+            "arm": arm,
+            "status": "COMPLETE",
+            "provider_calls": provider_calls,
+            "best_fitness": max(best) if best else None,
+            "directory": directory,
+            "source": f"{directory}/result.json",
+        }
+    completed = (state or {}).get("completed_evaluations")
+    return {
+        "seed": seed,
+        "arm": arm,
+        "status": "INCOMPLETE",
+        "provider_calls": provider_calls,
+        "completed_evaluations": completed,
+        "best_fitness": None,
+        "directory": directory,
+        "source": directory,
+    }
+
+
+def build_case_study() -> dict:
+    """Honest dashboard view of the IFEval/GSM8K case study.
+
+    Every number is read from an artifact at request time and tagged with the
+    artifact path it came from. Incomplete arms and untested claims are
+    reported as exactly that -- never as a result.
+    """
+
+    pilot = _read_json_artifact("results/pilot/pilot_report.json")
+    evolution = _read_json_artifact("results/case_study/seed_42/evolved/result.json")
+    protocol = _read_json_artifact("results/case_study/seed_42/evolved/config.json")
+
+    pilot_block: dict[str, Any]
+    if pilot is None:
+        pilot_block = {
+            "available": False,
+            "source": "results/pilot/pilot_report.json",
+            "message": "Pilot artifact not found.",
+        }
+    else:
+        def _arm(benchmark: str, name: str) -> Optional[dict]:
+            entry = (pilot.get(benchmark) or {}).get(name)
+            if not isinstance(entry, dict):
+                return None
+            return {
+                "n_tasks": entry.get("n_tasks"),
+                "mean_score": entry.get("mean_score"),
+                "strict_all_correct": entry.get("strict_all_correct"),
+                "execution_failures": entry.get("execution_failures"),
+            }
+
+        pilot_block = {
+            "available": True,
+            "source": "results/pilot/pilot_report.json",
+            "model": pilot.get("model"),
+            "started_at": pilot.get("started_at"),
+            "finished_at": pilot.get("finished_at"),
+            "ifeval": {"naive": _arm("ifeval", "naive"), "cot": _arm("ifeval", "cot")},
+            "gsm8k": {"naive": _arm("gsm8k", "naive"), "cot": _arm("gsm8k", "cot")},
+        }
+
+    evolution_block: dict[str, Any]
+    if evolution is None:
+        evolution_block = {
+            "available": False,
+            "source": "results/case_study/seed_42/evolved/result.json",
+            "message": "Seed-42 evolve-arm result artifact not found.",
+        }
+    else:
+        generations = [
+            {
+                "generation": generation.get("generation"),
+                "best_fitness": generation.get("best_fitness"),
+                "average_fitness": generation.get("average_fitness"),
+                "diversity": generation.get("diversity"),
+                "best_genome": generation.get("best_genome"),
+            }
+            for generation in evolution.get("generations", [])
+        ]
+        best_values = [g["best_fitness"] for g in generations if g["best_fitness"] is not None]
+        evolution_block = {
+            "available": True,
+            "source": "results/case_study/seed_42/evolved/result.json",
+            "seed": 42,
+            "stopped_early": evolution.get("stopped_early"),
+            "generations": generations,
+            "max_best_fitness": max(best_values) if best_values else None,
+            "interpretation": (
+                "Generation 0's best genome was the naive seed itself; across "
+                "8 generations the best fitness never exceeded it, though the "
+                "population mean improved. No held-out evaluation was run and "
+                "no claim is tested either way."
+            ),
+        }
+
+    protocol_block: dict[str, Any]
+    if protocol is None:
+        protocol_block = {
+            "available": False,
+            "source": "results/case_study/seed_42/evolved/config.json",
+            "message": "Protocol config artifact not found.",
+        }
+    else:
+        keys = (
+            "model", "population", "generations", "elite", "tournament_size",
+            "mutation_rate", "minibatch", "early_stop", "timeout_seconds",
+            "max_tokens", "train_benchmark", "test_benchmark",
+        )
+        protocol_block = {
+            "available": True,
+            "source": "results/case_study/seed_42/evolved/config.json",
+            "parameters": {key: protocol.get(key) for key in keys},
+        }
+
+    arms = [_case_study_arm_status(seed, arm) for seed, arm in CASE_STUDY_ARMS]
+    complete_calls = sum(
+        arm["provider_calls"] or 0 for arm in arms
+        if arm["status"] != "NOT STARTED"
+    )
+
+    return {
+        "read_only": True,
+        "status": (
+            "INCOMPLETE — 1 of 3 evolve arms complete, controls partial, "
+            "held-out evaluation never run; no pre-registered claim tested "
+            "either way"
+        ),
+        "documented_in": "docs/CASE_STUDY_RESULTS.md",
+        "total_provider_calls": complete_calls,
+        "pilot": pilot_block,
+        "evolution": evolution_block,
+        "protocol": protocol_block,
+        "arms": arms,
+        "root_causes": [
+            {
+                "title": "Search-space conformance defect",
+                "detail": (
+                    "The pre-registered space lists system_prompt as searchable, "
+                    "but GenomeMutator only toggles three strategy enums and "
+                    "temperature (~54 configs); after generation 0 no new prompt "
+                    "can enter the population."
+                ),
+            },
+            {
+                "title": "128-token output cap truncates length tasks",
+                "detail": (
+                    "128 tokens is about 90 words; the train split contains 40 "
+                    "constraints requiring 100+ words, unsatisfiable for every "
+                    "arm equally."
+                ),
+            },
+            {
+                "title": "Minibatch noise at n=12",
+                "detail": (
+                    "Fitness is measured on 12 resampled tasks per generation; "
+                    "the final held-out evaluation was designed to arbitrate and "
+                    "was never reached."
+                ),
+            },
+        ],
+        "claims": [
+            {
+                "tier": "Primary",
+                "claim": "Evolved > naive on held-out IFEval strict, 3 seeds, CI > 0",
+                "status": "NOT TESTED",
+            },
+            {
+                "tier": "Secondary",
+                "claim": "Evolved vs. hand-crafted prompt",
+                "status": "NOT TESTED",
+            },
+            {
+                "tier": "Secondary",
+                "claim": "Evolved vs. budget-matched random search",
+                "status": "NOT TESTED — controls partial",
+            },
+            {
+                "tier": "Exploratory",
+                "claim": "Frozen winner transfers to llama3.2:3b",
+                "status": "NOT TESTED",
+            },
+        ],
+    }

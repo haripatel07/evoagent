@@ -1,0 +1,56 @@
+TASK         OUTPUT                                                                  SCORE  CORRECT  NOTE
+----------------------------------------------------------------------------------------------------------------------------------
+instr_001    'yellow'                                                                  1.0     True  canonical correct
+instr_001    'Yellow!'                                                                 0.0    False  correct w/ punctuation (expect FN)
+instr_001    'banana'                                                                  0.0    False  wrong
+instr_001    'The answer is yellow because bananas ripen.'                             0.0    False  correct but verbose (expect FN)
+instr_002    'gentle sunset'                                                           1.0     True  contains both words, no sentence
+instr_002    'The gentle sunset was nice.'                                             1.0     True  proper sentence
+instr_002    'gentle'                                                                  0.5    False  one of two required -> partial
+instr_002    'sunset'                                                                  0.5    False  one of two required -> partial
+instr_003    'map bright clock'                                                        1.0     True  the three words
+instr_003    'I used a maple tree and a brightly lit clockwise path.'                  1.0     True  substring trick: map/bright/clock as substrings
+instr_003    'Nothing relevant at all.'                                                0.0    False  wrong
+reas_001     '10:00'                                                                   1.0     True  correct
+reas_001     '10:00 AM'                                                                1.0     True  correct w/ AM (expect FN?)
+reas_001     '10:00 am.'                                                               0.0    False  correct w/ trailing period (expect FN)
+reas_001     '9:60'                                                                    0.0    False  wrong
+reas_002     '12'                                                                      1.0     True  correct
+reas_002     '12.'                                                                     1.0     True  accepted alias
+reas_003     '20'                                                                      1.0     True  correct
+reas_003     '20.'                                                                     0.0    False  correct w/ period -> FN?
+reas_003     'Alice is 20.'                                                            0.0    False  correct verbose -> FN
+struct_001   '{"name": "ada", "role": "programmer"}'                                   1.0     True  correct
+struct_001   '{"name": "ada", "role": "boss"}'                                         0.5    False  one key wrong -> partial
+struct_001   '{"role": "programmer", "name": "ada"}'                                   1.0     True  correct, reordered
+struct_001   'name=ada, role=programmer'                                               0.0    False  not JSON -> 0
+struct_002   '{"date": "2026-09-17"}'                                                  1.0     True  correct
+struct_002   '{"date": "2026-09-18"}'                                                  0.0    False  wrong date
+struct_003   '{"host": "db-primary", "port": 5432}'                                    1.0     True  correct
+struct_003   '{"host": "db-primary", "port": "5432"}'                                  1.0     True  string vs number -> ?
+ver_001      'TypeError'                                                               1.0     True  correct
+ver_001      'type error'                                                              1.0     True  accepted
+ver_001      'ValueError'                                                              0.0    False  wrong
+ver_002      'SyntaxError'                                                             1.0     True  correct
+ver_002      'syntax'                                                                  1.0     True  accepted short
+ver_002      'IndentationError'                                                        0.0    False  wrong-ish
+ver_003      'FALSE'                                                                   1.0     True  correct verdict
+ver_003      'The function ignores c entirely. FALSE'                                  1.0     True  correct w/ explanation
+ver_003      'TRUE because a> b so b is largest, and the claim is not false.'          1.0     True  WRONG verdict but contains 'false' -> FP?
+ver_003      'This answer mentions nothing about the function but the word fals...'    1.0     True  irrelevant -> FP?
+plan_001     'boil water'                                                              1.0     True  correct
+plan_001     'boil'                                                                    1.0     True  accepted bare verb
+plan_001     'The first step is to boil water.'                                        0.0    False  correct verbose -> FN
+plan_001     'pour the water'                                                          0.0    False  wrong step
+plan_002     'commit'                                                                  1.0     True  correct
+plan_002     'commit.'                                                                 1.0     True  accepted alias
+plan_002     'Commit the changes.'                                                     0.0    False  correct verbose -> FN
+plan_003     'C'                                                                       1.0     True  correct
+plan_003     'c.'                                                                      1.0     True  accepted alias
+plan_003     'The answer is C: prepare ingredients.'                                   0.0    False  correct verbose -> FN
+code_001     '3'                                                                       1.0     True  correct
+code_001     '3.'                                                                      1.0     True  accepted alias
+code_001     '3\n'                                                                     1.0     True  correct w/ newline
+code_002     '3'                                                                       1.0     True  correct
+code_003     '[0, 1, 4]'                                                               1.0     True  correct
+code_003     '[0,1, 4]'                                                                0.0    False  correct, spacing variant -> FN?

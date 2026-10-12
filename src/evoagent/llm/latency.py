@@ -7,6 +7,7 @@ Timeout attempts still produce a latency sample (time until exception).
 """
 
 import statistics
+import threading
 import time
 from typing import Callable
 
@@ -14,17 +15,25 @@ from typing import Callable
 class LatencyRecorder:
     """
     Collects provider-call latency samples (milliseconds).
+
+    Thread-safe: record() and aggregate() are guarded so a bounded
+    ThreadPool evaluator can share one recorder. aggregate() snapshots
+    the samples under the lock so concurrent record() calls cannot
+    mutate the list mid-aggregation.
     """
 
     def __init__(self) -> None:
         self.samples_ms: list[float] = []
+        self._lock = threading.Lock()
 
     def record(self, latency_ms: float) -> None:
         if latency_ms >= 0:
-            self.samples_ms.append(latency_ms)
+            with self._lock:
+                self.samples_ms.append(latency_ms)
 
     def aggregate(self) -> dict:
-        samples = self.samples_ms
+        with self._lock:
+            samples = list(self.samples_ms)
         if not samples:
             return {
                 "count": 0,

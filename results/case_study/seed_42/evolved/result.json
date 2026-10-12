@@ -1,0 +1,596 @@
+{
+  "generations": [
+    {
+      "generation": 0,
+      "best_fitness": 0.5416666666666666,
+      "average_fitness": 0.375,
+      "best_agent_id": "agent_001",
+      "best_genome": {
+        "model": "qwen2.5:1.5b",
+        "system_prompt": "You are a helpful assistant.",
+        "planning_strategy": "direct",
+        "reasoning_strategy": "concise",
+        "verification_strategy": "none",
+        "temperature": 0.0
+      },
+      "evaluations": null,
+      "diversity": 1.0,
+      "diversity_population_size": 6,
+      "lineage": [
+        {
+          "agent_id": "agent_001",
+          "qualified_id": "g0:agent_001",
+          "origin": "initial",
+          "parent_ids": [],
+          "generation": 0
+        },
+        {
+          "agent_id": "agent_002",
+          "qualified_id": "g0:agent_002",
+          "origin": "initial",
+          "parent_ids": [],
+          "generation": 0
+        },
+        {
+          "agent_id": "agent_003",
+          "qualified_id": "g0:agent_003",
+          "origin": "initial",
+          "parent_ids": [],
+          "generation": 0
+        },
+        {
+          "agent_id": "agent_004",
+          "qualified_id": "g0:agent_004",
+          "origin": "initial",
+          "parent_ids": [],
+          "generation": 0
+        },
+        {
+          "agent_id": "agent_005",
+          "qualified_id": "g0:agent_005",
+          "origin": "initial",
+          "parent_ids": [],
+          "generation": 0
+        },
+        {
+          "agent_id": "agent_006",
+          "qualified_id": "g0:agent_006",
+          "origin": "initial",
+          "parent_ids": [],
+          "generation": 0
+        }
+      ],
+      "preservation_triggered": null,
+      "immigrant_count": null,
+      "diversity_before": null,
+      "diversity_after": null
+    },
+    {
+      "generation": 1,
+      "best_fitness": 0.4861111111111111,
+      "average_fitness": 0.46527777777777785,
+      "best_agent_id": "agent_003",
+      "best_genome": {
+        "model": "qwen2.5:1.5b",
+        "system_prompt": "You are a coding assistant.",
+        "planning_strategy": "direct",
+        "reasoning_strategy": "concise",
+        "verification_strategy": "self_check",
+        "temperature": 0.06
+      },
+      "evaluations": null,
+      "diversity": 0.6666666666666666,
+      "diversity_population_size": 6,
+      "lineage": [
+        {
+          "agent_id": "agent_001",
+          "qualified_id": "g1:agent_001",
+          "origin": "elitism",
+          "parent_ids": [],
+          "generation": 1
+        },
+        {
+          "agent_id": "agent_002",
+          "qualified_id": "g1:agent_002",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_001"
+          ],
+          "generation": 1
+        },
+        {
+          "agent_id": "agent_003",
+          "qualified_id": "g1:agent_003",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_006"
+          ],
+          "generation": 1
+        },
+        {
+          "agent_id": "agent_004",
+          "qualified_id": "g1:agent_004",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_001"
+          ],
+          "generation": 1
+        },
+        {
+          "agent_id": "agent_005",
+          "qualified_id": "g1:agent_005",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_001"
+          ],
+          "generation": 1
+        },
+        {
+          "agent_id": "agent_006",
+          "qualified_id": "g1:agent_006",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_001"
+          ],
+          "generation": 1
+        }
+      ],
+      "preservation_triggered": null,
+      "immigrant_count": null,
+      "diversity_before": null,
+      "diversity_after": null
+    },
+    {
+      "generation": 2,
+      "best_fitness": 0.3888888888888889,
+      "average_fitness": 0.2523148148148148,
+      "best_agent_id": "agent_001",
+      "best_genome": {
+        "model": "qwen2.5:1.5b",
+        "system_prompt": "You are a coding assistant.",
+        "planning_strategy": "direct",
+        "reasoning_strategy": "concise",
+        "verification_strategy": "self_check",
+        "temperature": 0.06
+      },
+      "evaluations": null,
+      "diversity": 0.8333333333333334,
+      "diversity_population_size": 6,
+      "lineage": [
+        {
+          "agent_id": "agent_001",
+          "qualified_id": "g2:agent_001",
+          "origin": "elitism",
+          "parent_ids": [],
+          "generation": 2
+        },
+        {
+          "agent_id": "agent_002",
+          "qualified_id": "g2:agent_002",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_001"
+          ],
+          "generation": 2
+        },
+        {
+          "agent_id": "agent_003",
+          "qualified_id": "g2:agent_003",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_005"
+          ],
+          "generation": 2
+        },
+        {
+          "agent_id": "agent_004",
+          "qualified_id": "g2:agent_004",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_005"
+          ],
+          "generation": 2
+        },
+        {
+          "agent_id": "agent_005",
+          "qualified_id": "g2:agent_005",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_003"
+          ],
+          "generation": 2
+        },
+        {
+          "agent_id": "agent_006",
+          "qualified_id": "g2:agent_006",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_001"
+          ],
+          "generation": 2
+        }
+      ],
+      "preservation_triggered": null,
+      "immigrant_count": null,
+      "diversity_before": null,
+      "diversity_after": null
+    },
+    {
+      "generation": 3,
+      "best_fitness": 0.4166666666666667,
+      "average_fitness": 0.34722222222222227,
+      "best_agent_id": "agent_004",
+      "best_genome": {
+        "model": "qwen2.5:1.5b",
+        "system_prompt": "You are a coding assistant.",
+        "planning_strategy": "plan_first",
+        "reasoning_strategy": "structured",
+        "verification_strategy": "self_check",
+        "temperature": 0.06
+      },
+      "evaluations": null,
+      "diversity": 0.8333333333333334,
+      "diversity_population_size": 6,
+      "lineage": [
+        {
+          "agent_id": "agent_001",
+          "qualified_id": "g3:agent_001",
+          "origin": "elitism",
+          "parent_ids": [],
+          "generation": 3
+        },
+        {
+          "agent_id": "agent_002",
+          "qualified_id": "g3:agent_002",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_002"
+          ],
+          "generation": 3
+        },
+        {
+          "agent_id": "agent_003",
+          "qualified_id": "g3:agent_003",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_001"
+          ],
+          "generation": 3
+        },
+        {
+          "agent_id": "agent_004",
+          "qualified_id": "g3:agent_004",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_001"
+          ],
+          "generation": 3
+        },
+        {
+          "agent_id": "agent_005",
+          "qualified_id": "g3:agent_005",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_005"
+          ],
+          "generation": 3
+        },
+        {
+          "agent_id": "agent_006",
+          "qualified_id": "g3:agent_006",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_001"
+          ],
+          "generation": 3
+        }
+      ],
+      "preservation_triggered": null,
+      "immigrant_count": null,
+      "diversity_before": null,
+      "diversity_after": null
+    },
+    {
+      "generation": 4,
+      "best_fitness": 0.2916666666666667,
+      "average_fitness": 0.2152777777777778,
+      "best_agent_id": "agent_006",
+      "best_genome": {
+        "model": "qwen2.5:1.5b",
+        "system_prompt": "You are a coding assistant.",
+        "planning_strategy": "direct",
+        "reasoning_strategy": "concise",
+        "verification_strategy": "none",
+        "temperature": 0.23
+      },
+      "evaluations": null,
+      "diversity": 0.8333333333333334,
+      "diversity_population_size": 6,
+      "lineage": [
+        {
+          "agent_id": "agent_001",
+          "qualified_id": "g4:agent_001",
+          "origin": "elitism",
+          "parent_ids": [],
+          "generation": 4
+        },
+        {
+          "agent_id": "agent_002",
+          "qualified_id": "g4:agent_002",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_004"
+          ],
+          "generation": 4
+        },
+        {
+          "agent_id": "agent_003",
+          "qualified_id": "g4:agent_003",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_005"
+          ],
+          "generation": 4
+        },
+        {
+          "agent_id": "agent_004",
+          "qualified_id": "g4:agent_004",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_005"
+          ],
+          "generation": 4
+        },
+        {
+          "agent_id": "agent_005",
+          "qualified_id": "g4:agent_005",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_003"
+          ],
+          "generation": 4
+        },
+        {
+          "agent_id": "agent_006",
+          "qualified_id": "g4:agent_006",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_006"
+          ],
+          "generation": 4
+        }
+      ],
+      "preservation_triggered": null,
+      "immigrant_count": null,
+      "diversity_before": null,
+      "diversity_after": null
+    },
+    {
+      "generation": 5,
+      "best_fitness": 0.47222222222222227,
+      "average_fitness": 0.4166666666666667,
+      "best_agent_id": "agent_006",
+      "best_genome": {
+        "model": "qwen2.5:1.5b",
+        "system_prompt": "You are a coding assistant.",
+        "planning_strategy": "direct",
+        "reasoning_strategy": "structured",
+        "verification_strategy": "none",
+        "temperature": 0.23
+      },
+      "evaluations": null,
+      "diversity": 0.5,
+      "diversity_population_size": 6,
+      "lineage": [
+        {
+          "agent_id": "agent_001",
+          "qualified_id": "g5:agent_001",
+          "origin": "elitism",
+          "parent_ids": [],
+          "generation": 5
+        },
+        {
+          "agent_id": "agent_002",
+          "qualified_id": "g5:agent_002",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_006"
+          ],
+          "generation": 5
+        },
+        {
+          "agent_id": "agent_003",
+          "qualified_id": "g5:agent_003",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_006"
+          ],
+          "generation": 5
+        },
+        {
+          "agent_id": "agent_004",
+          "qualified_id": "g5:agent_004",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_006"
+          ],
+          "generation": 5
+        },
+        {
+          "agent_id": "agent_005",
+          "qualified_id": "g5:agent_005",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_006"
+          ],
+          "generation": 5
+        },
+        {
+          "agent_id": "agent_006",
+          "qualified_id": "g5:agent_006",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_006"
+          ],
+          "generation": 5
+        }
+      ],
+      "preservation_triggered": null,
+      "immigrant_count": null,
+      "diversity_before": null,
+      "diversity_after": null
+    },
+    {
+      "generation": 6,
+      "best_fitness": 0.4583333333333333,
+      "average_fitness": 0.4166666666666667,
+      "best_agent_id": "agent_005",
+      "best_genome": {
+        "model": "qwen2.5:1.5b",
+        "system_prompt": "You are a coding assistant.",
+        "planning_strategy": "plan_first",
+        "reasoning_strategy": "concise",
+        "verification_strategy": "none",
+        "temperature": 0.23
+      },
+      "evaluations": null,
+      "diversity": 1.0,
+      "diversity_population_size": 6,
+      "lineage": [
+        {
+          "agent_id": "agent_001",
+          "qualified_id": "g6:agent_001",
+          "origin": "elitism",
+          "parent_ids": [],
+          "generation": 6
+        },
+        {
+          "agent_id": "agent_002",
+          "qualified_id": "g6:agent_002",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_002"
+          ],
+          "generation": 6
+        },
+        {
+          "agent_id": "agent_003",
+          "qualified_id": "g6:agent_003",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_003"
+          ],
+          "generation": 6
+        },
+        {
+          "agent_id": "agent_004",
+          "qualified_id": "g6:agent_004",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_006"
+          ],
+          "generation": 6
+        },
+        {
+          "agent_id": "agent_005",
+          "qualified_id": "g6:agent_005",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_002"
+          ],
+          "generation": 6
+        },
+        {
+          "agent_id": "agent_006",
+          "qualified_id": "g6:agent_006",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_003"
+          ],
+          "generation": 6
+        }
+      ],
+      "preservation_triggered": null,
+      "immigrant_count": null,
+      "diversity_before": null,
+      "diversity_after": null
+    },
+    {
+      "generation": 7,
+      "best_fitness": 0.5277777777777778,
+      "average_fitness": 0.4861111111111111,
+      "best_agent_id": "agent_005",
+      "best_genome": {
+        "model": "qwen2.5:1.5b",
+        "system_prompt": "You are a coding assistant.",
+        "planning_strategy": "direct",
+        "reasoning_strategy": "concise",
+        "verification_strategy": "none",
+        "temperature": 0.23
+      },
+      "evaluations": null,
+      "diversity": 0.5,
+      "diversity_population_size": 6,
+      "lineage": [
+        {
+          "agent_id": "agent_001",
+          "qualified_id": "g7:agent_001",
+          "origin": "elitism",
+          "parent_ids": [],
+          "generation": 7
+        },
+        {
+          "agent_id": "agent_002",
+          "qualified_id": "g7:agent_002",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_005"
+          ],
+          "generation": 7
+        },
+        {
+          "agent_id": "agent_003",
+          "qualified_id": "g7:agent_003",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_005"
+          ],
+          "generation": 7
+        },
+        {
+          "agent_id": "agent_004",
+          "qualified_id": "g7:agent_004",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_006"
+          ],
+          "generation": 7
+        },
+        {
+          "agent_id": "agent_005",
+          "qualified_id": "g7:agent_005",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_005"
+          ],
+          "generation": 7
+        },
+        {
+          "agent_id": "agent_006",
+          "qualified_id": "g7:agent_006",
+          "origin": "mutation",
+          "parent_ids": [
+            "agent_005"
+          ],
+          "generation": 7
+        }
+      ],
+      "preservation_triggered": null,
+      "immigrant_count": null,
+      "diversity_before": null,
+      "diversity_after": null
+    }
+  ],
+  "metadata": null,
+  "stopped_early": null
+}

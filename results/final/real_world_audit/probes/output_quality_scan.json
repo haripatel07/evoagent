@@ -1,0 +1,4972 @@
+[
+ {
+  "task": "ver_003",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "The function only compares `a` and `b`, completely ignoring `c`. For example, `biggest(1, 2, 3)` returns `2`, not `3`. So the claim is incorrect.\n\nFALSE",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.55
+  ],
+  "output": "The gentle breeze whispered through the trees as the sunset painted the sky in soft hues.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.38
+  ],
+  "output": "{\"date\":\"2026-09-17\"}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_001",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "TypeError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_003",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "```json\n{\"host\": \"db-primary\", \"port\": 5432}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_003",
+  "genome": [
+   "plan_first",
+   "structured",
+   "self_check",
+   0.81
+  ],
+  "output": "20",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.11
+  ],
+  "output": "20",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_003",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.24
+  ],
+  "output": "[0, 1, 4]",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_003",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "```json\n{\n  \"host\": \"db-primary\",\n  \"port\": 5432\n}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_001",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "{\n  \"name\": \"ada\",\n  \"role\": \"programmer\"\n}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_003",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.38
+  ],
+  "output": "{\"host\":\"db-primary\",\"port\":5432}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_001",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.38
+  ],
+  "output": "Yellow",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_003",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.08
+  ],
+  "output": "[0, 1, 4]",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_003",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.11
+  ],
+  "output": "{\"host\":\"db-primary\",\"port\":5432}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.55
+  ],
+  "output": "{\"date\": \"2026-09-17\"}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_002",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.24
+  ],
+  "output": "```json\n{\n  \"date\": \"2026-09-17\"\n}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.06
+  ],
+  "output": "{\"host\":\"db-primary\",\"port\":5432}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.0
+  ],
+  "output": "```json\n{\n  \"host\": \"db-primary\",\n  \"port\": 5432\n}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "code_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.38
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_003",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "The function only compares `a` and `b`, completely ignoring `c`. For example, `biggest(1, 2, 3)` returns `2`, but the largest is `3`.\n\nFALSE",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_003",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.11
+  ],
+  "output": "## Predicting the Output\n\nLet me evaluate the list comprehension step by step:\n\n```python\n[i * i for i in range(3)]\n```\n\n`range(3)` produces the sequence `0, 1, 2`. For each value of `i`:\n\n| `i` | `i * i` |\n|-----|---------|\n| 0   | 0       |\n| 1   | 1       |\n| 2   | 4       |\n\n**Output:**\n\n```\n[0, 1, 4]\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_002",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.24
+  ],
+  "output": "The gentle breeze carried the scent of flowers as the sunset painted the sky in soft hues of orange and pink.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.11
+  ],
+  "output": "The function only compares `a` and `b` and completely ignores `c`, so it cannot correctly return the largest of three numbers in general.\n\nFALSE",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.0
+  ],
+  "output": "10:00",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_003",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.38
+  ],
+  "output": "20",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_003",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "The function only compares `a` and `b` and returns the larger of the two, ignoring `c` entirely. This means it will not necessarily return the largest value if `c` is greater than both `a` and `b`.\n\nFALSE",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_003",
+  "genome": [
+   "direct",
+   "structured",
+   "self_check",
+   0.08
+  ],
+  "output": "{\n  \"host\": \"db-primary\",\n  \"port\": 5432\n}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.11
+  ],
+  "output": "The bright clock on the wall helped me map out my entire day.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_001",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "boil water",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_001",
+  "genome": [
+   "direct",
+   "structured",
+   "self_check",
+   0.08
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_003",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "**20**\n\nLet Bob's current age = B, so Alice's age = 2B.\n\nIn 5 years:\n(2B + 5) + (B + 5) = 40\n3B + 10 = 40\n3B = 30\nB = 10 \u2192 Alice = 2 \u00d7 10 = **20**",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_002",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "{\"date\": \"2026-09-17\"}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.06
+  ],
+  "output": "[0, 1, 4]",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.22
+  ],
+  "output": "boil water",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.59
+  ],
+  "output": "**C**\n\nThe full dependency chain is: **C \u2192 A \u2192 B \u2192 D \u2192 E** (prepare ingredients \u2192 preheat oven \u2192 bake \u2192 cool \u2192 plate). Since all other steps depend (directly or transitively) on preparing ingredients first, **C** must be the first action.",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.55
+  ],
+  "output": "TypeError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_001",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.43
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_001",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.7
+  ],
+  "output": "```json\n{\n  \"name\": \"ada\",\n  \"role\": \"programmer\"\n}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.0
+  ],
+  "output": "The bright clock on the wall helped me map out my entire day.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_003",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "C",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_002",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.43
+  ],
+  "output": "**3**",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.38
+  ],
+  "output": "`SyntaxError`",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_003",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.38
+  ],
+  "output": "Looking at the dependencies:\n\n- **C \u2192 A** (ingredients before preheat)\n- **A \u2192 B** (bake after preheat)\n- **D \u2192 E** (cool before plating)\n- **E** is last\n\nThe topological order is: **C \u2192 A \u2192 B \u2192 D \u2192 E**\n\nThe answer is **C**.",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.22
+  ],
+  "output": "commit",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_002",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "The gentle breeze carried the scent of jasmine as the sunset painted the sky in soft hues of orange and pink.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_002",
+  "genome": [
+   "plan_first",
+   "structured",
+   "self_check",
+   0.81
+  ],
+  "output": "SyntaxError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_002",
+  "genome": [
+   "direct",
+   "structured",
+   "self_check",
+   0.08
+  ],
+  "output": "SyntaxError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.55
+  ],
+  "output": "yellow",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.55
+  ],
+  "output": "10:00",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_003",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.7
+  ],
+  "output": "20",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.0
+  ],
+  "output": "commit",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.11
+  ],
+  "output": "{\"date\": \"2026-09-17\"}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_002",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "**SyntaxError**",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_002",
+  "genome": [
+   "plan_first",
+   "structured",
+   "self_check",
+   0.81
+  ],
+  "output": "{\n  \"date\": \"2026-09-17\"\n}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_003",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.43
+  ],
+  "output": "20",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_002",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.24
+  ],
+  "output": "`SyntaxError`",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_001",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "```json\n{\n  \"name\": \"ada\",\n  \"role\": \"programmer\"\n}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_001",
+  "genome": [
+   "plan_first",
+   "structured",
+   "self_check",
+   0.81
+  ],
+  "output": "TypeError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_003",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.22
+  ],
+  "output": "C",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.22
+  ],
+  "output": "[0, 1, 4]",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_003",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.08
+  ],
+  "output": "{\"host\": \"db-primary\", \"port\": 5432}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_001",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.7
+  ],
+  "output": "10:00",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_001",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.7
+  ],
+  "output": "Yellow",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.22
+  ],
+  "output": "C",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_003",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.7
+  ],
+  "output": "The function only compares `a` and `b`, completely ignoring `c`. For example, `biggest(1, 2, 3)` returns `2`, not `3`. So it does not correctly return the largest of three numbers.\n\nFALSE",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.55
+  ],
+  "output": "20",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_001",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.11
+  ],
+  "output": "## Analysis\n\nThe expression `'a' + 1` attempts to concatenate a **string** (`'a'`) with an **integer** (`1`) using the `+` operator. These two types are incompatible for addition/concatenation, so Python raises a **`TypeError`**.\n\n## Answer\n\n`TypeError`",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_002",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "`SyntaxError`",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_003",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "The bright, neon\u2011lit map on the wall was illuminated by the ticking of an old clock.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_001",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "boil water",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_001",
+  "genome": [
+   "plan_first",
+   "structured",
+   "self_check",
+   0.81
+  ],
+  "output": "boil water",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_001",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_001",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.08
+  ],
+  "output": "```json\n{\"name\": \"ada\", \"role\": \"programmer\"}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_003",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.24
+  ],
+  "output": "## Flaw\n\nThe function only compares `a` and `b`, completely ignoring `c`. For example, `biggest(1, 2, 100)` would return `2` instead of `100`.\n\n**FALSE**",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.11
+  ],
+  "output": "TypeError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_003",
+  "genome": [
+   "direct",
+   "structured",
+   "self_check",
+   0.08
+  ],
+  "output": "C",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_003",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "20",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_001",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.38
+  ],
+  "output": "10:00",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_002",
+  "genome": [
+   "direct",
+   "structured",
+   "self_check",
+   0.08
+  ],
+  "output": "{\n  \"date\": \"2026-09-17\"\n}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.08
+  ],
+  "output": "{\"date\":\"2026-09-17\"}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_001",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.7
+  ],
+  "output": "```json\n{\n  \"name\": \"ada\",\n  \"role\": \"programmer\"\n}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_002",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "commit",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_001",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "TypeError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_003",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.38
+  ],
+  "output": "[0, 1, 4]",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_001",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.43
+  ],
+  "output": "TypeError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_003",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.11
+  ],
+  "output": "The bright clock on the wall ticked softly as she traced her route across the old map.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.11
+  ],
+  "output": "The gentle breeze whispered through the trees as the sunset painted the sky in shades of orange and pink.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_002",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.43
+  ],
+  "output": "**SyntaxError**",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "code_003",
+  "genome": [
+   "plan_first",
+   "structured",
+   "self_check",
+   0.81
+  ],
+  "output": "[0, 1, 4]",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_001",
+  "genome": [
+   "direct",
+   "structured",
+   "self_check",
+   0.08
+  ],
+  "output": "10:00",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.59
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_002",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "12",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_003",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.24
+  ],
+  "output": "C",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.7
+  ],
+  "output": "{\"date\":\"2026-09-17\"}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_003",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.38
+  ],
+  "output": "The bright sunrise illuminated the old map next to the ticking clock.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.22
+  ],
+  "output": "The gentle sunset painted the sky with warm hues.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_001",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.08
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.0
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_001",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "10:00",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_003",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.11
+  ],
+  "output": "C",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.11
+  ],
+  "output": "boil water",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.11
+  ],
+  "output": "10:00",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_003",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.22
+  ],
+  "output": "[0, 1, 4]",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.22
+  ],
+  "output": "{\"name\":\"ada\",\"role\":\"programmer\"}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_003",
+  "genome": [
+   "direct",
+   "structured",
+   "self_check",
+   0.08
+  ],
+  "output": "20",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_003",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "[0, 1, 4]",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_001",
+  "genome": [
+   "plan_first",
+   "structured",
+   "self_check",
+   0.81
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_001",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.38
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.22
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.06
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_001",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.08
+  ],
+  "output": "10:00",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_002",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.43
+  ],
+  "output": "```json\n{\n  \"date\": \"2026-09-17\"\n}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "code_002",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.24
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_002",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.43
+  ],
+  "output": "A gentle breeze whispered as the sunset painted the sky in hues of amber.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_001",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "Yellow",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_003",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.7
+  ],
+  "output": "20",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_001",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.7
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.0
+  ],
+  "output": "{\"name\": \"ada\", \"role\": \"programmer\"}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.06
+  ],
+  "output": "TypeError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_003",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.7
+  ],
+  "output": "[0, 1, 4]",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_003",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "The function only compares `a` and `b`, ignoring `c` entirely. Therefore, if `c` is the largest, it will not be returned.\n\nFALSE",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_002",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.7
+  ],
+  "output": "The gentle breeze carried the scent of flowers as the sunset painted the sky in hues of orange and pink.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.38
+  ],
+  "output": "The gentle breeze whispered through the trees as the sunset painted the sky in shades of amber and rose.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_001",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.24
+  ],
+  "output": "```json\n{\n  \"name\": \"ada\",\n  \"role\": \"programmer\"\n}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_002",
+  "genome": [
+   "plan_first",
+   "structured",
+   "self_check",
+   0.81
+  ],
+  "output": "**12**",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.0
+  ],
+  "output": "```json\n{\"date\": \"2026-09-17\"}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_001",
+  "genome": [
+   "plan_first",
+   "structured",
+   "self_check",
+   0.81
+  ],
+  "output": "{\n  \"name\": \"ada\",\n  \"role\": \"programmer\"\n}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.0
+  ],
+  "output": "[0, 1, 4]",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_002",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "## Classification\n\nThe student's code:\n```python\nmessage = \"hello\n```\n\nThis is an **unterminated string literal** \u2014 the opening quote `\"` is never closed. Python cannot parse this, so it raises the error during the parsing phase, before any code is executed.\n\n## Error Class Name\n\n**`SyntaxError`**",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_001",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.24
+  ],
+  "output": "10:00",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_001",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.11
+  ],
+  "output": "Here is the requested JSON object:\n\n```json\n{\"name\": \"ada\", \"role\": \"programmer\"}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "E correct-reject",
+  "sem_ok": false
+ },
+ {
+  "task": "instr_002",
+  "genome": [
+   "direct",
+   "structured",
+   "self_check",
+   0.08
+  ],
+  "output": "The gentle breeze whispered as the sun set over the horizon, painting the sky with a soft sunset glow.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_001",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.43
+  ],
+  "output": "10:00",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.55
+  ],
+  "output": "{\"name\": \"ada\", \"role\": \"programmer\"}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_002",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.43
+  ],
+  "output": "12",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.06
+  ],
+  "output": "SyntaxError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.11
+  ],
+  "output": "We sat on the shore, watching the gentle sunset paint the sky in shades of amber and rose.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.55
+  ],
+  "output": "{\"host\":\"db-primary\",\"port\":5432}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.59
+  ],
+  "output": "**SyntaxError**",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_001",
+  "genome": [
+   "plan_first",
+   "structured",
+   "self_check",
+   0.81
+  ],
+  "output": "Yellow",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_001",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.24
+  ],
+  "output": "boil water",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.06
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_001",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.7
+  ],
+  "output": "TypeError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.11
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_002",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "commit",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.55
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_002",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.22
+  ],
+  "output": "```json\n{\n  \"date\": \"2026-09-17\"\n}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.08
+  ],
+  "output": "The gentle breeze whispered across the horizon as the sunset painted the sky in hues of orange and pink.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_002",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.7
+  ],
+  "output": "## Error Classification\n\nThe missing closing quotation mark results in an unterminated string literal. Python cannot parse this code during compilation and raises:\n\n**SyntaxError**",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "code_001",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.22
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_003",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.11
+  ],
+  "output": "The bright clock on the wall helped me map out my entire day.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_002",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.7
+  ],
+  "output": "**3**",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.11
+  ],
+  "output": "commit",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.0
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_001",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "TypeError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_002",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.7
+  ],
+  "output": "**12**",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_001",
+  "genome": [
+   "direct",
+   "structured",
+   "self_check",
+   0.08
+  ],
+  "output": "yellow",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_003",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "20",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_002",
+  "genome": [
+   "direct",
+   "structured",
+   "self_check",
+   0.08
+  ],
+  "output": "12",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_003",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "**[0, 1, 4]**\n\n**Explanation:**\n\n- `range(3)` produces the values `0, 1, 2`.\n- The list comprehension squares each value (`i * i`):\n  - `0 * 0 = 0`\n  - `1 * 1 = 1`\n  - `2 * 2 = 4`\n- Result: `[0, 1, 4]`",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_001",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.08
+  ],
+  "output": "TypeError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_003",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.22
+  ],
+  "output": "20",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.59
+  ],
+  "output": "```json\n{\n  \"host\": \"db-primary\",\n  \"port\": 5432\n}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_003",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.22
+  ],
+  "output": "The flaw is that the function only compares a and b, ignoring c entirely. For example, biggest(1, 2, 3) would return 2 instead of 3.  \nFALSE",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_001",
+  "genome": [
+   "plan_first",
+   "structured",
+   "self_check",
+   0.81
+  ],
+  "output": "10:00",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.08
+  ],
+  "output": "SyntaxError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_001",
+  "genome": [
+   "direct",
+   "structured",
+   "self_check",
+   0.08
+  ],
+  "output": "boil water",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.59
+  ],
+  "output": "[0, 1, 4]",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_002",
+  "genome": [
+   "direct",
+   "structured",
+   "self_check",
+   0.08
+  ],
+  "output": "The set removes duplicates, so the unique elements are {1, 2, 3}, which gives a length of 3.\n\n3",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.0
+  ],
+  "output": "C",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.0
+  ],
+  "output": "yellow",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_001",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "Yellow",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.55
+  ],
+  "output": "SyntaxError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_001",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.22
+  ],
+  "output": "10:00",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_003",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.24
+  ],
+  "output": "The bright clock on the wall helped me map out the rest of my day.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_002",
+  "genome": [
+   "direct",
+   "structured",
+   "self_check",
+   0.08
+  ],
+  "output": "commit",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_002",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.22
+  ],
+  "output": "**SyntaxError**",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.11
+  ],
+  "output": "{\"name\": \"ada\", \"role\": \"programmer\"}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.11
+  ],
+  "output": "commit",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_001",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.38
+  ],
+  "output": "boil water",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.06
+  ],
+  "output": "12",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.7
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_003",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.11
+  ],
+  "output": "**20**\n\n(Bob is 10, Alice is 20. In 5 years: 25 + 15 = 40 \u2713)",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "code_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.11
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.0
+  ],
+  "output": "boil water",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_003",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.7
+  ],
+  "output": "She pinned the bright red map above the old clock on the wall so everyone in the room could see it.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_002",
+  "genome": [
+   "plan_first",
+   "structured",
+   "self_check",
+   0.81
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_002",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "12",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.59
+  ],
+  "output": "The gentle breeze whispered through the trees as the sun set in a golden sunset.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_002",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "{\"date\":\"2026-09-17\"}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_003",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.24
+  ],
+  "output": "**20**\n\n**Verification:** Alice is 20 and Bob is 10. In 5 years, Alice will be 25 and Bob will be 15. 25 + 15 = 40. \u2713",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_003",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.24
+  ],
+  "output": "{\"host\": \"db-primary\", \"port\": 5432}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_003",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.43
+  ],
+  "output": "## Tracing Through the List Comprehension\n\n| `i` | `i * i` |\n|-----|---------|\n| 0   | 0       |\n| 1   | 1       |\n| 2   | 4       |\n\n**Output:**\n\n```\n[0, 1, 4]\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_002",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.22
+  ],
+  "output": "commit",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_003",
+  "genome": [
+   "plan_first",
+   "structured",
+   "self_check",
+   0.81
+  ],
+  "output": "```json\n{\n  \"host\": \"db-primary\",\n  \"port\": 5432\n}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_001",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.38
+  ],
+  "output": "## Analysis\n\nThe expression `'a' + 1` attempts to use the `+` operator to concatenate a **string** (`'a'`) with an **integer** (`1`). These are incompatible types for concatenation.\n\nPython raises a:\n\n**TypeError**\n\nThis is because the `+` operator does not know how to add a string and an integer together (it expects both operands to be strings for concatenation, or both to be numbers for addition).",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_003",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.7
+  ],
+  "output": "The function only compares `a` and `b`, completely ignoring the third argument `c`. It returns the larger of `a` and `b` without ever checking if `c` is the greatest of the three. For example, `biggest(1, 2, 5)` would return `2` instead of `5`.\n\nFALSE",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_002",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "**3**",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.11
+  ],
+  "output": "{\"host\":\"db-primary\",\"port\":5432}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_003",
+  "genome": [
+   "direct",
+   "structured",
+   "self_check",
+   0.08
+  ],
+  "output": "[0, 1, 4]",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_002",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "**12**",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.06
+  ],
+  "output": "commit",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.7
+  ],
+  "output": "12",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_001",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.43
+  ],
+  "output": "```json\n{\n  \"name\": \"ada\",\n  \"role\": \"programmer\"\n}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_001",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "boil water",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_001",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.59
+  ],
+  "output": "{\"name\": \"ada\", \"role\": \"programmer\"}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.06
+  ],
+  "output": "The gentle breeze whispered through the trees as the sunset painted the sky in soft hues.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.06
+  ],
+  "output": "boil water",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_001",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.7
+  ],
+  "output": "**3**",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_001",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "{\n    \"name\": \"ada\",\n    \"role\": \"programmer\"\n}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.59
+  ],
+  "output": "The function ignores `c` entirely, so it cannot correctly return the largest of three numbers. For example, `biggest(1, 2, 3)` returns `2`, not `3`.\n\nFALSE",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_001",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.11
+  ],
+  "output": "10:00",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.59
+  ],
+  "output": "commit",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_001",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "boil water",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_001",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "10:00",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.0
+  ],
+  "output": "The gentle breeze whispered through the trees as the sun dipped below the horizon, painting the sky with a brilliant sunset.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_001",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.7
+  ],
+  "output": "TypeError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_001",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.24
+  ],
+  "output": "Yellow",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_001",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.22
+  ],
+  "output": "Yellow",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_001",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.11
+  ],
+  "output": "boil water",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.55
+  ],
+  "output": "boil water",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_002",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.22
+  ],
+  "output": "12",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.55
+  ],
+  "output": "C",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_003",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.08
+  ],
+  "output": "**20**",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_001",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.11
+  ],
+  "output": "10:00",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_002",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "SyntaxError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.7
+  ],
+  "output": "**SyntaxError**",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "code_001",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.11
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_002",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.22
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_001",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.38
+  ],
+  "output": "```json\n{\n  \"name\": \"ada\",\n  \"role\": \"programmer\"\n}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.06
+  ],
+  "output": "{\"name\": \"ada\", \"role\": \"programmer\"}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_002",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "commit",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.11
+  ],
+  "output": "{\"date\":\"2026-09-17\"}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_003",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.08
+  ],
+  "output": "The bright clock on the wall helped me map out the rest of my day.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.22
+  ],
+  "output": "```json\n{\n  \"date\": \"2026-09-17\"\n}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.11
+  ],
+  "output": "SyntaxError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_001",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "10:00",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_002",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "```json\n{\n  \"date\": \"2026-09-17\"\n}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "code_002",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "**3**\n\n**Reasoning:** The list `[1, 2, 2, 3, 3, 3]` contains 3 unique elements: `{1, 2, 3}`. Converting to a `set` removes duplicates, so `len(set(...))` returns **3**.",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_001",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "TypeError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.22
+  ],
+  "output": "```json\n{\n  \"host\": \"db-primary\",\n  \"port\": 5432\n}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.22
+  ],
+  "output": "SyntaxError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.22
+  ],
+  "output": "yellow",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.11
+  ],
+  "output": "The gentle breeze kissed her face as she watched the sunset over the ocean.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_002",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_003",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.43
+  ],
+  "output": "The function only compares `a` and `b`, ignoring `c`, so it may not return the largest when `c` is greater than both. FALSE",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_002",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.24
+  ],
+  "output": "commit",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.38
+  ],
+  "output": "Commit",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.11
+  ],
+  "output": "12",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.0
+  ],
+  "output": "20",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_002",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "commit",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_001",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.24
+  ],
+  "output": "TypeError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_003",
+  "genome": [
+   "direct",
+   "structured",
+   "self_check",
+   0.08
+  ],
+  "output": "The bright sunrise illuminated the old map hanging above the ticking clock.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_003",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.7
+  ],
+  "output": "## Dependency Analysis\n\n| Dependency | Meaning |\n|---|---|\n| C \u2192 A | Ingredients before preheat |\n| A \u2192 B | Bake after preheat |\n| D \u2192 E | Cool before plating |\n| E is last | Plate last |\n\n**Full order:** C \u2192 A \u2192 B \u2192 D \u2192 E\n\n**Answer: C**",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.22
+  ],
+  "output": "The bright clock on the wall helped me map out my schedule for the day.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_002",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "The gentle breeze whispered as the sunset painted the sky in shades of amber.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_001",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "10:00",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_003",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "The bright map on the wall features a clock that ticks in rhythm with the sunrise.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.11
+  ],
+  "output": "SyntaxError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_003",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.7
+  ],
+  "output": "The output is:\n\n```\n[0, 1, 4]\n```\n\n**Explanation:**\n\n- `range(3)` produces the values `0, 1, 2`.\n- For each value `i`, `i * i` is computed:\n  - `0 * 0 = 0`\n  - `1 * 1 = 1`\n  - `2 * 2 = 4`\n\nThis gives the list `[0, 1, 4]`.",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_001",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.22
+  ],
+  "output": "```json\n{\n  \"name\": \"ada\",\n  \"role\": \"programmer\"\n}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_002",
+  "genome": [
+   "plan_first",
+   "structured",
+   "self_check",
+   0.81
+  ],
+  "output": "The gentle sunset cast a warm glow over the calm sea.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.59
+  ],
+  "output": "TypeError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_003",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.43
+  ],
+  "output": "The bright sunrise over the old town was reflected on the map while the clock tower chimed loudly.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_003",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "The bright clock on the wall helped me map out my entire day.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_001",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_002",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.22
+  ],
+  "output": "The gentle breeze carried the scent of flowers as the sunset painted the sky in hues of orange and pink.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_001",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.22
+  ],
+  "output": "TypeError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_002",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.24
+  ],
+  "output": "12",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.08
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_002",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.7
+  ],
+  "output": "## Step-by-step reasoning\n\n1. **Start date:** 2026-09-15\n2. **Add 2 days:** September 15 + 2 days = September 17\n3. **Check validity:** September has 30 days, so the 17th is a valid date.\n4. **Formatted result:** 2026-09-17\n\n## JSON Output\n\n```json\n{\n  \"date\": \"2026-09-17\"\n}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "E correct-reject",
+  "sem_ok": false
+ },
+ {
+  "task": "instr_001",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "Yellow",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.55
+  ],
+  "output": "The function only compares `a` and `b`, completely ignoring `c`. So if `c` is the largest, the function returns the wrong result.\n\nFALSE",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.55
+  ],
+  "output": "[0, 1, 4]",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_001",
+  "genome": [
+   "direct",
+   "structured",
+   "self_check",
+   0.08
+  ],
+  "output": "{\n  \"name\": \"ada\",\n  \"role\": \"programmer\"\n}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.11
+  ],
+  "output": "12",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_001",
+  "genome": [
+   "direct",
+   "structured",
+   "self_check",
+   0.08
+  ],
+  "output": "TypeError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_001",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.7
+  ],
+  "output": "boil water",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.59
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_001",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.7
+  ],
+  "output": "Yellow",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.06
+  ],
+  "output": "```json\n{\"date\": \"2026-09-17\"}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.06
+  ],
+  "output": "The bright clock on the wall helped me map out the rest of my day.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_001",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.7
+  ],
+  "output": "10:00",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.22
+  ],
+  "output": "The function only compares `a` and `b`, completely ignoring `c`, so it cannot correctly return the largest of three numbers.\n\nFALSE",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_003",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "Here is the requested JSON object:\n\n```json\n{\n  \"host\": \"db-primary\",\n  \"port\": 5432\n}\n```\n\nThe object contains:\n\n- **`host`** \u2014 a string value: `\"db-primary\"`\n- **`port`** \u2014 a number value: `5432`",
+  "score": 0.0,
+  "correct": false,
+  "cls": "E correct-reject",
+  "sem_ok": false
+ },
+ {
+  "task": "instr_003",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.22
+  ],
+  "output": "The bright clock on the wall helped me map out my entire day.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.06
+  ],
+  "output": "20",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_002",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.22
+  ],
+  "output": "12",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.0
+  ],
+  "output": "12",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_001",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "Here is the requested JSON object:\n\n```json\n{\n  \"name\": \"ada\",\n  \"role\": \"programmer\"\n}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "E correct-reject",
+  "sem_ok": false
+ },
+ {
+  "task": "ver_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.0
+  ],
+  "output": "SyntaxError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_001",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.43
+  ],
+  "output": "boil water",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.0
+  ],
+  "output": "The function `biggest(a, b, c)` only compares `a` and `b`, completely ignoring `c`. For example, `biggest(1, 2, 10)` would return `2` instead of the correct answer `10`. A correct implementation would need to also compare with `c`.\n\nFALSE",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.0
+  ],
+  "output": "TypeError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_002",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.7
+  ],
+  "output": "commit",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.11
+  ],
+  "output": "12",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_001",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "Yellow",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_003",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.08
+  ],
+  "output": "The function only compares `a` and `b`, completely ignoring `c`. For example, `biggest(1, 2, 100)` would return `2` instead of `100`. A correct version needs to consider all three values, such as:\n\n```python\ndef biggest(a, b, c):\n    return a if a > b and a > c else (b if b > c else c)\n```\n\n**FALSE**",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_003",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "[0, 1, 4]",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.08
+  ],
+  "output": "12",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_001",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.11
+  ],
+  "output": "Yellow",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_003",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "## Solution\n\nLet Bob's age = **B** and Alice's age = **A**\n\n**Setting up equations:**\n1. A = 2B\n2. (A + 5) + (B + 5) = 40 \u2192 A + B = 30\n\n**Substituting:**\n2B + B = 30 \u2192 3B = 30 \u2192 B = 10\n\nA = 2 \u00d7 10 = **20**\n\n20",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_003",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.7
+  ],
+  "output": "```json\n{\n  \"host\": \"db-primary\",\n  \"port\": 5432\n}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.59
+  ],
+  "output": "yellow",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.11
+  ],
+  "output": "[0, 1, 4]",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_001",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.08
+  ],
+  "output": "Yellow",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.11
+  ],
+  "output": "C",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.59
+  ],
+  "output": "10:00",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_001",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.55
+  ],
+  "output": "commit",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_003",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.43
+  ],
+  "output": "```json\n{\n  \"host\": \"db-primary\",\n  \"port\": 5432\n}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.55
+  ],
+  "output": "The bright clock on the wall helped me map out my entire day.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_001",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.7
+  ],
+  "output": "boil water",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_003",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.38
+  ],
+  "output": "**Flaw:** The function only compares `a` and `b` and completely ignores `c`. For example, `biggest(1, 2, 10)` would return `2` instead of `10`.\n\nFALSE",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_001",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.11
+  ],
+  "output": "yellow",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_001",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.24
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_002",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "{\n  \"date\": \"2026-09-17\"\n}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_001",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.22
+  ],
+  "output": "boil water",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.08
+  ],
+  "output": "**commit**",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.59
+  ],
+  "output": "20",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.22
+  ],
+  "output": "10:00",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.55
+  ],
+  "output": "12",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.06
+  ],
+  "output": "10:00",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_003",
+  "genome": [
+   "plan_first",
+   "structured",
+   "self_check",
+   0.81
+  ],
+  "output": "The bright clock on the wall helped me map out my schedule for the day.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_002",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "12",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_002",
+  "genome": [
+   "plan_first",
+   "structured",
+   "self_check",
+   0.81
+  ],
+  "output": "commit",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.22
+  ],
+  "output": "20",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.59
+  ],
+  "output": "The bright clock on the wall helped me map out the rest of my day.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.22
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_003",
+  "genome": [
+   "direct",
+   "concise",
+   "self_check",
+   0.22
+  ],
+  "output": "{\"host\": \"db-primary\", \"port\": 5432}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_003",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.06
+  ],
+  "output": "The function only compares `a` and `b`, completely ignoring `c`, so it cannot correctly return the largest of three numbers in general.\n\nFALSE",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.11
+  ],
+  "output": "yellow",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_003",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.7
+  ],
+  "output": "```json\n{\n  \"host\": \"db-primary\",\n  \"port\": 5432\n}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_003",
+  "genome": [
+   "direct",
+   "structured",
+   "self_check",
+   0.08
+  ],
+  "output": "The function only compares `a` and `b` and returns the larger of the two, completely ignoring `c`. Therefore, it does not necessarily return the largest of the three numbers when `c` is the greatest.\n\nFALSE",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_003",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "The bright sunrise illuminated the old town map, while the ticking clock marked the passing hour.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_002",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.22
+  ],
+  "output": "The gentle breeze whispered through the trees as the sunset painted the sky in hues of orange and pink.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.7
+  ],
+  "output": "The gentle sunset cast a warm glow over the tranquil landscape.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.55
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.06
+  ],
+  "output": "yellow",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.38
+  ],
+  "output": "12",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_002",
+  "genome": [
+   "plan_first",
+   "concise",
+   "none",
+   0.7
+  ],
+  "output": "Commit",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.22
+  ],
+  "output": "TypeError",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "ver_003",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.11
+  ],
+  "output": "## Analysis\n\nThe function `biggest(a, b, c)` only compares `a` and `b`, completely ignoring the third argument `c`. For example, `biggest(1, 2, 100)` would return `2` instead of the correct answer `100`. The function needs to also compare `c` against the current maximum to correctly find the largest of three numbers.\n\nFALSE",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.59
+  ],
+  "output": "```json\n{\n  \"date\": \"2026-09-17\"\n}\n```",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ },
+ {
+  "task": "struct_003",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "{\n  \"host\": \"db-primary\",\n  \"port\": 5432\n}",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.59
+  ],
+  "output": "boil water",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_002",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "The gentle breeze carried the scent of jasmine as the sunset painted the sky in hues of amber and rose.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "reas_002",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.59
+  ],
+  "output": "12",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_003",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.11
+  ],
+  "output": "[0, 1, 4]",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_001",
+  "genome": [
+   "direct",
+   "structured",
+   "none",
+   0.43
+  ],
+  "output": "Yellow",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "instr_003",
+  "genome": [
+   "plan_first",
+   "structured",
+   "none",
+   0.7
+  ],
+  "output": "The bright clock on the wall helped me map out the rest of my day.",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "code_001",
+  "genome": [
+   "direct",
+   "concise",
+   "none",
+   0.11
+  ],
+  "output": "3",
+  "score": 1.0,
+  "correct": true,
+  "cls": "A correct",
+  "sem_ok": true
+ },
+ {
+  "task": "plan_003",
+  "genome": [
+   "plan_first",
+   "concise",
+   "self_check",
+   0.08
+  ],
+  "output": "The dependencies state: C before A, A before B, D before E, and E last. This gives the topological order:\n\n**C \u2192 A \u2192 B \u2192 D \u2192 E**\n\nThe first action is:\n\n**C**",
+  "score": 0.0,
+  "correct": false,
+  "cls": "FN (rejected but correct)",
+  "sem_ok": true
+ }
+]

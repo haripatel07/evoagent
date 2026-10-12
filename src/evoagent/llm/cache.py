@@ -1,5 +1,6 @@
 import hashlib
 import json
+import threading
 from pathlib import Path
 
 from evoagent.llm.client import LLMClient
@@ -12,21 +13,31 @@ def cache_key(
     user_prompt: str,
     temperature: float,
     max_tokens: int,
+    seed: int | None = None,
 ) -> str:
     """
     Build a deterministic cache key for a completion call.
 
     The key covers every input that influences the provider response, so
     identical calls always share a key and different calls never collide.
+
+    ``seed`` participates in the key ONLY when it is not None: historical
+    caches (all pre-seed runs, including the frozen E16 artifacts) were
+    keyed on the original five fields alone, and their entries must keep
+    resolving. Two seeded calls that differ only in seed sample
+    differently and therefore never share a cached output.
     """
+    payload_dict: dict = {
+        "model": model,
+        "system_prompt": system_prompt,
+        "user_prompt": user_prompt,
+        "temperature": temperature,
+        "max_tokens": max_tokens,
+    }
+    if seed is not None:
+        payload_dict["seed"] = seed
     payload = json.dumps(
-        {
-            "model": model,
-            "system_prompt": system_prompt,
-            "user_prompt": user_prompt,
-            "temperature": temperature,
-            "max_tokens": max_tokens,
-        },
+        payload_dict,
         sort_keys=True,
         ensure_ascii=True,
     )
@@ -40,6 +51,10 @@ class LLMCache:
     Only successful outputs are stored; failures are never cached. When a
     storage path is provided the cache is loaded lazily on first access and
     each new entry is written through to disk immediately.
+
+    Thread-safe: get/put are guarded by an RLock so a bounded ThreadPool
+    evaluator can share one cache. The lock is never held across a
+    provider call (only get/put do I/O).
     """
 
     def __init__(
@@ -48,22 +63,25 @@ class LLMCache:
     ) -> None:
         self._entries: dict[str, str] = {}
         self._loaded = False
+        self._lock = threading.RLock()
         self.storage_path = (
             Path(storage_path) if storage_path else None
         )
 
     def get(self, key: str) -> str | None:
         """Return the cached output for a key, or None on a miss."""
-        if not self._loaded:
-            self._load()
-        return self._entries.get(key)
+        with self._lock:
+            if not self._loaded:
+                self._load()
+            return self._entries.get(key)
 
     def put(self, key: str, value: str) -> None:
         """Store an output and write it through to disk when configured."""
-        if not self._loaded:
-            self._load()
-        self._entries[key] = value
-        self._save()
+        with self._lock:
+            if not self._loaded:
+                self._load()
+            self._entries[key] = value
+            self._save()
 
     def _load(self) -> None:
         self._loaded = True
@@ -105,6 +123,7 @@ class CachingLLMClient(LLMClient):
         self.cache = cache or LLMCache()
         self.cache_hits = 0
         self.cache_misses = 0
+        self._counter_lock = threading.Lock()
 
     def complete(
         self,
@@ -114,6 +133,7 @@ class CachingLLMClient(LLMClient):
         user_prompt: str,
         temperature: float,
         max_tokens: int,
+        seed: int | None = None,
     ) -> str:
         key = cache_key(
             model=model,
@@ -121,22 +141,28 @@ class CachingLLMClient(LLMClient):
             user_prompt=user_prompt,
             temperature=temperature,
             max_tokens=max_tokens,
+            seed=seed,
         )
 
         cached = self.cache.get(key)
         if cached is not None:
-            self.cache_hits += 1
+            with self._counter_lock:
+                self.cache_hits += 1
             return cached
 
-        self.cache_misses += 1
+        with self._counter_lock:
+            self.cache_misses += 1
 
-        output = self.client.complete(
-            model=model,
-            system_prompt=system_prompt,
-            user_prompt=user_prompt,
-            temperature=temperature,
-            max_tokens=max_tokens,
-        )
+        call_kwargs = {
+            "model": model,
+            "system_prompt": system_prompt,
+            "user_prompt": user_prompt,
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+        }
+        if seed is not None:
+            call_kwargs["seed"] = seed
+        output = self.client.complete(**call_kwargs)
 
         self.cache.put(key, output)
 

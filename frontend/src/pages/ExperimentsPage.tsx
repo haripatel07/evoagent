@@ -50,7 +50,7 @@ export function ExperimentsPage() {
     return (
       <EmptyState
         title="No experiment artifacts found"
-        detail="The read-only API found no completed result.json under results/final/."
+        detail="The read-only API found no result.json or unsuperseded failure.json under results/final/."
       />
     );
   }
@@ -69,7 +69,7 @@ export function ExperimentsPage() {
 
       <Section
         title="Experiments"
-        description={`${rows.length} of ${data.length} completed result artifacts. Select a row for full detail.`}
+        description={`${rows.length} of ${data.length} result artifacts (completed and incomplete). Select a row for full detail.`}
         actions={
           <button type="button" className="button button-ghost" onClick={reset}>
             Clear filters
@@ -135,7 +135,7 @@ export function ExperimentsPage() {
         {rows.length === 0 ? (
           <EmptyState
             title="No experiments match these filters"
-            detail="Clear the filters to see all completed artifacts."
+            detail="Clear the filters to see all artifacts."
           />
         ) : (
           <div className="table-wrap">

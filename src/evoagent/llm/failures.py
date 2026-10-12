@@ -8,6 +8,7 @@ which are NOT infrastructure failures.
 
 from datetime import datetime, timezone
 from enum import Enum
+import threading
 
 from pydantic import BaseModel, Field
 
@@ -71,12 +72,16 @@ class FailureRecorder:
     Collects FailureEvents up to MAX_FAILURE_EVENTS, then drops silently
     (keeps the first 200). Also maintains failure_counts by
     (layer, category).
+
+    Thread-safe: record() and stats() are guarded so a bounded ThreadPool
+    evaluator can share one recorder.
     """
 
     def __init__(self) -> None:
         self.events: list[FailureEvent] = []
         self.failure_counts: dict[str, int] = {}
         self._next_id = 1
+        self._lock = threading.Lock()
 
     def record(
         self,
@@ -90,30 +95,34 @@ class FailureRecorder:
         agent_id: str | None = None,
         task_id: str | None = None,
     ) -> FailureEvent | None:
-        if len(self.events) >= MAX_FAILURE_EVENTS:
-            return None
+        with self._lock:
+            if len(self.events) >= MAX_FAILURE_EVENTS:
+                return None
 
-        event = FailureEvent(
-            event_id=f"fail_{self._next_id:04d}",
-            layer=layer,
-            category=category,
-            agent_id=agent_id,
-            task_id=task_id,
-            error_class=error_class,
-            message=message,
-            retryable=retryable,
-            attempt=attempt,
-        )
-        self._next_id += 1
-        self.events.append(event)
+            event = FailureEvent(
+                event_id=f"fail_{self._next_id:04d}",
+                layer=layer,
+                category=category,
+                agent_id=agent_id,
+                task_id=task_id,
+                error_class=error_class,
+                message=message,
+                retryable=retryable,
+                attempt=attempt,
+            )
+            self._next_id += 1
+            self.events.append(event)
 
-        key = f"{layer.value}:{category.value}"
-        self.failure_counts[key] = self.failure_counts.get(key, 0) + 1
+            key = f"{layer.value}:{category.value}"
+            self.failure_counts[key] = (
+                self.failure_counts.get(key, 0) + 1
+            )
 
-        return event
+            return event
 
     def stats(self) -> dict:
-        return {
-            "failure_events": [e.model_dump() for e in self.events],
-            "failure_counts": dict(self.failure_counts),
-        }
+        with self._lock:
+            return {
+                "failure_events": [e.model_dump() for e in self.events],
+                "failure_counts": dict(self.failure_counts),
+            }

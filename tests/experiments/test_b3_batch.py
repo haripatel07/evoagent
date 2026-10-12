@@ -1296,3 +1296,68 @@ def test_b3a_confirmation_is_documented():
     # the driver must gate on the §14 string only
     driver = _load_driver()
     assert driver.B3A_CONFIRMATION == B3A_CONFIRMATION
+
+
+# ---------------------------------------------------------------------------
+# Case-study extension: additive benchmark_path / task_ids / llm_config
+# parameters on arm_experiment_config (historical defaults unchanged)
+# ---------------------------------------------------------------------------
+
+
+def test_arm_config_defaults_are_historical(tmp_path):
+    from evoagent.experiments.b3_batch import (
+        BENCHMARK_PATH,
+        T6_TASK_IDS,
+        get_arm,
+    )
+
+    arm = get_arm("e5_arm_b")
+    config = arm_experiment_config(
+        arm, cache_path=str(tmp_path / "cache.json")
+    )
+    assert config.benchmark_path == BENCHMARK_PATH
+    assert config.task_ids == list(T6_TASK_IDS)
+
+
+def test_arm_config_accepts_alternate_benchmark_and_tasks(tmp_path):
+    from evoagent.experiments.b3_batch import get_arm
+
+    arm = get_arm("e5_arm_b")
+    config = arm_experiment_config(
+        arm,
+        cache_path=str(tmp_path / "c.json"),
+        benchmark_path="benchmarks/ifeval_train.yaml",
+        task_ids=["ifeval_0", "ifeval_1"],
+    )
+    assert config.benchmark_path == "benchmarks/ifeval_train.yaml"
+    assert config.task_ids == ["ifeval_0", "ifeval_1"]
+
+
+def test_arm_config_accepts_llm_config_override(tmp_path):
+    from evoagent.experiments.b3_batch import get_arm
+    from evoagent.llm.config import LLMExecutionConfig
+
+    arm = get_arm("e5_arm_b")
+    override = LLMExecutionConfig(
+        max_calls=200,
+        max_retries=1,
+        retry_delay_seconds=1.0,
+        use_cache=True,
+        cache_path=str(tmp_path / "c.json"),
+    )
+    config = arm_experiment_config(
+        arm, cache_path=str(tmp_path / "c.json"), llm_config=override
+    )
+    assert config.llm.max_calls == 200
+    assert config.llm.max_retries == 1
+
+
+def test_arm_config_llm_default_still_recomputed(tmp_path):
+    from evoagent.experiments.b3_batch import arm_guardrails, get_arm
+
+    arm = get_arm("e5_arm_b")
+    path = str(tmp_path / "c.json")
+    config = arm_experiment_config(arm, cache_path=path)
+    expected = arm_guardrails(arm, path)
+    assert config.llm.max_calls == expected.max_calls
+    assert config.llm.timeout_seconds == expected.timeout_seconds

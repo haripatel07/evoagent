@@ -30,6 +30,7 @@ class PopulationFactory:
         temperature_min: float = 0.0,
         temperature_max: float = 1.0,
         fixed_genes: dict | None = None,
+        initial_genomes: list[AgentGenome] | None = None,
     ) -> None:
         if not 0.0 <= temperature_min <= 2.0:
             raise ValueError(
@@ -50,6 +51,13 @@ class PopulationFactory:
         self._temperature_min = temperature_min
         self._temperature_max = temperature_max
         self.fixed_genes = dict(fixed_genes) if fixed_genes else {}
+        # Optional hand-designed initial genomes (case study): the first
+        # len(initial_genomes) individuals use these genomes verbatim;
+        # the rest are factory-generated as usual. None (default) keeps
+        # the historical all-generated population.
+        self.initial_genomes = (
+            list(initial_genomes) if initial_genomes else None
+        )
 
     def create(
         self,
@@ -70,6 +78,15 @@ class PopulationFactory:
         if size < 1:
             raise ValueError("Population size must be at least 1.")
 
+        if (
+            self.initial_genomes is not None
+            and len(self.initial_genomes) > size
+        ):
+            raise ValueError(
+                "initial_genomes cannot exceed the population size "
+                f"({len(self.initial_genomes)} > {size})."
+            )
+
         individuals = [
             self._create_individual(index)
             for index in range(size)
@@ -81,6 +98,15 @@ class PopulationFactory:
         )
 
     def _create_individual(self, index: int) -> Individual:
+        if (
+            self.initial_genomes is not None
+            and index < len(self.initial_genomes)
+        ):
+            return Individual(
+                id=f"agent_{index + 1:03d}",
+                genome=self.initial_genomes[index],
+            )
+
         planning = self.fixed_genes.get(
             "planning_strategy",
             self._random.choice(list(PlanningStrategy)),

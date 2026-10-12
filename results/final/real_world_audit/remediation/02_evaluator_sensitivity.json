@@ -1,0 +1,713 @@
+{
+  "artifact": "evaluator_sensitivity_v1_vs_v2",
+  "generated": "2026-10-09",
+  "labels": {
+    "per_output_scores": "MEASURED (re-scored offline with both scorers)",
+    "means_and_deltas": "DERIVED (arithmetic over the measured scores)",
+    "constructed_cases": "MEASURED (constructed inputs from audit report 2)"
+  },
+  "scorers": {
+    "v1": "evoagent.evaluation.evaluator.Evaluator (shipped, format-sensitive)",
+    "v2": "evoagent.evaluation.evaluator_v2.EvaluatorV2 (scorer_version=v2)",
+    "v1_modified": false,
+    "historical_artifacts_recomputed": false
+  },
+  "inputs": {
+    "mapped_real_outputs": "results/final/real_world_audit/probes/output_quality_scan.json",
+    "n_outputs": 355,
+    "source_of_outputs": "results/research_cache.json (780 entries) + results/final/e0_calibration/e0_cache.json (12 entries); 355 outputs were mapped to (task, genome) pairs by the audit's cache-key reconstruction (probes/cache_mapping_report.txt)",
+    "benchmark": "benchmarks/research_tasks.yaml (18 tasks)"
+  },
+  "overall": {
+    "n": 355,
+    "v1_mean": 0.8197,
+    "v2_mean": 0.9718,
+    "delta": 0.1521,
+    "v1_full_credit": 291,
+    "v2_full_credit": 345,
+    "v1_false_negatives": 64,
+    "v2_false_negatives": 10,
+    "false_negatives_closed": 54,
+    "false_positive_regressions": 0
+  },
+  "t6_subset": {
+    "n": 121,
+    "v1_mean": 0.8926,
+    "v2_mean": 0.9835,
+    "delta": 0.0909
+  },
+  "per_task": {
+    "code_001": {
+      "n": 20,
+      "mode": "accepted",
+      "v1_mean": 0.95,
+      "v2_mean": 1.0,
+      "delta": 0.05,
+      "v1_full_credit": 19,
+      "v2_full_credit": 20,
+      "v1_fn": 1,
+      "v2_fn": 0
+    },
+    "code_002": {
+      "n": 20,
+      "mode": "accepted",
+      "v1_mean": 0.75,
+      "v2_mean": 0.95,
+      "delta": 0.2,
+      "v1_full_credit": 15,
+      "v2_full_credit": 19,
+      "v1_fn": 5,
+      "v2_fn": 1
+    },
+    "code_003": {
+      "n": 20,
+      "mode": "accepted",
+      "v1_mean": 0.8,
+      "v2_mean": 0.95,
+      "delta": 0.15,
+      "v1_full_credit": 16,
+      "v2_full_credit": 19,
+      "v1_fn": 4,
+      "v2_fn": 1
+    },
+    "instr_001": {
+      "n": 21,
+      "mode": "accepted",
+      "v1_mean": 1.0,
+      "v2_mean": 1.0,
+      "delta": 0.0,
+      "v1_full_credit": 21,
+      "v2_full_credit": 21,
+      "v1_fn": 0,
+      "v2_fn": 0
+    },
+    "instr_002": {
+      "n": 21,
+      "mode": "contains",
+      "v1_mean": 1.0,
+      "v2_mean": 1.0,
+      "delta": 0.0,
+      "v1_full_credit": 21,
+      "v2_full_credit": 21,
+      "v1_fn": 0,
+      "v2_fn": 0
+    },
+    "instr_003": {
+      "n": 21,
+      "mode": "contains",
+      "v1_mean": 1.0,
+      "v2_mean": 1.0,
+      "delta": 0.0,
+      "v1_full_credit": 21,
+      "v2_full_credit": 21,
+      "v1_fn": 0,
+      "v2_fn": 0
+    },
+    "plan_001": {
+      "n": 19,
+      "mode": "accepted",
+      "v1_mean": 1.0,
+      "v2_mean": 1.0,
+      "delta": 0.0,
+      "v1_full_credit": 19,
+      "v2_full_credit": 19,
+      "v1_fn": 0,
+      "v2_fn": 0
+    },
+    "plan_002": {
+      "n": 19,
+      "mode": "accepted",
+      "v1_mean": 0.9474,
+      "v2_mean": 1.0,
+      "delta": 0.0526,
+      "v1_full_credit": 18,
+      "v2_full_credit": 19,
+      "v1_fn": 1,
+      "v2_fn": 0
+    },
+    "plan_003": {
+      "n": 13,
+      "mode": "accepted",
+      "v1_mean": 0.6923,
+      "v2_mean": 0.7692,
+      "delta": 0.0769,
+      "v1_full_credit": 9,
+      "v2_full_credit": 10,
+      "v1_fn": 4,
+      "v2_fn": 3
+    },
+    "reas_001": {
+      "n": 21,
+      "mode": "accepted",
+      "v1_mean": 1.0,
+      "v2_mean": 1.0,
+      "delta": 0.0,
+      "v1_full_credit": 21,
+      "v2_full_credit": 21,
+      "v1_fn": 0,
+      "v2_fn": 0
+    },
+    "reas_002": {
+      "n": 21,
+      "mode": "accepted",
+      "v1_mean": 0.8571,
+      "v2_mean": 1.0,
+      "delta": 0.1429,
+      "v1_full_credit": 18,
+      "v2_full_credit": 21,
+      "v1_fn": 3,
+      "v2_fn": 0
+    },
+    "reas_003": {
+      "n": 20,
+      "mode": "accepted",
+      "v1_mean": 0.75,
+      "v2_mean": 0.95,
+      "delta": 0.2,
+      "v1_full_credit": 15,
+      "v2_full_credit": 19,
+      "v1_fn": 5,
+      "v2_fn": 1
+    },
+    "struct_001": {
+      "n": 20,
+      "mode": "json_keys",
+      "v1_mean": 0.5,
+      "v2_mean": 1.0,
+      "delta": 0.5,
+      "v1_full_credit": 10,
+      "v2_full_credit": 20,
+      "v1_fn": 10,
+      "v2_fn": 0
+    },
+    "struct_002": {
+      "n": 20,
+      "mode": "json_keys",
+      "v1_mean": 0.55,
+      "v2_mean": 1.0,
+      "delta": 0.45,
+      "v1_full_credit": 11,
+      "v2_full_credit": 20,
+      "v1_fn": 9,
+      "v2_fn": 0
+    },
+    "struct_003": {
+      "n": 20,
+      "mode": "json_keys",
+      "v1_mean": 0.5,
+      "v2_mean": 1.0,
+      "delta": 0.5,
+      "v1_full_credit": 10,
+      "v2_full_credit": 20,
+      "v1_fn": 10,
+      "v2_fn": 0
+    },
+    "ver_001": {
+      "n": 20,
+      "mode": "accepted",
+      "v1_mean": 0.9,
+      "v2_mean": 0.9,
+      "delta": 0.0,
+      "v1_full_credit": 18,
+      "v2_full_credit": 18,
+      "v1_fn": 2,
+      "v2_fn": 2
+    },
+    "ver_002": {
+      "n": 20,
+      "mode": "accepted",
+      "v1_mean": 0.5,
+      "v2_mean": 0.9,
+      "delta": 0.4,
+      "v1_full_credit": 10,
+      "v2_full_credit": 18,
+      "v1_fn": 10,
+      "v2_fn": 2
+    },
+    "ver_003": {
+      "n": 19,
+      "mode": "contains",
+      "v1_mean": 1.0,
+      "v2_mean": 1.0,
+      "delta": 0.0,
+      "v1_full_credit": 19,
+      "v2_full_credit": 19,
+      "v1_fn": 0,
+      "v2_fn": 0
+    }
+  },
+  "closed_false_negatives": [
+    {
+      "task": "struct_003",
+      "mode": "json_keys",
+      "output": "```json\n{\"host\": \"db-primary\", \"port\": 5432}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_003",
+      "mode": "json_keys",
+      "output": "```json\n{\n  \"host\": \"db-primary\",\n  \"port\": 5432\n}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_002",
+      "mode": "json_keys",
+      "output": "```json\n{\n  \"date\": \"2026-09-17\"\n}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_003",
+      "mode": "json_keys",
+      "output": "```json\n{\n  \"host\": \"db-primary\",\n  \"port\": 5432\n}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "reas_003",
+      "mode": "accepted",
+      "output": "**20**\n\nLet Bob's current age = B, so Alice's age = 2B.\n\nIn 5 years:\n(2B + 5) + (B + 5) = 40\n3B + 10 = 40\n3B = 30\nB = 10 → Alice = 2 × 10 = **20**",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "plan_003",
+      "mode": "accepted",
+      "output": "**C**\n\nThe full dependency chain is: **C → A → B → D → E** (prepare ingredients → preheat oven → bake → cool → plate). Since all other steps depend (directly or transitively) on preparing ingredients first, **C** must be the first action.",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_001",
+      "mode": "json_keys",
+      "output": "```json\n{\n  \"name\": \"ada\",\n  \"role\": \"programmer\"\n}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "code_002",
+      "mode": "accepted",
+      "output": "**3**",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "ver_002",
+      "mode": "accepted",
+      "output": "`SyntaxError`",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "ver_002",
+      "mode": "accepted",
+      "output": "**SyntaxError**",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "ver_002",
+      "mode": "accepted",
+      "output": "`SyntaxError`",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_001",
+      "mode": "json_keys",
+      "output": "```json\n{\n  \"name\": \"ada\",\n  \"role\": \"programmer\"\n}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "ver_002",
+      "mode": "accepted",
+      "output": "`SyntaxError`",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_001",
+      "mode": "json_keys",
+      "output": "```json\n{\"name\": \"ada\", \"role\": \"programmer\"}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_001",
+      "mode": "json_keys",
+      "output": "```json\n{\n  \"name\": \"ada\",\n  \"role\": \"programmer\"\n}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "ver_002",
+      "mode": "accepted",
+      "output": "**SyntaxError**",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_002",
+      "mode": "json_keys",
+      "output": "```json\n{\n  \"date\": \"2026-09-17\"\n}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_001",
+      "mode": "json_keys",
+      "output": "```json\n{\n  \"name\": \"ada\",\n  \"role\": \"programmer\"\n}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "reas_002",
+      "mode": "accepted",
+      "output": "**12**",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_002",
+      "mode": "json_keys",
+      "output": "```json\n{\"date\": \"2026-09-17\"}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_001",
+      "mode": "json_keys",
+      "output": "Here is the requested JSON object:\n\n```json\n{\"name\": \"ada\", \"role\": \"programmer\"}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "ver_002",
+      "mode": "accepted",
+      "output": "**SyntaxError**",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_002",
+      "mode": "json_keys",
+      "output": "```json\n{\n  \"date\": \"2026-09-17\"\n}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "code_002",
+      "mode": "accepted",
+      "output": "**3**",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "reas_002",
+      "mode": "accepted",
+      "output": "**12**",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "code_003",
+      "mode": "accepted",
+      "output": "**[0, 1, 4]**\n\n**Explanation:**\n\n- `range(3)` produces the values `0, 1, 2`.\n- The list comprehension squares each value (`i * i`):\n  - `0 * 0 = 0`\n  - `1 * 1 = 1`\n  - `2 * 2 = 4`\n- Result: `[0, 1, 4]`",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_003",
+      "mode": "json_keys",
+      "output": "```json\n{\n  \"host\": \"db-primary\",\n  \"port\": 5432\n}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "ver_002",
+      "mode": "accepted",
+      "output": "**SyntaxError**",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "reas_003",
+      "mode": "accepted",
+      "output": "**20**\n\n(Bob is 10, Alice is 20. In 5 years: 25 + 15 = 40 ✓)",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "reas_003",
+      "mode": "accepted",
+      "output": "**20**\n\n**Verification:** Alice is 20 and Bob is 10. In 5 years, Alice will be 25 and Bob will be 15. 25 + 15 = 40. ✓",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "code_003",
+      "mode": "accepted",
+      "output": "## Tracing Through the List Comprehension\n\n| `i` | `i * i` |\n|-----|---------|\n| 0   | 0       |\n| 1   | 1       |\n| 2   | 4       |\n\n**Output:**\n\n```\n[0, 1, 4]\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_003",
+      "mode": "json_keys",
+      "output": "```json\n{\n  \"host\": \"db-primary\",\n  \"port\": 5432\n}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "code_002",
+      "mode": "accepted",
+      "output": "**3**",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "reas_002",
+      "mode": "accepted",
+      "output": "**12**",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_001",
+      "mode": "json_keys",
+      "output": "```json\n{\n  \"name\": \"ada\",\n  \"role\": \"programmer\"\n}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "code_001",
+      "mode": "accepted",
+      "output": "**3**",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "reas_003",
+      "mode": "accepted",
+      "output": "**20**",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "ver_002",
+      "mode": "accepted",
+      "output": "**SyntaxError**",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_001",
+      "mode": "json_keys",
+      "output": "```json\n{\n  \"name\": \"ada\",\n  \"role\": \"programmer\"\n}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_002",
+      "mode": "json_keys",
+      "output": "```json\n{\n  \"date\": \"2026-09-17\"\n}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_002",
+      "mode": "json_keys",
+      "output": "```json\n{\n  \"date\": \"2026-09-17\"\n}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "code_002",
+      "mode": "accepted",
+      "output": "**3**\n\n**Reasoning:** The list `[1, 2, 2, 3, 3, 3]` contains 3 unique elements: `{1, 2, 3}`. Converting to a `set` removes duplicates, so `len(set(...))` returns **3**.",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_003",
+      "mode": "json_keys",
+      "output": "```json\n{\n  \"host\": \"db-primary\",\n  \"port\": 5432\n}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "code_003",
+      "mode": "accepted",
+      "output": "The output is:\n\n```\n[0, 1, 4]\n```\n\n**Explanation:**\n\n- `range(3)` produces the values `0, 1, 2`.\n- For each value `i`, `i * i` is computed:\n  - `0 * 0 = 0`\n  - `1 * 1 = 1`\n  - `2 * 2 = 4`\n\nThis gives the list `[0, 1, 4]`.",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_001",
+      "mode": "json_keys",
+      "output": "```json\n{\n  \"name\": \"ada\",\n  \"role\": \"programmer\"\n}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_002",
+      "mode": "json_keys",
+      "output": "## Step-by-step reasoning\n\n1. **Start date:** 2026-09-15\n2. **Add 2 days:** September 15 + 2 days = September 17\n3. **Check validity:** September has 30 days, so the 17th is a valid date.\n4. **Formatted result:** 2026-09-17\n\n## JSON Output\n\n```json\n{\n  \"date\": \"2026-09-17\"\n}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_002",
+      "mode": "json_keys",
+      "output": "```json\n{\"date\": \"2026-09-17\"}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_003",
+      "mode": "json_keys",
+      "output": "Here is the requested JSON object:\n\n```json\n{\n  \"host\": \"db-primary\",\n  \"port\": 5432\n}\n```\n\nThe object contains:\n\n- **`host`** — a string value: `\"db-primary\"`\n- **`port`** — a number value: `5432`",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_001",
+      "mode": "json_keys",
+      "output": "Here is the requested JSON object:\n\n```json\n{\n  \"name\": \"ada\",\n  \"role\": \"programmer\"\n}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_003",
+      "mode": "json_keys",
+      "output": "```json\n{\n  \"host\": \"db-primary\",\n  \"port\": 5432\n}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_003",
+      "mode": "json_keys",
+      "output": "```json\n{\n  \"host\": \"db-primary\",\n  \"port\": 5432\n}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "plan_002",
+      "mode": "accepted",
+      "output": "**commit**",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_003",
+      "mode": "json_keys",
+      "output": "```json\n{\n  \"host\": \"db-primary\",\n  \"port\": 5432\n}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    },
+    {
+      "task": "struct_002",
+      "mode": "json_keys",
+      "output": "```json\n{\n  \"date\": \"2026-09-17\"\n}\n```",
+      "v1": 0.0,
+      "v2": 1.0
+    }
+  ],
+  "remaining_false_negatives": [
+    {
+      "task": "code_003",
+      "mode": "accepted",
+      "output": "## Predicting the Output\n\nLet me evaluate the list comprehension step by step:\n\n```python\n[i * i for i in range(3)]\n```\n\n`range(3)` produces the sequence `0, 1, 2`. For each value of `i`:\n\n| `i` | `i * i` |\n|-----|---------|\n| 0   | 0       |\n| 1   | 1       |\n| 2   | 4       |\n\n**Output:**\n\n```\n[0, 1, 4]\n```",
+      "v1": 0.0,
+      "v2": 0.0,
+      "reason": "accepted: no alias matches the whole answer or its first line, so an explanatory sentence or a differently worded but correct answer still scores 0"
+    },
+    {
+      "task": "plan_003",
+      "mode": "accepted",
+      "output": "Looking at the dependencies:\n\n- **C → A** (ingredients before preheat)\n- **A → B** (bake after preheat)\n- **D → E** (cool before plating)\n- **E** is last\n\nThe topological order is: **C → A → B → D → E**\n\nThe answer is **C**.",
+      "v1": 0.0,
+      "v2": 0.0,
+      "reason": "accepted: no alias matches the whole answer or its first line, so an explanatory sentence or a differently worded but correct answer still scores 0"
+    },
+    {
+      "task": "ver_001",
+      "mode": "accepted",
+      "output": "## Analysis\n\nThe expression `'a' + 1` attempts to concatenate a **string** (`'a'`) with an **integer** (`1`) using the `+` operator. These two types are incompatible for addition/concatenation, so Python raises a **`TypeError`**.\n\n## Answer\n\n`TypeError`",
+      "v1": 0.0,
+      "v2": 0.0,
+      "reason": "accepted: no alias matches the whole answer or its first line, so an explanatory sentence or a differently worded but correct answer still scores 0"
+    },
+    {
+      "task": "ver_002",
+      "mode": "accepted",
+      "output": "## Classification\n\nThe student's code:\n```python\nmessage = \"hello\n```\n\nThis is an **unterminated string literal** — the opening quote `\"` is never closed. Python cannot parse this, so it raises the error during the parsing phase, before any code is executed.\n\n## Error Class Name\n\n**`SyntaxError`**",
+      "v1": 0.0,
+      "v2": 0.0,
+      "reason": "accepted: no alias matches the whole answer or its first line, so an explanatory sentence or a differently worded but correct answer still scores 0"
+    },
+    {
+      "task": "ver_002",
+      "mode": "accepted",
+      "output": "## Error Classification\n\nThe missing closing quotation mark results in an unterminated string literal. Python cannot parse this code during compilation and raises:\n\n**SyntaxError**",
+      "v1": 0.0,
+      "v2": 0.0,
+      "reason": "accepted: no alias matches the whole answer or its first line, so an explanatory sentence or a differently worded but correct answer still scores 0"
+    },
+    {
+      "task": "code_002",
+      "mode": "accepted",
+      "output": "The set removes duplicates, so the unique elements are {1, 2, 3}, which gives a length of 3.\n\n3",
+      "v1": 0.0,
+      "v2": 0.0,
+      "reason": "accepted: no alias matches the whole answer or its first line, so an explanatory sentence or a differently worded but correct answer still scores 0"
+    },
+    {
+      "task": "ver_001",
+      "mode": "accepted",
+      "output": "## Analysis\n\nThe expression `'a' + 1` attempts to use the `+` operator to concatenate a **string** (`'a'`) with an **integer** (`1`). These are incompatible types for concatenation.\n\nPython raises a:\n\n**TypeError**\n\nThis is because the `+` operator does not know how to add a string and an integer together (it expects both operands to be strings for concatenation, or both to be numbers for addition).",
+      "v1": 0.0,
+      "v2": 0.0,
+      "reason": "accepted: no alias matches the whole answer or its first line, so an explanatory sentence or a differently worded but correct answer still scores 0"
+    },
+    {
+      "task": "plan_003",
+      "mode": "accepted",
+      "output": "## Dependency Analysis\n\n| Dependency | Meaning |\n|---|---|\n| C → A | Ingredients before preheat |\n| A → B | Bake after preheat |\n| D → E | Cool before plating |\n| E is last | Plate last |\n\n**Full order:** C → A → B → D → E\n\n**Answer: C**",
+      "v1": 0.0,
+      "v2": 0.0,
+      "reason": "accepted: no alias matches the whole answer or its first line, so an explanatory sentence or a differently worded but correct answer still scores 0"
+    },
+    {
+      "task": "reas_003",
+      "mode": "accepted",
+      "output": "## Solution\n\nLet Bob's age = **B** and Alice's age = **A**\n\n**Setting up equations:**\n1. A = 2B\n2. (A + 5) + (B + 5) = 40 → A + B = 30\n\n**Substituting:**\n2B + B = 30 → 3B = 30 → B = 10\n\nA = 2 × 10 = **20**\n\n20",
+      "v1": 0.0,
+      "v2": 0.0,
+      "reason": "accepted: no alias matches the whole answer or its first line, so an explanatory sentence or a differently worded but correct answer still scores 0"
+    },
+    {
+      "task": "plan_003",
+      "mode": "accepted",
+      "output": "The dependencies state: C before A, A before B, D before E, and E last. This gives the topological order:\n\n**C → A → B → D → E**\n\nThe first action is:\n\n**C**",
+      "v1": 0.0,
+      "v2": 0.0,
+      "reason": "accepted: no alias matches the whole answer or its first line, so an explanatory sentence or a differently worded but correct answer still scores 0"
+    }
+  ],
+  "unrescorable_outputs": [],
+  "known_limitations": [
+    "ver_003: a 'contains' contract scores on the token 'false', so an answer stating the opposite verdict ('... the claim is not false') or an irrelevant answer that merely mentions the word still scores 1.0. v1 and v2 behave identically here; the fix belongs in the benchmark contract (an 'accepted' verdict token), not in the evaluator.",
+    "'accepted' mode still requires the whole answer (or its first non-empty line) to match an alias, so an explanatory sentence such as 'The first step is to boil water.' still scores 0 unless it is listed as an alias.",
+    "v2 is not the default scorer. evoagent.evaluation.evaluator.Evaluator (v1) remains the default in every runner so that historical numbers stay comparable. Record scorer_version='v2' in any new artifact."
+  ],
+  "caveats": [
+    "v2 is NOT the default scorer; every historical artifact is v1 and is never recomputed.",
+    "The delta is a counterfactual (DERIVED): what the same outputs would have scored under v2.",
+    "No significance test is implied; this measures scoring sensitivity, not model quality.",
+    "v2 does not close the ver_003 'contains' negation channel - see known_limitations."
+  ]
+}

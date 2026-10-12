@@ -14,11 +14,15 @@ def is_retryable(error: Exception) -> bool:
 
     LLMError instances carry an explicit retryable flag set by the client.
     Raw connection errors are also treated as retryable for callers whose
-    clients do not wrap urllib errors.
+    clients do not wrap urllib errors. A bare TimeoutError (urlopen read
+    timeout; socket.timeout is an alias since 3.10) is retryable for the
+    same reason.
     """
     if isinstance(error, LLMError):
         return error.retryable
     if isinstance(error, url_error.URLError):
+        return True
+    if isinstance(error, TimeoutError):
         return True
     return False
 
@@ -62,18 +66,22 @@ class RetryingLLMClient(LLMClient):
         user_prompt: str,
         temperature: float,
         max_tokens: int,
+        seed: int | None = None,
     ) -> str:
         attempts = 0
 
         while True:
             try:
-                return self.client.complete(
-                    model=model,
-                    system_prompt=system_prompt,
-                    user_prompt=user_prompt,
-                    temperature=temperature,
-                    max_tokens=max_tokens,
-                )
+                call_kwargs = {
+                    "model": model,
+                    "system_prompt": system_prompt,
+                    "user_prompt": user_prompt,
+                    "temperature": temperature,
+                    "max_tokens": max_tokens,
+                }
+                if seed is not None:
+                    call_kwargs["seed"] = seed
+                return self.client.complete(**call_kwargs)
             except Exception as exc:
                 if not is_retryable(exc) or attempts >= self.max_retries:
                     raise

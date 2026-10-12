@@ -9,6 +9,7 @@ export interface NavItem {
 export const NAV_ITEMS: NavItem[] = [
   { route: { name: "overview" }, label: "Overview" },
   { route: { name: "experiments" }, label: "Experiments" },
+  { route: { name: "case-study" }, label: "Case Study" },
   { route: { name: "questions" }, label: "Research Questions" },
   { route: { name: "compare" }, label: "Comparison" },
   { route: { name: "evidence" }, label: "Evidence" },

@@ -3,10 +3,14 @@
 Fixture attempt-1 artifacts are produced by running the real
 ``run_b3_arm`` library path against a scripted client in a temporary
 directory: one all-success pass to learn the raw-call sequence, then one
-pass that raises a non-retryable ``TimeoutError`` at the second-to-last
-call (inside the final generation), which reproduces the real attempt-1
+pass that raises a bare ``TimeoutError`` at the second-to-last call
+(inside the final generation), which reproduces the real attempt-1
 shape — completed generations, validation rejection, ``failure.json``,
-no ``result.json``. Everything runs offline; no Ollama call is made.
+no ``result.json``. The attempt-1 builder runs with ``max_retries=0``
+so the injected timeout fails hard exactly as it did historically
+(timeouts were then non-retryable; the retryable-TimeoutError fix means
+a configured retry allowance would now retry them). Everything runs
+offline; no Ollama call is made.
 """
 
 from __future__ import annotations
@@ -46,7 +50,7 @@ from evoagent.experiments.e11_pop6_recovery import (
 )
 from evoagent.experiments.runner_support import validate_execution_stats
 from evoagent.llm.cache import cache_key
-from evoagent.llm.client import LLMClient
+from evoagent.llm.client import LLMClient, LLMError
 from evoagent.llm.config import LLMExecutionConfig, LLMSettings
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -81,7 +85,13 @@ class ScriptedClient(LLMClient):
         self.responses = dict(responses or {})
         self.fail_at = fail_at
         self.fail_keys = set(fail_keys or ())
-        self.fail_error = fail_error or TimeoutError("timed out")
+        # Non-retryable stand-in for the historical hard timeout: a bare
+        # TimeoutError is now retried (retryable-TimeoutError fix), so a
+        # permanent LLMError with a "timed out" message reproduces the
+        # attempt-1 failure shape and the TIMEOUT failure category.
+        self.fail_error = fail_error or LLMError(
+            "timed out", retryable=False
+        )
         self.raw_calls: list[str] = []
 
     def complete(
@@ -116,6 +126,7 @@ def make_executor(
     max_calls: int,
     cache_path: Path,
     default_max_tokens: int = 64,
+    max_retries: int = 2,
 ) -> LLMExecutor:
     return LLMExecutor(
         client=client,
@@ -125,7 +136,7 @@ def make_executor(
         ),
         execution=LLMExecutionConfig(
             max_calls=max_calls,
-            max_retries=2,
+            max_retries=max_retries,
             retry_delay_seconds=0.0,
             use_cache=True,
             cache_path=str(cache_path),
@@ -176,6 +187,9 @@ def _run_attempt1(root: Path, client: ScriptedClient) -> dict:
     executor = make_executor(
         client, max_calls=arm_guardrails(ARM, str(paths.cache_path)).max_calls,
         cache_path=paths.cache_path,
+        # Historical equivalence: attempt-1's timeouts were effectively
+        # non-retryable, so the fixture builder must not retry them.
+        max_retries=0,
     )
     return run_b3_arm(
         paths=paths,
@@ -203,7 +217,10 @@ def build_attempt1(tmp_path: Path) -> Attempt1Fixture:
     # Pass 2: fail at the second-to-last raw call (inside the final
     # generation). Trajectory is identical up to that call.
     fail_at = len(ordered_keys) - 1
-    failing = ScriptedClient(fail_at=fail_at, fail_error=TimeoutError("timed out"))
+    failing = ScriptedClient(
+        fail_at=fail_at,
+        fail_error=TimeoutError("timed out"),
+    )
     with pytest.raises(B3BatchError, match="failed provider calls"):
         _run_attempt1(tmp_path, failing)
 

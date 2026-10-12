@@ -26,9 +26,28 @@ class TaskScoring(BaseModel):
         json_keys   Output must be valid JSON; every required key must be
                     present and equal to the expected value cast to string;
                     partial credit for matched keys.
+        numeric_em  GSM8K-style numeric exact match: the final answer is
+                    extracted from a `#### <answer>` marker (the last one
+                    wins); commas, currency symbols, and surrounding
+                    whitespace are stripped; the result is compared to
+                    expected_output numerically when both parse as floats
+                    and by normalized string otherwise. No marker, an
+                    unparseable answer, or a mismatch scores 0.0.
+        ifeval      IFEval instruction-following constraints (vendored
+                    official Google Research checkers). `constraints` must
+                    list the instruction ids + kwargs; the score is the
+                    fraction of constraints followed. Prompt-level strict
+                    correctness is score == 1.0.
     """
 
-    mode: Literal["exact", "accepted", "contains", "json_keys"] = "exact"
+    mode: Literal[
+        "exact",
+        "accepted",
+        "contains",
+        "json_keys",
+        "numeric_em",
+        "ifeval",
+    ] = "exact"
     accepted: list[str] = Field(
         default_factory=list,
         description=(
@@ -48,6 +67,14 @@ class TaskScoring(BaseModel):
             "Per-item partial credit contribution (same length as required). "
             "When omitted, items are weighted equally. Weights are expected "
             "to sum to 1.0; the final score is clamped to [0.0, 1.0]."
+        ),
+    )
+    constraints: list[dict] | None = Field(
+        default=None,
+        description=(
+            "IFEval constraints for the 'ifeval' mode: a list of "
+            "{'id': <instruction_id>, 'kwargs': {...}} dicts mirroring "
+            "the benchmark's instruction_id_list/kwargs."
         ),
     )
 
@@ -80,6 +107,23 @@ class TaskScoring(BaseModel):
 
             if any(weight < 0.0 for weight in self.weights):
                 raise ValueError("'weights' cannot be negative.")
+
+        if self.mode == "ifeval":
+            if not self.constraints:
+                raise ValueError(
+                    "'constraints' must list at least one IFEval "
+                    "constraint for the 'ifeval' mode."
+                )
+
+            for constraint in self.constraints:
+                if (
+                    not isinstance(constraint, dict)
+                    or not str(constraint.get("id", "")).strip()
+                ):
+                    raise ValueError(
+                        "Each 'ifeval' constraint must be a dict with a "
+                        "non-empty 'id'."
+                    )
 
         return self
 

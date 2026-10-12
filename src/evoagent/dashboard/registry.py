@@ -1,10 +1,16 @@
-"""Read-only discovery of the completed research artifacts.
+"""Read-only discovery of the research artifacts.
 
 Discovery is confined to two fixed subtrees of the repository — ``results/final/**``
-for the E0–E15 experiment results and ``results/*.json`` for historical top-level
+for the E0–E16 experiment results and ``results/*.json`` for historical top-level
 artifacts. Request input is never used to build a filesystem path: an id is only
 ever matched against the set discovered here, so traversal is impossible by
 construction rather than by sanitization.
+
+Both outcomes are discovered: a completed ``result.json`` and an incomplete
+``failure.json`` that no ``result.json`` ever superseded. Reporting only the
+completed ones hides real provider calls — E16's llama3_2 arm spent 54 of its 99
+calls and left no other trace. See
+``results/final/real_world_audit/remediation/01_e16_provenance_reconciliation.md``.
 """
 from __future__ import annotations
 
@@ -54,22 +60,88 @@ class ExperimentRegistry:
     # -- discovery ---------------------------------------------------------
 
     def _experiment_paths(self) -> list[str]:
+        """Every artifact that represents one attempt at an experiment arm.
+
+        Two shapes exist:
+
+        * ``result.json`` — an attempt that completed cleanly. Always surfaced.
+        * ``failure.json`` — an attempt that did **not** complete and never wrote a
+          ``result.json``. Surfaced **only when the same directory holds no
+          ``result.json``**, so an attempt later superseded by a recovery run
+          (``e4_random_search``, ``e11_popsize/pop_6``) is never counted a second
+          time and never produces a duplicate artifact id. ``e16_crossmodel/
+          llama3_2`` is the only directory where the rule adds a record.
+        """
         root = pathlib.Path(self.loader.dir) / EXPERIMENT_SUBTREE
         if not root.is_dir():
             return []
-        paths = [
-            str(path.relative_to(self.loader.dir).as_posix())
-            for path in sorted(root.rglob("result.json"))
-            if path.is_file()
+        completed = sorted(root.rglob("result.json"))
+        completed_dirs = {path.parent for path in completed if path.is_file()}
+        paths = [path for path in completed if path.is_file()]
+        paths += [
+            path
+            for path in sorted(root.rglob("failure.json"))
+            if path.is_file() and path.parent not in completed_dirs
         ]
-        return paths
+        return sorted(str(path.relative_to(self.loader.dir).as_posix()) for path in paths)
+
+    def _load_artifact(self, relative: str) -> dict:
+        """Read one artifact, enriching an incomplete one with its own config.
+
+        A ``failure.json`` records the run telemetry but, because the run never
+        finished, carries no configuration block. The sibling ``config.json`` is
+        the record of what that arm was configured to be, so it is merged in —
+        **except** for its status fields (``status``, ``phase``,
+        ``sheet.authorization_state``, ``sheet.confirmation.typed_in_session``),
+        which are pre-execution snapshots that are stale by design. Those are
+        documented in ``results/final/real_world_audit/remediation/
+        01_e16_provenance_reconciliation.md`` §5 and are deliberately not merged,
+        so the record's status stays the artifact's own outcome.
+        """
+        data = self.loader.load(relative)
+        if not relative.endswith("failure.json"):
+            return data
+        config_path = str(pathlib.PurePosixPath(relative).parent / "config.json")
+        try:
+            config = self.loader.load(config_path)
+        except (OSError, ValueError):
+            return data
+        if not isinstance(config, dict):
+            return data
+
+        merged = dict(data)
+        for key in ("experiment", "batch", "expected_calls"):
+            if merged.get(key) is None and config.get(key) is not None:
+                merged[key] = config[key]
+        sheet = config.get("sheet")
+        if isinstance(sheet, dict) and not isinstance(merged.get("sheet"), dict):
+            fresh = dict(sheet)
+            fresh.pop("status", None)
+            fresh.pop("authorization_state", None)
+            fresh.pop("confirmation", None)
+            merged["sheet"] = fresh
+        arm = config.get("arm")
+        if isinstance(arm, dict):
+            merged.setdefault("arm_id", arm.get("arm_id"))
+            merged.setdefault("arm_label", arm.get("label"))
+        if not isinstance(merged.get("authorization"), dict) and isinstance(
+            config.get("authorization"), dict
+        ):
+            merged["authorization"] = config["authorization"]
+        fingerprint = config.get("control_fingerprint")
+        if isinstance(fingerprint, dict):
+            merged.setdefault("model", fingerprint.get("model"))
+            merged.setdefault("endpoint", fingerprint.get("endpoint"))
+        # `timestamp` is deliberately NOT taken from config: the artifact's own
+        # `recorded_at` is the honest write time for an incomplete run.
+        return merged
 
     def discover(self) -> list[dict]:
         """Normalized experiment records, ordered for stable rendering."""
         records = []
         for relative in self._experiment_paths():
             try:
-                data = self.loader.load(relative)
+                data = self._load_artifact(relative)
             except (OSError, ValueError):
                 continue
             record = normalize(_artifact_id(relative), f"results/{relative}", data)
@@ -179,5 +251,6 @@ def _sort_key(experiment: str, artifact_id: str) -> tuple:
         "E13": 13,
         "E14": 14,
         "E15": 15,
+        "E16": 16,
     }
     return (order.get(experiment, 99), experiment, artifact_id)

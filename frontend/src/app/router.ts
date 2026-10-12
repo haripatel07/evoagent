@@ -7,6 +7,7 @@ export type Route =
   | { name: "overview" }
   | { name: "experiments" }
   | { name: "experiment"; id: string }
+  | { name: "case-study" }
   | { name: "questions" }
   | { name: "compare" }
   | { name: "evidence" }
@@ -21,6 +22,8 @@ export function parseHash(hash: string): Route {
       return segments.length > 1
         ? { name: "experiment", id: decodeURIComponent(segments[1]) }
         : { name: "experiments" };
+    case "case-study":
+      return { name: "case-study" };
     case "questions":
       return { name: "questions" };
     case "compare":
@@ -42,6 +45,8 @@ export function hrefFor(route: Route): string {
       return "#/experiments";
     case "experiment":
       return `#/experiments/${encodeURIComponent(route.id)}`;
+    case "case-study":
+      return "#/case-study";
     case "questions":
       return "#/questions";
     case "compare":

@@ -4,6 +4,7 @@ import { parseHash, type Route } from "./router";
 import { OverviewPage } from "../pages/OverviewPage";
 import { ExperimentsPage } from "../pages/ExperimentsPage";
 import { ExperimentDetailPage } from "../pages/ExperimentDetailPage";
+import { CaseStudyPage } from "../pages/CaseStudyPage";
 import { ResearchQuestionsPage } from "../pages/ResearchQuestionsPage";
 import { ComparisonPage } from "../pages/ComparisonPage";
 import { EvidencePage } from "../pages/EvidencePage";
@@ -35,6 +36,9 @@ export function App() {
       break;
     case "experiment":
       page = <ExperimentDetailPage id={route.id} />;
+      break;
+    case "case-study":
+      page = <CaseStudyPage />;
       break;
     case "questions":
       page = <ResearchQuestionsPage />;

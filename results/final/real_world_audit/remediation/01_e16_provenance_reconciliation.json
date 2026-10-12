@@ -1,0 +1,643 @@
+{
+  "artifact": "remediation/01_e16_provenance_reconciliation.json",
+  "generated": "2026-10-09T05:50:15+00:00",
+  "label": "MEASURED (read directly from historical artifacts; no calls made)",
+  "scope": "E16 provenance and provider-call accounting reconciliation, Task 1",
+  "source_of_truth": {
+    "call_counts": "llm_execution.budget_used_calls in each arm's result.json / failure.json",
+    "authorization": "docs/authorization.md §24 (spent) and §25 (never typed), corroborated by config.json.authorization and result.json.authorization",
+    "configuration_and_ceiling": "config.json -> sheet.* and control_fingerprint.*",
+    "execution_outcome": "presence of result.json (completed) vs absence + failure.json (incomplete)",
+    "rejected": {
+      "results/final/final_research/*": "generated 2026-09-30, six days before E16 executed; correct as a dated snapshot; superseded by artifacts for E16 facts; not rewritten",
+      "docs/authorization.md#23": "explicitly dated historical BLOCKED record; superseded by artifacts; never rewritten",
+      "config.json.status / sheet.status / sheet.authorization_state": "pre-execution snapshots; stale by design; documented, not edited"
+    }
+  },
+  "batch": {
+    "batch_id": "B6",
+    "sheet": "docs/authorization.md §24",
+    "benchmark_path": "benchmarks/research_tasks.yaml",
+    "benchmark_id": "research_tasks.yaml:f879e13aea54",
+    "task_set": "T6",
+    "task_count": 6,
+    "population": 4,
+    "generations": 4,
+    "seed": 42,
+    "mutation_strategy": "independent",
+    "mutation_rate": 0.2,
+    "crossover": false,
+    "elite_count": 1,
+    "tournament_size": 3,
+    "cache": "ON_isolated_per_arm",
+    "endpoint": "http://localhost:11434/v1",
+    "max_calls_per_arm": 99,
+    "batch_maximum_calls": 198,
+    "batch_expected_calls": 156,
+    "cloud_fallback": "FORBIDDEN",
+    "paid_fallback": "FORBIDDEN"
+  },
+  "arms": [
+    {
+      "arm_id": "qwen1_5b",
+      "directory": "/home/haripatel07/Documents/College/Sem_7/Project/evoagent/results/final/e16_crossmodel/qwen1_5b",
+      "artifact": "result.json",
+      "artifact_sha256": "99be1245003daeb9f9c1e5a0e707545fb5f1e7e1e47a11b99cc740fe232d601e",
+      "config_sha256": "a1d6701d3c6a17d8f379e8ceb73f325c7350652e4d7af4798d6a6e18d203431c",
+      "state_sha256": "bcb22be7041c0bb188285344d7f0b5b048b122097b14e13302de81bc09ff5f05",
+      "cache_file": "qwen1_5b_cache.json",
+      "cache_sha256": "18ca1cfc49c192d63bc8c14d703565a4ebba9545b79aa86e32649e619a35b6b5",
+      "cache_entries": 48,
+      "model": "qwen2.5:1.5b",
+      "experiment": "E16",
+      "batch": "B6",
+      "experiment_id": "f7bfb4f6-9db4-4173-833c-0136d039c66c",
+      "config_persisted_at": "2026-10-06T12:51:00.689268+00:00",
+      "config_status_stale": "PREPARED_NOT_EXECUTED",
+      "config_phase_stale": "config_persisted",
+      "state_phase": "completed",
+      "state_status": "COMPLETED",
+      "state_updated_at": "2026-10-06T12:53:18.897169+00:00",
+      "state_failure_phase": null,
+      "state_error_type": null,
+      "timestamp": "2026-10-06T12:53:18.883838+00:00",
+      "recorded_at": null,
+      "result_written": true,
+      "status": "COMPLETED",
+      "budget_used_calls": 48,
+      "budget_max_calls": 99,
+      "budget_remaining": 51,
+      "successful_calls": 48,
+      "failed_calls": 0,
+      "cache_hits": 49,
+      "cache_misses": 48,
+      "failure_counts": {},
+      "failure_events": [],
+      "latency": {
+        "count": 48,
+        "mean_ms": 2876.184,
+        "median_ms": 1735.234,
+        "p95_ms": 17106.767,
+        "max_ms": 22039.67,
+        "total_ms": 138056.83
+      },
+      "tokens": {
+        "available": true,
+        "prompt_tokens": 5545,
+        "completion_tokens": 739,
+        "total_tokens": 6284,
+        "unavailable_reason": null
+      },
+      "fitness": {
+        "best": 0.8333333333333334,
+        "final_generation_best": 0.8333333333333334,
+        "final_generation_mean": 0.8333333333333334,
+        "mean_over_generations": 0.7604166666666667
+      },
+      "fitness_progression": [
+        {
+          "generation": 0,
+          "best_fitness": 0.8333333333333334,
+          "average_fitness": 0.7083333333333333,
+          "best_agent_id": "agent_003",
+          "diversity": 1.0,
+          "diversity_population_size": 4,
+          "preservation_triggered": null,
+          "immigrant_count": null,
+          "diversity_before": null,
+          "diversity_after": null
+        },
+        {
+          "generation": 1,
+          "best_fitness": 0.8333333333333334,
+          "average_fitness": 0.7916666666666667,
+          "best_agent_id": "agent_001",
+          "diversity": 0.75,
+          "diversity_population_size": 4,
+          "preservation_triggered": null,
+          "immigrant_count": null,
+          "diversity_before": null,
+          "diversity_after": null
+        },
+        {
+          "generation": 2,
+          "best_fitness": 0.8333333333333334,
+          "average_fitness": 0.7083333333333334,
+          "best_agent_id": "agent_001",
+          "diversity": 0.75,
+          "diversity_population_size": 4,
+          "preservation_triggered": null,
+          "immigrant_count": null,
+          "diversity_before": null,
+          "diversity_after": null
+        },
+        {
+          "generation": 3,
+          "best_fitness": 0.8333333333333334,
+          "average_fitness": 0.8333333333333334,
+          "best_agent_id": "agent_001",
+          "diversity": 0.5,
+          "diversity_population_size": 4,
+          "preservation_triggered": null,
+          "immigrant_count": null,
+          "diversity_before": null,
+          "diversity_after": null
+        }
+      ],
+      "partial": null,
+      "authorization_config": {
+        "granted": true,
+        "session_date": "2026-10-06T12:51:00.688052+00:00",
+        "sheet": "docs/authorization.md §24",
+        "batch": "B6",
+        "batch_ceiling": 198,
+        "batch_expected": 156,
+        "model": "qwen2.5:1.5b",
+        "arm_id": "qwen1_5b"
+      },
+      "authorization_result": {
+        "granted": true,
+        "session_date": "2026-10-06T12:51:00.688052+00:00",
+        "sheet": "docs/authorization.md §24"
+      },
+      "authorization_failure_field": null,
+      "note": null,
+      "error": null,
+      "notes": [
+        "B6 arm run: identical model, evaluator, fitness definition, task set and telemetry as every other arm in the same comparison and as E1/E2/E4.",
+        "Single seed (42): descriptive comparisons only, no significance claim.",
+        "Never compared against historical mock data."
+      ],
+      "sheet_status_stale": "PREPARED_UNPERFORMED",
+      "sheet_authorization_state_stale": "PREPARED - NOT GRANTED, NOT TYPED, NOT EXECUTED",
+      "cache_policy": "ON — one isolated cache file per arm, never shared across arms or models (cache keys include the model)",
+      "guardrails_cache_path": "/home/haripatel07/Documents/College/Sem_7/Project/evoagent/results/final/e16_crossmodel/qwen1_5b/qwen1_5b_cache.json"
+    },
+    {
+      "arm_id": "llama3_2",
+      "directory": "/home/haripatel07/Documents/College/Sem_7/Project/evoagent/results/final/e16_crossmodel/llama3_2",
+      "artifact": "failure.json",
+      "artifact_sha256": "d8c149b20f549d68aeb7b48453587fc0c19f8aa1f86712c4f9efa209d707e373",
+      "config_sha256": "723d49e5ce8f1936ecdf3254e00aba4155ea472b4d9e4d6b5ce6c2136d8464c6",
+      "state_sha256": "1f404aac31768e455bf5a2df6ca9e9f3e65f40583cdcec76b498159d553fcb41",
+      "cache_file": "llama3_2_cache.json",
+      "cache_sha256": "5d943449fda02946cd3ec027a14611fa3fc5c9bb708e7d22ae24b08fd09f3194",
+      "cache_entries": 51,
+      "model": "llama3.2:latest",
+      "experiment": "E16",
+      "batch": "B6",
+      "experiment_id": null,
+      "config_persisted_at": "2026-10-06T12:53:18.905343+00:00",
+      "config_status_stale": "PREPARED_NOT_EXECUTED",
+      "config_phase_stale": "config_persisted",
+      "state_phase": "failed",
+      "state_status": "IN_PROGRESS",
+      "state_updated_at": "2026-10-06T13:03:06.403213+00:00",
+      "state_failure_phase": "validation",
+      "state_error_type": "B3BatchError",
+      "timestamp": null,
+      "recorded_at": "2026-10-06T13:03:06.324857+00:00",
+      "result_written": false,
+      "status": "INCOMPLETE_NOT_COMPLETED",
+      "budget_used_calls": 54,
+      "budget_max_calls": 99,
+      "budget_remaining": 45,
+      "successful_calls": 51,
+      "failed_calls": 3,
+      "cache_hits": 43,
+      "cache_misses": 54,
+      "failure_counts": {
+        "provider_call:non_retryable": 3
+      },
+      "failure_events": [
+        {
+          "error_class": "TimeoutError",
+          "category": "non_retryable",
+          "retryable": false,
+          "attempt": 1,
+          "timestamp": "2026-10-06T12:55:11.760498+00:00",
+          "layer": "provider_call"
+        },
+        {
+          "error_class": "TimeoutError",
+          "category": "non_retryable",
+          "retryable": false,
+          "attempt": 1,
+          "timestamp": "2026-10-06T12:59:18.559644+00:00",
+          "layer": "provider_call"
+        },
+        {
+          "error_class": "TimeoutError",
+          "category": "non_retryable",
+          "retryable": false,
+          "attempt": 1,
+          "timestamp": "2026-10-06T13:02:17.764524+00:00",
+          "layer": "provider_call"
+        }
+      ],
+      "latency": {
+        "count": 54,
+        "mean_ms": 10872.201,
+        "median_ms": 4539.84,
+        "p95_ms": 47785.273,
+        "max_ms": 60063.403,
+        "total_ms": 587098.829
+      },
+      "tokens": {
+        "available": true,
+        "prompt_tokens": 6551,
+        "completion_tokens": 1319,
+        "total_tokens": 7870,
+        "unavailable_reason": null
+      },
+      "fitness": null,
+      "fitness_progression": null,
+      "partial": {
+        "generations_completed": 4,
+        "fitness_progression": [
+          {
+            "generation": 0,
+            "best_fitness": 0.6666666666666666,
+            "average_fitness": 0.625,
+            "diversity": 1.0
+          },
+          {
+            "generation": 1,
+            "best_fitness": 0.8333333333333334,
+            "average_fitness": 0.6666666666666666,
+            "diversity": 1.0
+          },
+          {
+            "generation": 2,
+            "best_fitness": 0.8333333333333334,
+            "average_fitness": 0.6666666666666666,
+            "diversity": 0.75
+          },
+          {
+            "generation": 3,
+            "best_fitness": 0.8333333333333334,
+            "average_fitness": 0.7916666666666667,
+            "diversity": 0.5
+          }
+        ]
+      },
+      "authorization_config": {
+        "granted": true,
+        "session_date": "2026-10-06T12:51:00.688052+00:00",
+        "sheet": "docs/authorization.md §24",
+        "batch": "B6",
+        "batch_ceiling": 198,
+        "batch_expected": 156,
+        "model": "llama3.2:latest",
+        "arm_id": "llama3_2"
+      },
+      "authorization_result": null,
+      "authorization_failure_field": null,
+      "note": "Execution did not complete cleanly. This attempt never wrote result.json, the experiment is never marked COMPLETED, and the recorded call counters are the actual in-process counters at the moment of failure.",
+      "error": "Experiment run recorded 3 failed provider calls; the pipeline did not complete cleanly.",
+      "notes": [],
+      "sheet_status_stale": null,
+      "sheet_authorization_state_stale": null,
+      "cache_policy": "ON — one isolated cache file per arm, never shared across arms or models (cache keys include the model)",
+      "guardrails_cache_path": "/home/haripatel07/Documents/College/Sem_7/Project/evoagent/results/final/e16_crossmodel/llama3_2/llama3_2_cache.json"
+    }
+  ],
+  "distinctness": {
+    "arm1_arm2_cache_key_overlap": 0,
+    "arm1_cache_entries": 48,
+    "arm1_cache_misses": 48,
+    "arm1_cache_hits": 49,
+    "arm1_failed_calls": 0,
+    "arm1_arithmetic_entries_plus_failed_equals_misses": true,
+    "arm1_all_calls_fresh": true,
+    "arm2_cache_entries": 51,
+    "arm2_cache_misses": 54,
+    "arm2_cache_hits": 43,
+    "arm2_failed_calls": 3,
+    "arm2_arithmetic_entries_plus_failed_equals_misses": true,
+    "arm2_all_calls_fresh": true,
+    "arm2_cache_overlap_with_any_other_cache": 0,
+    "isolation_policy": "ON — one isolated cache file per arm, never shared across arms or models (cache keys include the model)",
+    "freshness_rule": "cache file was created empty by the run, so every miss is a fresh provider call; entries + failed_calls == misses because failed calls write no cache entry",
+    "content_matches_in_other_caches_are_not_double_counting": "arm1 keys content-match other arms' keys because the cache-hash input is model+task+genome; the other experiments' counters are their own invocations, arm1 issued 48 additional invocations against its own isolated cache; both are real",
+    "double_counting": false
+  },
+  "call_accounting": {
+    "scopes": {
+      "e0_e15_completed_artifacts": {
+        "count": 27,
+        "calls": 1720,
+        "where_reported": "results/final/final_research/KEY_MEASURED_RESULTS.json (dated 2026-09-30)",
+        "verdict": "correct as a dated snapshot; stale as current status"
+      },
+      "discovered_result_json_all": {
+        "count": 28,
+        "calls": 1768,
+        "where_reported": "content.py total_provider_calls_e0_e15; /api/summary; README",
+        "verdict": "value correct, key wrong (key says e0_e15 but includes 48 E16 calls); omits arm2's 54"
+      },
+      "e16_both_arms": {
+        "calls": 102,
+        "arm1": 48,
+        "arm2": 54,
+        "verdict": "correct; arm2 previously undiscoverable (no result.json)"
+      },
+      "full_repository_total": {
+        "calls": 1822,
+        "verdict": "correct full-repository total; previously unreported"
+      }
+    },
+    "arithmetic": {
+      "e0_e15": 1720,
+      "arm1": 48,
+      "subtotal_shown_as_1768": 1768,
+      "arm2": 54,
+      "total": 1822
+    },
+    "superseded_failure_json": [
+      {
+        "path": "results/final/e4_random_search/failure.json",
+        "used": 216,
+        "result_json_exists": true,
+        "result_used": 217,
+        "rule": "superseded; count only result.json"
+      },
+      {
+        "path": "results/final/e11_popsize/pop_6/failure.json",
+        "used": 72,
+        "result_json_exists": true,
+        "result_used": 73,
+        "rule": "superseded; count only result.json"
+      },
+      {
+        "path": "results/final/e16_crossmodel/llama3_2/failure.json",
+        "used": 54,
+        "result_json_exists": false,
+        "result_used": null,
+        "rule": "additive; 54 calls previously unreported"
+      }
+    ],
+    "naive_glob_would_invent_phantom_calls": 288,
+    "registry_rule": "surface a failure.json only when the same directory contains no result.json"
+  },
+  "per_artifact_calls": {
+    "final/e0_calibration/result.json": {
+      "used": 12,
+      "superseded": false
+    },
+    "final/e10_elitism/elite_0/result.json": {
+      "used": 42,
+      "superseded": false
+    },
+    "final/e10_elitism/elite_2/result.json": {
+      "used": 36,
+      "superseded": false
+    },
+    "final/e11_popsize/pop_2/result.json": {
+      "used": 24,
+      "superseded": false
+    },
+    "final/e11_popsize/pop_6/failure.json": {
+      "used": 72,
+      "superseded": true
+    },
+    "final/e11_popsize/pop_6/result.json": {
+      "used": 73,
+      "superseded": false
+    },
+    "final/e12_efficiency/result.json": {
+      "used": 0,
+      "superseded": false
+    },
+    "final/e13_robustness/result.json": {
+      "used": 55,
+      "superseded": false
+    },
+    "final/e14_ablation/control/result.json": {
+      "used": 54,
+      "superseded": false
+    },
+    "final/e14_ablation/freeze_planning/result.json": {
+      "used": 48,
+      "superseded": false
+    },
+    "final/e14_ablation/freeze_reasoning/result.json": {
+      "used": 54,
+      "superseded": false
+    },
+    "final/e14_ablation/freeze_temperature/result.json": {
+      "used": 36,
+      "superseded": false
+    },
+    "final/e14_ablation/freeze_verification/result.json": {
+      "used": 48,
+      "superseded": false
+    },
+    "final/e15_ten_gen/result.json": {
+      "used": 84,
+      "superseded": false
+    },
+    "final/e16_crossmodel/llama3_2/failure.json": {
+      "used": 54,
+      "superseded": false
+    },
+    "final/e16_crossmodel/qwen1_5b/result.json": {
+      "used": 48,
+      "superseded": false
+    },
+    "final/e1_research_fresh/result.json": {
+      "used": 417,
+      "superseded": false
+    },
+    "final/e2_static/result.json": {
+      "used": 19,
+      "superseded": false
+    },
+    "final/e4_random_search/failure.json": {
+      "used": 216,
+      "superseded": true
+    },
+    "final/e4_random_search/result.json": {
+      "used": 217,
+      "superseded": false
+    },
+    "final/e5_mutation_arms/arm_a_rate_0_0/result.json": {
+      "used": 24,
+      "superseded": false
+    },
+    "final/e5_mutation_arms/arm_b_rate_0_2/result.json": {
+      "used": 42,
+      "superseded": false
+    },
+    "final/e6_llm_guided/result.json": {
+      "used": 51,
+      "superseded": false
+    },
+    "final/e7_crossover/arm_b_crossover/result.json": {
+      "used": 42,
+      "superseded": false
+    },
+    "final/e8_preservation/control_off/result.json": {
+      "used": 48,
+      "superseded": false
+    },
+    "final/e8_preservation/treatment_on/result.json": {
+      "used": 48,
+      "superseded": false
+    },
+    "final/e8_preservation_followup/control_off/result.json": {
+      "used": 54,
+      "superseded": false
+    },
+    "final/e8_preservation_followup/treatment_on/result.json": {
+      "used": 48,
+      "superseded": false
+    },
+    "final/e8_preservation_followup2/control_off/result.json": {
+      "used": 48,
+      "superseded": false
+    },
+    "final/e8_preservation_followup2/treatment_on/result.json": {
+      "used": 42,
+      "superseded": false
+    },
+    "final/e9_mutation_rate/rate_0_4/result.json": {
+      "used": 54,
+      "superseded": false
+    }
+  },
+  "stale_by_design_fields": [
+    {
+      "field": "results/final/e16_crossmodel/qwen1_5b/config.json#status",
+      "value": "PREPARED_NOT_EXECUTED",
+      "written_at": "2026-10-06T12:51:00.689268+00:00",
+      "contradicted_by": "result.json.status=COMPLETED; state.phase=completed",
+      "ruling": "stale by design - do not edit"
+    },
+    {
+      "field": "results/final/e16_crossmodel/qwen1_5b/config.json#phase",
+      "value": "config_persisted",
+      "written_at": "2026-10-06T12:51:00.689268+00:00",
+      "contradicted_by": "state.phase=completed",
+      "ruling": "stale by design"
+    },
+    {
+      "field": "results/final/e16_crossmodel/qwen1_5b/result.json#sheet.status",
+      "value": "PREPARED_UNPERFORMED",
+      "written_at": null,
+      "contradicted_by": "the artifact it sits inside",
+      "ruling": "stale by design - sheet block is a verbatim pre-execution copy"
+    },
+    {
+      "field": "results/final/e16_crossmodel/qwen1_5b/result.json#sheet.authorization_state",
+      "value": "PREPARED - NOT GRANTED, NOT TYPED, NOT EXECUTED",
+      "written_at": null,
+      "contradicted_by": "authorization.granted=true; §24.6 ON FILE - SPENT 2026-10-06",
+      "ruling": "stale by design"
+    },
+    {
+      "field": "results/final/e16_crossmodel/llama3_2/config.json#status",
+      "value": "PREPARED_NOT_EXECUTED",
+      "written_at": "2026-10-06T12:53:18.905343+00:00",
+      "contradicted_by": "state.phase=failed (it executed, then failed)",
+      "ruling": "stale by design"
+    },
+    {
+      "field": "results/final/e16_crossmodel/llama3_2/config.json#sheet.authorization_state",
+      "value": "PREPARED - NOT GRANTED, NOT TYPED, NOT EXECUTED",
+      "written_at": "2026-10-06T12:53:18.905343+00:00",
+      "contradicted_by": "authorization.granted=true in the same file",
+      "ruling": "stale by design"
+    },
+    {
+      "field": "results/final/e16_crossmodel/llama3_2/config.json#sheet.confirmation.typed_in_session",
+      "value": false,
+      "written_at": "2026-10-06T12:53:18.905343+00:00",
+      "contradicted_by": "authorization.user_confirmation_received in the same file",
+      "ruling": "stale by design"
+    },
+    {
+      "field": "results/final/e16_crossmodel/llama3_2/failure.json#authorization",
+      "value": null,
+      "written_at": "2026-10-06T13:03:06.324857+00:00",
+      "contradicted_by": "config.json.authorization.granted=true",
+      "ruling": "absent, not denied; provenance lives in config.json and §24"
+    }
+  ],
+  "e16_status_claims": [
+    {
+      "claim": "E16 PREPARED / NOT AUTHORIZED / NOT EXECUTED (§24 on file)",
+      "location": "docs/authorization.md §23",
+      "date": "2026-09-30",
+      "verdict": "correct as a dated historical record; superseded by artifacts; never rewritten"
+    },
+    {
+      "claim": "status=PREPARED_UNPERFORMED; authorization_state=PREPARED - NOT GRANTED...",
+      "location": "sheet block in result.json and both config.json",
+      "date": "2026-10-06 pre-execution",
+      "verdict": "stale by design"
+    },
+    {
+      "claim": "§24.6 ON FILE - SPENT 2026-10-06; §24.8 execution record; granted=true",
+      "location": "docs/authorization.md §24 + config.json + result.json",
+      "date": "2026-10-06",
+      "verdict": "AUTHORITATIVE"
+    },
+    {
+      "claim": "§25 PREPARED / NOT AUTHORIZED / NOT EXECUTED; §25.6 ON FILE - NEVER BEEN TYPED; 0 calls",
+      "location": "docs/authorization.md §25",
+      "date": "2026-10-06",
+      "verdict": "AUTHORITATIVE for the recovery"
+    },
+    {
+      "claim": "EXPERIMENT_NOTES/RQ-XMODEL/conclusion state arm1 COMPLETED arm2 INCOMPLETE",
+      "location": "src/evoagent/dashboard/content.py L92-96, L285, L296",
+      "date": "2026-10-07",
+      "verdict": "already corrected"
+    },
+    {
+      "claim": "limitations_headline: prepared but not authorized and not executed (§24, 0 calls)",
+      "location": "content.py L429",
+      "date": "stale",
+      "verdict": "FALSE - fix in Task 2"
+    },
+    {
+      "claim": "limitations detail: PREPARED / NOT AUTHORIZED / NOT EXECUTED (§24, 0 calls)",
+      "location": "content.py L320",
+      "date": "stale",
+      "verdict": "FALSE - fix in Task 2"
+    },
+    {
+      "claim": "blocked_experiments: [\"E16\"] contradicting distinct_experiments and completed_artifacts=28",
+      "location": "content.py L412-413",
+      "date": "stale",
+      "verdict": "self-contradictory - fix in Task 2"
+    },
+    {
+      "claim": "E16 PREPARED / NOT AUTHORIZED / NOT EXECUTED ... 0 calls",
+      "location": "README.md, docs/experiment.md, context.md, docs/PACKAGE_MANIFEST.md, docs/review1_demo.md, docs/review1_evidence.md",
+      "date": "2026-10-06 17:27-17:43 IST (38-46 min before execution)",
+      "verdict": "stale current-status claims - fix in Task 2b"
+    },
+    {
+      "claim": "E16 BLOCKED; 27 artifacts; 1720 provider calls",
+      "location": "results/final/final_research/*",
+      "date": "2026-09-30",
+      "verdict": "correct as a dated snapshot; label as superseded, do not rewrite"
+    },
+    {
+      "claim": "README test count 845; dashboard TEST_SUITE.passed 910",
+      "location": "README.md, content.py L26",
+      "date": "stale",
+      "verdict": "both stale; suite reports 928 - update from measured value only"
+    }
+  ],
+  "reconciled_sentence": "E16 was authorized in §24 on 2026-10-06 (12:51:00 UTC) and executed as two arms: the qwen1_5b arm COMPLETED (48/99 calls, best 0.8333, mean-over-generations 0.7604); the llama3_2 arm is INCOMPLETE (54/99 calls consumed, 51 successful, 3 non-retryable TimeoutError rejections, all 4 generations of partial fitness recorded, never wrote result.json). §25 recovery is PREPARED / NOT AUTHORIZED / NOT EXECUTED with 0 calls. Cross-model conclusions therefore remain unavailable.",
+  "not_done": [
+    "no result.json / failure.json / config.json / state.json / cache file created, edited or deleted",
+    "none of the 24 PROTECTED_ARTIFACTS touched",
+    "docs/authorization.md §23 not rewritten; §24/§25 not rewritten",
+    "results/final/final_research/* not rewritten",
+    "no provider call, no model pull, no gate opened, no experiment rerun, no commit/push"
+  ]
+}

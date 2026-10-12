@@ -25,6 +25,7 @@ describe("hash router", () => {
   });
 
   it("parses every top-level page", () => {
+    expect(parseHash("#/case-study")).toEqual({ name: "case-study" });
     expect(parseHash("#/questions")).toEqual({ name: "questions" });
     expect(parseHash("#/compare")).toEqual({ name: "compare" });
     expect(parseHash("#/evidence")).toEqual({ name: "evidence" });
@@ -38,6 +39,7 @@ describe("hash router", () => {
   it("builds stable hrefs", () => {
     expect(hrefFor({ name: "overview" })).toBe("#/");
     expect(hrefFor({ name: "experiments" })).toBe("#/experiments");
+    expect(hrefFor({ name: "case-study" })).toBe("#/case-study");
     expect(hrefFor({ name: "questions" })).toBe("#/questions");
     expect(hrefFor({ name: "compare" })).toBe("#/compare");
     expect(hrefFor({ name: "evidence" })).toBe("#/evidence");

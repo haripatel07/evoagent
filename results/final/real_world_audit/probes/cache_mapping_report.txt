@@ -1,0 +1,21 @@
+building research index ...
+index size 14544
+
+=== results/final/e0_calibration/e0_cache.json ===
+entries=12 mapped=12 unmapped=0
+  code_001   genome=('direct', 'concise', 'self_check', 0.24) -> '3'
+  code_001   genome=('direct', 'concise', 'none', 0.59) -> '3'
+  instr_001  genome=('direct', 'concise', 'none', 0.59) -> 'Yellow'
+  instr_001  genome=('direct', 'concise', 'self_check', 0.24) -> 'Yellow'
+  plan_001   genome=('direct', 'concise', 'self_check', 0.24) -> 'Boil water.'
+  plan_001   genome=('direct', 'concise', 'none', 0.59) -> 'boil water'
+  reas_001   genome=('direct', 'concise', 'self_check', 0.24) -> '10:00'
+  reas_001   genome=('direct', 'concise', 'none', 0.59) -> '10:00'
+  struct_001 genome=('direct', 'concise', 'self_check', 0.24) -> '```json\n{\n  "name": "ada",\n  "role": "programmer"\n}\n```'
+  struct_001 genome=('direct', 'concise', 'none', 0.59) -> '```json\n{\n  "name": "ada",\n  "role": "programmer"\n}\n```'
+  ver_001    genome=('direct', 'concise', 'none', 0.59) -> 'TypeError'
+  ver_001    genome=('direct', 'concise', 'self_check', 0.24) -> 'TypeError'
+
+=== results/research_cache.json ===
+entries=780 mapped=0 unmapped=780
+  UNMAPPED: 780 outputs

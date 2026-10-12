@@ -74,12 +74,29 @@ def test_non_get_methods_rejected_with_allow_header(server, method):
 def test_summary_reports_recorded_totals(server):
     status, payload, _, _ = request("GET", "/api/summary", server)
     assert status == 200
-    # Recorded in the historical summary; unchanged by this pass.
-    assert payload["completed_artifacts"] == 27
-    assert payload["completed_experiments"] == 15
+    # Computed from the artifacts at request time, not hard-coded.
+    assert payload["completed_artifacts"] == 28
+    assert payload["total_artifacts"] == 29
+    assert payload["incomplete_artifacts"] == 1
+    assert payload["completed_experiments"] == 16
+    assert payload["incomplete_experiments"] == ["E16"]
+    # Correctly scoped: the legacy key no longer carries E16 arm 1's 48 calls.
     assert payload["total_provider_calls_e0_e15"] == 1720
+    assert payload["total_provider_calls"] == 1822
+    assert payload["provider_calls"] == {
+        "e0_e15": 1720,
+        "e16_completed_arm": 48,
+        "e16_incomplete_arm": 54,
+        "e16_total": 102,
+        "total": 1822,
+        "scope_note": payload["provider_calls"]["scope_note"],
+        "reconciliation": payload["provider_calls"]["reconciliation"],
+    }
     assert payload["unanswered_rq_count"] == 1
-    assert payload["blocked_count"] == 1
+    # Nothing is blocked from running; the blocked thing is RQ-XMODEL.
+    assert payload["blocked_experiments"] == []
+    assert payload["blocked_count"] == 0
+    assert payload["blocked_rq_count"] == 1
     assert payload["read_only"] is True
     assert "qwen2.5:1.5b" in payload["models"]
 
@@ -90,7 +107,7 @@ def test_experiment_list_is_deterministic(server):
     status, second, _, _ = request("GET", "/api/experiments", server)
     assert status == 200
     assert [row["id"] for row in first["experiments"]] == [row["id"] for row in second["experiments"]]
-    assert first["count"] == len(first["experiments"]) == 27
+    assert first["count"] == len(first["experiments"]) == 29
     assert first["read_only"] is True
 
 
@@ -160,6 +177,7 @@ def test_all_documented_api_endpoints_respond(server):
         "/api/research-questions",
         "/api/evidence",
         "/api/limitations",
+        "/api/case-study",
         "/api/system",
     ):
         status, _, _, _ = request("GET", path, server)
@@ -200,7 +218,8 @@ def test_evidence_lists_historical_and_experiment_artifacts(server):
     status, payload, _, _ = request("GET", "/api/evidence", server)
     assert status == 200
     assert payload["read_only"] is True
-    assert len(payload["experiment_artifacts"]) == 27
+    assert len(payload["experiment_artifacts"]) == 29
+    assert payload["live_totals"]["provider_calls_total"] == 1822
     assert payload["historical_artifacts"], "frozen evidence must remain visible"
     paths = [item["path"] for item in payload["historical_artifacts"]]
     assert "results/review1_result.json" in paths
@@ -211,6 +230,19 @@ def test_limitations_are_present(server):
     assert status == 200
     assert payload["count"] == len(payload["limitations"]) > 0
     assert payload["full_list"].startswith("results/")
+
+
+def test_case_study_endpoint_reports_honest_incomplete_status(server):
+    status, payload, _, _ = request("GET", "/api/case-study", server)
+    assert status == 200
+    assert payload["read_only"] is True
+    assert "INCOMPLETE" in payload["status"]
+    assert payload["documented_in"] == "docs/CASE_STUDY_RESULTS.md"
+    assert payload["pilot"]["ifeval"]["naive"]["mean_score"] == 0.45
+    assert len(payload["evolution"]["generations"]) == 8
+    assert round(payload["evolution"]["max_best_fitness"], 3) == 0.542
+    assert all("NOT TESTED" in claim["status"] for claim in payload["claims"])
+    assert len(payload["arms"]) == 6
 
 
 def test_system_endpoint_declares_read_only_dashboard(server):

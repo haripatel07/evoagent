@@ -1,0 +1,16 @@
+{
+  "generations": [
+    {
+      "generation": 0,
+      "best_fitness": 0.0,
+      "average_fitness": 0.0,
+      "best_agent_id": "agent_001"
+    },
+    {
+      "generation": 1,
+      "best_fitness": 0.8,
+      "average_fitness": 0.26666666666666666,
+      "best_agent_id": "agent_003"
+    }
+  ]
+}

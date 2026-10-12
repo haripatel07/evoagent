@@ -47,6 +47,9 @@ export type StatusTone = "ok" | "warn" | "danger" | "neutral" | "info";
 /** Map an artifact status string to a visual tone (presentation only). */
 export function statusTone(status: string): StatusTone {
   const value = status.toUpperCase();
+  // Incomplete must be checked before Completed: "INCOMPLETE_NOT_COMPLETED"
+  // contains the substring "COMPLETED" and would otherwise render as a success.
+  if (value.includes("INCOMPLETE")) return "warn";
   if (value.includes("BLOCKED") || value.includes("FAILED")) return "danger";
   if (value.includes("RECOVERY")) return "warn";
   if (value.includes("COMPLETED") || value === "OK" || value === "AVAILABLE") return "ok";

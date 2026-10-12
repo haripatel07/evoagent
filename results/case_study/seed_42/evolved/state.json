@@ -1,0 +1,60 @@
+{
+  "completed_generations": [
+    {
+      "generation": 0,
+      "best_fitness": 0.5416666666666666,
+      "average_fitness": 0.375,
+      "best_agent_id": "agent_001",
+      "timestamp": "2026-10-10T12:20:32+0530"
+    },
+    {
+      "generation": 1,
+      "best_fitness": 0.4861111111111111,
+      "average_fitness": 0.46527777777777785,
+      "best_agent_id": "agent_003",
+      "timestamp": "2026-10-10T12:32:46+0530"
+    },
+    {
+      "generation": 2,
+      "best_fitness": 0.3888888888888889,
+      "average_fitness": 0.2523148148148148,
+      "best_agent_id": "agent_001",
+      "timestamp": "2026-10-10T13:10:48+0530"
+    },
+    {
+      "generation": 3,
+      "best_fitness": 0.4166666666666667,
+      "average_fitness": 0.34722222222222227,
+      "best_agent_id": "agent_004",
+      "timestamp": "2026-10-10T13:45:40+0530"
+    },
+    {
+      "generation": 4,
+      "best_fitness": 0.2916666666666667,
+      "average_fitness": 0.2152777777777778,
+      "best_agent_id": "agent_006",
+      "timestamp": "2026-10-10T14:10:06+0530"
+    },
+    {
+      "generation": 5,
+      "best_fitness": 0.47222222222222227,
+      "average_fitness": 0.4166666666666667,
+      "best_agent_id": "agent_006",
+      "timestamp": "2026-10-10T14:30:15+0530"
+    },
+    {
+      "generation": 6,
+      "best_fitness": 0.4583333333333333,
+      "average_fitness": 0.4166666666666667,
+      "best_agent_id": "agent_005",
+      "timestamp": "2026-10-10T15:02:46+0530"
+    },
+    {
+      "generation": 7,
+      "best_fitness": 0.5277777777777778,
+      "average_fitness": 0.4861111111111111,
+      "best_agent_id": "agent_005",
+      "timestamp": "2026-10-10T17:59:46+0530"
+    }
+  ]
+}

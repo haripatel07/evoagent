@@ -1,12 +1,15 @@
-"""Normalize the heterogeneous E0-E15 result artifacts into one read-only view.
+"""Normalize the heterogeneous E0-E16 result artifacts into one read-only view.
 
-The artifacts were written by several generations of experiment drivers, so four
-shapes exist in results/final/**/result.json:
+The artifacts were written by several generations of experiment drivers, so five
+shapes exist in results/final/**:
 
   * metadata-wrapped      (E0, E1)  -> flat values live under ``metadata``
   * flat arm              (E5-E11, E14, E15, E8, E2, E4, E6, E7, E9, E10)
   * robustness            (E13)     -> no generations, has a ``robustness`` block
   * analysis-only         (E12)     -> no execution statistics at all
+  * incomplete            (E16 llama3_2) -> ``failure.json``: real execution
+    statistics and a ``partial`` block, but no ``fitness`` block and no
+    ``generations``. Its status is ``INCOMPLETE_NOT_COMPLETED``.
 
 Invariant enforced here: every surfaced number is copied from the artifact.
 A field that is absent is reported as None (the UI renders "Not recorded");
@@ -375,6 +378,10 @@ def normalize(artifact_id: str, artifact_path: str, data: Any) -> Optional[dict]
 
     limitations = data.get("limitations") if isinstance(data.get("limitations"), list) else None
     notes = data.get("notes") if isinstance(data.get("notes"), list) else None
+    # An attempt that never completed writes no fitness block; it records the
+    # generations it did finish under `partial`. Surfaced separately so the UI
+    # can show what happened without ever presenting it as a completed result.
+    partial = data.get("partial") if isinstance(data.get("partial"), dict) else None
 
     return {
         "id": artifact_id,
@@ -385,7 +392,10 @@ def normalize(artifact_id: str, artifact_path: str, data: Any) -> Optional[dict]
         "batch": _first(data.get("batch"), meta.get("batch"), data.get("authorization_batch")),
         "status": str(_first(data.get("status"), meta.get("status"), "UNKNOWN")),
         "experiment_id": _first(data.get("experiment_id"), meta.get("experiment_id")),
-        "timestamp": _first(data.get("timestamp"), meta.get("timestamp")),
+        # `recorded_at` is what an incomplete artifact stamps itself with; a
+        # completed one carries `timestamp`. Both mean "when this artifact was
+        # written"; neither is ever synthesized.
+        "timestamp": _first(data.get("timestamp"), meta.get("timestamp"), data.get("recorded_at")),
         "analysis_only": analysis_only,
         "model": model,
         "endpoint": endpoint,
@@ -433,6 +443,7 @@ def normalize(artifact_id: str, artifact_path: str, data: Any) -> Optional[dict]
         "populations": _populations(data),
         "fitness": fitness,
         "fitness_sources": fitness_sources,
+        "partial": partial,
         "progression": _progression(runs),
         "diversity": _diversity(data, runs),
         "lineage": _lineage(data, runs),

@@ -1,0 +1,107 @@
+{
+  "experiment": "E16",
+  "status": "INCOMPLETE_NOT_COMPLETED",
+  "phase": "validation",
+  "error_type": "B3BatchError",
+  "error": "Experiment run recorded 3 failed provider calls; the pipeline did not complete cleanly.",
+  "recorded_at": "2026-10-06T13:03:06.324857+00:00",
+  "llm_execution": {
+    "successful_calls": 51,
+    "failed_calls": 3,
+    "retries": 0,
+    "cache_hits": 43,
+    "cache_misses": 54,
+    "budget_max_calls": 99,
+    "budget_used_calls": 54,
+    "budget_remaining": 45,
+    "budget_exhausted": false,
+    "failure_events": [
+      {
+        "event_id": "fail_0001",
+        "layer": "provider_call",
+        "category": "non_retryable",
+        "agent_id": null,
+        "task_id": null,
+        "error_class": "TimeoutError",
+        "message": "timed out",
+        "retryable": false,
+        "attempt": 1,
+        "timestamp": "2026-10-06T12:55:11.760498+00:00"
+      },
+      {
+        "event_id": "fail_0002",
+        "layer": "provider_call",
+        "category": "non_retryable",
+        "agent_id": null,
+        "task_id": null,
+        "error_class": "TimeoutError",
+        "message": "timed out",
+        "retryable": false,
+        "attempt": 1,
+        "timestamp": "2026-10-06T12:59:18.559644+00:00"
+      },
+      {
+        "event_id": "fail_0003",
+        "layer": "provider_call",
+        "category": "non_retryable",
+        "agent_id": null,
+        "task_id": null,
+        "error_class": "TimeoutError",
+        "message": "timed out",
+        "retryable": false,
+        "attempt": 1,
+        "timestamp": "2026-10-06T13:02:17.764524+00:00"
+      }
+    ],
+    "failure_counts": {
+      "provider_call:non_retryable": 3
+    },
+    "latency": {
+      "count": 54,
+      "mean_ms": 10872.201,
+      "median_ms": 4539.84,
+      "p95_ms": 47785.273,
+      "max_ms": 60063.403,
+      "total_ms": 587098.829
+    },
+    "tokens": {
+      "available": true,
+      "prompt_tokens": 6551,
+      "completion_tokens": 1319,
+      "total_tokens": 7870,
+      "unavailable_reason": null
+    }
+  },
+  "partial": {
+    "generations_completed": 4,
+    "fitness_progression": [
+      {
+        "generation": 0,
+        "best_fitness": 0.6666666666666666,
+        "average_fitness": 0.625,
+        "diversity": 1.0
+      },
+      {
+        "generation": 1,
+        "best_fitness": 0.8333333333333334,
+        "average_fitness": 0.6666666666666666,
+        "diversity": 1.0
+      },
+      {
+        "generation": 2,
+        "best_fitness": 0.8333333333333334,
+        "average_fitness": 0.6666666666666666,
+        "diversity": 0.75
+      },
+      {
+        "generation": 3,
+        "best_fitness": 0.8333333333333334,
+        "average_fitness": 0.7916666666666667,
+        "diversity": 0.5
+      }
+    ]
+  },
+  "result_written": false,
+  "cache_path": "/home/haripatel07/Documents/College/Sem_7/Project/evoagent/results/final/e16_crossmodel/llama3_2/llama3_2_cache.json",
+  "note": "Execution did not complete cleanly. This attempt never wrote result.json, the experiment is never marked COMPLETED, and the recorded call counters are the actual in-process counters at the moment of failure."
+}

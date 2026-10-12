@@ -116,14 +116,14 @@ pytest -q --ignore=tests/repo/test_evaluation.py
 ```
 
 ```text
-881 passed
+1094 passed
 ```
 
 The `--ignore` flag works around one pre-existing, documented collection issue: `tests/repo/test_evaluation.py` shares the module basename `test_evaluation` with `tests/evaluation/test_evaluation.py`, so pytest reports an import-file mismatch. The test file itself is valid and is left in place.
 
-Always verify the count by running the suite — it has grown with each phase (251 → 310 → 348 → 427 → 514 → 617 → 722 → 845 → 871 → 881).
+Always verify the count by running the suite — it has grown with each phase (251 → 310 → 348 → 427 → 514 → 617 → 722 → 845 → 871 → 881 → 910 → 928 → 933 → 946 → 947 → 1062 → 1079 → 1081 → 1094, verified 2026-10-12).
 
-The suite covers genome and population behavior, benchmark loading and scoring, the evolution engine, execution guardrails (budget/cache/retry/stats), every experiment runner, and the dashboard — all with deterministic fakes and stubs, with zero external calls.
+The suite covers genome and population behavior, benchmark loading and scoring, the evolution engine, execution guardrails (budget/cache/retry/stats), every experiment runner, the offline CLI (`eval | analyze | demo | run`), and the dashboard — all with deterministic fakes and stubs, with zero external calls.
 
 ---
 
@@ -200,7 +200,7 @@ evoagent/
 │   ├── llm/                  #   provider client + budget/cache/retry guardrails
 │   ├── dashboard/            #   read-only API + content (serves frontend/dist)
 │   ├── repo/                 #   bounded repository diagnosis/patch scaffolding
-│   ├── __main__.py           #   `python -m evoagent` (Review 1 deterministic run)
+│   ├── __main__.py           #   `python -m evoagent [demo|run|eval|analyze]` (offline CLI)
 │   ├── smoke.py, real_llm.py, pilot.py   # CLI entry points (require authorization)
 │
 ├── frontend/                 # React + TypeScript dashboard UI (Vite build -> frontend/dist)
@@ -215,7 +215,10 @@ evoagent/
 │                             #   llm, experiments, dashboard, repo)
 │
 ├── benchmarks/               # review1 (frozen) / smoke_llm / research / code_ai tasks
+│                             #   + ifeval_train / ifeval_test / gsm8k_150 (verifiable)
 ├── docs/                     # architecture, experiment, authorization, review material
+│   ├── PROJECT_PLAN.md       #   7-day engineering plan (closed 2026-10-11)
+│   ├── CASE_STUDY_RESULTS.md #   honest status + numbers for the IFEval/GSM8K case study
 │   └── PACKAGE_MANIFEST.md   #   what is in this package and where to start
 │
 └── results/
@@ -235,7 +238,8 @@ Everything below runs offline with no provider access:
 
 | What | Command |
 |---|---|
-| Review 1 deterministic run | `python -m evoagent` |
+| Review 1 deterministic run | `python -m evoagent` (same as `python -m evoagent demo`) |
+| Offline CLI | `python -m evoagent {demo,run,eval,analyze}` (mock executor / read-only; no provider calls) |
 | Fitness chart | `python scripts/plot_review1_results.py` (requires the optional `[plot]` extra — `pip install -e ".[plot]"`) |
 | Research artifact analysis | `python scripts/analyze_research_results.py` |
 | Test suite | `pytest -q --ignore=tests/repo/test_evaluation.py` |
@@ -251,7 +255,7 @@ Real-LLM experiments (E0–E15) were executed under per-batch authorization agai
 
 ## Research Status
 
-Research is **complete with documented limitations**. Every experiment in the planned E0–E16 matrix is either completed with evidence or explicitly blocked with a recorded reason.
+Research is **E0–E15 complete; E16 partially executed; documented limitations**. Every experiment in the planned E0–E16 matrix has evidence in `results/final/`: E0–E15 are COMPLETED, and **E16 was authorized in-session and executed on 2026-10-06** (`docs/authorization.md` §24, confirmation string SPENT) with one arm completed and one arm incomplete. The §25 recovery sheet is **PREPARED / NOT AUTHORIZED / NOT EXECUTED**.
 
 **Completed — all EXECUTED / COMPLETED (evidence in `results/final/`):**
 
@@ -268,7 +272,7 @@ Research is **complete with documented limitations**. Every experiment in the pl
 | E14 (gene ablation) | control + 4 frozen-gene arms |
 | E15 (10-generation) | 10 generations on T6 |
 
-**Total provider calls (E0–E15):** 1,720, summed from the 27 completed `result.json` artifacts.
+**Total provider calls:** 1,822 — 1,720 across the 27 completed E0–E15 `result.json` artifacts, plus 48 (E16 arm `qwen1_5b`, COMPLETED) and 54 (E16 arm `llama3_2`, INCOMPLETE, recorded in its `failure.json`). Per-scope reconciliation: [`results/final/real_world_audit/remediation/01_e16_provenance_reconciliation.md`](results/final/real_world_audit/remediation/01_e16_provenance_reconciliation.md).
 
 **Headline findings (all descriptive; single-seed unless noted):**
 
@@ -279,9 +283,35 @@ Research is **complete with documented limitations**. Every experiment in the pl
 - **E14 ablation:** all five arms reached best fitness 0.8333; final-generation means ranged 0.5833 (verification frozen) to 0.8333 (control). No gene is claimed to be "important."
 - **E15:** best fitness 0.8333 flat from generation 0; diversity declined 1.0 → 0.75; 0 immigrant events.
 
-**Blocked:** **E16 (cross-model)** — the alternative second model (`llama3.2`, 2.02 GB) was pulled on 2026-10-06 with explicit user approval, but E16 still has no experiment module, driver, preflight, test or authorization sheet, and no batch has been authorized. Cross-model conclusions are unavailable until that infrastructure and a fresh in-session authorization exist.
+**Partially executed:** **E16 (cross-model)** — the alternative second model (`llama3.2`, 2.02 GB) was pulled on 2026-10-06 with explicit user approval, and the batch was authorized and run the same day under `docs/authorization.md` **§24** (confirmation string SPENT; gate `E16_AUTHORIZATION_GRANTED` is closed again and ships `False`). Arm `qwen1_5b` **COMPLETED** (48/99 calls, best 0.8333, mean 0.7604); arm `llama3_2` is **INCOMPLETE** (54/99 calls used, 51 ok / 3 non-retryable `TimeoutError`, 4/4 generations, no `result.json`); the driver exited 4. The **§25** recovery sheet is **PREPARED / NOT AUTHORIZED / NOT EXECUTED**, 0 provider calls, and its confirmation string has never been typed. Cross-model conclusions remain unavailable until that recovery executes under a fresh in-session authorization (validity rule 7).
 
 **Not claimed:** no statistical significance tests were run, no improvement over baseline is asserted, and no result is presented as generalizable beyond the tested configuration (local Ollama `qwen2.5:1.5b`, single seed per experiment).
+
+---
+
+## IFEval / GSM8K Case Study (2026-10-09 → 2026-10-11)
+
+A second, benchmark-based phase added standard verifiable benchmarks and a pre-registered
+multi-seed case study on top of the E0–E16 work:
+
+- **Benchmarks:** IFEval (400 train / 141 held-out test) and GSM8K (150), ingested by
+  `scripts/ingest_ifeval.py` / `scripts/ingest_gsm8k.py` into `benchmarks/*.yaml`.
+- **Scorers:** vendored official IFEval checkers (`src/evoagent/evaluation/ifeval/`,
+  834/834 constraints exercised, 832 byte-identical to upstream, deviations documented)
+  plus a numeric-exact-match mode — 46 new scorer tests.
+- **Infrastructure:** bounded ThreadPool evaluation (`EvolutionEngine.max_workers`),
+  seed-keyed per-generation minibatch fitness, early-stop on flat generations, stdlib-only
+  statistics module (`src/evoagent/experiments/stats.py`: bootstrap CIs, Wilson CI, paired
+  bootstrap), thread-safe cache/budget, timeout-as-retryable.
+- **Pilot result (complete):** naive prompt beats chain-of-thought on both benchmarks for
+  `qwen2.5:1.5b` — IFEval mean 0.45 vs 0.24, strict 0.36 vs 0.14; GSM8K 0.12 vs 0.04.
+- **Case study: INCOMPLETE, honestly reported.** 1 of 3 evolve arms finished (seed 42,
+  8 generations, evolution never exceeded its naive seed); controls partial; held-out
+  evaluation never run; **no primary claim tested either way**. Root causes diagnosed
+  (search-space conformance defect, 128-token truncation, minibatch noise).
+
+**Authoritative status and numbers:** [`docs/CASE_STUDY_RESULTS.md`](docs/CASE_STUDY_RESULTS.md).
+No number in this README or that document was altered to support a claim.
 
 Authoritative sources:
 
@@ -290,6 +320,7 @@ Authoritative sources:
 | RQ-by-RQ evidence synthesis | [`results/final/final_research/RQ_EVIDENCE_SYNTHESIS.md`](results/final/final_research/RQ_EVIDENCE_SYNTHESIS.md) |
 | Integrity audit (checksums, tests, provenance) | [`results/final/final_research/INTEGRITY_AUDIT.md`](results/final/final_research/INTEGRITY_AUDIT.md) |
 | Experiment status matrix (CSV) | [`results/final/final_research/EXPERIMENT_STATUS_MATRIX.csv`](results/final/final_research/EXPERIMENT_STATUS_MATRIX.csv) |
+| IFEval/GSM8K case study status | [`docs/CASE_STUDY_RESULTS.md`](docs/CASE_STUDY_RESULTS.md) |
 | Package manifest (start here as a reviewer) | [`docs/PACKAGE_MANIFEST.md`](docs/PACKAGE_MANIFEST.md) |
 
 ---
@@ -307,7 +338,7 @@ Authoritative sources:
 **Evidence that does not exist**
 
 - Diversity preservation was never triggered (RQ-S4 unanswered).
-- Cross-model generalization (E16) is blocked; no second model was installed.
+- Cross-model generalization (E16) is **only partially executed** (`docs/authorization.md` §24, 2026-10-06): arm `qwen2.5:1.5b` completed (48 calls), arm `llama3.2` is incomplete (54 calls, no `result.json`), and the §25 recovery is prepared but **not authorized and not executed** (0 calls) — so no claim generalizes beyond `qwen2.5:1.5b`.
 - Phase 6B/6C result artifacts are cache-only (`successful_calls: 0`) and are not evidence of a live run.
 - E1 historical latency/tokens are not reconstructable; wall-clock spans for E0/E1 are unavailable; token totals under cache-ON are unreliable.
 

@@ -126,6 +126,20 @@ export interface ExperimentSummary {
   timestamp: StringOrNull;
   calls: Calls | null;
   fitness: Fitness | null;
+  /**
+   * Present only on an attempt that never completed. It records the
+   * generations actually finished before the run stopped; it is never a
+   * substitute for `fitness`, which stays null for such an artifact.
+   */
+  partial: {
+    generations_completed?: number;
+    fitness_progression?: {
+      generation: number;
+      best_fitness?: number;
+      average_fitness?: number;
+      diversity?: number;
+    }[];
+  } | null;
   fitness_sources: Record<string, string> | null;
   status_note: StatusNote;
 }
@@ -157,6 +171,23 @@ export interface ExperimentDetail extends ExperimentSummary {
   limitations: string[] | null;
 }
 
+/** Explicit, non-overlapping provider-call scopes (see provider_calls.reconciliation). */
+export interface ProviderCalls {
+  e0_e15: number;
+  e16_completed_arm: number;
+  e16_incomplete_arm: number;
+  e16_total: number;
+  total: number;
+  scope_note: string;
+  reconciliation: string;
+}
+
+export interface RqBrief {
+  id: string;
+  question: string;
+  status_label: string;
+}
+
 export interface Summary {
   project: string;
   title: string;
@@ -164,15 +195,25 @@ export interface Summary {
   research_status: string;
   completed_artifacts: number;
   total_artifacts: number;
+  incomplete_artifacts: number;
   completed_experiments: number;
   distinct_experiments: string[];
+  incomplete_experiments: string[];
+  incomplete_count: number;
+  /** Nothing is blocked from running; this is always empty. */
   blocked_experiments: string[];
   blocked_count: number;
-  unanswered_rqs: { id: string; question: string; status_label: string }[];
+  unanswered_rqs: RqBrief[];
   unanswered_rq_count: number;
+  blocked_rqs: RqBrief[];
   blocked_rq_count: number;
+  provider_calls: ProviderCalls;
+  /** Correctly scoped to E0-E15 only. */
   total_provider_calls_e0_e15: number;
+  total_provider_calls: number;
   models: string[];
+  /** Models used by completed artifacts only. */
+  completed_models: string[];
   endpoints: string[];
   endpoint_policy: string;
   task_sets: string[];
@@ -265,7 +306,20 @@ export interface HistoricalArtifact {
 export interface EvidenceResponse {
   read_only: boolean;
   generated: StringOrNull;
+  /** Frozen snapshot the inventory was generated with; not current status. */
   totals: Record<string, unknown> | null;
+  totals_note: StringOrNull;
+  /** Recomputed from the artifacts at request time. */
+  live_totals: {
+    computed_from: string;
+    total_artifacts: number;
+    completed_artifacts: number;
+    incomplete_artifacts: number;
+    provider_calls_e0_e15: number;
+    provider_calls_e16: number;
+    provider_calls_total: number;
+    e16_status: string;
+  } | null;
   inventory: InventoryEntry[];
   historical_artifacts: HistoricalArtifact[];
   experiment_artifacts: {
@@ -278,6 +332,7 @@ export interface EvidenceResponse {
     task_set: StringOrNull;
   }[];
   key_measured_results: Record<string, unknown>;
+  key_measured_results_note: StringOrNull;
   audit_documents: string[];
   protected_artifacts_note: string;
 }
@@ -307,4 +362,83 @@ export interface SystemResponse {
   reproducibility: { action: string; command: string }[];
   model: string;
   endpoint: string;
+}
+
+export interface CaseStudyPilotArm {
+  n_tasks: number | null;
+  mean_score: number | null;
+  strict_all_correct: number | null;
+  execution_failures: number | null;
+}
+
+export interface CaseStudyPilot {
+  available: boolean;
+  source: string;
+  message?: string;
+  model?: string | null;
+  started_at?: string | null;
+  finished_at?: string | null;
+  ifeval?: { naive: CaseStudyPilotArm | null; cot: CaseStudyPilotArm | null };
+  gsm8k?: { naive: CaseStudyPilotArm | null; cot: CaseStudyPilotArm | null };
+}
+
+export interface CaseStudyGeneration {
+  generation: number | null;
+  best_fitness: number | null;
+  average_fitness: number | null;
+  diversity: number | null;
+  best_genome: Record<string, unknown> | null;
+}
+
+export interface CaseStudyEvolution {
+  available: boolean;
+  source: string;
+  message?: string;
+  seed?: number;
+  stopped_early?: boolean | null;
+  generations?: CaseStudyGeneration[];
+  max_best_fitness?: number | null;
+  interpretation?: string;
+}
+
+export interface CaseStudyProtocol {
+  available: boolean;
+  source: string;
+  message?: string;
+  parameters?: Record<string, string | number | boolean | null>;
+}
+
+export interface CaseStudyArmStatus {
+  seed: number;
+  arm: string;
+  status: string;
+  provider_calls: number | null;
+  best_fitness?: number | null;
+  completed_evaluations?: number | null;
+  directory: string;
+  source: string;
+}
+
+export interface CaseStudyRootCause {
+  title: string;
+  detail: string;
+}
+
+export interface CaseStudyClaim {
+  tier: string;
+  claim: string;
+  status: string;
+}
+
+export interface CaseStudyResponse {
+  read_only: boolean;
+  status: string;
+  documented_in: string;
+  total_provider_calls: number;
+  pilot: CaseStudyPilot;
+  evolution: CaseStudyEvolution;
+  protocol: CaseStudyProtocol;
+  arms: CaseStudyArmStatus[];
+  root_causes: CaseStudyRootCause[];
+  claims: CaseStudyClaim[];
 }

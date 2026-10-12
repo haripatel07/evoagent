@@ -2,7 +2,7 @@
 
 > **Authority:** This document is the repository's only legitimate specification for authorizing real-LLM (live provider) execution. It exists because Phase 12 Stage 4A verified that the repository previously had **no** in-repo security-classifier, **no** authorization gate field, and **no** documented workflow, while the earlier halted pilot recorded the preserved reason `security_classifier_denied_execution_authorization_not_established`.
 >
-> Status: **ACTIVE and successfully used twice.** (1) The Phase 12 OpenCode pilot was executed under this workflow on 2026-09-22 with explicit per-session user authorization (`authorization.granted=true`; 3 successful / 0 failed local Ollama calls; `results/phase12_opencode_pilot/result.json`). (2) Experiment **E0 / Batch B0** (instrumentation calibration) was executed the same day under a **separate** fresh sheet with in-session confirmation (`authorization.granted=true`; 12 successful / 0 failed local Ollama calls; `results/final/e0_calibration/result.json`; purpose: calibration only, not a research conclusion). Neither approval carries forward. Every further real-LLM run (each remaining experiment-matrix batch E1–E15 in `docs/experiment.md`) requires a **new** sheet and a **new** confirmation in the executing session. E16 (cross-model) is currently **BLOCKED** (second model not installed).
+> Status: **ACTIVE and successfully used for every executed batch (Phase 12 pilot, E0, E1, E2/E4, B3A, E8 ×3, E13, E14, E15, E16 §24); the first two uses are enumerated here.** (1) The Phase 12 OpenCode pilot was executed under this workflow on 2026-09-22 with explicit per-session user authorization (`authorization.granted=true`; 3 successful / 0 failed local Ollama calls; `results/phase12_opencode_pilot/result.json`). (2) Experiment **E0 / Batch B0** (instrumentation calibration) was executed the same day under a **separate** fresh sheet with in-session confirmation (`authorization.granted=true`; 12 successful / 0 failed local Ollama calls; `results/final/e0_calibration/result.json`; purpose: calibration only, not a research conclusion). Neither approval carries forward. Every further real-LLM run (each remaining experiment-matrix batch E1–E15 in `docs/experiment.md`) requires a **new** sheet and a **new** confirmation in the executing session. E16 (cross-model) is **PARTIALLY EXECUTED** (§24): its second model (`llama3.2`, the design's documented alternative) was installed with explicit user approval on 2026-10-06 and batch B6 was authorized in-session the same day — the §24 confirmation string was **SPENT** — after which arm `qwen1_5b` COMPLETED (48/99 calls) and arm `llama3_2` ran INCOMPLETE (54/99 calls, no `result.json`). Gate `E16_AUTHORIZATION_GRANTED` is `False` again and §24 never resumes an incomplete batch; the **§25** recovery sheet is PREPARED / NOT AUTHORIZED / NOT EXECUTED (0 calls) and its confirmation string has never been typed.
 
 ---
 
@@ -122,7 +122,7 @@ The Phase 12 OpenCode pilot was the first run authorized and executed under this
 - **Fallback:** none. Cloud / paid APIs were forbidden and unused.
 - **Outcome:** COMPLETED on 2026-09-22. Approval was per-session and does not extend to any other run.
 
-Future eligibility: each remaining experiment-matrix batch (E1–E15 in `docs/experiment.md`) must clear Sections 2–3 with its own fresh sheet in a fresh session. E16 (cross-model) is BLOCKED until a second local model is installed with user approval (`ollama pull`).
+Future eligibility: each remaining experiment-matrix batch (E1–E15 in `docs/experiment.md`) must clear Sections 2–3 with its own fresh sheet in a fresh session. E16 (cross-model) was BLOCKED until a second local model was installed with user approval (`ollama pull`) — **update (2026-10-06):** the approved pull happened (`llama3.2`, the design's documented alternative), E16 got its own sheet (§24), and that sheet was typed in-session and **SPENT** on 2026-10-06: arm `qwen1_5b` COMPLETED (48/99 calls), arm `llama3_2` INCOMPLETE (54/99 calls, no `result.json`). §24 is spent and never resumes that batch; the **§25** recovery sheet (0 calls) is the only remaining path and its string has never been typed.
 
 ---
 
@@ -2152,3 +2152,473 @@ E16 would require:
 None of these steps were taken. The project finalization explicitly does not pull models or open gates.
 
 **STOP.** E16 is **BLOCKED / UNPERFORMED**. Cross-model claims require E16 after the second model is installed and authorized (validity rule 7).
+
+**Superseded (2026-10-06):** the prerequisite in §23.3 was met — the second local model was installed with explicit user approval (`llama3.2`, the design's documented alternative) and E16 infrastructure was built. §23 above is kept as the dated record of the blocked state; the current E16 status is **§24: EXECUTED 2026-10-06 — arm 1 COMPLETED / arm 2 INCOMPLETE**, with **§25** the prepared-but-unauthorized recovery. Cross-model claims still require a *completed* E16 (validity rule 7).
+
+---
+
+## 24. Batch B6 / Experiment E16 — cross-model: two fresh arms, two local models — EXECUTED 2026-10-06 (arm 1 COMPLETED / arm 2 INCOMPLETE — §25 RECOVERY REQUIRED)
+
+**Status: §24 SPENT — EXECUTED PARTIALLY.** The exact §24 string below
+was confirmed in-session on 2026-10-06 and `scripts/run_e16.py` executed
+the batch on that date. Arm 1 `qwen1_5b`
+(`results/final/e16_crossmodel/qwen1_5b/result.json`) **COMPLETED**:
+48 successful / 0 failed provider calls, 48 of the 99-call ceiling,
+best fitness 0.8333, mean-over-generations 0.7604, diversity
+[1.0, 0.75, 0.75, 0.5]. Arm 2 `llama3_2`
+(`results/final/e16_crossmodel/llama3_2/failure.json`) **INCOMPLETE**:
+51 successful / 3 failed / 0 retries, 54 of 99 calls used (45
+remaining), all four generations evaluated, then the shared validation
+rejected the run because three provider calls failed with non-retryable
+60 s `TimeoutError`s ("timed out") at
+`2026-10-06T12:55:11.760498+00:00`, `2026-10-06T12:59:18.559644+00:00`
+and `2026-10-06T13:02:17.764524+00:00`; no `result.json` was written and
+the run exited 4. All 24 protected artifacts stayed byte-identical and
+the completed arm is untouched. Gate `E16_AUTHORIZATION_GRANTED` was
+reset to `False` and the confirmation slot cleared immediately after
+execution. This sheet never resumes an incomplete batch: any further
+work requires the fresh §25 recovery sheet
+(`scripts/run_e16_llama3_recovery.py`), which is **PREPARED / NOT
+AUTHORIZED / NOT EXECUTED**.
+
+### 24.1 Why E16 can be prepared now (prerequisites)
+
+- **§23 (2026-09-30) recorded E16 as BLOCKED / UNPERFORMED:** no second
+  local model installed, no E16 infrastructure, no sheet. That record is
+  kept verbatim above and is superseded only in status, not in history.
+- **Second model installed with explicit user approval (2026-10-06):**
+  `llama3.2` was pulled after in-session user approval —
+  `llama3.2:latest`, 2,019,393,189 bytes ≈ 2.02 GB, the design's
+  documented `llama3.2:3b` alternative. Verified on the local instance
+  via `GET /api/tags` together with the primary `qwen2.5:1.5b`
+  (986,061,892 bytes). It is always addressed by its full installed tag
+  `llama3.2:latest`, never by a bare or unpulled name, so no request can
+  make the local server pull.
+- **The preferred second model is still absent:** `qwen2.5:3b` was never
+  installed and is **not** pulled; no arbitrary model is substituted —
+  only the alternative named by the `docs/experiment.md` E16 row is
+  used.
+- **Design decision recorded before preparation (2026-10-06):** run the
+  **fresh pair** — both arms run. The primary-model arm is executed
+  fresh in the E16 batch instead of reusing any completed
+  `qwen2.5:1.5b` artifact, so seed, configuration, cache policy, runner
+  and batch are shared and the only difference between the two arms is
+  the model.
+- Validity rule 7 is unchanged: cross-model claims require an
+  **executed** E16. Nothing here authorizes execution.
+
+### 24.2 Exact configuration (two arms)
+
+| Field | Value |
+|---|---|
+| Provider | local Ollama only |
+| Endpoint | `http://localhost:11434/v1` (loopback guard enforced) |
+| Models | arm 1 `qwen2.5:1.5b` (primary, the model of E0–E15); arm 2 `llama3.2:latest` (second model, the documented `llama3.2:3b` alternative) |
+| Benchmark / tasks | T6 exactly: `instr_001, reas_001, struct_001, ver_001, plan_001, code_001` (`benchmarks/research_tasks.yaml`, one task per category) |
+| Population / generations | **4 / 4** |
+| Seed | **42** |
+| Mutation | independent, rate 0.2 |
+| Crossover | OFF |
+| Elitism / tournament | 1 / 3 |
+| Diversity recording / preservation | ON / OFF |
+| Lineage recording | ON |
+| Temperature range | 0.0 – 1.0 |
+| Timeout / retries | 60 s / 2 |
+| Cache | **ON** — one isolated file per arm: `results/final/e16_crossmodel/qwen1_5b/qwen1_5b_cache.json` and `results/final/e16_crossmodel/llama3_2/llama3_2_cache.json`; cache keys include the model, so the arms can never share an entry |
+| Output directories | `results/final/e16_crossmodel/qwen1_5b/` and `results/final/e16_crossmodel/llama3_2/` (fresh; must not exist at authorization time) |
+| Arms | **2 fresh arms**, run sequentially: `qwen1_5b` then `llama3_2` (no reuse of any completed artifact) |
+| Cloud / paid fallback | **FORBIDDEN**; no model pulls |
+
+Design note (recorded 2026-10-06, before any E16 run): the row is the
+pre-registered `docs/experiment.md` E16 plan executed literally
+(T6 / pop 4 / gens 4 / seed 42 / ~2 arms); **every parameter comes from
+that row and the shared B3 defaults** — no parameter was chosen or
+adjusted using the outcome of any completed experiment. The two arms
+differ **only** in the model plus their own isolated output directory
+and cache path, proven offline by `e16_assert_only_model_divergence()`.
+Single seed per model: descriptive only (see §24.4 and
+`E16_NO_CLAIM_NOTE`).
+
+### 24.3 Budget (recomputed from current source, not carried over)
+
+| Figure | Value |
+|---|---|
+| Evaluations per arm | **96** (4 x 6 x 4) |
+| Exact maximum per arm | **99** |
+| Expected calls per arm | **78** |
+| Batch maximum (2 arms) | **198** |
+| Batch expected (2 arms) | **156** |
+
+- Maximum derivation: `4 x 6 x 4 = 96` evaluations `+ 1` probe allowance
+  `+ 2` retry headroom `= 99` per arm
+  (`runner_support.build_llm_guardrails(6, 4, 4)` recomputed from
+  source by `e16_crossmodel.e16_execution_config()`); batch `2 x 99 =
+  198`.
+- Expected derivation (cache ON): generation 0 costs `4 x 6 = 24`
+  evaluations, later generations cost `(4 - 1) x (4 - 1) x 6 = 54`
+  (elites re-serve identical evaluations from cache; the probe shares
+  generation 0's first cache key) → **78** per arm; batch `2 x 78 =
+  156`.
+- The executor enforces the 99 ceiling per arm before persisting
+  anything; a budget-exhausted or failure-containing arm is rejected by
+  `validate_execution_stats` and recorded only as `failure.json`.
+
+### 24.4 Metrics and analysis plan (recorded before execution)
+
+Verified by preflight check 11 (`e16_metrics_manifest()` — 13 entries;
+`e16_analysis_plan()` — 7 items). Recorded by the crash-safe runner in
+each arm's `result.json`: fitness by generation (`fitness_progression`);
+mean and best fitness as defined (`fitness.final_generation_mean`,
+`fitness.mean_over_generations`, `fitness.best`,
+`fitness.final_generation_best`); per-generation diversity (`diversity[]`);
+**the model actually used** (`configuration.model`, `sheet.model`, plus
+the recorded `control_fingerprint.model`); lineage as recorded (summary
+only — individual parent-id records and evolved genomes are **NOT
+persisted**); provider calls and cache effects (`llm_execution` budget
+vs 99 / 78, hits/misses on the arm's isolated file); latency
+aggregates; token usage only when genuinely reported by the local
+provider (never converted into per-call rates); failures and retries;
+**per-task results are honestly NOT RECORDED**
+(`record_evaluations=false`, same as E5–E15); limitations (`notes`,
+`E16_NO_CLAIM_NOTE`).
+
+Analysis order (pre-registered): (1) per-arm raw fitness; (2) mean and
+best fitness as defined; (3) per-generation fitness progression
+including diversity; (4) per-task results where available (honestly NOT
+recorded); (5) **cross-model comparison** `qwen1_5b` vs `llama3_2` on
+those metrics — the arms differ only in the model, descriptive only,
+single seed 42, no significance tests; (6) model-coverage limit: two
+local models on one endpoint, no claim generalizes beyond them; (7) the
+explicit no-claim rule — **no model may be called better, worse or more
+general during preparation or before the post-execution analysis**.
+
+### 24.5 Isolation and overwrite protection
+
+- Two fresh output directories under `results/final/e16_crossmodel/`,
+  which must not exist at authorization time; the batch refuses to start
+  if any E16 artifact exists (preflight checks 4, 14;
+  `e16_assert_isolation`, `e16_assert_no_overwrite`).
+- One isolated cache file per arm inside its own directory, pinned to an
+  absolute path on that arm's executor (preflight check 5); E1 cache
+  names are never reused; the cache is never shared across arms, models
+  or experiments (provider cache keys include the model).
+- **No historical artifact is substituted or modified:** E0, E1, E2, E4,
+  E5–E11, E8, E12, E13, E14, E15 and every protected artifact/cache are
+  never reused, modified or overwritten; all 24 protected artifacts must
+  stay byte-identical (preflight check 15) and the E16 preparation
+  baseline over `results/` + `benchmarks/` must be unchanged.
+- Driver refuses without the gate + exact confirmation (exit 1), under
+  `PYTEST_CURRENT_TEST` (exit 3), to overwrite an existing artifact
+  (exit 2); a failed arm exits 4 with `failure.json` only — an
+  incomplete batch is never resumed under this sheet (a fresh sheet is
+  required).
+
+### 24.6 The exact confirmation string (ON FILE — SPENT 2026-10-06)
+
+The following string was **confirmed byte-for-byte in-session on
+2026-10-06** and is identical to `e16_crossmodel.E16_CONFIRMATION`. It
+is now **spent**: it does not appear in any live
+`E16_USER_CONFIRMATION_RECEIVED` slot (that slot is cleared), gate
+`E16_AUTHORIZATION_GRANTED` is back to `False`, and the sheet never
+resumes the incomplete batch. Length **2597 characters**,
+sha256 `8c6ecc3ef53a3367b8de1332e7e9ba2833dd7006fb61a508984cc68a5420b2fa`.
+Any further execution requires the fresh §25 recovery sheet, confirmed
+verbatim in the session that runs `scripts/run_e16_llama3_recovery.py`
+(the same convention as every other batch).
+
+```
+I authorize this exact E16 cross-model experiment (batch B6, two fresh arms): Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Models: qwen2.5:1.5b (primary, the model of E0-E15) and llama3.2:latest (the design's documented llama3.2:3b alternative, 2.02 GB, installed with user approval on 2026-10-06; qwen2.5:3b is not installed and is not pulled); Benchmark: T6 exactly (one task per category from benchmarks/research_tasks.yaml: instr_001, reas_001, struct_001, ver_001, plan_001, code_001). Identical configuration for both arms: population 4, generations 4, seed 42, mutation strategy independent at rate 0.2, crossover OFF, elitism 1, tournament size 3, diversity recording ON with diversity preservation OFF, lineage recording ON, temperature range 0.0 to 1.0, retries 2, timeout 60 seconds, cache ON with one isolated cache file per arm (never shared across arms or models; cache keys include the model). Two fresh arms, run sequentially: (1) qwen1_5b - qwen2.5:1.5b; (2) llama3_2 - llama3.2:latest. Neither arm reuses any completed artifact: this is a fresh pair generated from the same seed, configuration and runner in one batch, so the two arms differ only in the model plus their own isolated output directory and cache path (verified offline before execution). Budgets recomputed from source: each arm maximum 99 provider calls (4 x 6 x 4 = 96 evaluations + 1 probe + 2 retry headroom), expected 78 per arm (24 + 54); batch maximum 198 (2 x 99), expected 156 (2 x 78). Outputs: two fresh directories under results/final/e16_crossmodel/ (qwen1_5b/ and llama3_2/; config.json before any call, then result.json; failure.json only for an incomplete arm; an incomplete batch is never resumed under this sheet - a fresh sheet is required). Analysis plan, recorded before execution: per-arm raw fitness, mean and best fitness as defined in each result.json, per-generation fitness progression, per-task results where available (not recorded by the shared arm runner), and the two models compared on those metrics - descriptive only, single seed 42, no significance claims, no claim of superiority or generalization beyond these two local models until after execution. Cloud fallback FORBIDDEN; paid fallback FORBIDDEN; no model pulls. E0, E1, E2, E4, E8, E12, E13, E14, E15 and every historical artifact and cache are never modified, overwritten or reused; all protected artifacts stay byte-identical. No E16 execution has occurred: this string has never been typed and gate E16_AUTHORIZATION_GRANTED stays False until it is confirmed verbatim in the session that executes.
+```
+
+### 24.7 Preparation record
+
+- **Prepared 2026-10-06 (offline only):**
+  `src/evoagent/experiments/e16_crossmodel.py` (two-arm cross-model
+  spec with only-model divergence check, budgets 198/156, metrics and
+  analysis manifests, sheet, crash-safe `run_e16_arm` wrapper over
+  `b3_batch.run_b3_arm` with batch label "B6" and a per-arm `model`
+  argument — the shared runner gained an optional `model` parameter that
+  defaults to `qwen2.5:1.5b`, so every historical caller is unchanged),
+  `scripts/run_e16.py` (closed gate), `scripts/preflight_e16.py`
+  (fully offline, 18 checks), `tests/experiments/test_e16_preparation.py`,
+  `tests/experiments/test_driver_gates.py` (now covers `run_e16.py`),
+  and this §24 sheet.
+- Design inputs recorded before execution: matrix literal (T6 / pop 4 /
+  gens 4 / seed 42, two arms), 198 max / 156 expected recomputed from
+  source, fresh-pair decision, second-model provenance and installed
+  tag, only-model divergence, no-tuning-from-prior-results statement,
+  single-seed limitation, telemetry-recorded-as-supported census
+  (per-task evaluations honestly NOT recorded), no-claim rule.
+- Preflight: `scripts/preflight_e16.py` run fully offline —
+  **18 PASS / 0 FAIL** (exact configuration, T6, 198/156 budgets,
+  fresh isolation, per-arm cache semantics, loopback guard,
+  cloud/paid FORBIDDEN, only-model divergence + design-allowed models,
+  closed gate with the §24 string on file and never typed, driver
+  refusal, metrics manifest + analysis plan, honest `failure.json`
+  handling, 10-generation-free two-arm stub happy path in temp dirs,
+  overwrite refusal, protected artifacts 24/24 + preparation baseline
+  144/144, E12/E13/E14/E15 artifacts present, docs status, offline
+  import surface). Full offline suite **910 passed, 4 warnings**
+  (`python3 -m pytest -q --ignore=tests/repo/test_evaluation.py`, 881 +
+  29 new E16 tests, same 4 pre-existing warnings); frontend
+  `npm --prefix frontend run typecheck` clean and `npm --prefix
+  frontend test` 23 passed (both recorded in full in `WORKLOG.md`).
+
+### 24.8 Execution record
+
+**Executed 2026-10-06 (§24, spent).** The exact §24 string was confirmed
+in-session and `python3 scripts/run_e16.py` ran the batch; the driver
+exited 4 (an arm failed mid-batch). Recorded facts:
+
+| Arm | Model | Status | Calls | Budget | Notes |
+|---|---|---|---|---|---|
+| `qwen1_5b` | `qwen2.5:1.5b` | **COMPLETED** | 48 ok / 0 failed / 0 retries | 48 / 99 used | best 0.8333, mean-over-generations 0.7604, final-gen mean 0.7917, diversity [1.0, 0.75, 0.75, 0.5]; `results/final/e16_crossmodel/qwen1_5b/result.json` |
+| `llama3_2` | `llama3.2:latest` | **INCOMPLETE** | 51 ok / 3 failed / 0 retries | 54 / 99 used (45 remaining) | 3 non-retryable 60 s `TimeoutError`s ("timed out") at 2026-10-06T12:55:11.760498+00:00, 2026-10-06T12:59:18.559644+00:00, 2026-10-06T13:02:17.764524+00:00; all 4 generations evaluated; validation rejected; `failure.json` only, no `result.json` |
+
+- Attempt-2 `llama3_2` cache: 51 entries preserved at
+  `results/final/e16_crossmodel/llama3_2/llama3_2_cache.json` (cache
+  counters 43 hits / 54 misses, including the probe).
+- Offline cache replay (zero provider calls) proves the trajectory: 96
+  engine evaluations (4 × 6 × 4) plus 1 probe, 93 engine hits plus 1
+  probe hit, and exactly three missing evaluations — generation 0
+  `agent_001`/`struct_001` cache key
+  `ebe2dbe05159d2031c720ba06807e3268a6cbc8c302ee93645eca431423938ca`;
+  generation 1 `agent_002`/`struct_001` cache key
+  `bd08574d6d3f644103ef4c5bf995d52e75ae8cac9d16431f332851ced2f4e62d`;
+  generation 2 `agent_004`/`struct_001` cache key
+  `c160df9752d399baa75c5d084dc53bd11658aa6709148f7273082e776718b301`.
+  The recorded fitness progression in `failure.json` is reproduced
+  bit-exactly.
+- All 24 protected artifacts stayed byte-identical; the completed
+  `qwen1_5b` arm is untouched. Nothing outside
+  `results/final/e16_crossmodel/` was written.
+- The 60-second timeout is a control-fingerprint field and cannot be
+  raised for one arm without breaking only-model divergence; a fresh
+  re-run under this sheet is therefore both forbidden and likely to
+  time out again (attempt 1 p95 latency 47.8 s).
+- Because the three misses sit in generations **0, 1 and 2** (not the
+  final generation), correcting their scores could in principle change
+  downstream selection; the E11 "final-generation miss only" rule does
+  not apply. §25 replaces it with a selection-invariance audit (see
+  below).
+
+**STOP.** §24 is **SPENT — EXECUTED PARTIALLY**. The gate is closed and
+the confirmation slot is cleared; this sheet authorizes nothing further.
+Cross-model claims still require an **executed and completed** E16 with
+two finished arms (validity rule 7), so the missing arm must be
+recovered under the fresh §25 sheet
+(`docs/authorization.md §25`, `scripts/run_e16_llama3_recovery.py`),
+which is **PREPARED / NOT AUTHORIZED / NOT EXECUTED**. The §25 string
+below has never been typed.
+
+## 25. Batch B6 / Experiment E16 — llama3_2 arm recovery (§24 attempt 1 INCOMPLETE) — PREPARED / NOT AUTHORIZED / NOT EXECUTED (2026-10-06)
+
+**Status: PREPARED / NOT AUTHORIZED / NOT EXECUTED.** This sheet
+recovers the incomplete `llama3_2` arm of the E16 cross-model batch
+(§24 attempt 1, 2026-10-06) with a strictly fail-closed, two-phase
+recovery. It is **not** a new experiment, **not** a fresh 99-call
+rerun, **not** a re-run of the completed `qwen1_5b` arm and **not** an
+authorization for any other arm or batch. The exact confirmation string
+below is **ON FILE — NEVER BEEN TYPED**: it does not appear in any
+`E16_RECOVERY_USER_CONFIRMATION_RECEIVED` slot, gate
+`E16_RECOVERY_AUTHORIZATION_GRANTED` ships `False`, and 0 provider
+calls have been made under this sheet. Execution requires a fresh
+in-session byte-for-byte confirmation of this exact string together
+with opening that gate, in the session that runs
+`python3 scripts/run_e16_llama3_recovery.py`.
+
+### 25.1 Why recovery (attempt-1 facts, all from preserved artifacts)
+
+- Attempt 1 (§24) ran `results/final/e16_crossmodel/llama3_2/` with
+  model `llama3.2:latest`, cache ON at
+  `results/final/e16_crossmodel/llama3_2/llama3_2_cache.json`, and
+  recorded 51 successful / 3 failed / 0 retries, 54 of the 99-call
+  ceiling used (45 remaining). All four generations were evaluated;
+  shared validation then rejected the run because three provider calls
+  failed with non-retryable 60 s `TimeoutError`s ("timed out") at
+  `2026-10-06T12:55:11.760498+00:00`, `2026-10-06T12:59:18.559644+00:00`
+  and `2026-10-06T13:02:17.764524+00:00`. `failure.json` records status
+  `INCOMPLETE_NOT_COMPLETED`, phase `validation`, `result_written:
+  false`; there is no `result.json`.
+- The 51 successful calls are exactly the 51 preserved cache entries
+  (only successes are cached). The 99-call ceiling never resets; a
+  recovery pre-charges attempt-1 usage via `seed_prior_usage` before
+  any call and can never spend more than 99 in total for the arm.
+- A zero-provider-call offline replay of the whole evolution against
+  the preserved cache reproduces `failure.json`'s fitness progression
+  **bit-exactly**: 96 engine evaluations (4 population × 6 tasks × 4
+  generations) plus 1 probe, 93 engine cache hits plus 1 probe hit
+  (the probe key equals the first engine key), and exactly **three**
+  missing evaluations:
+  - generation 0, `agent_001`, `struct_001`, cache key
+    `ebe2dbe05159d2031c720ba06807e3268a6cbc8c302ee93645eca431423938ca`;
+  - generation 1, `agent_002`, `struct_001`, cache key
+    `bd08574d6d3f644103ef4c5bf995d52e75ae8cac9d16431f332851ced2f4e62d`;
+  - generation 2, `agent_004`, `struct_001`, cache key
+    `c160df9752d399baa75c5d084dc53bd11658aa6709148f7273082e776718b301`.
+- **The misses are NOT in the final generation.** Correcting their
+  scores could in principle change downstream selection, so the E11
+  (§15) "exactly one miss, final generation only" rule cannot hold
+  here. This sheet replaces it with a strictly stronger, empirically
+  checkable rule: **selection invariance** — after the missing
+  responses are obtained, a zero-provider-call replay with the
+  corrected scores must reproduce attempt 1's per-generation
+  populations, best agents and diversities exactly, or the recovery is
+  refused and no result is written.
+
+### 25.2 Exact recovery configuration (identical to attempt 1)
+
+| Field | Value |
+|---|---|
+| Provider / endpoint | local Ollama only / `http://localhost:11434/v1` (loopback guard enforced) |
+| Model | `llama3.2:latest` (the installed tag; never a bare or unpulled name; `qwen2.5:3b` is not installed and is not pulled) |
+| Benchmark / tasks | T6 exactly: `instr_001, reas_001, struct_001, ver_001, plan_001, code_001` (`benchmarks/research_tasks.yaml`) |
+| Population / generations | 4 / 4 |
+| Seed | 42 |
+| Mutation / crossover | independent at rate 0.2 / OFF |
+| Elitism / tournament | 1 / 3 |
+| Diversity recording / preservation | ON / OFF |
+| Lineage recording | ON |
+| Temperature range | 0.0 – 1.0 |
+| Timeout / retries | 60 s / 2 (control-fingerprint fields; never changed) |
+| Cache | **ON** — the preserved attempt-1 cache, extended only by the recovered responses (51 preserved entries + exactly 3); never shared with another arm or model |
+| Output | `results/final/e16_crossmodel/llama3_2/` (attempt-1 directory, reused for the recovered result) |
+| Cloud / paid fallback | **FORBIDDEN**; no model pulls |
+
+### 25.3 Recovery accounting (recomputed from source, never reset)
+
+| Figure | Value |
+|---|---|
+| Attempt-1 successful / failed / used | 51 / 3 / 54 of 99 (45 remaining) |
+| Missing evaluations to obtain | **3** (one per distinct cache key above) |
+| Planned new provider calls | **3** |
+| Planned maximum (with retry headroom 2) | **5** (≤ 45 remaining) |
+| Expected calls after a successful recovery | **57 of 99** |
+| Combined successful / failed after recovery | 54 / 3 (historical failures stay in `failure.json`) |
+| Selection-invariance audit required? | **Yes** — misses in generations [0, 1, 2] |
+
+### 25.4 What recovery may and may not do
+
+Recovery **may**: replay every cached evaluation and the probe from the
+preserved cache (zero provider calls); execute **only** the three
+missing provider work items, each pre-verified against the audit-proven
+cache key before the call is made; validate this-run statistics with
+the unchanged `validate_execution_stats` (this-run `failed_calls` must
+be 0); run the selection-invariance audit; and write the final
+`result.json` with status **COMPLETED_VIA_RECOVERY**.
+
+Recovery **must never**: fresh-rerun the arm; reset, extend or re-bill
+the 99-call ceiling; modify or delete `failure.json`, `config.json` or
+any of the 51 original cache entries (only the three recovered
+responses may be added); re-execute `qwen1_5b`; touch any E0/E1/E2/E4/
+E8/E12/E13/E14/E15 artifact; call any cloud or paid endpoint; pull a
+model; or merge attempt-1 latency/token aggregates with recovery-run
+aggregates (they stay separate and are never invented).
+
+**Fail-closed rules** (enforced by
+`src/evoagent/experiments/e16_llama3_recovery.py`):
+
+1. Authorization first: `granted=True`, the exact §25 string on file,
+   and the exact §25 string received in the executing session; anything
+   else raises before any disk or provider access.
+2. Evidence audit: attempt-1 `config.json` (status
+   `PREPARED_NOT_EXECUTED`) and `failure.json` (status
+   `INCOMPLETE_NOT_COMPLETED`, phase `validation`,
+   `result_written: false`) must cross-check (budget invariant
+   `used == successful + failed`, cache entries == successes, ceiling
+   99, model/fingerprint pinned to `llama3.2:latest`, timeout 60 s);
+   an existing `result.json` or a terminal `recovery_failure.json`
+   refuses the recovery.
+3. Offline replay audit: the replay must reproduce the recorded
+   fitness progression bit-exactly and pin every missing evaluation;
+   the probe must be cached and equal the first engine key.
+4. Safety plan: the missing evaluations must be consistent with the
+   failed-call record and fit in the remaining budget under the
+   original ceiling; planning arithmetic is 3 new calls, planned
+   maximum 5, expected 57 of 99.
+5. Phase A (execute only the missing work): one real call per distinct
+   missing cache key, seeded with attempt-1 usage so the ceiling is
+   never reset; the reconstructed key must equal the audit-proven key
+   or the call is refused; any failed call refuses the recovery.
+6. This-run validation: `validate_execution_stats` unchanged;
+   `recovery_run_successful_calls == 3`, `cache_misses == 3`,
+   `cache_hits == 1` (the preserved probe), `failed_calls == 0`,
+   `retries == 0`, combined usage 57 ≤ 99.
+7. Phase B (selection invariance): a zero-call replay over the
+   completed cache must reproduce attempt 1's per-generation population
+   fingerprints, best agents and diversities exactly; otherwise the
+   recovery is refused and no result is written.
+8. Preservation: `failure.json` and `config.json` md5-unchanged; the
+   51 original cache entries byte-identical; the cache gains exactly
+   the three recovered keys; a failed recovery writes
+   `recovery_failure.json` only (carrying the complete attempt-1
+   payload under `prior_attempt`) and **never** marks the arm
+   COMPLETED — a failed recovery is terminal because the cache may
+   already contain recovered responses.
+
+### 25.5 Analysis plan (unchanged from §24.4, recorded before recovery)
+
+Per-arm raw fitness; mean and best fitness as defined; per-generation
+fitness progression including diversity; per-task results where
+available (honestly NOT recorded by the shared runner); the cross-model
+comparison `qwen1_5b` vs `llama3_2` on those metrics — descriptive
+only, single seed 42, no significance tests; model-coverage limit (two
+local models on one endpoint); the explicit no-claim rule — no model
+may be called better, worse or more general before the post-execution
+analysis. Status `COMPLETED_VIA_RECOVERY` distinguishes the recovered result
+from a fresh `COMPLETED` run; attempt 1 remains
+`INCOMPLETE_NOT_COMPLETED` in `failure.json`.
+
+### 25.6 The exact confirmation string (ON FILE — NEVER BEEN TYPED)
+
+The following string is **on file** in this section and in
+`evoagent.experiments.e16_llama3_recovery.E16_RECOVERY_CONFIRMATION`. It
+has **never been typed**: it does not appear in any
+`E16_RECOVERY_USER_CONFIRMATION_RECEIVED` slot, gate
+`E16_RECOVERY_AUTHORIZATION_GRANTED` is `False`, and no recovery call
+has occurred. Length **3574 characters**, sha256
+`61756730e1adab05512914facdda195f051fc6584df2e62f6db09ff89649faeb`. If the recovery is ever authorized, the exact
+string below must be confirmed byte-for-byte **in the session that
+executes**, together with flipping the gate; a run then spends the
+sheet and the gate is reset to `False` with the slot cleared
+immediately afterwards (the same convention as every other batch).
+
+```
+I authorize this exact E16 llama3_2 arm recovery described in docs/authorization.md §25. This is the recovery of the previously authorized E16 batch B6 arm llama3_2 (§24 attempt 1, INCOMPLETE) - not a new experiment, not a fresh 99-call rerun, not a re-run of the completed qwen1_5b arm, and not an authorization for any other arm or batch. Provider: local Ollama only; Endpoint: http://localhost:11434/v1; Model: llama3.2:latest (the installed tag, never a bare or unpulled name; qwen2.5:3b is not installed and is not pulled); Benchmark: T6 exactly (instr_001, reas_001, struct_001, ver_001, plan_001, code_001) from benchmarks/research_tasks.yaml; Population: 4; Generations: 4; Seed: 42; Tournament size: 3; Elite count: 1; Mutation: independent at rate 0.2; Crossover: false; Diversity recording: true; Diversity preservation: false; Lineage recording: true; Temperature range: 0.0-1.0; Timeout: 60 seconds; Max retries: 2; Cache: ON at results/final/e16_crossmodel/llama3_2/llama3_2_cache.json (51 preserved entries). Attempt 1 (§24) accounting from failure.json: successful calls 51; failed calls 3 (non-retryable TimeoutError, message "timed out", attempt 1, timestamps 2026-10-06T12:55:11.760498+00:00, 2026-10-06T12:59:18.559644+00:00 and 2026-10-06T13:02:17.764524+00:00, preserved verbatim); retries 0; budget used 54 of the original maximum 99; remaining 45; the 99-call ceiling never resets. Offline cache replay proves the trajectory exactly: 96 engine evaluations (4 population x 6 tasks x 4 generations) plus 1 probe, 93 engine cache hits plus 1 probe hit, and exactly three missing evaluations - generation 0 agent_001 struct_001 cache key ebe2dbe05159d2031c720ba06807e3268a6cbc8c302ee93645eca431423938ca; generation 1 agent_002 struct_001 cache key bd08574d6d3f644103ef4c5bf995d52e75ae8cac9d16431f332851ced2f4e62d; generation 2 agent_004 struct_001 cache key c160df9752d399baa75c5d084dc53bd11658aa6709148f7273082e776718b301 - and the recorded fitness progression in failure.json is reproduced bit-exactly. Because these misses are NOT in the final generation, correcting their scores could in principle change downstream selection: recovery therefore additionally requires a selection invariance audit, in which a zero-call replay with the corrected scores must reproduce attempt 1's per-generation populations and best agents exactly, or the recovery is refused. Recovery may: replay all cached evaluations and the probe from the preserved cache, execute only the missing provider work (expected 3 new calls, one per distinct missing cache key; planned maximum 5 with retry headroom), validate this-run statistics, run the selection invariance audit, and write the final result.json with status COMPLETED_VIA_RECOVERY. Preserved and never overwritten, rewritten or deleted: failure.json, config.json and the 51 original cache entries (only the three recovered responses may be added to the cache); a failed recovery writes recovery_failure.json only and never marks the arm COMPLETED. validate_execution_stats is applied unchanged to this-run stats (this-run failed_calls must be 0); combined accounting after a successful recovery must equal 57 of 99 and may never exceed 99. Attempt-1 latency and token aggregates stay in failure.json, are never merged with recovery-run aggregates, and are never invented. Cloud fallback FORBIDDEN; paid API fallback FORBIDDEN; no fresh rerun; no budget reset; no model pulls; no qwen1_5b re-execution; no Group B execution; no E8 execution; no B4 execution. I authorize this exact E16 llama3_2 arm recovery execution.
+```
+
+### 25.7 Preparation record (offline only, 2026-10-06)
+
+- **Prepared offline:** `src/evoagent/experiments/e16_llama3_recovery.py`
+  (evidence audit, zero-call offline replay audit, safety plan,
+  prior-usage seeding, Phase A execution of only the missing
+  evaluations, Phase B selection-invariance audit, fail-closed
+  finalization with `recovery_failure.json` on failure),
+  `scripts/run_e16_llama3_recovery.py` (closed gate; exits 1/2/3/0),
+  `scripts/preflight_e16_recovery.py` (fully offline),
+  `tests/experiments/test_e16_llama3_recovery.py`, and this §25 sheet.
+- Design decision recorded before preparation (2026-10-06): replace
+  E11's final-generation-miss rule with the selection-invariance audit
+  because the three misses sit in generations 0, 1 and 2. Offline
+  analysis of the preserved replay scores shows the positive end of the
+  audit is empirically achievable (a corrected score must stay below
+  the 0.6667 elite threshold in generations 0 and 1 for the trajectory
+  to be provably unchanged; generation 2's miss never wins a
+  tournament regardless), but the rule is enforced as an exact
+  trajectory comparison, not as an assumed inequality.
+- Preflight: `scripts/preflight_e16_recovery.py` run fully offline —
+  the audit (96/93/3, the three documented keys, bit-exact
+  progression), the safety plan (3/5/45/57, invariance required),
+  refusal paths, seeding, preserved artifacts, closed gate with the
+  §25 string on file and never typed. Full offline suite and frontend
+  checks recorded in `WORKLOG.md`.
+
+**STOP.** §25 is **PREPARED / NOT AUTHORIZED / NOT EXECUTED**. The
+sheet above authorizes nothing by existing: the confirmation string has
+never been typed, the gate is closed, and 0 provider calls have been
+made under it. Executing the recovery requires a fresh in-session
+confirmation of this exact string together with opening
+`E16_RECOVERY_AUTHORIZATION_GRANTED`, in the session that runs
+`python3 scripts/run_e16_llama3_recovery.py`. Validity rule 7 still
+stands: cross-model claims require an **executed and completed** E16
+with two finished arms.

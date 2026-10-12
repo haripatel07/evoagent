@@ -3,9 +3,9 @@
 Final inventory of the submitted package: what is in it, what it does, how to run it, what is evidence, and what is deliberately absent.
 
 - **Project:** EvoAgent — Evolutionary Framework for Autonomous Generation and Optimization of AI Agents (B.Tech AIML Minor Project, AIML401, AY 2026–27, team of 3)
-- **Package state:** finalized 2026-10-01 after the full test sweep (871 passed) and evidence integrity check (125/125 protected files byte-identical); re-verified 2026-10-06 after the driver-gate hardening pass (881 passed, 24/24 md5-pinned artifacts byte-identical, see §8.1)
+- **Package state:** finalized 2026-10-01 after the full test sweep (871 passed) and evidence integrity check (125/125 protected files byte-identical); re-verified 2026-10-06 after the driver-gate hardening pass (881 passed, 24/24 md5-pinned artifacts byte-identical, see §8.1); re-verified again 2026-10-06 after the E16 preparation pass (910 passed, preflight 18/18, see §8.2); re-verified 2026-10-09 after the truth-reconciliation + evaluator-versioning pass (947 passed, 24/24 protected artifacts byte-identical, see §8.3); re-verified 2026-10-11 after the benchmark case-study + CLI pass (1081 passed, 4 warnings, see §8.4); re-verified 2026-10-12 after the dashboard Case Study page pass (1094 passed, 4 warnings)
 - **Git state:** branch `main`; the working tree holds the documented modifications of the packaging pass and the final quality pass (§7, §8) — nothing was committed by either pass
-- **Research status:** E0–E15 **COMPLETED** (27 result artifacts, 1,720 provider calls); E16 **BLOCKED**; RQ-1 answered *not demonstrated*; RQ-S4 **unanswered**
+- **Research status:** E0–E15 **COMPLETED** (27 result artifacts, 1,720 provider calls); E16 **PARTIALLY EXECUTED** (`docs/authorization.md` §24, 2026-10-06 — arm `qwen1_5b` COMPLETED 48/99, arm `llama3_2` INCOMPLETE 54/99, no `result.json`; §25 recovery PREPARED / NOT AUTHORIZED / NOT EXECUTED, 0 calls); **1,822 provider calls total**; RQ-1 answered *not demonstrated*; RQ-S4 **unanswered**
 
 ---
 
@@ -14,11 +14,13 @@ Final inventory of the submitted package: what is in it, what it does, how to ru
 Read in this order:
 
 1. [`README.md`](../README.md) — orientation, setup, commands, structure, research status.
-2. `results/final/final_research/RQ_EVIDENCE_SYNTHESIS.md` — the research questions and their evidence.
-3. `results/final/final_research/INTEGRITY_AUDIT.md` — what was run, what was changed, what was verified.
-4. [`docs/experiment.md`](experiment.md) — methodology, E0–E16 matrix, validity rules, methodological limitations.
-5. [`docs/architecture.md`](architecture.md) — how the code is put together.
-6. [`docs/authorization.md`](authorization.md) — the authorization protocol and every confirmation record (evidentiary; do not edit).
+2. [`CASE_STUDY_RESULTS.md`](CASE_STUDY_RESULTS.md) — honest status + numbers for the 2026-10-09/11 IFEval/GSM8K case study (read before quoting any case-study figure).
+3. `results/final/final_research/RQ_EVIDENCE_SYNTHESIS.md` — the research questions and their evidence.
+4. `results/final/final_research/INTEGRITY_AUDIT.md` — what was run, what was changed, what was verified.
+5. [`docs/experiment.md`](experiment.md) — methodology, E0–E16 matrix, validity rules, methodological limitations.
+6. [`docs/architecture.md`](architecture.md) — how the code is put together.
+7. [`docs/authorization.md`](authorization.md) — the authorization protocol and every confirmation record (evidentiary; do not edit).
+8. [`../PRESENTATION.md`](../PRESENTATION.md) — presentation outline, demo script, truthful Q&A pack.
 
 ---
 
@@ -26,15 +28,16 @@ Read in this order:
 
 | Path | Contents | Count |
 |---|---|---|
-| `src/evoagent/` | library code (8 subpackages) | 79 files / 20,494 LOC |
+| `src/evoagent/` | library code (8 subpackages) | 87 files / 26,973 LOC |
 | `frontend/` | read-only dashboard UI (React + TypeScript, Vite) | 27 files (21 source) |
-| `tests/` | test suite (unit + experiment-documentation tests) | 58 files / 18,600 LOC |
-| `scripts/` | authorized experiment drivers, preflights, audit and analysis tools | 25 files / 9,618 LOC |
-| `docs/` | documentation (this file included) | 6 files |
-| `benchmarks/` | task sets (Review 1 frozen, smoke, research T18, code/AI T10) | 4 YAML files |
-| `results/` | all experiment artifacts and historical results | 140 files (121 under `results/final/`) |
-| `README.md` | orientation and quick start | 339 lines |
-| `context.md` | current-state maintainer context (architecture, status, rules) | 253 lines |
+| `tests/` | test suite (unit + experiment-documentation tests) | 68 files / 22,256 LOC |
+| `scripts/` | authorized experiment drivers, preflights, audit and analysis tools | 43 files / 15,234 LOC |
+| `docs/` | documentation (this file, plan, case-study results included) | 8 files |
+| `benchmarks/` | task sets (Review 1 frozen, smoke, research T18, code/AI T10, IFEval train/test, GSM8K-150) | 7 YAML files |
+| `results/` | all experiment artifacts and historical results | 192 files (157 under `results/final/`) |
+| `README.md` | orientation and quick start | 369 lines |
+| `context.md` | current-state maintainer context (architecture, status, rules) | 255 lines |
+| `PRESENTATION.md` | presentation outline, demo script, truthful Q&A pack | — |
 | `WORKLOG.md` | chronological work log, 2026-08-17 → 2026-10-01 *(package-local, gitignored)* | 2,404 lines |
 | `context(1).md` | original project context, preserved verbatim *(package-local, gitignored)* | 1,568 lines |
 | `pyproject.toml` | package metadata, dependencies, pytest config | — |
@@ -46,9 +49,9 @@ Source layout inside `src/evoagent/`:
 |---|---|---|
 | `agents/` | 7 | `AgentGenome` (6 genes), `Agent`/`AgentConfig`, prompt builders, `MockExecutor`, `LLMExecutor` |
 | `benchmarks/` | 3 | task model + deterministic scoring contract, YAML loader with integrity checks |
-| `evaluation/` | 4 | `Evaluator`, `FitnessCalculator`, `EvaluationResult` |
+| `evaluation/` | 9 | `Evaluator`, `FitnessCalculator`, `EvaluationResult`, vendored official IFEval checkers (`ifeval/`) |
 | `evolution/` | 11 | `Population`/`PopulationFactory`, `TournamentSelector`, `GenomeMutator`, crossover, diversity, lineage, `EvolutionEngine`, results |
-| `experiments/` | 24 | experiment configs/runners, guardrail builders, E0–E15 machinery, recovery/resume, robustness, ablation |
+| `experiments/` | 27 | experiment configs/runners, guardrail builders, E0–E15 machinery, recovery/resume, robustness, ablation, stdlib statistics (`stats.py`) |
 | `llm/` | 11 | `LLMSettings`, `LLMClient` ABC, OpenAI-compatible stdlib HTTP client, budget/cache/retry guardrails |
 | `dashboard/` | 5 | read-only `ResultLoader`, `Registry`, schema normalizer, curated content, GET-only stdlib HTTP API serving `frontend/dist` |
 | `repo/` | 9 | Phase 10 bounded diagnosis/patch/evaluation/workflow scaffolding (allowlisted; no arbitrary code execution) |
@@ -62,7 +65,7 @@ Top-level entry points (installed as modules): `python -m evoagent`, `python -m 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"                        # library + pytest (what the suite needs)
-pytest -q --ignore=tests/repo/test_evaluation.py   # 881 passed, 4 warnings
+pytest -q --ignore=tests/repo/test_evaluation.py   # 1094 passed, 4 warnings
 python -m evoagent                             # deterministic Review 1 run (MockExecutor, seed 42)
 npm --prefix frontend run build               # dashboard UI -> frontend/dist (React + TypeScript)
 python -m evoagent.dashboard.api_server        # read-only dashboard: API + UI (GET, localhost)
@@ -120,15 +123,15 @@ Real-LLM execution requires (1) explicit in-session authorization recorded in `d
 | RQ-S7 / EXP-F — fitness stability | Answered descriptively — R = 0.9358 (k = 3) |
 | Efficiency / telemetry (E12) | Answered descriptively, 0 new calls |
 | Gene importance (E14) / 10-generation (E15) | Answered descriptively, single seed |
-| Cross-model (E16) | **BLOCKED** — second model not installed |
+| Cross-model (E16) | **PARTIALLY EXECUTED** (§24, 2026-10-06) — second model (`llama3.2:latest`) installed with user approval 2026-10-06; arm `qwen1_5b` COMPLETED 48/99 calls, arm `llama3_2` INCOMPLETE 54/99 calls (no `result.json`); gate closed again; §25 recovery prepared, not authorized, not executed, 0 calls |
 
-Total provider calls (E0–E15): **1,720** (measured from the 27 completed artifacts). No statistical significance tests; no improvement over baseline claimed; results are descriptive and single-seed unless noted.
+Total provider calls: **1,720** for E0–E15 (measured from the 27 completed artifacts) **+ 102 for E16 = 1,822**. No statistical significance tests; no improvement over baseline claimed; results are descriptive and single-seed unless noted.
 
 ---
 
 ## 6. Known limitations and pre-existing issues
 
-1. **Pre-existing test collection issue (intentionally not "fixed"):** `tests/repo/test_evaluation.py` cannot be collected because its module basename collides with `tests/evaluation/test_evaluation.py`. Run with `--ignore=tests/repo/test_evaluation.py` (881 passed). The test is kept, not deleted.
+1. **Pre-existing test collection issue (intentionally not "fixed"):** `tests/repo/test_evaluation.py` cannot be collected because its module basename collides with `tests/evaluation/test_evaluation.py`. Run with `--ignore=tests/repo/test_evaluation.py` (1094 passed). The test is kept, not deleted.
 2. **Single model, single seed:** one local model (`qwen2.5:1.5b`) on local Ollama; almost all arms are single-seed, so all conclusions are descriptive.
 3. **RQ-S4 unanswered:** diversity preservation was implemented, tested, and executed three times but never triggered.
 4. **Optional `[plot]` extra:** `scripts/plot_review1_results.py` needs matplotlib, which is not installed by default.
@@ -170,7 +173,7 @@ protected artifact are byte-identical (§4).
 | Area | Change |
 |---|---|
 | Dashboard backend | `api_server.py` rewritten: GET-only + `405 Allow: GET`, CORS for the local UI, `/api/*` routes (health, summary, experiments, experiment detail, research-questions, evidence, limitations, system) with legacy aliases, allowlisted discovery (a request id is matched against the discovered set, never joined onto a path), static hosting confined to `frontend/dist` with an extension allowlist and SPA fallback, `python -m evoagent.dashboard.api_server` entry point added |
-| Dashboard data | new `schema.py` normalizes every documented `result.json` shape — a missing field stays `null` ("Not recorded"), never a guessed number; `content.py` holds the documented RQ/limitation text and reads every measured figure from an artifact at request time (27 artifacts, 1,720 calls, 6-row S4 trigger evidence, E14 ablation) |
+| Dashboard data | new `schema.py` normalizes every documented `result.json` shape — a missing field stays `null` ("Not recorded"), never a guessed number; `content.py` holds the documented RQ/limitation text and reads every measured figure from an artifact at request time (27 artifacts, 1,720 calls, 6-row S4 trigger evidence, E14 ablation; as of the 2026-10-09 truth reconciliation: 29 artifacts — 28 `result.json` + 1 `failure.json` — and 1,822 calls) |
 | Dashboard frontend | new `frontend/` React + TypeScript UI (Vite, Recharts): overview, experiment table with filters, experiment detail, research questions, comparison, evidence, system — hash routing, no second data source, unit-tested helpers (23 vitest tests) |
 | Removed | `src/evoagent/dashboard/static/` (hand-written HTML/CSS/JS) and `tests/dashboard/test_stage1..5.py`; `tests/dashboard/` now holds `test_api_server.py`, `test_registry.py`, `test_content.py` |
 | Docs | README (dashboard section, structure, 871 tests), `context.md`, `docs/architecture.md` (Phase 11 rewritten), `docs/PACKAGE_MANIFEST.md` (this file), provenance notes in `docs/review1_demo.md` / `docs/review1_evidence.md` |
@@ -201,10 +204,109 @@ dated §1.2 erratum in `INTEGRITY_AUDIT.md` (§4).
 
 ---
 
+## 8.2 What changed in the E16 preparation pass (2026-10-06)
+
+Cross-model experiment E16 prepared offline and stopped **before
+authorization**: no gate opened, no confirmation string typed, no
+provider call, no model pull, and no write under `results/` or
+`benchmarks/**` (the 144-file preparation baseline re-verifies
+byte-identical).
+
+| Area | Change |
+|---|---|
+| Module | new `src/evoagent/experiments/e16_crossmodel.py` — two fresh arms (`qwen1_5b` = `qwen2.5:1.5b`, `llama3_2` = `llama3.2:latest`), only-model divergence check, budgets 99/78 per arm → **198/156 batch**, 13-entry metrics manifest, 7-item analysis plan, `PREPARED_UNPERFORMED` sheet, `run_e16_arm()` wrapper |
+| Shared runner | `b3_batch.arm_experiment_config` / `control_fingerprint` / `run_b3_arm` gained an optional `model: str = MODEL` parameter (defaults preserve all historical behavior) plus a model-aware `comparison_note` |
+| Driver | new `scripts/run_e16.py` — `E16_AUTHORIZATION_GRANTED = False`, empty confirmation slot, exits 1/2/3/4, sequential two-arm loop |
+| Preflight | new `scripts/preflight_e16.py` — 18 checks, fully offline (no network import surface), **18 PASS / 0 FAIL** |
+| Tests | new `tests/experiments/test_e16_preparation.py` (29 offline tests); `test_driver_gates.py::LIVE_DRIVER_GATES` now covers `run_e16.py` |
+| Sheet | `docs/authorization.md` **§24** appended (§23 kept as the dated BLOCKED record with a superseded pointer); confirmation string 2597 chars, sha256 `8c6ecc3ef53a3367…`, **on file, never typed** |
+| Status claims | BLOCKED → **PREPARED / NOT AUTHORIZED / NOT EXECUTED** in `docs/experiment.md`, `context.md`, `README.md`, `docs/architecture.md`, this manifest, `docs/review1_demo.md`, `docs/review1_evidence.md`, `src/evoagent/dashboard/content.py`, `frontend/src/pages/OverviewPage.tsx`; `results/final/**` left untouched (dated 2026-09-30 snapshots) |
+| Suite | 881 → **910 passed**, 4 warnings (29 new E16 tests) |
+
+---
+
+## 8.3 What changed in the E16 execution + truth-reconciliation pass (2026-10-06 / 2026-10-09)
+
+§8.2 above is the dated record of the *preparation* pass and is kept as
+written. What followed, in order:
+
+1. **Execution (2026-10-06, `docs/authorization.md` §24).** The §24
+   confirmation string was typed in-session (`authorization.granted=true`,
+   session `2026-10-06T12:51:00.688052+00:00`) and batch B6 ran
+   sequentially: arm `qwen1_5b` **COMPLETED** (48/99 calls, best 0.8333,
+   mean 0.7604, `result.json` at 12:53:18) and arm `llama3_2`
+   **INCOMPLETE** (54/99 calls, 51 ok / 3 non-retryable `TimeoutError`,
+   4/4 generations, no `result.json`, `failure.json` at 13:03:06, driver
+   exit 4). Gate `E16_AUTHORIZATION_GRANTED` is `False` again and §24
+   never resumes an incomplete batch.
+2. **Recovery sheet (§25).** Prepared, **not** authorized, **not**
+   executed, 0 provider calls; its confirmation string has never been
+   typed.
+3. **Truth reconciliation (2026-10-09, offline).** Every current-status
+   document was rewritten from the artifacts: `README.md`,
+   `context.md`, `docs/experiment.md`, `docs/architecture.md`,
+   `docs/PACKAGE_MANIFEST.md` (this section), `docs/review1_demo.md`,
+   `docs/review1_evidence.md`, `docs/authorization.md` (header + §23
+   pointer only — §23/§24/§25 bodies untouched),
+   `src/evoagent/experiments/e16_crossmodel.py` docstring,
+   `scripts/run_e16.py` docstring + refusal text,
+   `scripts/preflight_e16.py` check 17, and
+   `tests/experiments/test_e16_preparation.py::test_docs_state_e16_reconciled`.
+   Call accounting reconciled to **1,720 (E0–E15) + 102 (E16) = 1,822**;
+   the dashboard now reports both scopes and 29 artifacts (28 completed
+   + 1 incomplete). The dated 2026-09-30 snapshots under
+   `results/final/final_research/` were **not** rewritten — they carry a
+   dated correction notice instead.
+   Source: `results/final/real_world_audit/remediation/01_e16_provenance_reconciliation.md`.
+
+---
+
+## 8.4 What changed in the benchmark case-study + CLI pass (2026-10-09 → 2026-10-11)
+
+Engineering track (all offline-testable; suite 947 → 1062 → 1079 → 1081 → **1094**, verified 2026-10-12):
+
+- **Benchmarks:** `scripts/ingest_ifeval.py` / `scripts/ingest_gsm8k.py` produced
+  `benchmarks/ifeval_train.yaml` (400), `benchmarks/ifeval_test.yaml` (141, held-out),
+  `benchmarks/gsm8k_150.yaml` (150). Official IFEval checkers vendored under
+  `src/evoagent/evaluation/ifeval/` with a byte-identity fidelity test
+  (834/834 constraints exercised; 832 byte-identical; deviations documented).
+- **Scorers:** `ifeval` and `numeric_em` scoring modes in the evaluator (+46 tests).
+- **Infrastructure:** `EvolutionEngine.max_workers` bounded ThreadPool evaluation
+  (serial behavior byte-identical at 1), seed-keyed per-generation minibatch fitness,
+  early-stop on flat generations, `EvolutionResult.stopped_early`, timeout-as-retryable,
+  seed-in-cache-key, thread-safe budget/cache/counters, `PopulationFactory.initial_genomes`,
+  `arm_experiment_config` benchmark/task/llm params, stdlib statistics module
+  `src/evoagent/experiments/stats.py`.
+- **Drivers:** `scripts/run_pilot.py`, `scripts/run_case_study.py` (authorization-gated),
+  `scripts/run_all_case_study.sh`.
+- **CLI:** `python -m evoagent` now exposes the planned `eval | analyze | demo | run`
+  subcommands (all offline: mock executor or read-only artifact analysis; the bare
+  invocation stays byte-identical to the historical demo run; the CLI opens no
+  authorization gate — 17 new tests in `tests/test_cli.py`).
+- **Docs:** `docs/PROJECT_PLAN.md` (closed 2026-10-11), `docs/CASE_STUDY_RESULTS.md`
+  (honest case-study status), `PRESENTATION.md` (review pack), README/context/manifest/
+  review docs reconciled to 1081 with the drift guard green.
+- **Dashboard Case Study page (2026-10-12):** `GET /api/case-study` reads the pilot
+  and case-study artifacts at request time (`build_case_study()` in
+  `src/evoagent/dashboard/content.py`); `#/case-study` route in the SPA shows the
+  pilot table, seed-42 trajectory, protocol, arm statuses, root causes, and all four
+  pre-registered claims marked NOT TESTED. 13 new Python tests + 2 new frontend route
+  tests; suite 1081 → 1094, drift guard re-synced.
+
+Research track (1,330 new provider calls, then stopped): pilot COMPLETE (naive beats
+CoT on both benchmarks); case study seed-42 evolve arm COMPLETE (evolution never
+exceeded its naive seed); controls and seeds 43/44 partial; held-out evaluation never
+run; **no pre-registered claim tested either way**. Root causes (search-space conformance
+defect, 128-token truncation, minibatch noise) diagnosed and documented. Numbers:
+`docs/CASE_STUDY_RESULTS.md`. Historical E0–E16 artifacts and the 24 protected files
+untouched.
+
+---
+
 ## 9. Verifying this package
 
 ```bash
-# 1. Tests (881 passed, 4 warnings)
+# 1. Tests (1094 passed, 4 warnings)
 pytest -q --ignore=tests/repo/test_evaluation.py
 
 # 2. Protected artifacts still match their pinned md5s
@@ -216,6 +318,10 @@ pytest -q tests/experiments/test_e14_preparation.py tests/experiments/test_e15_p
 # 4. Every driver gate ships closed (also part of step 1)
 pytest -q tests/experiments/test_driver_gates.py
 
-# 5. Nothing unexpected in the tree
+# 5. E16 is prepared but unauthorized and unexecuted (offline, 18 checks)
+python scripts/preflight_e16.py
+pytest -q tests/experiments/test_e16_preparation.py
+
+# 6. Nothing unexpected in the tree
 git status --short
 ```

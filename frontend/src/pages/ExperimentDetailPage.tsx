@@ -98,6 +98,46 @@ export function ExperimentDetailPage({ id }: { id: string }) {
         </FieldGrid>
       </Section>
 
+      {data.partial ? (
+        <Section
+          title="Incomplete attempt"
+          description="This run never wrote result.json. The values below are the generations it did finish, copied from failure.json. They are not a completed result."
+        >
+          <FieldGrid>
+            <Field
+              label="Generations completed"
+              value={formatInteger(data.partial.generations_completed)}
+            />
+            <Field label="Completed fitness" value={NOT_RECORDED} />
+            <Field label="Recorded status" value={value(data.status)} />
+          </FieldGrid>
+          {data.partial.fitness_progression?.length ? (
+            <div className="table-wrap">
+              <table className="table table-compact">
+                <thead>
+                  <tr>
+                    <th scope="col">Generation</th>
+                    <th scope="col">Best</th>
+                    <th scope="col">Average</th>
+                    <th scope="col">Diversity</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.partial.fitness_progression.map((row) => (
+                    <tr key={row.generation}>
+                      <th scope="row">{row.generation}</th>
+                      <td className="mono">{formatNumber(row.best_fitness)}</td>
+                      <td className="mono">{formatNumber(row.average_fitness)}</td>
+                      <td className="mono">{formatNumber(row.diversity)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
+        </Section>
+      ) : null}
+
       <Section title="Configuration" description="Values exactly as recorded in the artifact.">
         {data.configuration ? (
           <div className="table-wrap">

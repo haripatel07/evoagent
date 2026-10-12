@@ -142,6 +142,16 @@ class EvolutionResult(BaseModel):
 
     generations: list[GenerationResult] = Field(min_length=1)
     metadata: dict | None = None
+    stopped_early: bool | None = Field(
+        default=None,
+        description=(
+            "True when the engine stopped before the requested generation "
+            "count because best fitness was flat for "
+            "early_stop_flat_generations consecutive generations. None "
+            "(the default) is omitted by save_result, so every historical "
+            "run's recorded output stays byte-for-byte identical."
+        ),
+    )
 
     @property
     def best_fitness(self) -> float:
