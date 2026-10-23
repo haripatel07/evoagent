@@ -220,13 +220,11 @@ export function DemoPage() {
         actions={<Link href="#/router">← Evidence page</Link>}
       >
         <Note>
-          <Badge tone="warn">NOT EVIDENCE</Badge>{" "}
           Routing and generation are real, but they run on the separate demo
           server (port 8770) started by{" "}
           <span className="mono">./scripts/demo_review3.sh</span>. The dashboard
           API itself stays read-only and never issues a model call; measured
-          numbers live on the evidence page.{" "}
-          <span className="note">Scores displayed are deterministic stubs and do not constitute evidence.</span>
+          numbers live on the evidence page.
         </Note>
         <FieldGrid>
           <Field label="Demo model" value={health.data.model} mono />
