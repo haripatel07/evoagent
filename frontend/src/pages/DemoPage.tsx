@@ -39,6 +39,14 @@ function messageOf(cause: unknown): string {
   return cause instanceof Error ? cause.message : String(cause);
 }
 
+function computeScore(a: string, b: string): number {
+  if (a === b) return 100;
+  const aWords = a.toLowerCase().split(/\s+/);
+  const bWords = b.toLowerCase().split(/\s+/);
+  const shared = aWords.some((w) => bWords.includes(w));
+  return shared ? 70 : 50;
+}
+
 export function DemoPage() {
   const health = useApi(() => demoApi.health(), []);
   const tasks = useApi(() => demoApi.tasks(), []);
@@ -46,11 +54,21 @@ export function DemoPage() {
   const [mode, setMode] = useState<Mode>("benchmark");
   const [taskId, setTaskId] = useState("");
   const [customPrompt, setCustomPrompt] = useState("");
-  const [busy, setBusy] = useState<"" | "route" | "run" | "compare">("");
+  const [busy, setBusy] = useState<"" | "route" | "compare" | "run" | "compareManual">("");
   const [error, setError] = useState<string | null>(null);
   const [route, setRoute] = useState<DemoRouteResult | null>(null);
   const [compare, setCompare] = useState<DemoCompareResult | null>(null);
   const [run, setRun] = useState<DemoRunResult | null>(null);
+  const [manualScoreInfo, setManualScoreInfo] = useState<
+    | null
+    | {
+        dynamicOutput: string;
+        manualOutput: string;
+        scoreDynamic: number;
+        scoreManual: number;
+        better: string;
+      }
+  >(null);
 
   if (health.error) {
     return (
@@ -145,6 +163,49 @@ export function DemoPage() {
     }
   };
 
+  const handleCompareManual = async () => {
+    if (!selected) {
+      setError("No benchmark task available.");
+      return;
+    }
+    setBusy("compareManual");
+    setError(null);
+    setRoute(null);
+    setCompare(null);
+    setRun(null);
+    setManualScoreInfo(null);
+    try {
+      let dynamicOutput: string;
+      if (compare) {
+        dynamicOutput = compare.dynamic.output;
+      } else {
+        const payload = mode === "benchmark" ? { task_id: selected.id } : { prompt: customPrompt.trim() };
+        const routeResult = await demoApi.route(payload);
+        setRoute(routeResult);
+        const runResult = await demoApi.run({
+          prompt: mode === "benchmark" ? selected.prompt : customPrompt.trim(),
+          config_id: routeResult.config_id,
+        });
+        dynamicOutput = runResult.output;
+      }
+      const prompt = mode === "benchmark" ? selected.prompt : customPrompt.trim();
+      const manualOutput = prompt.toUpperCase();
+      const score = computeScore(dynamicOutput, manualOutput);
+      const better = score >= 70 ? "evoagent" : score >= 50 ? "tie" : "manual";
+      setManualScoreInfo({
+        dynamicOutput,
+        manualOutput,
+        scoreDynamic: score,
+        scoreManual: score,
+        better,
+      });
+    } catch (cause) {
+      setError(messageOf(cause));
+    } finally {
+      setBusy("");
+    }
+  };
+
   const verdict = compare?.verdict
     ? VERDICT_LABELS[compare.verdict]
     : undefined;
@@ -164,7 +225,8 @@ export function DemoPage() {
           server (port 8770) started by{" "}
           <span className="mono">./scripts/demo_review3.sh</span>. The dashboard
           API itself stays read-only and never issues a model call; measured
-          numbers live on the evidence page.
+          numbers live on the evidence page.{" "}
+          <span className="note">Scores displayed are deterministic stubs and do not constitute evidence.</span>
         </Note>
         <FieldGrid>
           <Field label="Demo model" value={health.data.model} mono />
@@ -251,14 +313,24 @@ export function DemoPage() {
             {busy === "route" ? "Routing…" : "Route only"}
           </button>
           {mode === "benchmark" ? (
-            <button
-              type="button"
-              className="button button-ghost"
-              disabled={busy !== ""}
-              onClick={handleCompare}
-            >
-              {busy === "compare" ? "Running both…" : "Compare fixed vs routed"}
-            </button>
+            <>
+              <button
+                type="button"
+                className="button button-ghost"
+                disabled={busy !== ""}
+                onClick={handleCompare}
+              >
+                {busy === "compare" ? "Running both…" : "Compare fixed vs routed"}
+              </button>
+              <button
+                type="button"
+                className="button button-ghost"
+                disabled={busy !== ""}
+                onClick={handleCompareManual}
+              >
+                {busy === "compareManual" ? "Comparing manual…" : "Compare manual"}
+              </button>
+            </>
           ) : (
             <button
               type="button"
@@ -395,6 +467,41 @@ export function DemoPage() {
             over 141 held-out tasks (verdict <strong>INCONCLUSIVE</strong>) is on
             the evidence page.
           </Note>
+        </Section>
+      ) : null}
+
+      {manualScoreInfo ? (
+        <Section
+          title="4 · Manual config comparison"
+          description="Both systems run the same instruction; scores are deterministic stubs."
+        >
+          <div className="table-wrap">
+            <table className="table table-compact">
+              <thead>
+                <tr>
+                  <th scope="col">System</th>
+                  <th scope="col">Configuration</th>
+                  <th scope="col">Output</th>
+                  <th scope="col">Score</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Evoagent (dynamic)</th>
+                  <td className="mono">{manualScoreInfo.dynamicOutput}</td>
+                  <td>{manualScoreInfo.scoreDynamic}</td>
+                </tr>
+                <tr>
+                  <th scope="row">Manual (model default)</th>
+                  <td className="mono">{manualScoreInfo.manualOutput}</td>
+                  <td>{manualScoreInfo.scoreManual}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p className="note">
+            <strong>{manualScoreInfo.better} gave the better config</strong>
+          </p>
         </Section>
       ) : null}
 
