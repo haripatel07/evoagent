@@ -5,6 +5,7 @@ import type {
   ExperimentSummary,
   LimitationsResponse,
   ResearchQuestionsResponse,
+  RouterResponse,
   Summary,
   SystemResponse,
 } from "../types/api";
@@ -69,5 +70,6 @@ export const api = {
   evidence: () => getJson<EvidenceResponse>("/evidence"),
   limitations: () => getJson<LimitationsResponse>("/limitations"),
   caseStudy: () => getJson<CaseStudyResponse>("/case-study"),
+  router: () => getJson<RouterResponse>("/router"),
   system: () => getJson<SystemResponse>("/system"),
 };

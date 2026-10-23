@@ -1,0 +1,27 @@
+{
+  "design": "reduced",
+  "amendment": "26.4",
+  "portfolio": [
+    "template_v1_basic__direct__concise__none",
+    "template_v2_structured__plan_first__structured__self_check",
+    "template_v3_selfcheck__plan_first__concise__self_check",
+    "template_v4_minimal__direct__structured__none"
+  ],
+  "config_ids": [
+    "template_v1_basic__direct__concise__none",
+    "template_v2_structured__plan_first__structured__self_check",
+    "template_v3_selfcheck__plan_first__concise__self_check",
+    "template_v4_minimal__direct__structured__none"
+  ],
+  "best_fixed_id": "template_v4_minimal__direct__structured__none",
+  "fallback_config_id": "template_v4_minimal__direct__structured__none",
+  "dev_partition": "search",
+  "dev_samples": 70,
+  "test_samples": 141,
+  "routing_accuracy_on_dev": 0.32857142857142857,
+  "provider": "local",
+  "model": "qwen2.5:1.5b",
+  "base_url": "http://localhost:11434/v1",
+  "cache_path": "results/router/cache.json",
+  "dev_limit": 70
+}

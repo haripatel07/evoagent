@@ -21,10 +21,10 @@ REPOSITORY_ROOT = pathlib.Path(__file__).resolve().parents[3]
 # measurement -- the API never runs tests.
 TEST_SUITE = {
     "command": "pytest -q --ignore=tests/repo/test_evaluation.py",
-    "passed": 1094,
-    "full_collection": "1094 collected + 1 pre-existing collection error",
+    "passed": 1199,
+    "full_collection": "1199 collected + 1 pre-existing collection error",
     "warnings": "4 pre-existing Pydantic deprecation warnings",
-    "verified_on": "2026-10-12",
+    "verified_on": "2026-10-18",
     "note": (
         "The --ignore flag works around a pre-existing collection collision: "
         "tests/repo/test_evaluation.py shares the module basename test_evaluation "
@@ -1022,4 +1022,220 @@ def build_case_study() -> dict:
                 "status": "NOT TESTED",
             },
         ],
+    }
+
+
+# --- ConfigRouter (Review 3 flagship feature) ------------------------------
+
+ROUTER_PLAN = {
+    "feature": "ConfigRouter",
+    "documented_in": "docs/ROUTER_PLAN.md",
+    "domain": "IFEval Instruction-Following Agent",
+    "claim": (
+        "A router that selects one of 4 agent configurations per instruction "
+        "beats the single best configuration selected on the development "
+        "partition, at higher constraint-satisfaction accuracy on the held-out "
+        "test partition."
+    ),
+    "split": {
+        "search": 150,
+        "dev": 250,
+        "test": 141,
+        "seed": 42,
+        "label": "internal holdout (no official IFEval train split exists locally)",
+    },
+    "provider": {
+        "track": "evidence",
+        "endpoint": "http://localhost:11434/v1",
+        "model": "qwen2.5:1.5b",
+        "temperature": 0.3,
+        "max_tokens": 512,
+    },
+    "router": {
+        "type": "pure-Python decision tree",
+        "max_depth": 3,
+        "min_samples_leaf": 12,
+        "features_from": "instruction text only (no reference answer)",
+    },
+    "configs": {
+        "prompt_templates": 4,
+        "strategy_combinations": 8,
+        "candidates": 32,
+        "finalists": 4,
+    },
+    "statistics": [
+        "paired bootstrap 95% CI (10,000 replicates, unit = question)",
+        "exact McNemar test",
+        "win / loss / tie counts",
+        "oracle upper bound (non-deployable)",
+    ],
+    "demo": {
+        "track": "demo",
+        "provider": "Groq",
+        "model": "openai/gpt-oss-20b",
+        "note": "demo only — separate from the local evidence track",
+    },
+}
+
+
+def build_router() -> dict:
+    """Honest dashboard view of the ConfigRouter experiment.
+
+    When the experiment has not been executed, the report artifact is absent
+    and this returns status ``PREPARED / NOT EXECUTED`` with the frozen plan
+    parameters — never a fabricated number. Every measured figure is read
+    from ``results/router/*.json`` at request time and tagged with its path.
+    """
+
+    split = _read_json_artifact("results/router/split.json")
+    report = _read_json_artifact("results/router/router_report.json")
+    pool = _read_json_artifact("results/router/candidate_pool.json")
+    router = _read_json_artifact("results/router/router.json")
+    meta = _read_json_artifact("results/router/router_meta.json")
+
+    split_block: dict[str, Any]
+    if split is None:
+        split_block = {
+            "available": False,
+            "source": "results/router/split.json",
+            "message": "Split manifest not found; run scripts/create_ifeval_split.py.",
+        }
+    else:
+        partitions = split.get("partitions", {})
+        split_block = {
+            "available": True,
+            "source": "results/router/split.json",
+            "seed": split.get("seed"),
+            "total_tasks": split.get("total_tasks"),
+            "label": split.get("label"),
+            "hash": split.get("hash"),
+            "created_at": split.get("created_at"),
+            "partitions": {
+                name: block.get("n")
+                for name, block in partitions.items()
+            },
+        }
+
+    pool_block: dict[str, Any]
+    if pool is None:
+        pool_block = {
+            "available": False,
+            "source": "results/router/candidate_pool.json",
+            "message": "Candidate pool not evaluated yet.",
+        }
+    else:
+        selected = pool.get("selected_configs", [])
+        pool_block = {
+            "available": True,
+            "source": "results/router/candidate_pool.json",
+            "candidate_count": len(pool.get("all_candidates", [])),
+            "selected_config_ids": [c.get("config_id") for c in selected],
+            "selected_count": len(selected),
+            "selection_rationale": pool.get("selection_rationale"),
+        }
+
+    router_block: dict[str, Any]
+    if router is None:
+        router_block = {
+            "available": False,
+            "source": "results/router/router.json",
+            "message": "Router not trained yet.",
+        }
+    else:
+        tree = router.get("tree", {})
+        router_block = {
+            "available": True,
+            "source": "results/router/router.json",
+            "class_names": router.get("class_names"),
+            "fallback_config_id": router.get("fallback_config_id"),
+            "feature_count": len(router.get("feature_names", [])),
+            "max_depth": tree.get("max_depth"),
+            "min_samples_leaf": tree.get("min_samples_leaf"),
+            "n_samples_train": tree.get("n_samples_train"),
+        }
+
+    report_block: dict[str, Any]
+    if report is None:
+        report_block = {
+            "available": False,
+            "source": "results/router/router_report.json",
+            "message": "Held-out test evaluation not run.",
+        }
+    else:
+        report_block = {
+            "available": True,
+            "source": "results/router/router_report.json",
+            "fixed_accuracy": report.get("fixed_accuracy"),
+            "dynamic_accuracy": report.get("dynamic_accuracy"),
+            "random_accuracy": report.get("random_accuracy"),
+            "oracle_accuracy": report.get("oracle_accuracy"),
+            "bootstrap_ci": report.get("bootstrap_ci"),
+            "mcnemar_p_value": report.get("mcnemar_p_value"),
+            "win_loss_tie": report.get("win_loss_tie"),
+            "best_fixed_id": report.get("best_fixed_id"),
+            "total_calls": report.get("total_calls"),
+            "n_test_tasks": len(report.get("test_task_ids", [])),
+        }
+
+    if report is None:
+        status = (
+            "PREPARED / NOT EXECUTED — plan frozen "
+            "(docs/ROUTER_PLAN.md), split created, gate closed; no provider "
+            "calls made and no result reported yet"
+        )
+        verdict = "NOT TESTED"
+    else:
+        ci = report.get("bootstrap_ci") or [None, None]
+        lower = ci[0]
+        if lower is None:
+            verdict = "INCONCLUSIVE"
+        elif lower > 0:
+            verdict = "POSITIVE"
+        elif ci[1] is not None and ci[1] <= 0:
+            verdict = "NEGATIVE"
+        else:
+            verdict = "INCONCLUSIVE"
+        status = f"EXECUTED — pre-registered decision: {verdict}"
+
+    executed_block: dict[str, Any]
+    if meta is None:
+        executed_block = {
+            "available": False,
+            "source": "results/router/router_meta.json",
+            "message": "Execution metadata not found.",
+        }
+    else:
+        executed_block = {
+            "available": True,
+            "source": "results/router/router_meta.json",
+            "design": meta.get("design"),
+            "provider": meta.get("provider"),
+            "model": meta.get("model"),
+            "base_url": meta.get("base_url"),
+            "dev_partition": meta.get("dev_partition"),
+            "dev_samples": meta.get("dev_samples"),
+            "dev_limit": meta.get("dev_limit"),
+            "test_samples": meta.get("test_samples"),
+            "amendment": meta.get("amendment"),
+            "provider_amendment": meta.get("provider_amendment"),
+            "config_ids": meta.get("config_ids"),
+        }
+
+    return {
+        "read_only": True,
+        "status": status,
+        "decision": verdict if report is not None else "NOT TESTED",
+        "documented_in": "docs/ROUTER_PLAN.md",
+        "authorization": (
+            "docs/authorization.md §26 (AUTHORIZED in-session; reduced design §26.4)"
+            if report is not None
+            else "docs/authorization.md §26 (AUTHORIZED in-session; run in progress)"
+        ),
+        "plan": ROUTER_PLAN,
+        "executed": executed_block,
+        "split": split_block,
+        "pool": pool_block,
+        "router": router_block,
+        "report": report_block,
+        "test_suite": TEST_SUITE,
     }

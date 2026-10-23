@@ -2622,3 +2622,196 @@ confirmation of this exact string together with opening
 `python3 scripts/run_e16_llama3_recovery.py`. Validity rule 7 still
 stands: cross-model claims require an **executed and completed** E16
 with two finished arms.
+
+---
+
+## 26. ConfigRouter — per-prompt configuration routing on IFEval — AUTHORIZED 2026-10-18 / EXECUTED 2026-10-23 (INCONCLUSIVE)
+
+**Feature:** ConfigRouter — configuration-portfolio selection with a learned
+per-prompt decision tree. **Plan (frozen):** `docs/ROUTER_PLAN.md`.
+
+**Question.** On the held-out IFEval test partition, does routing one of
+4 agent configurations per instruction beat the single best configuration
+selected on the development partition?
+
+**Data protocol.** Internal three-way disjoint split of the 541 official
+IFEval evaluation tasks (no official train split exists locally), seeded
+(42) and persisted to `results/router/split.json`:
+`search` 150 / `dev` 250 / `test` 141. Honest label: **internal holdout**.
+
+**Provider.** Local Ollama only — `http://localhost:11434/v1`, model
+`qwen2.5:1.5b` (installed). No cloud, no paid API for the evidence track.
+
+**Frozen configuration.** 4 hand-authored prompt templates × 8 strategy
+combinations = 32 candidates; temperature 0.3; max tokens 512; router =
+pure-Python decision tree, depth 3, min samples per leaf 12.
+
+**Frozen evaluation.** All 4 finalists scored on all 141 test tasks; all
+systems (best-fixed, dynamic/router, uniform-random, oracle) derived from
+the same matrix; 95% paired bootstrap CI (10,000 replicates), exact
+McNemar, win/loss/tie. Baseline chosen on **dev only**; the test set is
+measurement only. Null/inconclusive results are reported honestly.
+
+**Gate.** The gate ships closed in the committed tree
+(`scripts/run_router_experiment.py` reads `ROUTER_AUTHORIZATION_GRANTED` from
+the environment, default closed). Executing requires exporting
+`ROUTER_AUTHORIZATION_GRANTED=1` in the session that runs the driver **and**
+passing this exact string via `--authorize`. Each stage re-reads the gate, so
+the variable must be present for every stage.
+
+```
+I authorize this exact ConfigRouter experiment on IFEval: search 150, dev 250, test 141, 4 configs, local Ollama qwen2.5:1.5b, 512 tokens, temp 0.3, depth-3 tree, min-leaf 12, internal holdout split. No test-set tuning. Exact string required.
+```
+
+### 26.1 Preparation record (offline only, 2026-10-18)
+
+- **Prepared offline:** `src/evoagent/routing/{features,pool,classifier,router,report,demo_app}.py`,
+  `scripts/run_router_experiment.py` (closed gate; stages pool|train|eval|report),
+  `scripts/create_ifeval_split.py`, `results/router/split.json`,
+  `tests/routing/*`, `tests/experiments/test_router_driver.py`, and this §26 sheet.
+- **Live demo track (separate from evidence):** Groq `openai/gpt-oss-20b` via
+  `GROQ_API_KEY` (env only, never committed); `src/evoagent/routing/demo_app.py`
+  serves port 8770 with benchmark + custom modes and CACHED REPLAY labels.
+- **Budget note (pre-run amendment):** the driver evaluates all 32 candidates on
+  `search` (32 × 150) and the top ~12 on `dev`, matching the selection process in
+  `docs/ROUTER_PLAN.md` §3. `ROUTER_PLAN.md` §9's "10 candidates × 150" figure
+  predates that selection process; the budget table is amended before any run to
+  the actual enumeration.
+
+### 26.2 Demo-track re-fit (separate gate, 2026-10-18)
+
+- **Purpose:** produce a *usable router for the live demo* (Groq
+  `openai/gpt-oss-20b`), **not evidence**. Writes `results/router/router_demo.json`
+  and `results/router/candidate_pool_demo.json`; it never overwrites the
+  evidence-track artifacts (`router.json`, `candidate_pool.json`).
+- **Script:** `scripts/run_demo_refit.py` (`--check` = plan only, no calls; a
+  live run requires the exact string below).
+- **Gate:** `DEMO_REFIT_AUTHORIZATION_GRANTED` in that script is `False`; the
+  string below has **never been typed**.
+
+```
+I authorize the ConfigRouter demo re-fit on Groq: demo-track only, no evidence claim, cache-backed, artifacts written to results/router/router_demo.json and results/router/candidate_pool_demo.json. Exact string required.
+```
+
+### 26.3 Execution note (pre-run, 2026-10-18)
+
+- **Budget reconciliation decided by the operator:** the §3 enumeration is used
+  (all 32 candidates on `search`, top ~12 on `dev`, 4 finalists on `test`),
+  per the §26.1 amendment.
+- **Guardrail raised:** `max_calls` in `scripts/run_router_experiment.py` was
+  raised from 5000 to 20000. This is a provider-call guardrail, not part of the
+  scientific protocol: the `pool` stage alone makes up to 32×150 + 12×250 = 7800
+  live calls, so 5000 would have exhausted the guard mid-stage. Cache hits do
+  not consume budget (call chain is `Retrying(Caching(Budgeted(Raw)))`).
+- **Pipeline smoke (NOT EVIDENCE):** `scripts/smoke_router_pipeline.py` ran the
+  exact evaluation code path on a fenced 3-config × 4-search × 4-test subset and
+  wrote only to `results/router/smoke/`. n is far too small for inference; it
+  exists to prove the plumbing and warm the cache.
+- **Measured throughput:** ~16 s/live call, CPU-only (Intel i5-6200U, no GPU);
+  the full run is ≈ 8,364 calls and runs resumably in the background
+  (`results/router/logs/full_run.log`). On this laptop the wall clock is
+  multi-day, so the run is expected to span sessions.
+- **Resume recipe** (cache-backed; repeats no completed calls). The gate is the
+  env var, so every stage must see it:
+
+  ```bash
+  cd "$(git rev-parse --show-toplevel)"
+  export EVOAGENT_LLM_API_KEY=ollama ROUTER_AUTHORIZATION_GRANTED=1
+  for st in pool train eval report; do
+    .venv/bin/python scripts/run_router_experiment.py --authorize \
+      "I authorize this exact ConfigRouter experiment on IFEval: search 150, dev 250, test 141, 4 configs, local Ollama qwen2.5:1.5b, 512 tokens, temp 0.3, depth-3 tree, min-leaf 12, internal holdout split. No test-set tuning. Exact string required." \
+      "$st" || break
+  done
+  .venv/bin/python scripts/finalize_router_results.py
+  ```
+
+- **Monitor:** cache entries vs the 8,364-call target:
+
+  ```bash
+  .venv/bin/python -c 'import json;print(len(json.load(open("results/router/cache.json"))),"/ 8364")'
+  tail -f results/router/logs/full_run.log
+  ```
+
+### 26.4 Pre-run amendment — reduced local design (2026-10-18, deadline-driven)
+
+- **Motivation:** the full 32-candidate sweep is ~7,800 local calls; measured
+  throughput on this CPU-only laptop (~2 calls/min) makes it multi-day, which
+  does not fit the presentation deadline.
+- **Change (documented before the reduced run):** the 4-config portfolio is
+  **frozen a priori by design diversity**, not selected from observed scores;
+  the 32-way search sweep is removed. Development uses the existing **150-task
+  `search` partition**; the **141-task `test` partition is untouched**.
+- **Portfolio (frozen):**
+  - `template_v1_basic__direct__concise__none`
+  - `template_v2_structured__plan_first__structured__self_check`
+  - `template_v3_selfcheck__plan_first__concise__self_check`
+  - `template_v4_minimal__direct__structured__none`
+- **Unchanged:** the claim; model `qwen2.5:1.5b`; temperature 0.3; max tokens
+  512; router depth 3 / min-leaf 12; best-fixed chosen on dev only; 95% paired
+  bootstrap (10,000) + exact McNemar; no test-set tuning.
+- **Script:** `scripts/run_router_reduced.py` (env gate + the exact §26 string).
+- **Budget:** 4×150 + 4×141 = 1,164 calls (≈1,000 new after cache reuse) —
+  roughly 5–8 h on this laptop.
+- **Consequence:** the portfolio is not data-selected, which removes
+  search-selection bias; the test set and primary comparison are unchanged. The
+  full §3 design remains available via `scripts/run_router_experiment.py`.
+
+### 26.5 Provider substitution — Groq (2026-10-19, deadline-driven)
+
+- **Motivation:** the local (CPU-only) endpoint is ~16 s per call when idle and
+  ~47 s per call under load, making even the reduced design multi-hour; a
+  network-bound provider removes the local CPU bottleneck.
+- **Change:** the reduced design's **evidence provider** is switched to **Groq
+  `openai/gpt-oss-120b`** (`https://api.groq.com/openai/v1`). This is a
+  **provider-substituted replication**, marked **non-local** in the results doc.
+- **Quota fit:** Groq's free tier caps each model at **1,000 requests/day** and
+  **8,000 tokens/min** (and, for some models, a low output-tokens/min ceiling),
+  so the development set is trimmed to the **first 70 `search` tasks**
+  (`--dev-limit 70`); the call total becomes 4×70 + 4×141 = **844**, leaving
+  headroom under the daily cap.
+- **Unchanged:** the pre-registered claim; the 4-config a-priori portfolio; the
+  141-task `test` partition (untouched); temperature 0.3; max tokens 512; router
+  depth 3 / min-leaf 12; best-fixed chosen on dev only; 95% paired bootstrap +
+  exact McNemar; no test-set tuning.
+- **Isolation:** a separate cache (`results/router/cache_groq.json`); local
+  cache entries never collide (cache key includes the model id).
+- **Script:** `scripts/run_router_reduced.py --provider groq --dev-limit 70`
+  with its own exact confirmation string; artifacts record `provider`/`model`/
+  `dev_limit` in `router_meta.json`, and retries span the per-minute window so
+  a throttled call is never silently scored 0.
+- **Consequence:** results describe *this model*, not the local 1.5B model, and
+  the dev-selected baseline uses 70 tasks (noisier); the claim is tested but the
+  run is explicitly labelled a non-local replication. The local (§26.4) and full
+  (§26.3) designs remain available.
+
+### 26.6 Groq free-tier wall → evidence reverts to local (2026-10-19)
+
+- **Measured Groq free-tier ceilings (on the available key):** per model
+  **1,000 requests/day**, **8,000 tokens/min**, and **200,000 tokens/day**; some
+  models add a **~1,000 output-tokens/min** cap. At ~660 tokens per call (512
+  max + prompt, reasoning included) that is **~300 calls/day per model** — so
+  the 844–1,164-call reduced design **cannot finish in one day** on any single
+  free model, and spreading it over models would confound configuration with
+  model.
+- **Action:** the provider substitution (§26.5) is set aside; the **evidence run
+  reverts to the local Ollama design (§26.4)** with `--dev-limit 70`
+  (4×70 + 4×141 = 844 calls, quota-free, cache-resumable). The `--provider groq`
+  path stays in `scripts/run_router_reduced.py` for a future run with paid or
+  higher free-tier limits.
+- **No result from Groq:** the Groq attempt was stopped before completing and
+  produced no report artifact, so nothing is claimed from it. Its successes
+  remain in `results/router/cache_groq.json` (unused by the local run).
+
+**Status.** Authorized in-session by the operator on **2026-10-18** (the exact
+string above was typed; `ROUTER_AUTHORIZATION_GRANTED=1` was exported in the
+running session). The **full §3 run was paused** under the deadline and replaced
+by the **reduced §26.4 design**. A provider-substituted attempt (§26.5) was
+abandoned when the Groq free tier proved unable to complete it in a day (§26.6),
+so the evidence run used the **local Ollama reduced design** (`--dev-limit 70`,
+844 calls) and **completed on 2026-10-23 09:17 IST**. Written artifacts:
+`results/router/{candidate_pool,router,router_report,router_meta}.json` and
+`docs/ROUTER_RESULTS.md`. **Measured result (n = 141 test tasks):** best-fixed
+0.2908 vs dynamic 0.2979 (+0.0071; 95% CI [-0.0638, +0.0780]; McNemar
+p = 1.0000; W/L/T 15/14/112) → pre-registered verdict **INCONCLUSIVE**; random
+0.3617; oracle 0.4894. **No claim is established.** The gate still ships
+**closed** in the committed tree.

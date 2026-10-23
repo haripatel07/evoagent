@@ -37,6 +37,7 @@ class AgentConfig(BaseModel):
             model=genome.model,
             system_prompt=genome.system_prompt,
             temperature=genome.temperature,
+            max_tokens=genome.max_tokens,
             planning_strategy=PlanningStrategy(
                 genome.planning_strategy
             ),

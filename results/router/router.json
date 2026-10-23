@@ -1,0 +1,149 @@
+{
+  "tree": {
+    "max_depth": 3,
+    "min_samples_leaf": 12,
+    "n_features": 41,
+    "n_samples_train": 70,
+    "n_classes": 3,
+    "feature_names": [
+      "word_count",
+      "char_count",
+      "sentence_count",
+      "numeric_token_count",
+      "distinct_operand_count",
+      "plus_count",
+      "minus_count",
+      "multiply_count",
+      "divide_count",
+      "percent_count",
+      "dollar_count",
+      "fraction_count",
+      "remaining_count",
+      "each_count",
+      "total_count",
+      "per_count",
+      "more_count",
+      "less_count",
+      "twice_count",
+      "half_count",
+      "how_many_count",
+      "how_much_count",
+      "has_keywords",
+      "has_format",
+      "has_length",
+      "has_case",
+      "has_startend",
+      "has_punctuation",
+      "has_combination",
+      "has_detectable_content",
+      "has_language",
+      "constraint_family_detectable_format",
+      "constraint_family_keywords",
+      "constraint_family_length_constraints",
+      "constraint_family_change_case",
+      "constraint_family_startend",
+      "constraint_family_punctuation",
+      "constraint_family_combination",
+      "constraint_family_detectable_content",
+      "constraint_family_language",
+      "total_constraints"
+    ],
+    "class_names": [
+      "template_v1_basic__direct__concise__none",
+      "template_v2_structured__plan_first__structured__self_check",
+      "template_v3_selfcheck__plan_first__concise__self_check",
+      "template_v4_minimal__direct__structured__none"
+    ],
+    "root": {
+      "is_leaf": false,
+      "feature_idx": 40,
+      "feature_name": "total_constraints",
+      "threshold": 5.5,
+      "depth": 0,
+      "left": {
+        "is_leaf": true,
+        "value": [
+          0,
+          0,
+          37
+        ],
+        "depth": 1
+      },
+      "right": {
+        "is_leaf": false,
+        "feature_idx": 37,
+        "feature_name": "constraint_family_combination",
+        "threshold": 4.5,
+        "depth": 1,
+        "left": {
+          "is_leaf": true,
+          "value": [
+            3,
+            2,
+            15
+          ],
+          "depth": 2
+        },
+        "right": {
+          "is_leaf": true,
+          "value": [
+            0,
+            0,
+            13
+          ],
+          "depth": 2
+        }
+      }
+    }
+  },
+  "class_names": [
+    "template_v1_basic__direct__concise__none",
+    "template_v2_structured__plan_first__structured__self_check",
+    "template_v3_selfcheck__plan_first__concise__self_check",
+    "template_v4_minimal__direct__structured__none"
+  ],
+  "fallback_config_id": "template_v4_minimal__direct__structured__none",
+  "feature_names": [
+    "word_count",
+    "char_count",
+    "sentence_count",
+    "numeric_token_count",
+    "distinct_operand_count",
+    "plus_count",
+    "minus_count",
+    "multiply_count",
+    "divide_count",
+    "percent_count",
+    "dollar_count",
+    "fraction_count",
+    "remaining_count",
+    "each_count",
+    "total_count",
+    "per_count",
+    "more_count",
+    "less_count",
+    "twice_count",
+    "half_count",
+    "how_many_count",
+    "how_much_count",
+    "has_keywords",
+    "has_format",
+    "has_length",
+    "has_case",
+    "has_startend",
+    "has_punctuation",
+    "has_combination",
+    "has_detectable_content",
+    "has_language",
+    "constraint_family_detectable_format",
+    "constraint_family_keywords",
+    "constraint_family_length_constraints",
+    "constraint_family_change_case",
+    "constraint_family_startend",
+    "constraint_family_punctuation",
+    "constraint_family_combination",
+    "constraint_family_detectable_content",
+    "constraint_family_language",
+    "total_constraints"
+  ]
+}

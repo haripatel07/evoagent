@@ -4,6 +4,7 @@
  */
 
 export type Route =
+  | { name: "router" }
   | { name: "overview" }
   | { name: "experiments" }
   | { name: "experiment"; id: string }
@@ -16,8 +17,12 @@ export type Route =
 export function parseHash(hash: string): Route {
   const path = hash.replace(/^#/, "") || "/";
   const segments = path.split("/").filter(Boolean);
-  if (segments.length === 0) return { name: "overview" };
+  if (segments.length === 0) return { name: "router" };
   switch (segments[0]) {
+    case "router":
+      return { name: "router" };
+    case "overview":
+      return { name: "overview" };
     case "experiments":
       return segments.length > 1
         ? { name: "experiment", id: decodeURIComponent(segments[1]) }
@@ -33,14 +38,16 @@ export function parseHash(hash: string): Route {
     case "system":
       return { name: "system" };
     default:
-      return { name: "overview" };
+      return { name: "router" };
   }
 }
 
 export function hrefFor(route: Route): string {
   switch (route.name) {
-    case "overview":
+    case "router":
       return "#/";
+    case "overview":
+      return "#/overview";
     case "experiments":
       return "#/experiments";
     case "experiment":

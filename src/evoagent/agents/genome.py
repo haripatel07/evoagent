@@ -42,6 +42,7 @@ class AgentGenome(BaseModel):
     verification_strategy: VerificationStrategy
 
     temperature: float = Field(ge=0.0, le=2.0)
+    max_tokens: int | None = Field(default=None, ge=1)
 
     @field_validator("model", "system_prompt")
     @classmethod

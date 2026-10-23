@@ -2,10 +2,15 @@ import { describe, expect, it } from "vitest";
 import { hrefFor, parseHash } from "../app/router";
 
 describe("hash router", () => {
-  it("defaults to the overview page", () => {
-    expect(parseHash("")).toEqual({ name: "overview" });
-    expect(parseHash("#/")).toEqual({ name: "overview" });
-    expect(parseHash("#")).toEqual({ name: "overview" });
+  it("defaults to the ConfigRouter landing page", () => {
+    expect(parseHash("")).toEqual({ name: "router" });
+    expect(parseHash("#/")).toEqual({ name: "router" });
+    expect(parseHash("#")).toEqual({ name: "router" });
+    expect(parseHash("#/router")).toEqual({ name: "router" });
+  });
+
+  it("parses the overview page", () => {
+    expect(parseHash("#/overview")).toEqual({ name: "overview" });
   });
 
   it("parses the experiments list", () => {
@@ -25,6 +30,7 @@ describe("hash router", () => {
   });
 
   it("parses every top-level page", () => {
+    expect(parseHash("#/router")).toEqual({ name: "router" });
     expect(parseHash("#/case-study")).toEqual({ name: "case-study" });
     expect(parseHash("#/questions")).toEqual({ name: "questions" });
     expect(parseHash("#/compare")).toEqual({ name: "compare" });
@@ -32,12 +38,13 @@ describe("hash router", () => {
     expect(parseHash("#/system")).toEqual({ name: "system" });
   });
 
-  it("falls back to overview for unknown paths", () => {
-    expect(parseHash("#/nope")).toEqual({ name: "overview" });
+  it("falls back to the ConfigRouter landing page for unknown paths", () => {
+    expect(parseHash("#/nope")).toEqual({ name: "router" });
   });
 
   it("builds stable hrefs", () => {
-    expect(hrefFor({ name: "overview" })).toBe("#/");
+    expect(hrefFor({ name: "router" })).toBe("#/");
+    expect(hrefFor({ name: "overview" })).toBe("#/overview");
     expect(hrefFor({ name: "experiments" })).toBe("#/experiments");
     expect(hrefFor({ name: "case-study" })).toBe("#/case-study");
     expect(hrefFor({ name: "questions" })).toBe("#/questions");

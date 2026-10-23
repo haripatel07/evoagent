@@ -442,3 +442,120 @@ export interface CaseStudyResponse {
   root_causes: CaseStudyRootCause[];
   claims: CaseStudyClaim[];
 }
+
+export interface RouterSplit {
+  available: boolean;
+  source: string;
+  message?: string;
+  seed?: number | null;
+  total_tasks?: number | null;
+  label?: string | null;
+  hash?: string | null;
+  created_at?: string | null;
+  partitions?: Record<string, number | null>;
+}
+
+export interface RouterPool {
+  available: boolean;
+  source: string;
+  message?: string;
+  candidate_count?: number;
+  selected_config_ids?: string[];
+  selected_count?: number;
+  selection_rationale?: string | null;
+}
+
+export interface RouterTree {
+  available: boolean;
+  source: string;
+  message?: string;
+  class_names?: string[] | null;
+  fallback_config_id?: string | null;
+  feature_count?: number;
+  max_depth?: number | null;
+  min_samples_leaf?: number | null;
+  n_samples_train?: number | null;
+}
+
+export interface RouterReportBlock {
+  available: boolean;
+  source: string;
+  message?: string;
+  fixed_accuracy?: number | null;
+  dynamic_accuracy?: number | null;
+  random_accuracy?: number | null;
+  oracle_accuracy?: number | null;
+  bootstrap_ci?: [number | null, number | null] | null;
+  mcnemar_p_value?: number | null;
+  win_loss_tie?: [number, number, number] | null;
+  best_fixed_id?: string | null;
+  total_calls?: number | null;
+  n_test_tasks?: number | null;
+}
+
+export interface RouterExecuted {
+  available: boolean;
+  source: string;
+  message?: string;
+  design?: string | null;
+  provider?: string | null;
+  model?: string | null;
+  base_url?: string | null;
+  dev_partition?: string | null;
+  dev_samples?: number | null;
+  dev_limit?: number | null;
+  test_samples?: number | null;
+  amendment?: string | null;
+  provider_amendment?: string | null;
+  config_ids?: string[] | null;
+}
+
+export interface RouterPlan {
+  feature: string;
+  documented_in: string;
+  domain: string;
+  claim: string;
+  split: {
+    search: number;
+    dev: number;
+    test: number;
+    seed: number;
+    label: string;
+  };
+  provider: {
+    track: string;
+    endpoint: string;
+    model: string;
+    temperature: number;
+    max_tokens: number;
+  };
+  router: {
+    type: string;
+    max_depth: number;
+    min_samples_leaf: number;
+    features_from: string;
+  };
+  configs: {
+    prompt_templates: number;
+    strategy_combinations: number;
+    candidates: number;
+    finalists: number;
+  };
+  statistics: string[];
+  demo: { track: string; provider: string; model: string; note: string };
+}
+
+export interface RouterResponse {
+  read_only: boolean;
+  status: string;
+  decision: string;
+  documented_in: string;
+  authorization: string;
+  plan: RouterPlan;
+  executed: RouterExecuted;
+  split: RouterSplit;
+  pool: RouterPool;
+  router: RouterTree;
+  report: RouterReportBlock;
+  test_suite: TestSuite;
+}

@@ -178,6 +178,7 @@ def test_all_documented_api_endpoints_respond(server):
         "/api/evidence",
         "/api/limitations",
         "/api/case-study",
+        "/api/router",
         "/api/system",
     ):
         status, _, _, _ = request("GET", path, server)
@@ -243,6 +244,21 @@ def test_case_study_endpoint_reports_honest_incomplete_status(server):
     assert round(payload["evolution"]["max_best_fitness"], 3) == 0.542
     assert all("NOT TESTED" in claim["status"] for claim in payload["claims"])
     assert len(payload["arms"]) == 6
+
+
+def test_router_endpoint_reports_honest_status(server):
+    status, payload, _, _ = request("GET", "/api/router", server)
+    assert status == 200
+    assert payload["read_only"] is True
+    assert payload["documented_in"] == "docs/ROUTER_PLAN.md"
+    assert "source" in payload["executed"]
+    if payload["report"]["available"]:
+        assert "EXECUTED" in payload["status"]
+        assert payload["decision"] in {"POSITIVE", "INCONCLUSIVE", "NEGATIVE"}
+    else:
+        assert "PREPARED / NOT EXECUTED" in payload["status"]
+        assert payload["decision"] == "NOT TESTED"
+        assert payload["report"]["available"] is False
 
 
 def test_system_endpoint_declares_read_only_dashboard(server):

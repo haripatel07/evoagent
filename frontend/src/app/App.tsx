@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Layout } from "../components/Layout";
 import { parseHash, type Route } from "./router";
 import { OverviewPage } from "../pages/OverviewPage";
+import { RouterPage } from "../pages/RouterPage";
 import { ExperimentsPage } from "../pages/ExperimentsPage";
 import { ExperimentDetailPage } from "../pages/ExperimentDetailPage";
 import { CaseStudyPage } from "../pages/CaseStudyPage";
@@ -28,6 +29,9 @@ export function App() {
 
   let page;
   switch (route.name) {
+    case "router":
+      page = <RouterPage />;
+      break;
     case "overview":
       page = <OverviewPage />;
       break;

@@ -148,7 +148,12 @@ class OpenAICompatibleClient(LLMClient):
         body = json.dumps(payload).encode("utf-8")
         url = self.settings.base_url.rstrip("/") + "/chat/completions"
 
-        headers = {"Content-Type": "application/json"}
+        headers = {
+            "Content-Type": "application/json",
+            # Some remote OpenAI-compatible endpoints (e.g. Groq behind
+            # Cloudflare) reject the default urllib User-Agent with HTTP 403.
+            "User-Agent": "evoagent/1.0",
+        }
 
         if self.settings.api_key:
             headers["Authorization"] = f"Bearer {self.settings.api_key}"

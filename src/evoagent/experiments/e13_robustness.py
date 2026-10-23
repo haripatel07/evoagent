@@ -134,6 +134,7 @@ E13_TARGET_GENOME_SPEC: dict = {
     "reasoning_strategy": "concise",
     "verification_strategy": "self_check",
     "temperature": 0.24,
+    "max_tokens": None,
 }
 
 E13_TARGET_GENOME_SUMMARY = (

@@ -85,6 +85,7 @@ Full detail: [`docs/architecture.md`](docs/architecture.md).
 | Benchmark loading + scoring contracts | `src/evoagent/benchmarks/` |
 | Experiment runners (deterministic, smoke, research, baselines, ablation, robustness) | `src/evoagent/experiments/` |
 | Read-only result dashboard (localhost, GET-only) | `src/evoagent/dashboard/` (API) + `frontend/` (UI) |
+| ConfigRouter: per-prompt configuration routing on IFEval (executed 2026-10-23) | `src/evoagent/routing/` + `scripts/run_router_{experiment,reduced}.py` |
 | Bounded repository diagnosis/patch scaffolding (no arbitrary code execution) | `src/evoagent/repo/` |
 | 4 benchmark suites: Review 1 (5, frozen), smoke (2), research (18), code/AI (10) | `benchmarks/` |
 
@@ -116,12 +117,12 @@ pytest -q --ignore=tests/repo/test_evaluation.py
 ```
 
 ```text
-1094 passed
+1199 passed
 ```
 
 The `--ignore` flag works around one pre-existing, documented collection issue: `tests/repo/test_evaluation.py` shares the module basename `test_evaluation` with `tests/evaluation/test_evaluation.py`, so pytest reports an import-file mismatch. The test file itself is valid and is left in place.
 
-Always verify the count by running the suite — it has grown with each phase (251 → 310 → 348 → 427 → 514 → 617 → 722 → 845 → 871 → 881 → 910 → 928 → 933 → 946 → 947 → 1062 → 1079 → 1081 → 1094, verified 2026-10-12).
+Always verify the count by running the suite — it has grown with each phase (251 → 310 → 348 → 427 → 514 → 617 → 722 → 845 → 871 → 881 → 910 → 928 → 933 → 946 → 947 → 1062 → 1079 → 1081 → 1094 → 1168 → 1199, verified 2026-10-18).
 
 The suite covers genome and population behavior, benchmark loading and scoring, the evolution engine, execution guardrails (budget/cache/retry/stats), every experiment runner, the offline CLI (`eval | analyze | demo | run`), and the dashboard — all with deterministic fakes and stubs, with zero external calls.
 
@@ -164,7 +165,7 @@ single supported path: a small GET-only JSON API that also serves the built Reac
 ```bash
 npm --prefix frontend install       # once (installs React, Vite, TypeScript)
 npm --prefix frontend run build     # type-check + production bundle -> frontend/dist/
-npm --prefix frontend test          # 23 unit tests over the pure helpers (vitest)
+npm --prefix frontend test          # 27 unit tests over the pure helpers (vitest)
 python -m evoagent.dashboard.api_server     # http://127.0.0.1:8765/
 ```
 
@@ -197,6 +198,7 @@ evoagent/
 │   ├── evaluation/           #   deterministic evaluator and fitness
 │   ├── evolution/            #   population, selection, mutation, crossover, engine
 │   ├── experiments/          #   experiment configs and runners (E0-E15, pilots, baselines)
+│   ├── routing/              #   ConfigRouter: features, pool, tree, report, demo app
 │   ├── llm/                  #   provider client + budget/cache/retry guardrails
 │   ├── dashboard/            #   read-only API + content (serves frontend/dist)
 │   ├── repo/                 #   bounded repository diagnosis/patch scaffolding
@@ -219,12 +221,14 @@ evoagent/
 ├── docs/                     # architecture, experiment, authorization, review material
 │   ├── PROJECT_PLAN.md       #   7-day engineering plan (closed 2026-10-11)
 │   ├── CASE_STUDY_RESULTS.md #   honest status + numbers for the IFEval/GSM8K case study
+│   ├── ROUTER_RESULTS.md     #   ConfigRouter measured results (executed 2026-10-23)
 │   └── PACKAGE_MANIFEST.md   #   what is in this package and where to start
 │
 └── results/
     ├── final/                # E0-E15 experiment artifacts (result/config/state/failure)
     │   └── final_research/   # final synthesis, status matrix, limitations, integrity audit
     ├── review1_result.json   # frozen Review 1 result (protected artifact)
+    ├── router/               # ConfigRouter split, portfolio, router, report, meta
     └── ...                   # historical and pilot artifacts
 ```
 
@@ -321,7 +325,27 @@ Authoritative sources:
 | Integrity audit (checksums, tests, provenance) | [`results/final/final_research/INTEGRITY_AUDIT.md`](results/final/final_research/INTEGRITY_AUDIT.md) |
 | Experiment status matrix (CSV) | [`results/final/final_research/EXPERIMENT_STATUS_MATRIX.csv`](results/final/final_research/EXPERIMENT_STATUS_MATRIX.csv) |
 | IFEval/GSM8K case study status | [`docs/CASE_STUDY_RESULTS.md`](docs/CASE_STUDY_RESULTS.md) |
+| ConfigRouter measured results | [`docs/ROUTER_RESULTS.md`](docs/ROUTER_RESULTS.md) |
 | Package manifest (start here as a reviewer) | [`docs/PACKAGE_MANIFEST.md`](docs/PACKAGE_MANIFEST.md) |
+
+---
+
+## Review 3 — ConfigRouter (2026-10-23)
+
+Per-prompt configuration routing on IFEval: a depth-3 decision tree over
+instruction-text features selects one of four a-priori agent configurations. The
+claim, split and verdict rule were frozen in `docs/ROUTER_PLAN.md` before any
+run; the reduced design is `docs/authorization.md` §26.4.
+
+**Measured (held-out test, n = 141):** best-fixed 0.2908, dynamic (router)
+0.2979 (+0.0071; 95% CI [-0.0638, +0.0780]; McNemar p = 1.0000; W/L/T
+15/14/112), uniform-random 0.3617, oracle 0.4894 → pre-registered verdict
+**INCONCLUSIVE**. The dev-selected configuration was the worst of the four on
+test, so selection on 70 dev tasks did not generalize. **No claim is
+established.**
+
+Artifacts: `results/router/`; write-up `docs/ROUTER_RESULTS.md`; evidence page
+`#/router`; presentation pack `docs/REVIEW3_PRESENTATION.md`.
 
 ---
 
@@ -333,6 +357,7 @@ Authoritative sources:
 - Task sets are small (T6 subset / T18 full research benchmark) and synthetic; they measure fitness variation, not real software-engineering skill.
 - Fitness is output correctness under deterministic scoring, not a comprehensive quality metric.
 - The genome has six parameters (four mutable); tool usage is not evaluable because no tool layer exists.
+- ConfigRouter's pre-registered effect was **not established**: +0.0071 accuracy on 141 test tasks with a 95% CI that includes zero; the router is not shown to beat the dev-selected fixed configuration.
 - No repository-level execution: the code/AI benchmark is a capability probe, and generated code is never executed.
 
 **Evidence that does not exist**

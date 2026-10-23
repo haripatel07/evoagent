@@ -132,6 +132,8 @@ class ReadOnlyAPIHandler(BaseHTTPRequestHandler):
             self._handle_limitations()
         elif head == "case-study" and len(segments) == 1:
             self._handle_case_study()
+        elif head == "router" and len(segments) == 1:
+            self._handle_router()
         elif head == "system" and len(segments) == 1:
             self._handle_system()
         else:
@@ -223,6 +225,14 @@ class ReadOnlyAPIHandler(BaseHTTPRequestHandler):
         except Exception:
             self._send_json(
                 500, JSONResponder.error(500, "Failed to build case study", "case_study_error")
+            )
+
+    def _handle_router(self):
+        try:
+            self._send_json(200, JSONResponder.ok(content.build_router()))
+        except Exception:
+            self._send_json(
+                500, JSONResponder.error(500, "Failed to build router view", "router_error")
             )
 
     def _handle_system(self):
