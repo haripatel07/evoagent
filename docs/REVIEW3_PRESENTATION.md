@@ -131,27 +131,42 @@ headroom remains.
 
 ## Slide 9 — Live demo script
 
-Start the API + SPA, then show the router page and the demo app. Say what is and
-is not evidence.
+One command starts both servers (loads `.env`; Ctrl+C stops both):
 
 ```bash
-# 1. Tests — say: "1202 tests, all green, deterministic, zero LLM calls"
-pytest -q --ignore=tests/repo/test_evaluation.py
-
-# 2. Build + smoke the dashboard API — say: "read-only, GET-only"
-python -m evoagent.dashboard.api_server           # port 8765
-#   GET /api/router  -> EXECUTED / INCONCLUSIVE, numbers from router_report.json
-
-# 3. Frontend — say: "ConfigRouter is the landing page; numbers come from artifacts"
-npm --prefix frontend run dev
-
-# 4. Demo app (network; Groq gpt-oss-20b) — say: "this is a demo, not evidence"
-GROQ_API_KEY=... python -m evoagent.routing.demo_app   # port 8770
+cd /home/haripatel07/Documents/College/Sem_7/Project/evoagent
+./scripts/demo_review3.sh
+#   Evidence dashboard : http://localhost:8765/#/router
+#   Live demo          : http://localhost:8770
 ```
 
-- The **benchmark mode** shows the router picking a config per instruction; the
-  **custom mode** accepts your own instruction. Cached responses are labelled
-  **CACHED REPLAY**.
+If you prefer separate terminals:
+
+```bash
+# 1. Evidence (offline, authoritative) — say: "read-only, GET-only"
+python -m evoagent.dashboard.api_server        # 8765; GET /api/router -> EXECUTED / INCONCLUSIVE
+
+# 2. Live demo (network; Groq gpt-oss-20b) — say: "this is a demo, not evidence"
+set -a; . ./.env; set +a
+python -m evoagent.routing.demo_app            # 8770
+```
+
+**Run order (about 4 minutes).**
+
+1. `http://localhost:8765/#/router` — show the honest result: best-fixed
+   0.2908, dynamic 0.2979, CI straddles zero, verdict **INCONCLUSIVE**. This is
+   the evidence; it reads `results/router/*.json`.
+2. `http://localhost:8770` — **benchmark mode**: pick a task, click *Route only*,
+   and read the decision path (feature, threshold, chosen config). Then *Compare*
+   to run fixed vs routed on that single task. Say plainly: per-task outcomes are
+   mixed, which is exactly why the aggregate is inconclusive.
+3. **custom mode** — type a fresh instruction (e.g. *"Answer in exactly 12
+   words: why is the sky blue?"*), route, and run it live.
+
+**If the network or key fails:** benchmark tasks already used are served from
+the local cache and labelled **CACHED REPLAY**; the dashboard is fully offline,
+so the evidence story does not depend on the live call. Never present replay or
+the demo as evidence.
 
 ## Slide 10 — Conclusions
 

@@ -325,6 +325,7 @@ Engineering track (all offline-testable; suite 947 → 1062 → 1079 → 1081 �
   and the demo cache key includes the model; free-text custom prompts are no
   longer scored (there is no reference answer). Verified with a live Groq
   `openai/gpt-oss-20b` call. 3 new tests; suite 1199 → 1202.
+  `scripts/demo_review3.sh` starts the dashboard (8765) and demo (8770) together.
 
 Research track (1,330 new provider calls, then stopped): pilot COMPLETE (naive beats
 CoT on both benchmarks); case study seed-42 evolve arm COMPLETE (evolution never
