@@ -139,7 +139,7 @@ Labels used throughout this repository: **VERIFIED**, **INCOMPLETE**, **UNPERFOR
 The default deterministic path never contacts any LLM provider:
 
 ```bash
-python -m pytest -q --ignore=tests/repo/test_evaluation.py   # 1199 passed (excludes the pre-existing collection error, see §10)
+python -m pytest -q --ignore=tests/repo/test_evaluation.py   # 1202 passed (excludes the pre-existing collection error, see §10)
 python -m evoagent                                            # Review 1 deterministic experiment (MockExecutor, seed 42)
 python scripts/plot_review1_results.py                        # fitness chart
 python scripts/analyze_research_results.py                    # research artifact analysis (read-only)
@@ -159,7 +159,7 @@ Older documentation contains claims not supported by the result artifacts. These
 
 - `results/real_llm_result.json`: `successful_calls=0`, `cache_hits=21`, `budget_used_calls=0` while recording fitness 1.00. It does **not** by itself prove a live provider run; earlier text claiming live execution is contradicted by the artifact.
 - `results/smoke_llm_result.json`: `successful_calls=0`, `cache_hits=13`, `budget_used_calls=0`. No live-provider smoke run is evidenced.
-- Test counts changed across phases (251 → 310 → 319 → 329 → 336 → 348 → 372 → 400 → 427 → 514 → 617 → 677 → 845 → 871 → 881 → 910 → 928 → 933 → 946 → 947 → 1062 → 1079 → 1081 → 1094 → 1168 → 1199, excluding the pre-existing `tests/repo/test_evaluation.py` collection error). Always verify by running the suite.
+- Test counts changed across phases (251 → 310 → 319 → 329 → 336 → 348 → 372 → 400 → 427 → 514 → 617 → 677 → 845 → 871 → 881 → 910 → 928 → 933 → 946 → 947 → 1062 → 1079 → 1081 → 1094 → 1168 → 1199 → 1202, excluding the pre-existing `tests/repo/test_evaluation.py` collection error). Always verify by running the suite.
 
 ---
 
@@ -181,7 +181,7 @@ The repository must continue to:
 
 ## 10. Known Pre-existing Test Issue (must remain documented)
 
-`tests/repo/test_evaluation.py` cannot be collected by pytest because its module basename `test_evaluation` collides with `tests/evaluation/test_evaluation.py` (import-file mismatch). Running `pytest -q` raises one collection error in `tests/repo/test_evaluation.py`; running with `--ignore=tests/repo/test_evaluation.py` currently yields **1199 passed**. This issue is pre-existing, documented across Phases 11–12, and intentionally left unchanged.
+`tests/repo/test_evaluation.py` cannot be collected by pytest because its module basename `test_evaluation` collides with `tests/evaluation/test_evaluation.py` (import-file mismatch). Running `pytest -q` raises one collection error in `tests/repo/test_evaluation.py`; running with `--ignore=tests/repo/test_evaluation.py` currently yields **1202 passed**. This issue is pre-existing, documented across Phases 11–12, and intentionally left unchanged.
 
 ---
 

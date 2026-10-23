@@ -121,9 +121,9 @@ headroom remains.
 
 | Item | Evidence |
 |---|---|
-| Full suite green | `pytest -q --ignore=tests/repo/test_evaluation.py` → **1199 passed**, 4 pre-existing warnings |
+| Full suite green | `pytest -q --ignore=tests/repo/test_evaluation.py` → **1202 passed**, 4 pre-existing warnings |
 | Routing modules | `src/evoagent/routing/{features,pool,classifier,router,report,demo_app}.py` |
-| New routing tests | `tests/routing/` (46), `tests/experiments/test_router_driver.py` (21) |
+| New routing tests | `tests/routing/` (49), `tests/experiments/test_router_driver.py` (21) |
 | Gate + split tooling | `scripts/run_router_experiment.py`, `scripts/create_ifeval_split.py` |
 | Dashboard evidence page | `GET /api/router`, `#/router` (`frontend/src/pages/RouterPage.tsx`) |
 | Frontend tests | `npm --prefix frontend test` → **27 passed** |
@@ -135,7 +135,7 @@ Start the API + SPA, then show the router page and the demo app. Say what is and
 is not evidence.
 
 ```bash
-# 1. Tests — say: "1199 tests, all green, deterministic, zero LLM calls"
+# 1. Tests — say: "1202 tests, all green, deterministic, zero LLM calls"
 pytest -q --ignore=tests/repo/test_evaluation.py
 
 # 2. Build + smoke the dashboard API — say: "read-only, GET-only"
@@ -198,7 +198,7 @@ protocol is still a valid, honest finding.
 ## Before you present — verification checklist
 
 ```bash
-pytest -q --ignore=tests/repo/test_evaluation.py          # 1199 passed
+pytest -q --ignore=tests/repo/test_evaluation.py          # 1202 passed
 npm --prefix frontend test                                # 27 passed
 python -m pytest tests/dashboard -q                       # drift guard green
 python -m evoagent.dashboard.api_server                   # GET /api/router

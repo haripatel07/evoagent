@@ -119,7 +119,13 @@ def _load_router() -> tuple[ConfigRouter, str]:
 
 def _load_candidates() -> dict[str, Any]:
     pool = load_candidate_pool(_pool_path)
-    return {c.config_id: c for c in pool.all_candidates}
+    candidates = {c.config_id: c for c in pool.all_candidates}
+    for candidate in candidates.values():
+        # The evidence pool pins the evidence model (local Ollama). The demo
+        # targets its own provider/model, so override the genome's model;
+        # otherwise a local-only model id is sent to the remote endpoint.
+        candidate.genome.model = DEMO_MODEL
+    return candidates
 
 
 def _load_demo_cache() -> dict:
@@ -138,7 +144,7 @@ def _save_demo_cache(cache: dict) -> None:
 
 def _cache_key(config_id: str, task: BenchmarkTask) -> str:
     digest = hashlib.md5(task.input.encode("utf-8")).hexdigest()[:16]
-    return f"{config_id}:{task.id}:{digest}"
+    return f"{DEMO_MODEL}:{config_id}:{task.id}:{digest}"
 
 
 def _run_config(config_id: str, task: BenchmarkTask) -> dict:
@@ -166,9 +172,15 @@ def _run_config(config_id: str, task: BenchmarkTask) -> dict:
     )
 
     if result.success:
-        eval_result = _evaluator.evaluate(result, task)
-        score = eval_result.score
-        correct = eval_result.correct
+        if task.category == "custom":
+            # No reference answer exists for a free-text prompt: report the
+            # output but do not manufacture a score or a correctness verdict.
+            score = None
+            correct = None
+        else:
+            eval_result = _evaluator.evaluate(result, task)
+            score = eval_result.score
+            correct = eval_result.correct
     else:
         score = None
         correct = None

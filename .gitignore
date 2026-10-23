@@ -106,6 +106,7 @@ results/pilot/
 
 # ConfigRouter caches (regenerable; not evidence)
 results/router/cache*.json
+results/router/*_cache.json
 results/router/probe_cache.json
 results/router/logs/
 results/router/smoke/
