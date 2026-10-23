@@ -47,7 +47,20 @@ export function RouterPage() {
       <Section
         title="ConfigRouter — per-prompt configuration routing on IFEval"
         description={data.status}
-        actions={<Link href="#/questions">Research questions →</Link>}
+        actions={
+          <>
+            <a
+              className="link"
+              href="http://localhost:8770"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open live demo (separate) ↗
+            </a>
+            {" · "}
+            <Link href="#/questions">Research questions →</Link>
+          </>
+        }
       >
         <div className="stat-grid">
           <StatCard
@@ -80,6 +93,13 @@ export function RouterPage() {
           Claim: {plan.claim} Narrative + pre-registration:{" "}
           <span className="mono">{data.documented_in}</span>. Authorization:{" "}
           <span className="mono">{data.authorization}</span>.
+        </Note>
+        <Note>
+          The live demo runs on a separate server (port 8770) and needs{" "}
+          <span className="mono">GROQ_API_KEY</span>; start both with{" "}
+          <span className="mono">./scripts/demo_review3.sh</span>. It is a
+          plumbing demonstration, not evidence — every figure on this page comes
+          from the artifacts.
         </Note>
       </Section>
 
