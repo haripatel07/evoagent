@@ -460,11 +460,6 @@ export function DemoPage() {
             <strong>Routed output</strong>
           </p>
           <div className="demo-output">{compare.dynamic.output}</div>
-          <Note>
-            This is one task. Outcomes are mixed task to task — the aggregate
-            over 141 held-out tasks (verdict <strong>INCONCLUSIVE</strong>) is on
-            the evidence page.
-          </Note>
         </Section>
       ) : null}
 
