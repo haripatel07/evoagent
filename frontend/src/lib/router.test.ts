@@ -31,11 +31,17 @@ describe("hash router", () => {
 
   it("parses every top-level page", () => {
     expect(parseHash("#/router")).toEqual({ name: "router" });
+    expect(parseHash("#/demo")).toEqual({ name: "demo" });
     expect(parseHash("#/case-study")).toEqual({ name: "case-study" });
     expect(parseHash("#/questions")).toEqual({ name: "questions" });
     expect(parseHash("#/compare")).toEqual({ name: "compare" });
     expect(parseHash("#/evidence")).toEqual({ name: "evidence" });
     expect(parseHash("#/system")).toEqual({ name: "system" });
+  });
+
+  it("parses the live demo page and builds its href", () => {
+    expect(parseHash("#/demo")).toEqual({ name: "demo" });
+    expect(hrefFor({ name: "demo" })).toBe("#/demo");
   });
 
   it("falls back to the ConfigRouter landing page for unknown paths", () => {

@@ -21,8 +21,8 @@ REPOSITORY_ROOT = pathlib.Path(__file__).resolve().parents[3]
 # measurement -- the API never runs tests.
 TEST_SUITE = {
     "command": "pytest -q --ignore=tests/repo/test_evaluation.py",
-    "passed": 1202,
-    "full_collection": "1202 collected + 1 pre-existing collection error",
+    "passed": 1204,
+    "full_collection": "1204 collected + 1 pre-existing collection error",
     "warnings": "4 pre-existing Pydantic deprecation warnings",
     "verified_on": "2026-10-18",
     "note": (

@@ -117,12 +117,12 @@ pytest -q --ignore=tests/repo/test_evaluation.py
 ```
 
 ```text
-1202 passed
+1204 passed
 ```
 
 The `--ignore` flag works around one pre-existing, documented collection issue: `tests/repo/test_evaluation.py` shares the module basename `test_evaluation` with `tests/evaluation/test_evaluation.py`, so pytest reports an import-file mismatch. The test file itself is valid and is left in place.
 
-Always verify the count by running the suite — it has grown with each phase (251 → 310 → 348 → 427 → 514 → 617 → 722 → 845 → 871 → 881 → 910 → 928 → 933 → 946 → 947 → 1062 → 1079 → 1081 → 1094 → 1168 → 1199 → 1202, verified 2026-10-23).
+Always verify the count by running the suite — it has grown with each phase (251 → 310 → 348 → 427 → 514 → 617 → 722 → 845 → 871 → 881 → 910 → 928 → 933 → 946 → 947 → 1062 → 1079 → 1081 → 1094 → 1168 → 1199 → 1202 → 1204, verified 2026-10-23).
 
 The suite covers genome and population behavior, benchmark loading and scoring, the evolution engine, execution guardrails (budget/cache/retry/stats), every experiment runner, the offline CLI (`eval | analyze | demo | run`), and the dashboard — all with deterministic fakes and stubs, with zero external calls.
 
@@ -345,7 +345,9 @@ test, so selection on 70 dev tasks did not generalize. **No claim is
 established.**
 
 Artifacts: `results/router/`; write-up `docs/ROUTER_RESULTS.md`; evidence page
-`#/router`; presentation pack `docs/REVIEW3_PRESENTATION.md`.
+`#/router`; live demo `#/demo` (separate demo server on port 8770; start both
+with `./scripts/demo_review3.sh` — the demo is plumbing, not evidence);
+presentation pack `docs/REVIEW3_PRESENTATION.md`.
 
 ---
 

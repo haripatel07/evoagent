@@ -121,12 +121,13 @@ headroom remains.
 
 | Item | Evidence |
 |---|---|
-| Full suite green | `pytest -q --ignore=tests/repo/test_evaluation.py` → **1202 passed**, 4 pre-existing warnings |
+| Full suite green | `pytest -q --ignore=tests/repo/test_evaluation.py` → **1204 passed**, 4 pre-existing warnings |
 | Routing modules | `src/evoagent/routing/{features,pool,classifier,router,report,demo_app}.py` |
-| New routing tests | `tests/routing/` (49), `tests/experiments/test_router_driver.py` (21) |
+| New routing tests | `tests/routing/` (51), `tests/experiments/test_router_driver.py` (21) |
 | Gate + split tooling | `scripts/run_router_experiment.py`, `scripts/create_ifeval_split.py` |
 | Dashboard evidence page | `GET /api/router`, `#/router` (`frontend/src/pages/RouterPage.tsx`) |
-| Frontend tests | `npm --prefix frontend test` → **27 passed** |
+| Live demo page | `#/demo` (`frontend/src/pages/DemoPage.tsx`) → demo server :8770; dashboard API stays GET-only |
+| Frontend tests | `npm --prefix frontend test` → **28 passed** |
 | Drift guard | test counts pinned across 6 docs (`tests/dashboard/test_content.py`) |
 
 ## Slide 9 — Live demo script
@@ -136,37 +137,28 @@ One command starts both servers (loads `.env`; Ctrl+C stops both):
 ```bash
 cd /home/haripatel07/Documents/College/Sem_7/Project/evoagent
 ./scripts/demo_review3.sh
-#   Evidence dashboard : http://localhost:8765/#/router
-#   Live demo          : http://localhost:8770
+#   Dashboard (evidence + demo) : http://localhost:8765
 ```
 
-If you prefer separate terminals:
-
-```bash
-# 1. Evidence (offline, authoritative) — say: "read-only, GET-only"
-python -m evoagent.dashboard.api_server        # 8765; GET /api/router -> EXECUTED / INCONCLUSIVE
-
-# 2. Live demo (network; Groq gpt-oss-20b) — say: "this is a demo, not evidence"
-set -a; . ./.env; set +a
-python -m evoagent.routing.demo_app            # 8770
-```
+Both pages live in **one tab**: the dashboard serves `#/router` and `#/demo`,
+while generation runs on the separate demo server (port 8770). The dashboard
+API itself stays GET-only and never issues a model call.
 
 **Run order (about 4 minutes).**
 
-1. `http://localhost:8765/#/router` — show the honest result: best-fixed
-   0.2908, dynamic 0.2979, CI straddles zero, verdict **INCONCLUSIVE**. This is
-   the evidence; it reads `results/router/*.json`.
-2. `http://localhost:8770` — **benchmark mode**: pick a task, click *Route only*,
-   and read the decision path (feature, threshold, chosen config). Then *Compare*
-   to run fixed vs routed on that single task. Say plainly: per-task outcomes are
-   mixed, which is exactly why the aggregate is inconclusive.
-3. **custom mode** — type a fresh instruction (e.g. *"Answer in exactly 12
-   words: why is the sky blue?"*), route, and run it live.
+1. `#/router` — show the honest result: best-fixed 0.2908, dynamic 0.2979, CI
+   straddles zero, verdict **INCONCLUSIVE**. This is the evidence; it reads
+   `results/router/*.json`.
+2. `#/demo` → **Benchmark task**: pick a task, click *Route only*, read the
+   decision path (feature, threshold, chosen config), then *Compare fixed vs
+   routed*. Say plainly: per-task outcomes are mixed, which is exactly why the
+   aggregate is inconclusive.
+3. `#/demo` → **Custom instruction**: type a fresh one (e.g. *"Answer in
+   exactly 12 words: why is the sky blue?"*), route and run it live.
 
-**If the network or key fails:** benchmark tasks already used are served from
-the local cache and labelled **CACHED REPLAY**; the dashboard is fully offline,
-so the evidence story does not depend on the live call. Never present replay or
-the demo as evidence.
+**If the network or key fails:** the dashboard opens fully offline; cached
+generations are labelled **CACHED REPLAY**; if the demo server is not running,
+`#/demo` says how to start it. Never present the demo as evidence.
 
 ## Slide 10 — Conclusions
 
@@ -213,8 +205,8 @@ protocol is still a valid, honest finding.
 ## Before you present — verification checklist
 
 ```bash
-pytest -q --ignore=tests/repo/test_evaluation.py          # 1202 passed
-npm --prefix frontend test                                # 27 passed
+pytest -q --ignore=tests/repo/test_evaluation.py          # 1204 passed
+npm --prefix frontend test                                # 28 passed
 python -m pytest tests/dashboard -q                       # drift guard green
 python -m evoagent.dashboard.api_server                   # GET /api/router
 ```

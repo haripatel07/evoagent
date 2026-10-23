@@ -236,9 +236,20 @@ def _custom_task(prompt: str) -> BenchmarkTask:
 class DemoHandler(BaseHTTPRequestHandler):
     """HTTP request handler for the demo server."""
 
+    def do_OPTIONS(self) -> None:
+        """CORS preflight: the dashboard SPA (port 8765) calls this demo server."""
+        self.send_response(204)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Accept")
+        self.end_headers()
+
     def _send_json(self, data: dict, status: int = 200) -> None:
         self.send_response(status)
         self.send_header("Content-Type", "application/json")
+        # Cross-origin reads from the dashboard SPA; the demo server stays a
+        # separate process, and the dashboard API itself remains GET-only.
+        self.send_header("Access-Control-Allow-Origin", "*")
         self.end_headers()
         self.wfile.write(json.dumps(data).encode())
 

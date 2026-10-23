@@ -443,6 +443,61 @@ export interface CaseStudyResponse {
   claims: CaseStudyClaim[];
 }
 
+/** Live demo server (separate process, port 8770 — not evidence). */
+
+export interface DemoHealth {
+  status: string;
+  model: string;
+  router_loaded: boolean;
+  fallback_config_id: string;
+  config_count: number;
+}
+
+export interface DemoTask {
+  id: string;
+  prompt: string;
+}
+
+export interface DemoDecisionStep {
+  feature: string;
+  threshold: number;
+  value: number;
+  direction: string;
+}
+
+export interface DemoRouteResult {
+  config_id: string;
+  confidence: number;
+  decision_path: DemoDecisionStep[];
+  feature_vector: number[];
+  fallback_used: boolean;
+}
+
+export interface DemoRunResult {
+  config_id: string;
+  output: string;
+  score: number | null;
+  correct: boolean | null;
+  success?: boolean;
+  latency_ms?: number;
+  cached: boolean;
+  error: string | null;
+}
+
+export interface DemoCompareResult {
+  mode: string;
+  fixed: DemoRunResult;
+  dynamic: DemoRunResult;
+  routing: {
+    selected_config: string;
+    confidence: number;
+    decision_path: DemoDecisionStep[];
+    feature_vector: number[];
+    fallback_used: boolean;
+  };
+  verdict: "fixed" | "dynamic" | "tie" | "both_wrong" | null;
+}
+
 export interface RouterSplit {
   available: boolean;
   source: string;

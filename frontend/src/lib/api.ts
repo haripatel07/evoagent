@@ -1,5 +1,10 @@
 import type {
   CaseStudyResponse,
+  DemoCompareResult,
+  DemoHealth,
+  DemoRouteResult,
+  DemoRunResult,
+  DemoTask,
   EvidenceResponse,
   ExperimentDetail,
   ExperimentSummary,
@@ -72,4 +77,57 @@ export const api = {
   caseStudy: () => getJson<CaseStudyResponse>("/case-study"),
   router: () => getJson<RouterResponse>("/router"),
   system: () => getJson<SystemResponse>("/system"),
+};
+
+/**
+ * The live demo is a **separate server** (port 8770), so the dashboard API
+ * above stays read-only and GET-only: only this client ever issues a POST, and
+ * it posts to the demo process, never to the evidence dashboard.
+ */
+const DEMO_BASE = `http://${
+  typeof window !== "undefined" ? window.location.hostname : "localhost"
+}:8770`;
+
+async function demoJson<T>(path: string, body?: unknown): Promise<T> {
+  const init: RequestInit =
+    body === undefined
+      ? { method: "GET", headers: { Accept: "application/json" } }
+      : {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify(body),
+        };
+  let response: Response;
+  try {
+    response = await fetch(`${DEMO_BASE}/api/${path}`, init);
+  } catch (cause) {
+    throw new ApiError(
+      0,
+      `Cannot reach the live demo server (port 8770). Start both servers with ./scripts/demo_review3.sh (${
+        cause instanceof Error ? cause.message : String(cause)
+      })`,
+    );
+  }
+  if (!response.ok) {
+    let detail = `HTTP ${response.status}`;
+    try {
+      const payload = (await response.json()) as { error?: string };
+      if (payload?.error) detail = payload.error;
+    } catch {
+      /* not JSON; keep the status */
+    }
+    throw new ApiError(response.status, detail);
+  }
+  return (await response.json()) as T;
+}
+
+export const demoApi = {
+  health: () => demoJson<DemoHealth>("health"),
+  tasks: async () => (await demoJson<{ tasks: DemoTask[] }>("tasks")).tasks,
+  route: (body: { task_id?: string; prompt?: string }) =>
+    demoJson<DemoRouteResult>("route", body),
+  run: (body: { task_id?: string; prompt?: string; config_id: string }) =>
+    demoJson<DemoRunResult>("run", body),
+  compare: (body: { task_id: string; mode: string }) =>
+    demoJson<DemoCompareResult>("compare", body),
 };

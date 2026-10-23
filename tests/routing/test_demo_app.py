@@ -1,19 +1,39 @@
 """Demo-app plumbing tests — offline, no provider calls.
 
-The demo is not evidence, but it must not mislabel custom prompts or send the
-evidence model to a different provider. These tests pin both behaviours.
+The demo is not evidence, but it must not mislabel custom prompts, must send
+its own provider model, and must answer the dashboard SPA's cross-origin
+requests (the dashboard page calls this server on port 8770).
 """
 
 from __future__ import annotations
 
+import json
+import threading
+from contextlib import contextmanager
+from http.server import HTTPServer
 from pathlib import Path
 from types import SimpleNamespace
+from urllib.error import HTTPError
+from urllib.request import Request, urlopen
 
 from evoagent.agents.executor import AgentExecutionResult
 from evoagent.routing import demo_app
 
 ROOT = Path(__file__).resolve().parents[2]
 POOL_PATH = ROOT / "results" / "router" / "candidate_pool.json"
+
+
+@contextmanager
+def running_server():
+    """Serve the demo handler on an ephemeral local port."""
+    server = HTTPServer(("127.0.0.1", 0), demo_app.DemoHandler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        yield f"http://127.0.0.1:{server.server_address[1]}"
+    finally:
+        server.shutdown()
+        server.server_close()
 
 
 class _FakeExecutor:
@@ -59,3 +79,36 @@ def test_custom_prompt_is_not_scored(monkeypatch, tmp_path) -> None:
     assert result["output"] == "hello"
     assert result["score"] is None
     assert result["correct"] is None
+
+
+def test_dashboard_preflight_is_accepted() -> None:
+    """The dashboard SPA (port 8765) posts JSON to this server cross-origin."""
+    with running_server() as base:
+        request = Request(f"{base}/api/route", method="OPTIONS")
+        with urlopen(request, timeout=10) as response:
+            assert response.status == 204
+            assert response.headers.get("Access-Control-Allow-Origin") == "*"
+            assert "POST" in (response.headers.get("Access-Control-Allow-Methods") or "")
+            assert "Content-Type" in (response.headers.get("Access-Control-Allow-Headers") or "")
+
+
+def test_demo_json_responses_carry_cors_headers() -> None:
+    with running_server() as base:
+        with urlopen(f"{base}/api/health", timeout=10) as response:
+            assert response.headers.get("Access-Control-Allow-Origin") == "*"
+            payload = json.loads(response.read())
+        assert payload["status"] == "ok"
+
+        bad = Request(
+            f"{base}/api/route",
+            data=b"not-json",
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        try:
+            urlopen(bad, timeout=10)
+        except HTTPError as exc:
+            assert exc.code == 400
+            assert exc.headers.get("Access-Control-Allow-Origin") == "*"
+        else:
+            raise AssertionError("expected HTTP 400 for a non-JSON body")

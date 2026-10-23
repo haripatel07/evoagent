@@ -5,6 +5,7 @@
 
 export type Route =
   | { name: "router" }
+  | { name: "demo" }
   | { name: "overview" }
   | { name: "experiments" }
   | { name: "experiment"; id: string }
@@ -21,6 +22,8 @@ export function parseHash(hash: string): Route {
   switch (segments[0]) {
     case "router":
       return { name: "router" };
+    case "demo":
+      return { name: "demo" };
     case "overview":
       return { name: "overview" };
     case "experiments":
@@ -46,6 +49,8 @@ export function hrefFor(route: Route): string {
   switch (route.name) {
     case "router":
       return "#/";
+    case "demo":
+      return "#/demo";
     case "overview":
       return "#/overview";
     case "experiments":

@@ -3,7 +3,7 @@
 Final inventory of the submitted package: what is in it, what it does, how to run it, what is evidence, and what is deliberately absent.
 
 - **Project:** EvoAgent — Evolutionary Framework for Autonomous Generation and Optimization of AI Agents (B.Tech AIML Minor Project, AIML401, AY 2026–27, team of 3)
-- **Package state:** finalized 2026-10-01 after the full test sweep (871 passed) and evidence integrity check (125/125 protected files byte-identical); re-verified 2026-10-06 after the driver-gate hardening pass (881 passed, 24/24 md5-pinned artifacts byte-identical, see §8.1); re-verified again 2026-10-06 after the E16 preparation pass (910 passed, preflight 18/18, see §8.2); re-verified 2026-10-09 after the truth-reconciliation + evaluator-versioning pass (947 passed, 24/24 protected artifacts byte-identical, see §8.3); re-verified 2026-10-11 after the benchmark case-study + CLI pass (1081 passed, 4 warnings, see §8.4); re-verified 2026-10-12 after the dashboard Case Study page pass (1094 passed, 4 warnings); re-verified 2026-10-18 after the ConfigRouter pass (1168 passed, 4 warnings); updated 2026-10-18 after the demo-track re-fit test pass (1199 passed, 4 warnings); re-verified 2026-10-23 after the ConfigRouter evidence run (1199 passed, 4 warnings; verdict INCONCLUSIVE); re-verified 2026-10-23 after the demo-app smoke tests (1202 passed, 4 warnings)
+- **Package state:** finalized 2026-10-01 after the full test sweep (871 passed) and evidence integrity check (125/125 protected files byte-identical); re-verified 2026-10-06 after the driver-gate hardening pass (881 passed, 24/24 md5-pinned artifacts byte-identical, see §8.1); re-verified again 2026-10-06 after the E16 preparation pass (910 passed, preflight 18/18, see §8.2); re-verified 2026-10-09 after the truth-reconciliation + evaluator-versioning pass (947 passed, 24/24 protected artifacts byte-identical, see §8.3); re-verified 2026-10-11 after the benchmark case-study + CLI pass (1081 passed, 4 warnings, see §8.4); re-verified 2026-10-12 after the dashboard Case Study page pass (1094 passed, 4 warnings); re-verified 2026-10-18 after the ConfigRouter pass (1168 passed, 4 warnings); updated 2026-10-18 after the demo-track re-fit test pass (1199 passed, 4 warnings); re-verified 2026-10-23 after the ConfigRouter evidence run (1199 passed, 4 warnings; verdict INCONCLUSIVE); re-verified 2026-10-23 after the demo-app smoke tests (1202 passed, 4 warnings); re-verified 2026-10-23 after the dashboard live-demo page (1204 passed, 4 warnings)
 - **Git state:** branch `main`; the working tree holds the documented modifications of the packaging pass and the final quality pass (§7, §8) — nothing was committed by either pass
 - **Research status:** E0–E15 **COMPLETED** (27 result artifacts, 1,720 provider calls); E16 **PARTIALLY EXECUTED** (`docs/authorization.md` §24, 2026-10-06 — arm `qwen1_5b` COMPLETED 48/99, arm `llama3_2` INCOMPLETE 54/99, no `result.json`; §25 recovery PREPARED / NOT AUTHORIZED / NOT EXECUTED, 0 calls); **1,822 provider calls total**; RQ-1 answered *not demonstrated*; RQ-S4 **unanswered**
 
@@ -65,7 +65,7 @@ Top-level entry points (installed as modules): `python -m evoagent`, `python -m 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"                        # library + pytest (what the suite needs)
-pytest -q --ignore=tests/repo/test_evaluation.py   # 1202 passed, 4 warnings
+pytest -q --ignore=tests/repo/test_evaluation.py   # 1204 passed, 4 warnings
 python -m evoagent                             # deterministic Review 1 run (MockExecutor, seed 42)
 npm --prefix frontend run build               # dashboard UI -> frontend/dist (React + TypeScript)
 python -m evoagent.dashboard.api_server        # read-only dashboard: API + UI (GET, localhost)
@@ -131,7 +131,7 @@ Total provider calls: **1,720** for E0–E15 (measured from the 27 completed art
 
 ## 6. Known limitations and pre-existing issues
 
-1. **Pre-existing test collection issue (intentionally not "fixed"):** `tests/repo/test_evaluation.py` cannot be collected because its module basename collides with `tests/evaluation/test_evaluation.py`. Run with `--ignore=tests/repo/test_evaluation.py` (1202 passed). The test is kept, not deleted.
+1. **Pre-existing test collection issue (intentionally not "fixed"):** `tests/repo/test_evaluation.py` cannot be collected because its module basename collides with `tests/evaluation/test_evaluation.py`. Run with `--ignore=tests/repo/test_evaluation.py` (1204 passed). The test is kept, not deleted.
 2. **Single model, single seed:** one local model (`qwen2.5:1.5b`) on local Ollama; almost all arms are single-seed, so all conclusions are descriptive.
 3. **RQ-S4 unanswered:** diversity preservation was implemented, tested, and executed three times but never triggered.
 4. **Optional `[plot]` extra:** `scripts/plot_review1_results.py` needs matplotlib, which is not installed by default.
@@ -174,7 +174,7 @@ protected artifact are byte-identical (§4).
 |---|---|
 | Dashboard backend | `api_server.py` rewritten: GET-only + `405 Allow: GET`, CORS for the local UI, `/api/*` routes (health, summary, experiments, experiment detail, research-questions, evidence, limitations, system) with legacy aliases, allowlisted discovery (a request id is matched against the discovered set, never joined onto a path), static hosting confined to `frontend/dist` with an extension allowlist and SPA fallback, `python -m evoagent.dashboard.api_server` entry point added |
 | Dashboard data | new `schema.py` normalizes every documented `result.json` shape — a missing field stays `null` ("Not recorded"), never a guessed number; `content.py` holds the documented RQ/limitation text and reads every measured figure from an artifact at request time (27 artifacts, 1,720 calls, 6-row S4 trigger evidence, E14 ablation; as of the 2026-10-09 truth reconciliation: 29 artifacts — 28 `result.json` + 1 `failure.json` — and 1,822 calls) |
-| Dashboard frontend | new `frontend/` React + TypeScript UI (Vite, Recharts): ConfigRouter landing, overview, experiment table with filters, experiment detail, research questions, comparison, evidence, system — hash routing, no second data source, unit-tested helpers (27 vitest tests) |
+| Dashboard frontend | new `frontend/` React + TypeScript UI (Vite, Recharts): ConfigRouter landing, live demo (`#/demo`, posts to the separate demo server), overview, experiment table with filters, experiment detail, research questions, comparison, evidence, system — hash routing, no second data source, unit-tested helpers (28 vitest tests) |
 | Removed | `src/evoagent/dashboard/static/` (hand-written HTML/CSS/JS) and `tests/dashboard/test_stage1..5.py`; `tests/dashboard/` now holds `test_api_server.py`, `test_registry.py`, `test_content.py` |
 | Docs | README (dashboard section, structure, 871 tests), `context.md`, `docs/architecture.md` (Phase 11 rewritten), `docs/PACKAGE_MANIFEST.md` (this file), provenance notes in `docs/review1_demo.md` / `docs/review1_evidence.md` |
 | `.gitignore` | dropped the stale `context.md` rule (the file is tracked); added `frontend/node_modules/`, `frontend/dist/`, `frontend/.vite/` |
@@ -263,7 +263,7 @@ written. What followed, in order:
 
 ## 8.4 What changed in the benchmark case-study + CLI pass (2026-10-09 → 2026-10-11)
 
-Engineering track (all offline-testable; suite 947 → 1062 → 1079 → 1081 → 1094 → 1168 → 1199 → **1202**, verified 2026-10-23):
+Engineering track (all offline-testable; suite 947 → 1062 → 1079 → 1081 → 1094 → 1168 → 1199 → 1202 → **1204**, verified 2026-10-23):
 
 - **Benchmarks:** `scripts/ingest_ifeval.py` / `scripts/ingest_gsm8k.py` produced
   `benchmarks/ifeval_train.yaml` (400), `benchmarks/ifeval_test.yaml` (141, held-out),
@@ -327,6 +327,13 @@ Engineering track (all offline-testable; suite 947 → 1062 → 1079 → 1081 �
   `openai/gpt-oss-20b` call. 3 new tests; suite 1199 → 1202.
   `scripts/demo_review3.sh` starts the dashboard (8765) and demo (8770) together.
 
+- **Dashboard live-demo page (2026-10-23):** `#/demo` in the SPA is a native
+  React page that routes, runs and compares configurations by POSTing to the
+  separate demo server (port 8770, CORS enabled there); the dashboard API
+  itself stays GET-only and never issues a model call. 2 new Python tests
+  (CORS preflight + headers) + 1 new frontend route test; suite 1202 → 1204,
+  vitest 27 → 28.
+
 Research track (1,330 new provider calls, then stopped): pilot COMPLETE (naive beats
 CoT on both benchmarks); case study seed-42 evolve arm COMPLETE (evolution never
 exceeded its naive seed); controls and seeds 43/44 partial; held-out evaluation never
@@ -340,7 +347,7 @@ untouched.
 ## 9. Verifying this package
 
 ```bash
-# 1. Tests (1202 passed, 4 warnings)
+# 1. Tests (1204 passed, 4 warnings)
 pytest -q --ignore=tests/repo/test_evaluation.py
 
 # 2. Protected artifacts still match their pinned md5s

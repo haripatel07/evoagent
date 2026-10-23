@@ -49,14 +49,7 @@ export function RouterPage() {
         description={data.status}
         actions={
           <>
-            <a
-              className="link"
-              href="http://localhost:8770"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open live demo (separate) ↗
-            </a>
+            <Link href="#/demo">Open live demo (not evidence) →</Link>
             {" · "}
             <Link href="#/questions">Research questions →</Link>
           </>
